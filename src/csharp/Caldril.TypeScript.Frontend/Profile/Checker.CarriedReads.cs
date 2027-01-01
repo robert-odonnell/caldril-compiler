@@ -1,0 +1,151 @@
+using Caldril.TypeScript.Frontend.Ast;
+using static Caldril.TypeScript.Frontend.Ast.Utilities;
+using Kind = Caldril.TypeScript.Frontend.Ast.Kind;
+
+namespace Caldril.TypeScript.Frontend.Checking;
+
+// A default or a literal can carry more than TypeScript says, where a function may have written the place since:
+// `let x: number | undefined = undefined; xs.forEach(v => { x = v; }); emit(x ?? "none")`. To TypeScript that default
+// is a string, and it can be the number. Where the place it goes to takes both, each expression on the way has the type
+// of all that it may hold, and nothing is checked. Where that place relies on the narrower type, the read is checked.
+internal sealed partial class Checker
+{
+    private readonly Dictionary<Node, Type> carriedTypes = [];
+    private readonly Dictionary<Symbol, Type> carriedVariables = [];
+    private bool carries;
+
+    // The type of an expression, or of a variable, with what its reads may carry.
+    internal Type CarriedTypeAt(Node node) => carriedTypes.TryGetValue(node, out var type) ? type : GetTypeAtLocation(node);
+    internal Type CarriedTypeOf(Symbol symbol) => carriedVariables.TryGetValue(symbol, out var type) ? type : GetTypeOfSymbol(symbol);
+
+    internal bool IsCarried(Node node) => carriedTypes.ContainsKey(node);
+
+    // Asked once the program is checked, before it is lowered.
+    // spec: CMP-HIL-005(3,4)
+    internal void CarryReads(Predicate<SourceFile> isOwn, Predicate<Symbol> isWritten)
+    {
+        if (!KeepsNulls) return;
+        Dictionary<Node, List<(Node Read, Type Held)>> places = [];
+        foreach (var (read, asked) in narrowedReads.ToArray())
+        {
+            if (read.Parent is null || PatternPart(read) is not null || Carrier(read) is null ||
+                GetSourceFileOfNode(read) is not { } file || !isOwn(file) || carriedTypes.ContainsKey(read)) continue;
+            if (UnprovenRead(read) is not { } held || IsTypeAssignableTo(held, asked.Narrowed) && !IsKept(asked.Narrowed)) continue;
+            var place = Outermost(read);
+            if (!places.TryGetValue(place, out var reads)) places[place] = reads = [];
+            reads.Add((read, held));
+        }
+        if (places.Count == 0) return;
+        carries = true;
+        takesInferredPlaces = false;
+        try
+        {
+            foreach (var (place, reads) in places)
+                if (!reads.Exists(one => carriedTypes.ContainsKey(one.Read))) Carry(place, reads, isWritten);
+        }
+        finally
+        {
+            (carries, takesInferredPlaces) = (false, true);
+        }
+    }
+
+    private void Carry(Node place, List<(Node Read, Type Held)> reads, Predicate<Symbol> isWritten)
+    {
+        HashSet<Node> supposed = [];
+        Dictionary<Symbol, Type> variables = [];
+        var narrowed = GetTypeAtLocation(place);
+        foreach (var (read, held) in reads) Suppose(read, held);
+        try
+        {
+            // The default can already have the type of all that it may hold: `x ?? 0`.
+            if (IsTypeAssignableTo(Anew(() => GetTypeAtLocation(place)), narrowed) || !Takes(place, narrowed)) return;
+            foreach (var read in supposed)
+                for (var at = read; at is not null; at = Carrier(at))
+                    if (!carriedTypes.ContainsKey(at)) carriedTypes[at] = at == read ? supposedReads[read] : Anew(() => GetTypeAtLocation(at));
+            foreach (var (variable, held) in variables) carriedVariables[variable] = held;
+        }
+        finally
+        {
+            foreach (var read in supposed) supposedReads.Remove(read);
+        }
+
+        void Suppose(Node read, Type held)
+        {
+            supposedReads[read] = held;
+            supposed.Add(read);
+        }
+
+        bool Takes(Node at, Type typed)
+        {
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+            var parent = at.Parent!;
+            if (parent is { Kind: Kind.VariableDeclaration } declaration && declaration.Type() is null)
+                return TakesVariable(declaration);
+            return parent.Kind switch
+            {
+                // The value of an assignment has the type of what it assigns.
+                Kind.BinaryExpression when parent.OperatorTokenSlot!.Kind is Kind.EqualsToken => parent.Parent!.Kind == Kind.ExpressionStatement,
+                Kind.BinaryExpression => parent.OperatorTokenSlot!.Kind is not (Kind.CommaToken or Kind.QuestionQuestionEqualsToken or Kind.BarBarEqualsToken or Kind.AmpersandAmpersandEqualsToken),
+                Kind.ExpressionStatement or Kind.VoidExpression or Kind.TypeOfExpression or Kind.ThrowStatement or Kind.IfStatement or Kind.WhileStatement or
+                    Kind.DoStatement or Kind.SwitchStatement or Kind.ForStatement or Kind.CaseClause or Kind.TemplateSpan or Kind.PrefixUnaryExpression or
+                    Kind.ConditionalExpression or Kind.VariableDeclaration or Kind.AsExpression or Kind.TypeAssertionExpression or Kind.ReturnStatement or
+                    Kind.ArrowFunction or Kind.PropertyDeclaration => true,
+                Kind.CallExpression or Kind.NewExpression => parent.Expression() != at,
+                _ => false,
+            } && Fits(at, Anew(() => GetTypeAtLocation(at)), typed);
+        }
+
+        // A variable without a type, written once, is stored as what it is given. Every use has to take that.
+        bool TakesVariable(Node declaration)
+        {
+            if (declaration.Name() is not { Kind: Kind.Identifier } name || IsExportedVariable(declaration)) return false;
+            var variable = GetSymbolOfDeclaration(declaration);
+            if (variable is null || isWritten(variable) || variable.Declarations is not { Count: 1 }) return false;
+            var typed = GetTypeOfSymbol(variable);
+            var held = InferredWith(declaration);
+            variables[variable] = held;
+            List<Node> uses = [];
+            if (!Find(FindAncestor(declaration, IsFunctionOrSourceFile)!)) return false;
+            var places = uses.Select(Outermost).Distinct().Select(at => (Place: at, Typed: GetTypeAtLocation(at))).ToList();
+            foreach (var use in uses) Suppose(use, held);
+            return places.TrueForAll(at => Takes(at.Place, at.Typed));
+
+            bool Find(Node node)
+            {
+                RuntimeHelpers.EnsureSufficientExecutionStack();
+                if (node.Kind != Kind.Identifier) return !ForEachChildAny(node, child => !Find(child));
+                if (node == name || node.Text != name.Text) return true;
+                if (node.Parent is { Kind: Kind.TypeQuery or Kind.QualifiedName }) return GetResolvedSymbol(node) != variable;
+                if (!IsExpressionNode(node) && node.Parent is not { Kind: Kind.ShorthandPropertyAssignment } || GetResolvedSymbol(node) != variable) return true;
+                uses.Add(node);
+                return IsTypeIdenticalTo(GetTypeOfExpression(node), typed);
+            }
+        }
+    }
+
+    // What the reads in an expression make of its type.
+    private Type Anew(Func<Type> ask)
+    {
+        var (outer, loops, cache) = (readsAsNarrowed, flowLoopStack, flowTypeCache);
+        (readsAsNarrowed, flowLoopStack, flowTypeCache) = (true, [], null);
+        try { return ask(); }
+        finally { (readsAsNarrowed, flowLoopStack, flowTypeCache) = (outer, loops, cache); }
+    }
+
+    private static Node Outermost(Node node)
+    {
+        while (Carrier(node) is { } outer) node = outer;
+        return node;
+    }
+
+    // The expression around one that passes its value on as it is, or puts it in a literal.
+    private static Node? Carrier(Node node) => node.Parent switch
+    {
+        { Kind: Kind.ParenthesizedExpression or Kind.ArrayLiteralExpression } outer when !IsAssignmentTarget(outer) => outer,
+        { Kind: Kind.ConditionalExpression } choice when choice.ConditionSlot != node => choice,
+        { Kind: Kind.BinaryExpression, OperatorTokenSlot.Kind: Kind.QuestionQuestionToken or Kind.BarBarToken or Kind.AmpersandAmpersandToken } join => join,
+        { Kind: Kind.PropertyAssignment or Kind.ShorthandPropertyAssignment } member when member.Name() != node || member.Kind == Kind.ShorthandPropertyAssignment =>
+            member.Parent is { } literal && !IsAssignmentTarget(literal) ? literal : null,
+        _ => null,
+    };
+}

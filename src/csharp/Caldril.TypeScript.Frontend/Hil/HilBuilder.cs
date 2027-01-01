@@ -67,6 +67,7 @@ internal sealed partial class HilBuilder
     {
         foreach (var file in files)
             Survey(file);
+        checker.CarryReads(own.Contains, changed.Contains);
         foreach (var file in files)
         {
             var start = new Function(nextFunction++, Unique(System.IO.Path.GetFileNameWithoutExtension(file.FileName)), FunctionKind.Module, file.FileName) { At = At(file), IsStrict = IsStrict(file) };
@@ -289,7 +290,7 @@ internal sealed partial class HilBuilder
         return string.Join(' ', file.SourceText[start..Math.Max(start, Math.Min(node.End, file.SourceText.Length))].Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
     }
 
-    private Type TypeAt(Node node) => checker.GetTypeAtLocation(node);
+    private Type TypeAt(Node node) => checker.CarriedTypeAt(node);
 
     private TypeRef T(Type type)
     {
@@ -536,7 +537,7 @@ internal sealed partial class HilBuilder
     private bool IsGivenAgain(Symbol symbol) => outer.ContainsKey(symbol) || inner.GetValueOrDefault(symbol, symbol) == symbol && Declarations(symbol).Where(static one => GetRootDeclaration(one) is { Kind: Kind.VariableDeclaration, Parent: { Kind: Kind.VariableDeclarationList } list } && (list.Flags & NodeFlags.BlockScoped) == 0).ToList() is { Count: > 0 } written &&
         (Declarations(symbol).Count > 1 || Around(written[0].Parent, static at => IsFunctionLikeDeclaration(at) || at.Kind is Kind.ForStatement or Kind.ForInStatement or Kind.ForOfStatement or Kind.WhileStatement or Kind.DoStatement or Kind.SourceFile) is { } holder && holder is not SourceFile && !IsFunctionLikeDeclaration(holder));
 
-    private Type TypeOf(Symbol symbol) => checker.GetTypeOfSymbol(outer.GetValueOrDefault(symbol, symbol));
+    private Type TypeOf(Symbol symbol) => checker.CarriedTypeOf(outer.GetValueOrDefault(symbol, symbol));
 
     // Two variables of one name in one function are told apart.
     private Variable Apart(Variable made)

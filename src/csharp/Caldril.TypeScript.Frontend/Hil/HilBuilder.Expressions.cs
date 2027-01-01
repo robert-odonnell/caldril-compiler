@@ -636,7 +636,7 @@ internal sealed partial class HilBuilder
                 var first = Value(left);
                 var test = by == Kind.QuestionQuestionToken ? AbsentOf(first, node) : AsTruth(first, left);
                 testing--;
-                return by == Kind.AmpersandAmpersandToken ? Choose(test, () => Value(right), () => first, T(TypeAt(node)), node)
+                return by == Kind.AmpersandAmpersandToken ? Choose(test, () => Value(right), () => WhereFalse(first, left), T(TypeAt(node)), node)
                     : by == Kind.BarBarToken ? Choose(test, () => first, () => Value(right), T(TypeAt(node)), node)
                     : Choose(test, () => Value(right), () => first, WithDefault(node, T(TypeAt(node))), node);
             case Kind.AmpersandAmpersandEqualsToken or Kind.BarBarEqualsToken or Kind.QuestionQuestionEqualsToken:
@@ -669,6 +669,13 @@ internal sealed partial class HilBuilder
             return Compute(node, from, Plainly(with, right, isText: false), Sign(by));
         }
     }
+
+    // `x && y` gives x back only where x is false. An object never is, so what remains of it is its null.
+    // spec: CMP-HIL-005(4)
+    private Operand WhereFalse(Operand value, Node node) =>
+        checker.IsCarried(node) && value.TypeOf.Only(Kinds.Held | Kinds.Absent) && value.TypeOf.May(Kinds.Held) &&
+        (value.TypeOf.Kinds & Kinds.Absent) is (Kinds.Null or Kinds.Undefined) and var missing
+            ? new Operand.Constant(missing == Kinds.Null ? "null" : "undefined", missing) : value;
 
     private static bool IsAbsent(Node node) => SkipParentheses(node) is { Kind: Kind.NullKeyword } or { Kind: Kind.Identifier, Text: "undefined" };
 

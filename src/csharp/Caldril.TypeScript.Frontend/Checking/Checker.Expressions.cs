@@ -178,6 +178,8 @@ internal sealed partial class Checker
     {
         RuntimeHelpers.EnsureSufficientExecutionStack();
         ThrowIfCancellationRequested();
+        if (carries && supposedReads.TryGetValue(node, out var supposed))   // Profile/Checker.CarriedReads.cs
+            return supposed;
         var saveCurrentNode = currentNode;
         currentNode = node;
         instantiationCount = 0;

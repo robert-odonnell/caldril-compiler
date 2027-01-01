@@ -530,4 +530,47 @@ public sealed partial class VmTests
             const g = new Get(); for (const k of ["v", "w"] as const) console.log(g[k]);
             const b = new Both(); b.v = 4; console.log(b.v, read(b)); new Only().v = 1;
             """)), "2 5 3 12\n2,5,3,12\n2\n1\n8 8\nset 1\n");
+
+    // A callback wrote the variable after TypeScript took it for absent, or for present. A place that takes both
+    // the value and the default gets the one that is there.
+    // spec: CMP-HIL-005(3,4)
+    [Theory]
+    [InlineData("number | undefined", "undefined", "2", "emit(x ?? \"none\");", "2")]
+    [InlineData("number | undefined", "7", "undefined", "emit([x ?? null]);", "[null]")]
+    [InlineData("number | undefined", "7", "undefined", "const ys: (number | undefined)[] = [x]; emit(ys.map(y => y ?? \"none\"));", "[\"none\"]")]
+    [InlineData("string | null", "\"a\"", "null", "const ys: (string | null)[] = [x]; emit(ys.map(y => y ?? \"none\"));", "[\"none\"]")]
+    [InlineData("number | undefined", "undefined", "2", "const y = x ?? \"none\"; emit(y); emit({ y, z: [y] });", "2\n{\"y\":2,\"z\":[2]}")]
+    [InlineData("number | undefined", "undefined", "2", "const s: string | number = x ?? \"none\"; emit(`${s}${x ?? \"none\"}`);", "\"22\"")]
+    [InlineData("number | undefined", "undefined", "2", "const o: { q: string | number } = { q: x ?? \"none\" }; emit(o);", "{\"q\":2}")]
+    [InlineData("number | undefined", "undefined", "2", "let w: number | undefined = undefined; emit(w ?? x ?? \"none\");", "2")]
+    [InlineData("{ a: number } | null", "{ a: 1 }", "null", "emit(x ?? \"none\");", "\"none\"")]
+    [InlineData("{ a: number } | null", "null", "{ a: 2 }", "emit([x ?? \"none\", x && \"some\"]);", "[{\"a\":2},\"some\"]")]
+    public async Task DefaultAfterCallbackWrite(string type, string first, string later, string use, string expected)
+    {
+        foreach (var level in (int[])[2, 3])
+        {
+            var app = ImageOf(AtLevel(level, $$"""
+                const emit = (v: unknown): void => console.log(JSON.stringify(v));
+                let x: {{type}} = {{first}};
+                [1].forEach(() => { x = {{later}}; });
+                {{use}}
+                """));
+            await CheckLinkedOutput(app, expected + "\n");
+        }
+    }
+
+    // A place that takes only the default's type still refuses the value.
+    // spec: CMP-HIL-005(3)
+    [Theory]
+    [InlineData("const s: string = x ?? \"none\"; console.log(s.length);")]
+    [InlineData("const s = x ?? \"none\"; console.log(s.length);")]
+    public async Task DefaultOfOneTypeTraps(string use)
+    {
+        var app = ImageOf(AtLevel(3, $$"""
+            let x: number | undefined = undefined;
+            [1].forEach(() => { x = 2; });
+            {{use}}
+            """));
+        await CheckLinkedOutput(app, "", "expected String");
+    }
 }

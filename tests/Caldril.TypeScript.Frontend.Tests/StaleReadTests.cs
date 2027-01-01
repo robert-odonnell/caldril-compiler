@@ -73,11 +73,16 @@ public sealed class StaleReadTests
     [InlineData("const out: number[] = []; if (out.length === 0) { out.push(1); console.log(`${out.length}`); }")]
     [InlineData("type T = { k: \"a\"; n: number } | { k: \"b\"; s: string }; let t: T = { k: \"a\", n: 1 }; const go = () => { t = { k: \"b\", s: \"z\" }; }; go(); if (t.k === \"a\") console.log(t.n); else console.log(\"b\");")]
     [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = () => { m = \"b\"; }; const take = (x: \"a\") => x; flip(); console.log(m); console.log(take(m));")]
-    [InlineData("let ok = true; [1].forEach(() => { ok = false; }); const y = ok ?? null; const b = (v: boolean): string => v ? \"t\" : \"f\"; console.log(y, b(y));")]
     [InlineData("type T = { k: \"a\"; n: number } | { k: \"b\"; s: string }; let t: T = { k: \"a\", n: 1 }; const go = (): void => { t = { k: \"b\", s: \"z\" }; }; go(); const y = t; if (y.k === \"a\") console.log(y.n); else console.log(\"b\"); console.log(y.k);")]
     [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = (): void => { m = \"b\"; }; flip(); const y = m; for (const c of y) console.log(c); console.log([...y].length, y === \"a\", { y }.y);")]
     [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = (): void => { m = \"b\"; }; flip(); const y = m; console.log(\"on\"); const take = (x: \"a\"): string => x; console.log(take(y));")]
     public async Task AChangedFactCannotBeUsedOrCopied(string source) => await AssertStaleCheckRefused(source);
+
+    // The default takes all that the variable may hold, so nothing relies on the earlier test.
+    // spec: CMP-HIL-005(3,4)
+    [Fact]
+    public async Task ADefaultCarriesTheValueHeld() =>
+        Assert.Equal("false f\n", await RunAsync("let ok = true; [1].forEach(() => { ok = false; }); const y = ok ?? null; const b = (v: boolean): string => v ? \"t\" : \"f\"; console.log(y, b(y));"));
 
     private static async Task AssertStaleCheckRefused(string source)
     {

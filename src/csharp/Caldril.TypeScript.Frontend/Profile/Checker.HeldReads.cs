@@ -156,7 +156,7 @@ internal sealed partial class Checker
     // keeps the type that the module declares.
     private bool HoldsCopy(Node declaration, Type held)
     {
-        if (heldBy is not null || declaration.Name()!.Kind != Kind.Identifier || declaration.Type() is not null || !IsVariableDeclaration(GetRootDeclaration(declaration)) || IsExportedVariable(declaration))
+        if (carries || heldBy is not null || declaration.Name()!.Kind != Kind.Identifier || declaration.Type() is not null || !IsVariableDeclaration(GetRootDeclaration(declaration)) || IsExportedVariable(declaration))
             return false;
         if (declaration.Kind == Kind.BindingElement && declaration.Initializer() is { } absent)
             held = GetUnionType([GetTypeWithFacts(held, TypeFacts.NEUndefined), GetTypeOfExpression(absent)]);
@@ -627,7 +627,7 @@ internal sealed partial class Checker
             if (!IsInferredArgument(node))
                 return false;
         }
-        if (IsInOpenLiteral(node))
+        if (IsInOpenLiteral(node) || carries && IsTypeAny(GetContextualTypeOf(node)))
             return true;
         if (!takesInferredPlaces)
             return false;
