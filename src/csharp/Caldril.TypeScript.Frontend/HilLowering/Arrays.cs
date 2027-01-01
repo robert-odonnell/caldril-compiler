@@ -744,11 +744,14 @@ public sealed partial class ProgramLowering
                 "flatMap" => FlatMap(list, Callback(), TypeOf(op.Result!.Type)),
                 "forEach" => Visit(static (library, array, callback, _) => library.ArrayForEach(array, callback)),
                 // spec: VM-LOAD-016(1). A predicate can select a
-                // record type that the source union did not need.
-                "filter" when element.Kind == IrTypeKind.Object &&
-                    TypeOf(op.Result!.Type) is { IsArray: true } selected && selected.ElementType().IsShape
+                // record type that the source union did not need. It can
+                // also narrow a member of a record or class. Keep the
+                // object itself and check the narrower view of it.
+                "filter" when element.Kind is IrTypeKind.Object or IrTypeKind.Shape or IrTypeKind.Class &&
+                    TypeOf(op.Result!.Type) is { IsArray: true } selected && selected.ElementType().IsShape &&
+                    selected.ElementType() != element
                     => lib.ArrayFilter(list, Callback(), selected, element,
-                        item => owner.Project(item, selected.ElementType(), here)),
+                        item => owner.Project(Fit(item, Any), selected.ElementType(), here)),
                 "filter" => Visit(static (library, array, callback, output) => library.ArrayFilter(array, callback, output), Output(filter: true)),
                 "some" => Visit(static (library, array, callback, _) => library.ArraySome(array, callback)),
                 "every" => Visit(static (library, array, callback, _) => library.ArrayEvery(array, callback)),
