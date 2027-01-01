@@ -56,3 +56,38 @@ where the selected TypeScript mode permits them.
 | --- | --- | --- | --- | --- |
 | Standard | Interpret | Refuse | Refuse | Refuse |
 | `experimentalDecorators` | Interpret | Refuse | Refuse | Refuse |
+
+## Programs compared with Node
+
+`node-programs` generates small TypeScript programs and compares what each prints
+with what it prints on Node 24. It needs the built host and runtime in `../../bin`.
+
+```sh
+dotnet build tests/Caldril.Hil.Combine -c Release
+node tests/node-programs/run.mjs                          # 6,000 programs from every form, a few minutes
+node tests/node-programs/run.mjs --all                    # every program
+node tests/node-programs/run.mjs --only closures/undefTyped
+node tests/node-programs/run.mjs --against before/answers.jsonl
+```
+
+`--sets`, `--count`, `--level`, `--at-once` and `--out` change what runs and where the
+answers go. `--from 1` selects other programs of each form. `--against` takes the
+answers of an earlier run and lists what matched Node then and does not now.
+
+| Set | Programs | What varies |
+| --- | --- | --- |
+| `spreads` | 8,716 | An object literal with a spread: operand, position, place and member type |
+| `closures` | 4,830 | A variable that a function assigns and that is read after it ran |
+| `programs` | 5,726 | Small scripts over rows of data. `SEED` and `COUNT` give others |
+| `shapes` | 7,481 | Assignment operators, pairs that become a Map, arms of different types, later members |
+| `joins` | 9,128 | Two forms on one value, carried through a third, in 12 places |
+| `joins-next` | 6,594 | The same with forms that were refused when the set was made |
+| `made` | 12,189 | A value made at another type than its own, then asked what it has |
+
+A refusal is counted and is not a failure. A program that prints something else, or that
+breaks the compiler, makes the exit code 1. Judge a difference by the specification:
+Node only finds candidates. List an intended difference in `accepted.json` with its rule
+and the start of the programs' ids.
+
+A new program must run on Node, end in `result.emit(...)` of what it checks, and not
+depend on what the language leaves open, such as how often a comparator is called.

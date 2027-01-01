@@ -17,11 +17,13 @@ internal static class Driver
                 Console.WriteLine($"// {file.Path}\n{file.Text}");
             return 0;
         }
+        if (args is [var vm, var std, "--node", var programs, var answers, var at, var many])
+            return NodePrograms.Run(vm, std, programs, answers, int.Parse(at, CultureInfo.InvariantCulture), int.Parse(many, CultureInfo.InvariantCulture));
         var replay = args is [_, _, "--replay", _];
         if (replay) args = [args[0], args[1], "0", "0", args[3]];
         if (args is not [var host, var runtime, var first, var count, var directory, ..] || args.Length > 7)
         {
-            Console.Error.WriteLine("Usage: combine HOST_DIRECTORY RUNTIME FIRST COUNT OUTPUT [SECONDS [BATCH]] or HOST_DIRECTORY RUNTIME --replay OUTPUT or --show SEED");
+            Console.Error.WriteLine("Usage: combine HOST_DIRECTORY RUNTIME FIRST COUNT OUTPUT [SECONDS [BATCH]] or HOST_DIRECTORY RUNTIME --replay OUTPUT or HOST_DIRECTORY RUNTIME --node PROGRAMS ANSWERS LEVEL AT_ONCE or --show SEED");
             return 2;
         }
         int Number(string text) => int.Parse(text, NumberStyles.None, CultureInfo.InvariantCulture);

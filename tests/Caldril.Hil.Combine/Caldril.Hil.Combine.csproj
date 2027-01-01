@@ -2,6 +2,8 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <TieredPGO>false</TieredPGO>
     <!-- This is a command, outside the test runner and its gate. -->
     <DirectoryBuildTargetsPath>$(MSBuildThisFileDirectory)../../Directory.Build.targets</DirectoryBuildTargetsPath>
   </PropertyGroup>

@@ -1,0 +1,14 @@
+[
+  {"rule": "TSD-001", "difference": "Length, index and position count code points, not UTF-16 units.", "programs": []},
+  {"rule": "TSD-002", "difference": "<, > and sort() order strings by code point.", "programs": []},
+  {"rule": "TSD-015", "difference": "toFixed uses fixed notation at every finite magnitude.", "programs": []},
+  {"rule": "TSD-016", "difference": "** and Math.pow give one result on every host.", "programs": []},
+  {"rule": "TSD-045", "difference": "A sort's comparator orders every element, undefined too.", "programs": []},
+  {"rule": "TSD-051", "difference": "The keys of a Record and of a parsed JSON object keep the order they were added in.", "programs": []},
+  {"rule": "TSD-052", "difference": "A dictionary has only its own keys.", "programs": []},
+  {"rule": "TSD-057", "difference": "A spread copies a member that the operand's type or the type of the object being built names.", "programs": []},
+  {"rule": "TSD-058", "difference": "A field declared without a value keeps what an override called by the base's constructor stored there.", "programs": []},
+  {"rule": "TSD-065", "difference": "A Map from strings that an unknown holds is written by JSON.stringify as an object with its entries.", "programs": []},
+  {"rule": "TSD-080", "difference": "Every pattern matches as with the u flag.", "programs": []},
+  {"rule": "the profile's decimal text (number.toString)", "difference": "(-0.4).toFixed(0) is -0.", "programs": []}
+]

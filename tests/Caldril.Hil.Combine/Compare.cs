@@ -97,7 +97,7 @@ internal sealed partial class Compare(string runtime)
     }
 
     // spec: CMP-HIL-028(6)
-    private Observation Run(ModuleImage image, string expected, bool smallHeap)
+    private static Observation Run(ModuleImage image, string expected, bool smallHeap)
     {
         Observation observed;
         try
