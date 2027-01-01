@@ -128,9 +128,11 @@ public sealed partial class ProgramLowering
         static bool Holds(Ty formal)
         {
             foreach (var arm in formal.Arms)
-                if (arm is View { ClassName: null } view && (view.Tail.Kind == TailKind.Dictionary || view.Ordered.IsEmpty) || arm is Sequence { Item: not Atom }) return true;
+                if (arm is View { ClassName: null } view && (view.Tail.Kind == TailKind.Dictionary || view.Ordered.IsEmpty ||
+                    view.Ordered.Any(m => IsTable(m.Type))) || arm is Sequence { Item: not Atom }) return true;
             return false;
         }
+
 
         static IEnumerable<Ty> Entries(Ty type) => type.Arms.OfType<Sequence>().Select(s => s.Item)
             .Concat(type.Arms.OfType<View>().Where(v => v.Tail.Kind == TailKind.Dictionary).Select(v => v.Facts.DictionaryBound!));
@@ -156,6 +158,9 @@ public sealed partial class ProgramLowering
     private bool blankRows;
     private readonly HashSet<(Function, int)> rowLiterals = [];
 
+    private static bool IsTable(Ty type) => type.Arms.Any(t => t is View { ClassName: null, Tail.Kind: TailKind.Dictionary } or
+        Sequence { Item: View { ClassName: null, Tail.Kind: TailKind.Dictionary } });
+
     private void Admit(Ty formal, Ty actual)
     {
         System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
@@ -163,6 +168,20 @@ public sealed partial class ProgramLowering
         foreach (var wanted in formal.Arms.OfType<Sequence>())
             foreach (var list in actual.Arms.OfType<Sequence>()) Admit(wanted.Item, list.Item);
         if (formal.Arms.OfType<View>().Where(v => v.ClassName == null).ToArray() is not [var table]) return;
+        // A member can be the dictionary. Its record was made elsewhere, as the result of a callback is.
+        if (table.Tail.Kind != TailKind.Dictionary && !table.Ordered.IsEmpty)
+        {
+            foreach (var arm in actual.Arms)
+                if (arm is View { ClassName: null, Tail.Kind: TailKind.Exact } record)
+                    foreach (var member in table.Ordered)
+                        if (member is { Kind: MemberKind.Data, Key.Kind: KeyKind.Text } &&
+                            record.Ordered.FirstOrDefault(m => m.Key == member.Key) is { Kind: MemberKind.Data } given)
+                        {
+                            Admit(member.Type, given.Type);
+                            if (IsTable(member.Type) && !IsTable(given.Type)) ReadByView(record);
+                        }
+            return;
+        }
         // What a variable holds that began as `{}` goes where the empty literal does.
         if (table.Tail.Kind != TailKind.Dictionary && !(table.Ordered.IsEmpty && rowTables.TryGetValue(table, out table!))) return;
         foreach (var arm in actual.Arms)

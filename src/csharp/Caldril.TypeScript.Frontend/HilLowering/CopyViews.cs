@@ -147,6 +147,29 @@ public sealed partial class ProgramLowering
                 ViewOf(local.Type, copy: true);
         }
 
+        // spec: CMP-HIL-015(4). A record can hold the copy, and every type that describes the record has its own
+        // description of that member. All of them read it through the common view, and so the record itself.
+        HashSet<(Function, int)> holders = [.. copies];
+        HashSet<Caldril.Hil.Variable> named = [];
+        foreach (var (scope, op) in AllOps)
+            if (op is { Kind: OpKind.Store, Variable: { } local, Operands: [Caldril.Hil.Operand.Temp held] } && copies.Contains((scope, held.Id))) named.Add(local);
+        foreach (var (scope, op) in AllOps)
+            if (op is { Kind: OpKind.Object, Result: { Type.Shape: { } holder } whole })
+                foreach (var part in op.Parts)
+                    if (part is { Kind: PartKind.Member, Name: { } member } && (part.Value is Caldril.Hil.Operand.Temp value && holders.Contains((scope, value.Id)) ||
+                        part.Value is Caldril.Hil.Operand.Named source && named.Contains(source.Variable)))
+                    {
+                        Held(part.Value.TypeOf.Shape?.Value);
+                        foreach (var view in holder.Value.Arms.OfType<View>()) Held(view.Ordered.FirstOrDefault(m => m.Key.Name == member)?.Type);
+                        Held(holder.Value);
+                        holders.Add((scope, whole.Id));
+                    }
+
+        void Held(Ty? type)
+        {
+            if (type?.Arms.Where(t => t != Ty.Undefined && t != Ty.Null).ToArray() is [View record]) ReadByView(record);
+        }
+
         // spec: CMP-HIL-015(4). A copy can select one of several
         // records. Even when the arms share a physical layout, the
         // copy keeps presence bits for the fields it actually received.

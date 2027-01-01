@@ -80,6 +80,12 @@ public sealed partial class ProgramLowering
         }
     }
 
+    private void ReadByView(View record)
+    {
+        if (record is { ClassName: null, Tail.Kind: TailKind.Exact, Ordered.IsEmpty: false } &&
+            record.Ordered.All(m => m.Kind == MemberKind.Data && m.Key.Kind == KeyKind.Text) && !ItemView(record)) mixedItems.Add(record);
+    }
+
     private bool ItemView(View view) => itemViews.Contains(view) || rowTables.Count != 0 && rowTables.ContainsKey(view) ||
         view.Tail.Kind == TailKind.Exact && mixedItems.Exists(v =>
             v.Ordered.Length == view.Ordered.Length && v.Ordered.Zip(view.Ordered).All(pair =>
