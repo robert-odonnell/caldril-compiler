@@ -35,6 +35,13 @@ public sealed partial class VmTests
     [InlineData("const make = async (q: number) => ({ ...base, b: \"s\" + q }); const o = await make(2); result.emit(o.b); result.emit(o);", "\"s2\"|{\"b\":\"s2\"}")]
     [InlineData("const m = new Map(ns.map(q => [q, { n: q }] as const)); const o = m.get(2)!; result.emit(o.n);", "2")]
     [InlineData("const m = new Map(ns.map(q => [q, { id: q, o: { d: new Map([[\"a\", q]]) } }] as const)); const o = m.get(2)!; result.emit(o.o.d.get(\"a\") ?? -1);", "2")]
+    [InlineData("const l = []; for (const q of ns) l.push([{ n: q }]); result.emit(l[1][0].n); result.emit(l[1]);", "2|[{\"n\":2}]")]
+    [InlineData("const l = []; for (const q of ns) l.push([{ n: q }]); for (const x of l) { x.push({ n: 9 }); } result.emit(l[1]);", "[{\"n\":2},{\"n\":9}]")]
+    [InlineData("const l = []; for (const q of ns) l.push([{ v: q > 1 ? [q] : \"t\" }]); result.emit(l[1][0].v.length); result.emit(l[1]);", "1|[{\"v\":[2]}]")]
+    [InlineData("const l: { id: number; o: { d: { n: number }[] } }[] = ns.map(q => ({ id: q, o: { d: [{ n: q }] } })); l[1].o.d.push({ n: 9 }); result.emit(l[1]);", "{\"id\":2,\"o\":{\"d\":[{\"n\":2},{\"n\":9}]}}")]
+    [InlineData("const l: { id: number; o: { d: { n: number; s?: string }[] } }[] = ns.map(q => ({ id: q, o: { d: q > 1 ? [{ n: q }] : [{ n: 0, s: \"t\" }] } })); l[1].o.d.push({ n: 9, s: \"u\" }); result.emit(l[1]);", "{\"id\":2,\"o\":{\"d\":[{\"n\":2},{\"n\":9,\"s\":\"u\"}]}}")]
+    [InlineData("const o: { v: [string, number] | { a: number }[] } = { v: [\"p\", 1] }; const next: [string, number] | { a: number }[] = [{ a: 2 }, { a: 3 }]; o.v = next; result.emit(o);", "{\"v\":[{\"a\":2},{\"a\":3}]}")]
+    [InlineData("const l = []; for (const q of ns) l.push([{ a: q }]); result.emit(Object.keys(l[1][0]).join()); result.emit(l[1]);", "\"a\"|[{\"a\":2}]")]
     public async Task AValueIsReadAndChangedFarFromWhereItWasMade(string program, string expected)
     {
         foreach (var level in (int[])[2, 3])

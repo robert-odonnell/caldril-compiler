@@ -9,6 +9,8 @@ namespace Caldril.TypeScript.Frontend.HilLowering;
 
 public sealed partial class ProgramLowering
 {
+    private readonly HashSet<(Ty From, Ty To, int Deep)> comparedMembers = [];
+
     private sealed partial class FunctionLowering
     {
         // spec: CMP-HIL-009(8). A place that holds any value says nothing about the slots of a Map, set or dictionary
@@ -33,14 +35,14 @@ public sealed partial class ProgramLowering
                         if (part.Kind == PartKind.Item) ShareErasedTable(part.Value, into);
                         else if (part.Value.TypeOf.Shape?.Value is { } source)
                             foreach (var arm in source.Arms)
-                                ShareMembers(arm is Sequence rows ? rows.Item : arm is HilShapes.Builtin { Name: "Generator" or "Set" or "Iterable", Arguments: [var each, ..] } ? each : null, into, 2);
+                                ShareMembers(arm is Sequence rows ? rows.Item : arm is HilShapes.Builtin { Name: "Generator" or "Set" or "Iterable", Arguments: [var each, ..] } ? each : null, into, Outside - 1);
                     break;
                 case OpKind.Yield when op.Operands is [.., var yielded] && function.Result.Shape?.Value.Arms.ToArray() is [HilShapes.Builtin { Arguments: [var sent, ..] }]:
-                    ShareMembers(yielded.TypeOf.Shape?.Value, sent, 2);
+                    ShareMembers(yielded.TypeOf.Shape?.Value, sent, Outside - 1);
                     break;
                 case OpKind.New when op is { Target: Target.Library, Parts: [{ Kind: PartKind.Item, Value: var pairs }], Result: { } map } &&
                     MapEntry(pairs.TypeOf, map.Type) is (var held, var wanted):
-                    ShareMembers(held, wanted, 2);
+                    ShareMembers(held, wanted, Outside - 1);
                     break;
                 case OpKind.Write when op is { Name: { } field, Operands: [var target, var value, ..] } && Members(target.TypeOf) is { } written:
                     ShareErasedTable(value, Named(written, field));
@@ -132,7 +134,7 @@ public sealed partial class ProgramLowering
         {
             if (place == null) return;
             ShareChosenLists(value.TypeOf.Shape?.Value, place);
-            if (OneTable(place) is not { } table) ShareMembers(value.TypeOf.Shape?.Value, place, 3);
+            if (OneTable(place) is not { } table) ShareMembers(value.TypeOf.Shape?.Value, place, Outside);
             else if (Held(value) is { } source) ShareErasedTable(source, table);
         }
 
@@ -154,10 +156,14 @@ public sealed partial class ProgramLowering
             }
         }
 
+        private const int Outside = 6;
+
         // A record keeps its tables when it is read at a wider type, and so does a list of records.
         private void ShareMembers(Ty? from, Ty to, int deep)
         {
             if (from == null || from == to || deep == 0) return;
+            // The storage of two types stays the same during one pass.
+            if (deep < Outside && !owner.comparedMembers.Add((from, to, deep))) return;
             if (HilShapes.FixedTuple(to) is { } places && HilShapes.FixedTuple(from) is { } parts)
                 for (var i = 0; i < places.Length && i < parts.Length; i++) ShareMembers(parts[i], places[i], deep);
             else if (Single(to) is HilShapes.Builtin { Name: "Iterable", Arguments: [var each, ..] })
@@ -170,21 +176,30 @@ public sealed partial class ProgramLowering
             }
             else if (Single(to) is Sequence items)
             {
-                // spec: CMP-HIL-009(3). A list inside a record or another list keeps its slots when that one is read at a wider type.
-                foreach (var given in from.Arms.OfType<Sequence>())
-                {
-                    if (deep < 3 && !items.Readonly && owner.TypeOf(given) is { IsArray: true } made && owner.TypeOf(items) is { IsArray: true } wider &&
-                        made.NonNull() != wider.NonNull())
-                    {
-                        owner.ShareSlots(made, wider);
-                        owner.sharedOutcome = true;
-                    }
-                    ShareMembers(given.Item, items.Item, deep - 1);
-                }
+                foreach (var given in from.Arms.OfType<Sequence>()) ShareInner(given, items, deep);
+            }
+            // The place holds one of several lists as any value, and gives it out by its kind of item.
+            else if (to.Arms.OfType<Sequence>().Skip(1).Any() && Single(from) is Sequence chosen)
+            {
+                if (Single(chosen.Item) is View { ClassName: null })
+                    foreach (var choice in to.Arms.OfType<Sequence>())
+                        if (Single(choice.Item) is View { ClassName: null }) ShareInner(chosen, choice, Math.Min(deep, Outside - 1));
             }
             else if (Single(to) is View { ClassName: null } wanted && Single(from) is View { ClassName: null } made)
                 foreach (var member in wanted.Ordered)
                     if (member.Key.Kind == KeyKind.Text && Named(made, member.Key.Name) is { } type) ShareMembers(type, member.Type, deep - 1);
+        }
+
+        // spec: CMP-HIL-009(3). A list inside a record or another list keeps its slots when that one is read at a wider type.
+        private void ShareInner(Sequence given, Sequence items, int deep)
+        {
+            if (deep < Outside && !items.Readonly && owner.TypeOf(given) is { IsArray: true } made && owner.TypeOf(items) is { IsArray: true } wider &&
+                made.NonNull() != wider.NonNull())
+            {
+                owner.ShareSlots(made, wider);
+                owner.sharedOutcome = true;
+            }
+            ShareMembers(given.Item, items.Item, deep - 1);
         }
 
         private static Ty? Single(Ty type) => type.Arms.Where(t => t is not Atom).ToArray() is [var only] ? only : null;

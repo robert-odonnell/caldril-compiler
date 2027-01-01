@@ -32,6 +32,10 @@ public sealed partial class ProgramLowering
                 case OpKind.ForEach:
                     Take(list.Out, op.Item?.Type);
                     break;
+                // A reader that only looks at the items takes the list as it is.
+                case OpKind.ReadAt when op.Result is { } taken && !new FunctionLowering(this, scope).ReadsItems(taken):
+                    Take(list.Out, taken.Type);
+                    break;
                 case OpKind.WriteAt:
                     Take(list.In, op.Operands[^1].TypeOf);
                     break;
