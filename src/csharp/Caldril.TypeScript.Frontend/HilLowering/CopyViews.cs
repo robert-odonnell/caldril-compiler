@@ -48,9 +48,9 @@ public sealed partial class ProgramLowering
                 op.Result?.Type.Shape?.Value.Arms.ToArray() is [Sequence list] &&
                 list.Item.Arms.ToArray() is [View { Tail.Kind: TailKind.Exact } row] &&
                 row.Ordered.Any(RecordField)) mixedItems.Add(row);
-            // A load can narrow an evolving binding just as a test
+            // A load can narrow a changing binding just as a test
             // narrows a constant. Neither changes its original fields.
-            if ((op.Kind is OpKind.Narrow or OpKind.ReadAccessor || op is { Kind: OpKind.Load, From.Kinds: Kinds.Any }) &&
+            if ((op.Kind is OpKind.Narrow or OpKind.ReadAccessor || op is { Kind: OpKind.Load, From: not null }) &&
                 op.Result is { } refined)
                 ViewOf(refined.Type);
             if (op.Kind == OpKind.ForEach && op.Item is { } item) ViewOf(item.Type);

@@ -599,4 +599,58 @@ public sealed partial class VmTests
             await CheckLinkedOutput(app, printed, printed.Length == 0 ? "Unchanged for \"a\"" : null);
         }
     }
+
+    // Both lists are the same one, and so are the tables in them.
+    // spec: TS-COLLECTION-002(3)
+    [Theory]
+    [InlineData("const l: Map<string, number | string>[] = [1, 2].map(q => new Map([[\"a\", q]])); console.log([...l[1]].map(([k, v]) => k + v).join());", "a2\n")]
+    [InlineData("const l: Set<number | string>[] = [1, 2].map(q => new Set([q])); console.log([...l[0]].join());", "1\n")]
+    [InlineData("const l: Map<string, Map<string, number | string>>[] = [1, 2].map(q => new Map([[\"a\", new Map([[\"b\", q]])]])); console.log(l[1].get(\"a\")?.get(\"b\"));", "2\n")]
+    [InlineData("const ms = [new Map([[\"a\", 1]])]; const l: readonly ReadonlyMap<string, number | string>[] = ms; ms[0].set(\"c\", 4); for (const m of l) for (const [k, v] of m) console.log(k, v);", "a 1\nc 4\n")]
+    public async Task AListOfTablesIsReadAtAWiderValueType(string source, string printed) =>
+        await CheckLinkedOutput(ImageOf(AtLevel(3, source)), printed);
+
+    // No type is declared for the results, so each return gives a literal of its own layout.
+    // spec: TS-ASSIGN-016(5)
+    [Theory]
+    [InlineData("ok: false as const, error: \"zero\"", "ok: true as const, n", "r.ok ? r.n : r.error")]
+    [InlineData("error: \"zero\"", "n", "\"error\" in r ? r.error : r.n")]
+    [InlineData("ok: false, error: \"zero\"", "ok: true, n", "r.error ?? r.n")]
+    public async Task AReassignedResultIsNarrowedToEachOfItsLiterals(string none, string some, string read)
+    {
+        foreach (var level in (int[])[2, 3, 4])
+        {
+            var app = ImageOf(AtLevel(level, $$"""
+                function make(n: number) {
+                    if (n === 0) return { {{none}} };
+                    return { {{some}} };
+                }
+                let r = make(4);
+                console.log({{read}});
+                r = make(0);
+                console.log({{read}});
+                """));
+            await CheckLinkedOutput(app, "4\nzero\n");
+        }
+    }
+
+    // spec: CMP-HIL-011(2), TS-ASSIGN-006(4)
+    [Theory]
+    [InlineData("has(v: T): v is T & { b: string }")]
+    [InlineData("has(v: T): v is { a: number; b: string }")]
+    [InlineData("has<X extends { b?: string }>(v: X): v is X & { b: string }")]
+    [InlineData("has<X extends { b?: string }>(v: X): v is X & Required<Pick<X, \"b\">>")]
+    public async Task AGuardProvesThatAnOptionalMemberIsThere(string guard)
+    {
+        foreach (var level in (int[])[2, 3])
+        {
+            var app = ImageOf(AtLevel(level, $$"""
+                type T = { a: number; b?: string };
+                function {{guard}} { return v.b !== undefined; }
+                const all: T[] = [{ a: 1 }, { a: 2, b: "two" }, { a: 3, b: undefined }];
+                for (const one of all) console.log(has(one) ? one.b.length : "-");
+                """));
+            await CheckLinkedOutput(app, "-\n3\n-\n");
+        }
+    }
 }

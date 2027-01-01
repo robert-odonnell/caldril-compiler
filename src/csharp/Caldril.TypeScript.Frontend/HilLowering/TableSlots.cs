@@ -21,13 +21,18 @@ public sealed partial class ProgramLowering
         if (a.Value.IsArray && b.Value.IsArray) ShareSlots(a.Value, b.Value);
         var slots = TableSlots.None;
         if (a.Key != b.Key) slots |= TableSlots.Key;
-        if (a.Value != b.Value) slots |= TableSlots.Value;
+        // The inner table has slots of its own to share.
+        if (SameTable(a.Value, b.Value)) ShareTableSlots(a.Value.NonNull(), b.Value.NonNull());
+        else if (a.Value != b.Value) slots |= TableSlots.Value;
         if (slots == TableSlots.None) return;
         recording?.Conflict(current.Op);
         sharedTables ??= [];
         sharedTables[left] = sharedTables.GetValueOrDefault(left) | slots;
         sharedTables[right] = sharedTables.GetValueOrDefault(right) | slots;
     }
+
+    private bool SameTable(IrType left, IrType right) => left.IsNullable == right.IsNullable &&
+        TableOf(left.NonNull()) is { } a && TableOf(right.NonNull()) is { } b && a.Class == b.Class;
 
     private bool ShareTables(Dictionary<Ty, TableSlots> tables)
     {

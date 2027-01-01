@@ -25,6 +25,13 @@ public sealed partial class ProgramLowering
                 ShareSlots(a, b);
                 return;
             }
+            // spec: TS-COLLECTION-002(3). Erasing the items would leave
+            // the two aliases reading one table through different slots.
+            if (SameTable(a, b))
+            {
+                ShareTableSlots(a.NonNull(), b.NonNull());
+                return;
+            }
             recording?.Conflict(current.Op);
             sharedSlots ??= [];
             if (a != Any) sharedSlots.Add(a);

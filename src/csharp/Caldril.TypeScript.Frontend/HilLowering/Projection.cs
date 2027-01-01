@@ -64,7 +64,8 @@ public sealed partial class ProgramLowering
                 fields.Any(f => f.Name == member.Name && f.Type.Kind == IrTypeKind.Function &&
                     CanReturn(signatures[f.Type.Index].Result, member.Type))
             : fields.FirstOrDefault(f => f.Name == member.Name) is { } field
-                ? member.Type == Any || field.Type == member.Type || field.Type.Kind == IrTypeKind.Object
+                // A guard can prove that an optional field is there. The reader checks it.
+                ? member.Type == Any || field.Type == member.Type || field.Type.NonNull() == member.Type || field.Type.Kind == IrTypeKind.Object
                 : openCopies.Contains(i) || member.IsOptional || Accessor(i, member.Name, FunctionKind.Getter) is { } getter &&
                     CanReturn(Result(getter), member.Type) || member.Declared is { Kind: IrTypeKind.Function } &&
                     slots.GetValueOrDefault(i)?.Any(m => m.Member == member.Name && m.Kind == FunctionKind.Method) == true);
