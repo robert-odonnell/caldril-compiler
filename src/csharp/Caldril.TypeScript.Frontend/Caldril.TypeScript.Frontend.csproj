@@ -25,6 +25,7 @@
     <InternalsVisibleTo Include="Caldril.Hil.Combine" />
     <InternalsVisibleTo Include="productions" />
     <InternalsVisibleTo Include="caldril-compile" />
+    <InternalsVisibleTo Include="caldril_compiler" />
     <InternalsVisibleTo Include="caldril-index" />
     <InternalsVisibleTo Include="hil" />
     <InternalsVisibleTo Include="Caldril.DeclarationWriter" />

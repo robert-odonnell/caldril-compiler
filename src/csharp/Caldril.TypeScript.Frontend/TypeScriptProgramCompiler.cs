@@ -77,7 +77,25 @@ public sealed class TypeScriptProgramCompiler
         CompileInput(new TypeScriptProgramInput(moduleName, [new TypeScriptSourceFile(path, text)], path), cancellationToken);
 
     // CMP-DRIVER-008(2), CMP-DRIVER-008(3), CMP-DRIVER-008(6)
-    private TypeScriptProgramResult CompileInput(TypeScriptProgramInput input, CancellationToken cancellationToken)
+    /// <summary>
+    /// Checks a source library, then links its object into a host module with the requested
+    /// exports. Both stages share the caller's cancellation and allocation budget. Entry names
+    /// use the same file-qualified spelling as the command-line host linker.
+    /// </summary>
+    public TypeScriptProgramResult CompileHost(TypeScriptProgramInput library, string moduleName,
+        ImmutableArray<string> entries, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(library);
+        ArgumentException.ThrowIfNullOrWhiteSpace(moduleName);
+        if (library.MainFile is not null)
+            throw new ArgumentException("A host link takes a library with no main file.", nameof(library));
+        if (entries.IsDefaultOrEmpty || entries.Any(string.IsNullOrWhiteSpace))
+            throw new ArgumentException("Select at least one host entry.", nameof(entries));
+        return CompileInput(library, cancellationToken, moduleName, entries);
+    }
+
+    private TypeScriptProgramResult CompileInput(TypeScriptProgramInput input, CancellationToken cancellationToken,
+        string? hostModule = null, ImmutableArray<string> entries = default)
     {
         using var budget = new CompilationBudget(options.Limits.MaxAllocatedBytes, cancellationToken);
         try
@@ -112,6 +130,18 @@ public sealed class TypeScriptProgramCompiler
             };
             var compilation = level.Compile(project with { AllocationLimit = options.Limits.MaxAllocatedBytes },
                 cancellationToken: cancellationToken);
+            if (hostModule is not null && compilation.Succeeded && compilation.Library is { } guest)
+            {
+                CompilationBudget.Checkpoint();
+                var host = new TypeScriptProject(hostModule, [], null, [guest, .. options.References])
+                {
+                    Host = new TypeScriptHost(input.ModuleName, entries),
+                    RuntimeLibrary = options.RuntimeLibrary,
+                    DiagnosticErrorLimit = options.Limits.DiagnosticErrorLimit,
+                    AllocationLimit = options.Limits.MaxAllocatedBytes,
+                };
+                compilation = TypeScriptCompiler.CompileHil(host, 4, default, cancellationToken);
+            }
 
             var documents = new Dictionary<SourceId, SourceDocument>();
             var diagnostics = compilation.Diagnostics.Items.Select(diagnostic =>

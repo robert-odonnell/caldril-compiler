@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>caldril_compiler</AssemblyName>
+    <!-- This name is the native DLL/import library name used by C and the .NET loader. -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+    <RootNamespace>Caldril.Embedding</RootNamespace>
+    <NativeLib>Shared</NativeLib>
+    <PublishAot>true</PublishAot>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Speed</OptimizationPreference>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+    <InputsDir>$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/inputs</InputsDir>
+    <HostProperties>SelfContained;PublishSingleFile;PublishReadyToRun;RuntimeIdentifier;NativeTool;PublishAot</HostProperties>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Caldril.TypeScript.Frontend/Caldril.TypeScript.Frontend.csproj" />
+    <ProjectReference Include="../Caldril.DeclarationWriter/Caldril.DeclarationWriter.csproj"
+                      GlobalPropertiesToRemove="$(HostProperties)" ReferenceOutputAssembly="false"
+                      PrivateAssets="all" OutputItemType="Writer" />
+    <ProjectReference Include="../caldril-compile/caldril-compile.csproj"
+                      GlobalPropertiesToRemove="$(HostProperties)" ReferenceOutputAssembly="false"
+                      PrivateAssets="all" OutputItemType="Driver" />
+    <Compile Include="../caldril-compile/Declarations.cs" Link="Declarations.cs" />
+    <CompilerInputs Include="../caldril-compile/typescript/*.d.ts;../../Caldril.TypeScript.Runtime/Library/*" />
+    <EmbeddedResource Include="$(InputsDir)/typescript.pack" LogicalName="typescript.pack" />
+    <EmbeddedResource Include="$(InputsDir)/typescript.trees" LogicalName="typescript.trees" />
+    <EmbeddedResource Include="$(InputsDir)/Caldril.TypeScript.Runtime.rhil" LogicalName="runtime" />
+  </ItemGroup>
+  <!-- The same checkout supplies the parser, declaration pack and standard library. The installed
+       client neither opens the build tree nor needs a local compiler to produce these resources. -->
+  <Target Name="EmbedCompilerInputs" BeforeTargets="PrepareResources" DependsOnTargets="ResolveProjectReferences"
+          Inputs="@(Writer);@(Driver);@(CompilerInputs);@(ReferencePath);@(ReferenceCopyLocalPaths);$(MSBuildProjectFullPath)"
+          Outputs="$(InputsDir)/typescript.pack;$(InputsDir)/typescript.trees;$(InputsDir)/Caldril.TypeScript.Runtime.rhil">
+    <MakeDir Directories="$(InputsDir)" />
+    <Exec Command="dotnet &quot;@(Writer)&quot; ../caldril-compile/typescript &quot;$(InputsDir)/typescript.pack&quot; --pack" />
+    <Exec Command="dotnet &quot;@(Writer)&quot; ../caldril-compile/typescript &quot;$(InputsDir)/typescript.trees&quot;" />
+    <Exec Command="dotnet &quot;@(Driver)&quot; compile ../../Caldril.TypeScript.Runtime/Library/Caldril.TypeScript.Runtime.rproj --output &quot;$(InputsDir)/Caldril.TypeScript.Runtime.rhil&quot;" />
+  </Target>
+</Project>

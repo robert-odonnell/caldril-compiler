@@ -26,6 +26,11 @@ the specification:
 - `src/csharp/Caldril.TypeScript.Runtime/Library` builds the runtime object, `Caldril.TypeScript.Runtime.rhil`.
 - `caldril-compile` is the compiler CLI; `caldril-index` writes the symbol index of TypeScript sources.
 - `caldril-browser` republishes `caldril-compile`'s command contract to a browser as WebAssembly.
+- [`Caldril.Compiler.Native`](src/csharp/tools/Caldril.Compiler.Native/caldril_compiler.h) exports
+  a Native AOT C API for in-memory compilation. The build embeds the declaration pack, parsed
+  trees and runtime object. `TypeScriptProgramCompiler.CompileHost` checks a guest library
+  and links its object with named exports under one allocation budget and cancellation token.
+  Build the platform library with `rl run embedding.build` from caldril-system.
 - `hil` runs, checks and reports on the high-level IL of a program, `Caldril.ModuleGuard` compares two modules' contracts, and
   `Caldril.DeclarationWriter` writes the pinned declaration pack.
 

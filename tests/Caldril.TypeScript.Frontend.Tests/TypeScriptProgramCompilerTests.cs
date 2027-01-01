@@ -13,6 +13,31 @@ public sealed class TypeScriptProgramCompilerTests
     private static async Task<TypeScriptProgramCompiler> Compiler(TypeScriptProgramLimits? limits = null, TypeScriptLevel? level = null) =>
         new(await Inputs.Value with { Limits = limits ?? new(), Level = level });
 
+    // spec: CMP-DRIVER-008(2), CMP-DRIVER-008(3)
+    [Fact]
+    public async Task HostLinkUsesTheCheckedObjectAndTheSameBudget()
+    {
+        var library = new TypeScriptProgramInput("Guest", [new("guest.ts", "export function main(): number { return 42; }")]);
+        var compiler = await Compiler(level: Toolchain.Level4.Value);
+        var linked = compiler.CompileHost(library, "App", ["guest.ts.main"]);
+        Assert.Equal(TypeScriptProgramOutcome.Succeeded, linked.Outcome);
+        var obj = compiler.Compile(library);
+        var guest = global::Caldril.TypeScript.Frontend.TypeScriptLibrary.Read(obj.Module);
+        var expected = TypeScriptCompiler.CompileProject(new TypeScriptProject("App", [], null, [guest])
+        {
+            Host = new TypeScriptHost("Guest", ["guest.ts.main"]),
+            RuntimeLibrary = (await Inputs.Value).RuntimeLibrary,
+        });
+        Assert.Equal(ModuleContentDigest.Serialize(expected.Image!), linked.Module.ToArray());
+        var missing = compiler.CompileHost(library, "App", ["guest.ts.absent"]);
+        Assert.Equal(TypeScriptProgramOutcome.Refused, missing.Outcome);
+        Assert.Empty(missing.Module.ToArray());
+        var limited = await Compiler(new(MaxAllocatedBytes: 1), Toolchain.Level4.Value);
+        Assert.Equal(TypeScriptProgramOutcome.LimitExceeded, limited.CompileHost(library, "App", ["guest.ts.main"]).Outcome);
+        Assert.Equal(TypeScriptProgramOutcome.Cancelled, compiler.CompileHost(library, "App", ["guest.ts.main"],
+            new CancellationToken(true)).Outcome);
+    }
+
     // spec: CMP-DRIVER-008(2)
     [Fact]
     public async Task SingleFileBytesMatchCompileToolAndRun()
@@ -123,7 +148,7 @@ public sealed class TypeScriptProgramCompilerTests
         Assert.Equal("x = 1".Length, refused.Length);
         Assert.Equal(2, refused.Line);
         Assert.Equal(source.IndexOf("x = 1", StringComparison.Ordinal) - source.IndexOf('\n'), refused.Column);
-        Assert.Equal($"CALDRIL{refused.Code:D4}", refused.PublishedCode);
+        Assert.Equal($"RILL{refused.Code:D4}", refused.PublishedCode);
 
         using var directory = TestDirectories.Create("facade-diagnostics");
         await File.WriteAllTextAsync(Path.Combine(directory.FullName, path), source);
