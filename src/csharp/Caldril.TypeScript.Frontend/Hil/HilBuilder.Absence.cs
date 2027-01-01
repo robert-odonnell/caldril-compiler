@@ -362,6 +362,11 @@ internal sealed partial class HilBuilder
         if (node.Parent is { Kind: Kind.BinaryExpression, OperatorTokenSlot.Kind: Kind.EqualsToken } set && set.RightSlot == node &&
             SkipParentheses(set.LeftSlot!) is { Kind: Kind.Identifier } target && Named(target) is { } again && HoldsMissing(Declared(again)) is not Kinds.None and var room)
             return T(TypeAt(expression.RightSlot!)).Kinds == room;
+        // A place declared to take anything takes the default as well: `console.log(rows[1] ?? "none")`.
+        if (node.Parent is { Kind: Kind.CallExpression or Kind.NewExpression or Kind.ReturnStatement or Kind.ArrowFunction or Kind.VariableDeclaration } taker &&
+            (taker.Kind == Kind.ReturnStatement || taker.ExpressionSlot != node) &&
+            checker.GetContextualTypeOf(node) is { } anything && (anything.Flags & (TypeFlags.Any | TypeFlags.Unknown)) != 0)
+            return true;
         return node.Parent is { Kind: Kind.PropertyAssignment } && MemberTakes(node, TypeAt(expression.RightSlot!));
     }
 
