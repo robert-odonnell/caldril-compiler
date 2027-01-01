@@ -60,6 +60,11 @@ public sealed partial class ProgramLowering
             if (held.IsArray && sharedSlots.Contains(held.ElementType()))
                 foreach (var row in type.Arms.OfType<Sequence>())
                     if (!runtimeUnit.Project.IsRuntimeArray(row) && !Boxed(row)) items.Add(row.Item);
+        // A choice between lists is held as any value, and has no slots of its own to compare.
+        foreach (var type in storage.Where(held => !held.Value.IsArray && held.Key.Arms.OfType<Sequence>().Skip(1).Any()).Select(held => held.Key).ToArray())
+            foreach (var row in type.Arms.OfType<Sequence>())
+                if (!runtimeUnit.Project.IsRuntimeArray(row) && !Boxed(row) && TypeOf(row) is { IsArray: true } list && sharedSlots.Contains(list.ElementType()))
+                    items.Add(row.Item);
         return items.Count != before;
     }
 }

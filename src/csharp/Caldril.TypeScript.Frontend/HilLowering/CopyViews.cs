@@ -147,6 +147,21 @@ public sealed partial class ProgramLowering
                 ViewOf(local.Type, copy: true);
         }
 
+        // A field, a task and a generator give the copy at a type of their own.
+        foreach (var (scope, op) in AllOps)
+            if (op.Operands is [.., Caldril.Hil.Operand.Temp kept] && copies.Contains((scope, kept.Id)))
+            {
+                if (op is { Kind: OpKind.Write, Name: { } field, Operands: [var into, _] })
+                {
+                    foreach (var view in into.TypeOf.Shape?.Value.Arms.OfType<View>() ?? []) Held(view.Ordered.FirstOrDefault(m => m.Key.Name == field)?.Type);
+                    if (scope.Class is { } home && home.Fields.Find(f => f.Name == field) is { } own) Held(own.Type.Shape?.Value);
+                }
+                else if (op.Kind is OpKind.Return or OpKind.Yield && (scope.IsAsync || scope.IsGenerator) &&
+                    scope.Result.Shape?.Value.Arms.ToArray() is [Hil.HilShapes.Builtin { Arguments: [var given, ..] }]) Held(given);
+                else continue;
+                Held(kept.TypeOf.Shape?.Value);
+            }
+
         // spec: CMP-HIL-015(4). A record can hold the copy, and every type that describes the record has its own
         // description of that member. All of them read it through the common view, and so the record itself.
         HashSet<(Function, int)> holders = [.. copies];

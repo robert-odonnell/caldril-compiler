@@ -119,8 +119,10 @@ public sealed partial class ProgramLowering
         void Rows(Ty formal, Operand actual)
         {
             if (actual.TypeOf.Shape?.Value is not { } type || !Holds(formal)) return;
-            // The one use of a fresh literal says itself how it is stored, unless it is one that says nothing of members.
+            // The one use of a fresh literal says itself how it is stored, unless it is one that says nothing of members
+            // or a union of records and a dictionary.
             if (!formal.Arms.Any(arm => arm is View { ClassName: null, Tail.Kind: not TailKind.Dictionary, Ordered.IsEmpty: true }) &&
+                !formal.Arms.OfType<View>().Skip(1).Any() &&
                 actual is Operand.Temp made && rowLiterals.Contains((scope, made.Id)) && Consumers(scope, actual).Count == 1) return;
             Admit(formal, type);
         }
@@ -167,7 +169,15 @@ public sealed partial class ProgramLowering
         if (formal == actual || !admitted.Add((formal, actual))) return;
         foreach (var wanted in formal.Arms.OfType<Sequence>())
             foreach (var list in actual.Arms.OfType<Sequence>()) Admit(wanted.Item, list.Item);
-        if (formal.Arms.OfType<View>().Where(v => v.ClassName == null).ToArray() is not [var table]) return;
+        if (formal.Arms.OfType<View>().Where(v => v.ClassName == null).ToArray() is not [var table])
+        {
+            // A literal that lacks a member of each record in the union can only be the dictionary.
+            if (formal.Arms.Where(t => t is View { ClassName: null, Tail.Kind: TailKind.Dictionary }).ToArray() is not [var entries]) return;
+            foreach (var arm in actual.Arms)
+                if (arm is View { ClassName: null, Tail.Kind: TailKind.Exact } given && formal.Arms.OfType<View>().All(v =>
+                    v.Tail.Kind == TailKind.Dictionary || v.Ordered.Any(m => !m.Optional && !given.Keys.Contains(m.Key)))) Admit(entries, arm);
+            return;
+        }
         // A member can be the dictionary. Its record was made elsewhere, as the result of a callback is.
         if (table.Tail.Kind != TailKind.Dictionary && !table.Ordered.IsEmpty)
         {

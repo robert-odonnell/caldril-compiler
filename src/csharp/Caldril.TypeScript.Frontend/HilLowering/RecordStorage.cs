@@ -76,6 +76,9 @@ public sealed partial class ProgramLowering
                     foreach (var field in literal.Ordered) PlanReplacedCallbacks(field.Type, target.Facts.DictionaryBound!, depth + 1);
                 foreach (var member in target.Ordered)
                 {
+                    // spec: TS-ASSIGN-024(1). An absent member of a nested literal can be written through the declared type.
+                    if (depth > 0 && target.Tail.Kind == TailKind.Open && member is { Optional: true, Readonly: false, Kind: MemberKind.Data, Key.Kind: KeyKind.Text } &&
+                        !literal.Keys.Contains(member.Key) && WrittenNames.Contains(member.Key.Name)) additions.Add((literal, member));
                     if (member.Kind != MemberKind.Data || member.Key.Kind != KeyKind.Text ||
                         literal.Ordered.FirstOrDefault(m => m.Key == member.Key) is not { Kind: MemberKind.Data } field) continue;
                     if (!member.Readonly && field.Type.Arms.ToArray() is [Hil.HilShapes.Callable { Rest: false } held] &&
@@ -98,7 +101,11 @@ public sealed partial class ProgramLowering
         if (held == declared) return false;
         int lists = 0, records = 0;
         foreach (var arm in declared.Arms)
-            if (arm == Ty.Null || arm == Ty.Undefined) continue;
+            if (arm == Ty.Null || arm == Ty.Undefined)
+            {
+                // The slot of a list, a record or a collection has no room for absence.
+                if (!held.Arms.Any(t => t is Atom)) return true;
+            }
             else if (arm is Sequence && ++lists > 1 || arm is View && ++records > 1 || !held.Arms.Any(t => IsAlike(t, arm))) return true;
         return false;
 
@@ -257,6 +264,14 @@ public sealed partial class ProgramLowering
                     (said.Arms.ToArray() is [Sequence] && given.Arms.Any(t => t is not Sequence) ||
                      given.Arms.OfType<Atom>().Any(t => !said.Arms.OfType<Atom>().Any(other => other.Tag == t.Tag))))
                     accessorLiterals.Add((made, label));
+        // A copy takes over which of several lists a member holds.
+        if (op.Kind == OpKind.Object && op.Result?.Type.Shape?.Value.Arms.ToArray() is [View { ClassName: null, Tail.Kind: TailKind.Exact } copy])
+            foreach (var part in op.Parts)
+                if (part.Kind == PartKind.Spread && part.Value.TypeOf.Shape?.Value is { } copied)
+                    foreach (var view in copied.Arms.OfType<View>())
+                        foreach (var member in view.Ordered)
+                            if (member.Kind == MemberKind.Data && member.Type.Arms.OfType<Sequence>().Skip(1).Any() && copy.Keys.Contains(member.Key))
+                                accessorLiterals.Add((copy, member.Key.Name));
         // spec: TS-PATTERN-012(3). Spreading a list creates new
         // slots for the references. A new optional field must still
         // be writable on the original item.

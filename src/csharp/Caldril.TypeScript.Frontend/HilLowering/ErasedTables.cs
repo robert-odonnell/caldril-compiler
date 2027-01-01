@@ -27,6 +27,21 @@ public sealed partial class ProgramLowering
                     for (var i = 0; i < op.Parts.Count; i++)
                         ShareErasedTable(op.Parts[i].Value, places != null && i < places.Length ? places[i] : every);
                     break;
+                // What a spread gives is held as any value on its way to the new list.
+                case OpKind.Array when op.Result?.Type.Shape?.Value.Arms.ToArray() is [Sequence { Item: var into }]:
+                    foreach (var part in op.Parts)
+                        if (part.Kind == PartKind.Item) ShareErasedTable(part.Value, into);
+                        else if (part.Value.TypeOf.Shape?.Value is { } source)
+                            foreach (var arm in source.Arms)
+                                ShareMembers(arm is Sequence rows ? rows.Item : arm is HilShapes.Builtin { Name: "Generator" or "Set" or "Iterable", Arguments: [var each, ..] } ? each : null, into, 2);
+                    break;
+                case OpKind.Yield when op.Operands is [.., var yielded] && function.Result.Shape?.Value.Arms.ToArray() is [HilShapes.Builtin { Arguments: [var sent, ..] }]:
+                    ShareMembers(yielded.TypeOf.Shape?.Value, sent, 2);
+                    break;
+                case OpKind.New when op is { Target: Target.Library, Parts: [{ Kind: PartKind.Item, Value: var pairs }], Result: { } map } &&
+                    MapEntry(pairs.TypeOf, map.Type) is (var held, var wanted):
+                    ShareMembers(held, wanted, 2);
+                    break;
                 case OpKind.Write when op is { Name: { } field, Operands: [var target, var value, ..] } && Members(target.TypeOf) is { } written:
                     ShareErasedTable(value, Named(written, field));
                     break;
@@ -143,11 +158,30 @@ public sealed partial class ProgramLowering
         private void ShareMembers(Ty? from, Ty to, int deep)
         {
             if (from == null || from == to || deep == 0) return;
-            if (OneTable(to) is { } table)
+            if (HilShapes.FixedTuple(to) is { } places && HilShapes.FixedTuple(from) is { } parts)
+                for (var i = 0; i < places.Length && i < parts.Length; i++) ShareMembers(parts[i], places[i], deep);
+            else if (Single(to) is HilShapes.Builtin { Name: "Iterable", Arguments: [var each, ..] })
+            {
+                if (Single(from) is Sequence rows) ShareMembers(rows.Item, each, deep - 1);
+            }
+            else if (OneTable(to) is { } table)
             {
                 if (OneTable(from) is { } held && held != table) ShareErasedTable(owner.TypeOf(held), table);
             }
-            else if (Single(to) is Sequence items) { if (Single(from) is Sequence given) ShareMembers(given.Item, items.Item, deep - 1); }
+            else if (Single(to) is Sequence items)
+            {
+                // spec: CMP-HIL-009(3). A list inside a record or another list keeps its slots when that one is read at a wider type.
+                foreach (var given in from.Arms.OfType<Sequence>())
+                {
+                    if (deep < 3 && !items.Readonly && owner.TypeOf(given) is { IsArray: true } made && owner.TypeOf(items) is { IsArray: true } wider &&
+                        made.NonNull() != wider.NonNull())
+                    {
+                        owner.ShareSlots(made, wider);
+                        owner.sharedOutcome = true;
+                    }
+                    ShareMembers(given.Item, items.Item, deep - 1);
+                }
+            }
             else if (Single(to) is View { ClassName: null } wanted && Single(from) is View { ClassName: null } made)
                 foreach (var member in wanted.Ordered)
                     if (member.Key.Kind == KeyKind.Text && Named(made, member.Key.Name) is { } type) ShareMembers(type, member.Type, deep - 1);

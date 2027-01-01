@@ -245,6 +245,7 @@ public sealed partial class ProgramLowering
             foreach (var (scope, op) in AllOps) PlanRowTables(scope, op);
         }
         PlanListCallbacks(handlers.Values);
+        PlanGrownLists();
         StoredLists();
         BoundCallbacks();
         foreach (var (parameter, callback) in callbacks)
