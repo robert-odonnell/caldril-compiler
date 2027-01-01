@@ -1,0 +1,6 @@
+module: ExercismSaddlePoints
+language: typescript
+main: main.ts
+files:
+  main.ts
+  saddle-points.ts

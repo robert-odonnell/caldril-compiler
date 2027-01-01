@@ -1,0 +1,25 @@
+ok Bob > stating something
+ok Bob > shouting
+ok Bob > shouting gibberish
+ok Bob > asking a question
+ok Bob > asking a numeric question
+ok Bob > asking gibberish
+ok Bob > talking forcefully
+ok Bob > using acronyms in regular speech
+ok Bob > forceful question
+ok Bob > shouting numbers
+ok Bob > no letters
+ok Bob > question with no letters
+ok Bob > shouting with special characters
+ok Bob > shouting with no exclamation mark
+ok Bob > statement containing question mark
+ok Bob > prattling on
+ok Bob > silence
+ok Bob > prolonged silence
+ok Bob > alternate silence
+ok Bob > multiple line question
+ok Bob > starting with whitespace
+ok Bob > ending with whitespace
+ok Bob > other whitespace
+ok Bob > non-question ending with whitespace
+24 passed, 0 failed

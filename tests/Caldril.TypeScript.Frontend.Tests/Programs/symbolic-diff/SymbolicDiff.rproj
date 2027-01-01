@@ -1,0 +1,10 @@
+module: SymbolicDiff
+language: typescript
+main: main.ts
+files:
+  main.ts
+  expr.ts
+  parser.ts
+  simplify.ts
+  calculus.ts
+  printer.ts

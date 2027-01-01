@@ -1,0 +1,136 @@
+module patterns.ts
+  export pick is @pick
+  export text
+  export found
+  export fill is @fill
+  export once is @once
+
+start @patterns
+  function @text
+  const text: (t: Tree) => string = @text
+  function @found
+  const found: (t: Tree) => Tree | undefined = @found
+
+func @pick(argument 1: { a: number; b: string[]; e: boolean; }, f: number) -> { a: number; c: string; length: number; rest: { e: boolean; }; f: number; x: number; y: number; }
+  %1 = read argument 1.a                                ; if plain data
+  parameter a: number = %1
+  %2 = read argument 1.b                                ; if plain data
+  with items %3 of %2, all                              ; if it is the declared one
+    %4 = read %3[0]                                     ; if in range
+    parameter c: string = %4
+    %5 = read %3[1...]
+    parameter d: string[] = %5
+  %6 = rest argument 1 without "a", "b"                 ; if all is shown
+  parameter rest: { e: boolean; } = %6
+  %7 = missing f
+  %8 = if %7
+  then:
+    give a
+  else:
+    give f
+  f = %8
+  %9 = read d.length
+  const length: number = %9
+  let x: number = 1
+  let y: number = 2
+  %10 = y
+  %11 = x
+  %12 = array [%10, %11]
+  with items %13 of %12, first 2                        ; if it is the declared one
+    %14 = read %13[0]
+    x = %14
+    %15 = read %13[1]
+    y = %15
+  %16 = x
+  %17 = y
+  %18 = object { a: a, c: c, length: length, rest: rest, f: f, x: %16, y: %17 }
+  return %18
+
+func @text(t: Tree) -> string
+  %1 = read t.next                                      ; if plain data
+  %2 = absent %1
+  %8 = if %2
+  then:
+    give undefined
+  else:
+    %3 = read %1.value                                  ; if plain data
+    %4 = absent %3
+    %7 = if %4
+    then:
+      give undefined
+    else:
+      %5 = read %3.text                                 ; if plain data
+      %6 = call %5.trim()                               ; String.trim; if it is the declared one
+      give %6
+    give %7
+  %9 = absent %8
+  %10 = if %9
+  then:
+    give "none"
+  else:
+    give %8
+  return %10
+
+func @found(t: Tree) -> Tree | undefined
+  and what Tree.find does
+  %1 = read t.find                                      ; if plain data
+  %2 = absent %1
+  %7 = if %2
+  then:
+    give undefined
+  else:
+    %3 = call %1 of t("a")                              ; whatever Tree.find is
+    %4 = absent %3
+    %6 = if %4
+    then:
+      give undefined
+    else:
+      %5 = read %3.next                                 ; if plain data
+      give %5
+    give %6
+  return %7
+
+func @fill(t: Tree) -> void
+  %1 = read t.next                                      ; if plain data
+  %2 = absent %1
+  %4 = if %2
+  then:
+    %3 = object {  }
+    write t.next = %3                                   ; if plain data
+    give %3
+  else:
+    give %1
+  %5 = read t.next : Tree                               ; was Tree | undefined; if plain data
+  %6 = read %5.value                                    ; if plain data
+  %7 = truth %6                                         ; was { text: string; } | undefined
+  %9 = if %7
+  then:
+    give %6
+  else:
+    %8 = object { text: "" }
+    write %5.value = %8                                 ; if plain data
+    give %8
+
+func @once() -> void
+  and what a function it holds does
+  %1 = global made                                      ; if the global is intact
+  %2 = call %1()
+  %3 = read %2.count                                    ; if plain data
+  %4 = absent %3
+  %5 = if %4
+  then:
+    write %2.count = 1                                  ; if plain data
+    give 1
+  else:
+    give %3
+  %6 = global made                                      ; if the global is intact
+  %7 = call %6()
+  %8 = read %7.list                                     ; if plain data
+  %9 = global made                                      ; if the global is intact
+  %10 = call %9()
+  %11 = read %10.list                                   ; if plain data
+  %12 = read %11.length
+  %13 = %12 - 1 as number
+  %14 = read %8[%13]                                    ; if in range
+  %15 = %14 + 2 as number
+  write %8[%13] = %15                                   ; if no item is left out

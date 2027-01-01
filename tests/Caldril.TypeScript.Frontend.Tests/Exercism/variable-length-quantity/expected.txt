@@ -1,0 +1,32 @@
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > zero
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > arbitrary single byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > asymmetric single byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > largest single byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > smallest double byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > arbitrary double byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > asymmetric double byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > largest double byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > smallest triple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > arbitrary triple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > asymmetric triple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > largest triple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > smallest quadruple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > arbitrary quadruple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > asymmetric quadruple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > largest quadruple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > smallest quintuple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > arbitrary quintuple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > asymmetric quintuple byte
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > maximum 32-bit integer input
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > two single-byte values
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > two multi-byte values
+ok VariableLengthQuantity > Encode a series of integers, producing a series of bytes. > many multi-byte values
+ok VariableLengthQuantity > Decode a series of bytes, producing a series of integers. > one byte
+ok VariableLengthQuantity > Decode a series of bytes, producing a series of integers. > two bytes
+ok VariableLengthQuantity > Decode a series of bytes, producing a series of integers. > three bytes
+ok VariableLengthQuantity > Decode a series of bytes, producing a series of integers. > four bytes
+ok VariableLengthQuantity > Decode a series of bytes, producing a series of integers. > maximum 32-bit integer
+ok VariableLengthQuantity > Decode a series of bytes, producing a series of integers. > incomplete sequence causes error
+ok VariableLengthQuantity > Decode a series of bytes, producing a series of integers. > incomplete sequence causes error, even if value is zero
+ok VariableLengthQuantity > Decode a series of bytes, producing a series of integers. > multiple values
+31 passed, 0 failed

@@ -1,0 +1,13 @@
+ok AtbashCipher > encoding > encode yes
+ok AtbashCipher > encoding > encode no
+ok AtbashCipher > encoding > encode OMG
+ok AtbashCipher > encoding > encode spaces
+ok AtbashCipher > encoding > encode mindblowingly
+ok AtbashCipher > encoding > encode numbers
+ok AtbashCipher > encoding > encode deep thought
+ok AtbashCipher > encoding > encode all the letters
+ok AtbashCipher > decode > decode exercism
+ok AtbashCipher > decode > decode a sentence
+ok AtbashCipher > decode > decode numbers
+ok AtbashCipher > decode > decode all the letters
+12 passed, 0 failed

@@ -1,0 +1,7 @@
+module: KitAssembly
+language: typescript
+main: main.ts
+files:
+  main.ts
+  stock.ts
+  table.ts

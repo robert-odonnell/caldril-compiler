@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- This is a command, outside the test runner and its gate. -->
+    <DirectoryBuildTargetsPath>$(MSBuildThisFileDirectory)../../Directory.Build.targets</DirectoryBuildTargetsPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="replay.txt" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/csharp/Caldril.TypeScript.Frontend/Caldril.TypeScript.Frontend.csproj" />
+    <ProjectReference Include="../../src/csharp/Caldril.Hil.Run/Caldril.Hil.Run.csproj" />
+    <ProjectReference Include="../../../caldril-vm/hosting/dotnet/Caldril.Hosting/Caldril.Hosting.csproj" />
+  </ItemGroup>
+</Project>

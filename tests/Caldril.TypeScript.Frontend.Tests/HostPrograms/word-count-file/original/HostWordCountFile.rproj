@@ -1,0 +1,5 @@
+module: HostWordCountFile
+language: typescript
+main: main.ts
+files:
+  main.ts

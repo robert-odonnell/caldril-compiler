@@ -1,0 +1,6 @@
+module: MailTemplate
+language: typescript
+main: main.ts
+files:
+  main.ts
+  template.ts

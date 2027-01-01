@@ -1,0 +1,9 @@
+module: ConnectFour
+language: typescript
+main: main.ts
+files:
+  main.ts
+  board.ts
+  evaluate.ts
+  search.ts
+  match.ts

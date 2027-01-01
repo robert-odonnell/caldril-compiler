@@ -1,0 +1,3 @@
+preview:8080
+invalid configuration
+1 Opening 'fixtures/missing.json' failed: the file cannot be opened

@@ -1,0 +1,9 @@
+module: VfsShell
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  nodes.ts
+  vfs.ts
+  shell.ts

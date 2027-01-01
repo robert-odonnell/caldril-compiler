@@ -1,0 +1,17 @@
+ok Sum Of Multiples > no multiples within limit
+ok Sum Of Multiples > one factor has multiples within limit
+ok Sum Of Multiples > more than one multiple within limit
+ok Sum Of Multiples > more than one factor with multiples within limit
+ok Sum Of Multiples > each multiple is only counted once
+ok Sum Of Multiples > a much larger limit
+ok Sum Of Multiples > three factors
+ok Sum Of Multiples > factors not relatively prime
+ok Sum Of Multiples > some pairs of factors relatively prime and some not
+ok Sum Of Multiples > one factor is a multiple of another
+ok Sum Of Multiples > much larger factors
+ok Sum Of Multiples > all numbers are multiples of 1
+ok Sum Of Multiples > no factors means an empty sum
+ok Sum Of Multiples > the only multiple of 0 is 0
+ok Sum Of Multiples > the factor 0 does not affect the sum of multiples of other factors
+ok Sum Of Multiples > solutions using include-exclude must extend to cardinality greater than 3
+16 passed, 0 failed

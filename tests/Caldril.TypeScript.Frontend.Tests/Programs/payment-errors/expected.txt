@@ -1,0 +1,44 @@
+luhn: 79927398713 ok, 79927398710 bad, 4242424242424241 bad, 378282246310005 ok, 4242-4242 bad
+cards: visa 6, mastercard 3, amex 1; all pass the Luhn check: true
+backoff before attempts 2 to 6: 200 400 500 500 500 ms
+#01 pay-1001 alice visa *4242         25.00 EUR captured 200 A-0001, tries 1, waited 0 ms
+#02 pay-1002 bob   mastercard *4444  120.00 EUR captured 200 A-0002, tries 2, waited 200 ms
+#03 pay-1003 carol amex *0005         99.00 USD captured 200 A-0003, tries 3, waited 1900 ms
+#04 pay-1004 dave  visa *1111         40.00 EUR failed 503 retryable, tries 4, waited 1100 ms
+  RetriesExhaustedError[retries_exhausted] <- GatewayError[gateway_status]: acquirer answered 503
+#05 pay-1005 erin  visa *5556        750.00 EUR failed 402 user-fixable, tries 1, waited 0 ms
+  DeclinedError[card_declined]: declined (insufficient_funds): 25000 cents short
+#06 pay-1005 erin  visa *5556        750.00 EUR failed 402 user-fixable, tries 1, waited 0 ms, replayed
+  DeclinedError[card_declined]: declined (insufficient_funds): 25000 cents short
+#07 pay-1006 frank visa *4241          0.00 XXX failed 422 user-fixable, tries 0, waited 0 ms
+  ValidationError[invalid_request]: 4 invalid fields: amount, currency, card.number, card.expiry
+  amount: not positive; currency: XXX unsupported; card.number: Luhn check fails; card.expiry: expired 03/2019
+#08 pay-1006 frank visa *1881         19.99 EUR captured 200 A-0004, tries 1, waited 0 ms
+#09 pay-1007 grace mastercard *5100   64.00 GBP failed 402 fatal, tries 1, waited 0 ms
+  DeclinedError[card_declined]: declined (lost_card): the card was reported lost
+#10 pay-1008 heidi visa *0002       9000.00 EUR failed 403 fatal, tries 0, waited 0 ms
+  FraudHoldError[fraud_hold]: held for review with score 130: large-amount, over-limit
+#11 pay-1001 alice visa *4242         25.00 EUR captured 200 A-0001, tries 1, waited 0 ms, replayed
+#12 pay-1001 alice visa *4242         99.99 EUR failed 409 user-fixable, tries 0, waited 0 ms
+  IdempotencyConflictError[idempotency_conflict]: key pay-1001 was first used with a different request
+#13 pay-1009 ivan  mastercard *8210   33.00 EUR captured 200 A-0005, tries 2, waited 200 ms
+#14 pay-1010 ivan  mastercard *8210   33.00 EUR failed 503 retryable, tries 4, waited 1100 ms
+  RetriesExhaustedError[retries_exhausted] <- GatewayError[gateway_unreachable] <- Error: socket hang up
+#15 pay-1011 judy  visa *0077         10.00 EUR captured 200 A-0006, tries 1, waited 0 ms
+#16 pay-1012 judy  visa *0077         20.00 EUR captured 200 A-0007, tries 1, waited 0 ms
+#17 pay-1013 judy  visa *0077         30.00 EUR captured 200 A-0008, tries 1, waited 0 ms
+#18 pay-1014 judy  visa *0077       2500.00 EUR failed 403 fatal, tries 0, waited 0 ms
+  FraudHoldError[fraud_hold]: held for review with score 70: velocity, large-amount
+#19 pay-1015 bob   mastercard *4444   50.00 EUR failed 502 fatal, tries 1, waited 0 ms
+  GatewayError[gateway_status]: acquirer answered 400
+#20 pay-1016 carol amex *0005        200.00 USD captured 200 A-0009, tries 4, waited 3000 ms
+-- failures by error class
+DeclinedError              3  code 402  user-fixable 2, fatal 1
+FraudHoldError             2  code 403  fatal 2
+GatewayError               1  code 502  fatal 1
+IdempotencyConflictError   1  code 409  user-fixable 1
+RetriesExhaustedError      2  code 503  retryable 2
+ValidationError            1  code 422  user-fixable 1
+by disposition: captured 10, retryable 2, user-fixable 4, fatal 4; replays 2
+money: results say 556.99 captured; the gateway settled 556.99 in 9 charges; balances fell by 556.99
+counters: started 20, finished 20, in flight 0; attempts 27 = gateway calls 27, closed 27; clock 14780 ms

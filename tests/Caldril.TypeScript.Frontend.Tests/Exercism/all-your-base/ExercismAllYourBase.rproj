@@ -1,0 +1,6 @@
+module: ExercismAllYourBase
+language: typescript
+main: main.ts
+files:
+  main.ts
+  all-your-base.ts

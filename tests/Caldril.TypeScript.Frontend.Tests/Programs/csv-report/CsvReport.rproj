@@ -1,0 +1,7 @@
+module: CsvReport
+language: typescript
+main: main.ts
+files:
+  main.ts
+  csv.ts
+  report.ts

@@ -1,0 +1,9 @@
+module: SkipList
+language: typescript
+main: main.ts
+files:
+  main.ts
+  levels.ts
+  skiplist.ts
+  model.ts
+  leaderboard.ts

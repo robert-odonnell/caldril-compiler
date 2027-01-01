@@ -1,0 +1,12 @@
+.vscode/**
+node_modules/**
+!node_modules/caldril-typescript-plugin/**
+packages/**
+src/**
+out/test/**
+out/**/*.map
+tsconfig.json
+**/*.ts
+.gitignore
+DEVELOPING.md
+*.vsix

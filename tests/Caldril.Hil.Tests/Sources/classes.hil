@@ -1,0 +1,79 @@
+module classes.ts
+  export all is @all
+  export some
+
+class Animal
+  readonly name: string
+  static made: number
+  #age: number
+
+class Dog extends Animal
+
+class Loud extends Dog
+
+start @classes
+  class Animal                                          ; runs @Animal.static
+  class Dog
+  class Loud
+  function @some
+  const some: (d: Dog) => string = @some
+
+constructor @Animal.new(name: string) -> void
+  define this.name = name
+  %1 = read class Animal.made                           ; if plain data
+  %2 = %1 + 1 as count
+  write class Animal.made = %2                          ; if plain data
+
+get @Animal.get age() -> number
+  %1 = read this.#age                                   ; private to Animal
+  return %1
+
+set @Animal.set age(value: number) -> void
+  write this.#age = value                               ; private to Animal
+
+method @Animal.speak() -> string
+  %1 = read this.name                                   ; if plain data
+  %2 = call this.sound()                                ; one of 2: @Dog.sound, @Loud.sound; if it is the declared one
+  %3 = text %1, ": ", %2
+  return %3
+
+fields @Animal.fields
+  define this.name = undefined
+  define this.#age = 1                                  ; private to Animal
+
+static @Animal.static
+  define this.made = 0
+
+method @Dog.sound() -> string
+  return "woof"
+
+method @Loud.sound() -> string
+  %1 = call super.sound()                               ; @Dog.sound; if it is the declared one
+  %2 = call %1.toUpperCase()                            ; String.toUpperCase; if it is the declared one
+  return %2
+
+method @Loud.toString() -> string
+  %1 = read this.name                                   ; if plain data
+  return %1
+
+func @all(animals: Animal[]) -> string[]
+  %1 = new Loud("rex")
+  const loud: Loud = %1
+  %2 = run get loud.age                                 ; @Animal.get age; if it is the declared one
+  %3 = %2 + 1 as number
+  run set loud.age = %3                                 ; @Animal.set age; if it is the declared one
+  function @all/map
+  %4 = call animals.map(@all/map)                       ; Array.map; if it is the declared one
+  %5 = read %4.concat
+  %6 = call loud.toString()                             ; @Loud.toString; if it is the declared one
+  %7 = text %6
+  %8 = call %5 of %4(%7)                                ; Array.concat; if it is the declared one
+  return %8
+
+func @some(d: Dog) -> string
+  %1 = call d.sound()                                   ; one of 2: @Dog.sound, @Loud.sound; if it is the declared one
+  return %1
+
+func @all/map(a: Animal) -> string
+  %1 = call a.speak()                                   ; @Animal.speak; if it is the declared one
+  return %1

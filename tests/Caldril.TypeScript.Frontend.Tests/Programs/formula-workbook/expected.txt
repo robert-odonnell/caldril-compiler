@@ -1,0 +1,21 @@
+total = (net + tax) -> 378
+net = max(0, (gross - discount)) -> 315
+gross = (units * rate) -> 350
+units = 14 -> 14
+rate = 25 -> 25
+discount = (gross / 10) -> 35
+tax = (net / 5) -> 63
+total = (net + tax) -> 168
+net = max(0, (gross - discount)) -> 140
+gross = (units * rate) -> 200
+units = 8 -> 8
+rate = 25 -> 25
+discount = min(gross, 60) -> 60
+tax = (net / 5) -> 28
+total error: circular reference to net
+net error: circular reference to net
+gross error: circular reference to gross
+units error: circular reference to units
+rate = 25 -> 25
+discount error: circular reference to gross
+tax error: circular reference to net

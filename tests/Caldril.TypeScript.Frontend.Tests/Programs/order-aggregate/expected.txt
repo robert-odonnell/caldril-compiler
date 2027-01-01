@@ -1,0 +1,23 @@
+a add refused: The order does not exist
+a@1 open: open order of Ann: empty = 0.00
+a@2 add: open order of Ann: 3xpen = 3.75
+a@3 add: open order of Ann: 3xpen 1xbook = 23.75
+a@4 add: open order of Ann: 4xpen 1xbook = 25.00
+a@4 remove: open order of Ann: 4xpen 1xbook = 25.00
+a place refused: order-a is at version 4, not 2
+a@6 place: placed order of Ann: 4xpen 1xbook = 22.50
+a remove refused: The order is placed
+b@1 open: open order of Bob: empty = 0.00
+b place refused: The order is empty
+b add refused: A line needs a quantity
+b@2 cancel: cancelled order of Bob
+b cancel refused: Nothing to cancel
+c@1 open: open order of Ann: empty = 0.00
+c@2 add: open order of Ann: 1xdesk = 150.00
+c@3 place: placed order of Ann: 1xdesk = 150.00
+Ann: 22.5
+a:true b:false c:true
+opened=3 lineAdded=4 discounted=1 placed=2 cancelled=1
+1 {"type":"opened","customer":"Bob"}
+2 {"type":"cancelled","reason":"changed my mind"}
+placed order of Ann: 4xpen 1xbook = 22.50

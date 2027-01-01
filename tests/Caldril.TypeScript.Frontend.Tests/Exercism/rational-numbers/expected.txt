@@ -1,0 +1,44 @@
+ok Addition > Add two positive rational numbers
+ok Addition > Add a positive rational number and a negative rational number
+ok Addition > Add two negative rational numbers
+ok Addition > Add a rational number to its additive inverse
+ok Subtraction > Subtract two positive rational numbers
+ok Subtraction > Subtract a positive rational number and a negative rational number
+ok Subtraction > Subtract two negative rational numbers
+ok Subtraction > Subtract a rational number from itself
+ok Multiplication > Multiply two positive rational numbers
+ok Multiplication > Multiply a negative rational number by a positive rational number
+ok Multiplication > Multiply two negative rational numbers
+ok Multiplication > Multiply a rational number by its reciprocal
+ok Multiplication > Multiply a rational number by 1
+ok Multiplication > Multiply a rational number by 0
+ok Division > Divide two positive rational numbers
+ok Division > Divide a positive rational number by a negative rational number
+ok Division > Divide two negative rational numbers
+ok Division > Divide a rational number by 1
+ok Absolute value > Absolute value of a positive rational number
+ok Absolute value > Absolute value of a positive rational number with negative numerator and denominator
+ok Absolute value > Absolute value of a negative rational number
+ok Absolute value > Absolute value of a negative rational number with negative denominator
+ok Absolute value > Absolute value of zero
+ok Absolute value > Absolute value of a rational number is reduced to lowest terms
+ok Exponentiation of a rational number > Raise a positive rational number to a positive integer power
+ok Exponentiation of a rational number > Raise a negative rational number to a positive integer power
+ok Exponentiation of a rational number > Raise a positive rational number to a negative integer power
+ok Exponentiation of a rational number > Raise a negative rational number to an even negative integer power
+ok Exponentiation of a rational number > Raise a negative rational number to an odd negative integer power
+ok Exponentiation of a rational number > Raise zero to an integer power
+ok Exponentiation of a rational number > Raise one to an integer power
+ok Exponentiation of a rational number > Raise a positive rational number to the power of zero
+ok Exponentiation of a rational number > Raise a negative rational number to the power of zero
+ok Exponentiation of a real number to a rational number > Raise a real number to a positive rational number
+ok Exponentiation of a real number to a rational number > Raise a real number to a negative rational number
+ok Exponentiation of a real number to a rational number > Raise a real number to a zero rational number
+ok Reduction to lowest terms > Reduce a positive rational number to lowest terms
+ok Reduction to lowest terms > Reduce places the minus sign on the numerator
+ok Reduction to lowest terms > Reduce a negative rational number to lowest terms
+ok Reduction to lowest terms > Reduce a rational number with a negative denominator to lowest terms
+ok Reduction to lowest terms > Reduce zero to lowest terms
+ok Reduction to lowest terms > Reduce an integer to lowest terms
+ok Reduction to lowest terms > Reduce one to lowest terms
+43 passed, 0 failed

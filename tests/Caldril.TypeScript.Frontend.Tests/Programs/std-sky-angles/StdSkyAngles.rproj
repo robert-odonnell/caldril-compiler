@@ -1,0 +1,9 @@
+module: StdSkyAngles
+language: typescript
+main: main.ts
+files:
+  main.ts
+  angle.ts
+  sphere.ts
+  sun.ts
+  ascii.ts

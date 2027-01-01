@@ -1,0 +1,6 @@
+module: CableGroups
+language: typescript
+main: main.ts
+files:
+  main.ts
+  groups.ts

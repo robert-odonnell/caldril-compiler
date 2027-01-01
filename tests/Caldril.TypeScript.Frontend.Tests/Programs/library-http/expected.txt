@@ -1,0 +1,16 @@
+GET https://example.test/v1/users/1 gave 401 true Sign in
+1 Ada math
+Grace
+3 Linus 3
+undefined
+404 17
+true TypeError: the answer is not a text but object
+GET /users/1
+GET /users/1
+GET /users?tag=navy&tag=sea&limit=5
+POST /users
+GET /users/1
+DELETE /users/1
+GET /users/99
+GET 401, GET 200, GET 200, POST 201, GET 200, GET 200, DELETE 204, GET 404, GET 200
+?q=a%20b%26c&page=2&all=true&ids=1&ids=x

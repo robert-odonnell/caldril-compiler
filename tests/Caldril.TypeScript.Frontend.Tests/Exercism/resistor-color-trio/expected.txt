@@ -1,0 +1,11 @@
+ok Resistor Colors > Orange and orange and black
+ok Resistor Colors > Blue and grey and brown
+ok Resistor Colors > Red and black and red
+ok Resistor Colors > Green and brown and orange
+ok Resistor Colors > Yellow and violet and yellow
+ok Resistor Colors > Blue and violet and blue
+ok Resistor Colors > Minimum possible value
+ok Resistor Colors > Maximum possible value
+ok Resistor Colors > First two colors make an invalid octal number
+ok Resistor Colors > Ignore extra colors
+10 passed, 0 failed

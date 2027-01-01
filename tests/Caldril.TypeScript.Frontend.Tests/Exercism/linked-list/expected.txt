@@ -1,0 +1,12 @@
+ok LinkedList > add/extract elements to the end of the list with push/pop
+ok LinkedList > extract elements from the beginning of the list with shift
+ok LinkedList > add/extract elements from the beginning of the list with unshift/shift
+ok LinkedList > unshift/pop
+ok LinkedList > example
+ok LinkedList > can count its elements
+ok LinkedList > sets head/tail after popping last element
+ok LinkedList > sets head/tail after shifting last element
+ok LinkedList > deletes the element with the specified value from the list
+ok LinkedList > deletes the only element
+ok LinkedList > delete does not modify the list if the element is not found
+11 passed, 0 failed

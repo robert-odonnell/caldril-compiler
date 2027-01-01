@@ -1,0 +1,45 @@
+transfer #1: 400.00 from ACC-1 to ACC-2
+ACC-2 withdraw rejected [insufficient]: withdrawing 600.00 exceeds the available 520.00
+ACC-1 set-limit rejected [limit-below-debt]: the new limit would not cover the current debt
+ACC-1 set-limit: nothing to do
+ACC-1 deposit rejected [bad-amount]: an amount is a positive number of cents
+ACC-1 open rejected [exists]: the account already exists
+ACC-3 deposit rejected [no-account]: the account does not exist
+-- freezing
+ACC-2 freeze: nothing to do
+ACC-2 withdraw rejected [frozen]: the account is frozen
+transfer ACC-2 -> ACC-1 rejected [source-frozen]: the source account is frozen
+transfer #2: 1.00 from ACC-1 to ACC-2
+ACC-2 unfreeze rejected [not-frozen]: the account is not frozen
+-- transfers
+transfer ACC-1 -> ACC-1 rejected [same-account]: a transfer needs two accounts
+transfer ACC-1 -> ACC-9 rejected [target-none]: the target account is none
+transfer ACC-2 -> ACC-1 rejected [insufficient]: the source account cannot cover the transfer
+transfer ACC-2 -> ACC-1 rejected [bad-amount]: an amount is a positive number of cents
+-- optimistic concurrency
+ACC-2 deposit conflict: ACC-2 is at version 8, not 7
+-- closing
+ACC-2 close rejected [non-zero]: the balance must be zero to close, it is 533.00
+transfer #3: 533.00 from ACC-2 to ACC-1
+ACC-2 deposit rejected [closed]: the account is closed
+transfer ACC-1 -> ACC-2 rejected [target-closed]: the target account is closed
+-- history of ACC-2
+  v1 (#2) opened for Tomas (overdraft 0.00)
+  v2 (#5) deposit 120.00 [cash]
+  v3 (#7) transfer #1 of 400.00 from ACC-1
+  v4 (#10) frozen: card reported lost
+  v5 (#11) deposit 5.00 [refund]
+  v6 (#13) transfer #2 of 1.00 from ACC-1
+  v7 (#14) unfrozen
+  v8 (#15) deposit 7.00 [first writer]
+  v9 (#16) transfer #3 of 533.00 to ACC-1
+  v10 (#18) closed
+-- state
+ACC-1 Ingrid: open, balance 86.20, 1 deposits, 3 withdrawals, read model 86.20
+ACC-2 Tomas: closed, balance 0.00, 3 deposits, 0 withdrawals, read model 0.00
+ACC-1 after 3 events: 1,654.50, after 5: -445.50
+ACC-2 at version 0: none
+money in the bank 86.20, largest deposit 2,500.00
+events: 18 (opened 2, deposited 4, withdrawn 3, transfer-out 3, transfer-in 3, frozen 1, unfrozen 1, closed 1)
+events replayed while loading: 73
+formatting: 0.00 | 0.05 | -0.05 | 1,234,567.89 | -1,000.00

@@ -1,0 +1,8 @@
+module: Inventory
+language: typescript
+main: main.ts
+files:
+  main.ts
+  model.ts
+  inventory.ts
+  reports.ts

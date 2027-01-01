@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Caldril.TypeScript.Frontend/Caldril.TypeScript.Frontend.csproj" />
+    <EmbeddedResource Include="../../../../grammar/TypeScript.ebnf" LogicalName="Inspector.TypeScript.ebnf" />
+  </ItemGroup>
+</Project>

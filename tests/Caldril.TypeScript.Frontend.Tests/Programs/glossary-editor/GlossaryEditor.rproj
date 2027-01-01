@@ -1,0 +1,7 @@
+module: GlossaryEditor
+language: typescript
+main: main.ts
+files:
+  main.ts
+  edits.ts
+  trie.ts

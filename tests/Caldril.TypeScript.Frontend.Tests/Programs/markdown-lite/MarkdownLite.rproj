@@ -1,0 +1,7 @@
+module: MarkdownLite
+language: typescript
+main: main.ts
+files:
+  main.ts
+  inline.ts
+  blocks.ts

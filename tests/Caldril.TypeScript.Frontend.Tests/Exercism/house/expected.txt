@@ -1,0 +1,15 @@
+ok House > verse one - the house that jack built
+ok House > verse two - the malt that lay
+ok House > verse three - the rat that ate
+ok House > verse four - the cat that killed
+ok House > verse five - the dog that worried
+ok House > verse six - the cow with the crumpled horn
+ok House > verse seven - the maiden all forlorn
+ok House > verse eight - the man all tattered and torn
+ok House > verse nine - the priest all shaven and shorn
+ok House > verse ten - the rooster that crowed in the morn
+ok House > verse eleven - the farmer sowing his corn
+ok House > verse twelve - the horse and the hound and the horn
+ok House > multiple verses
+ok House > full rhyme
+14 passed, 0 failed

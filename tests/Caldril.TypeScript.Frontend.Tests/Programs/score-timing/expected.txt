@@ -1,0 +1,14 @@
+bar 1 at 100 quarter notes per minute
+  0: G4 for 24, start 0 ms
+  24: A4 for 8, start 900 ms
+  32: B4 for 16, start 1200 ms
+  complete
+bar 2 at 120 quarter notes per minute
+  0: rest for 8, start 1800 ms
+  8: E4 for 32, start 2050 ms
+  short by 8 ticks
+bar 3 at 120 quarter notes per minute
+  0: D4 for 56, start 3050 ms
+  over by 8 ticks
+playing time 4800 ms
+invalid dots on F4

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caldril compiler</title>
+<style>
+  :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; }
+  body { margin: 0; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; min-height: 100vh; box-sizing: border-box; }
+  h1 { font-size: 1.1rem; margin: 0; font-weight: 600; }
+  h1 small { font-weight: 400; opacity: 0.7; margin-left: 0.5rem; }
+  .controls { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; flex: 1; min-height: 24rem; }
+  textarea, pre { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.85rem; line-height: 1.5; margin: 0; padding: 0.75rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 6px; background: color-mix(in srgb, canvas 92%, canvastext); }
+  textarea { resize: none; }
+  pre { overflow: auto; white-space: pre-wrap; }
+  button { padding: 0.35rem 1rem; font: inherit; border-radius: 6px; }
+  #status.good { color: seagreen; }
+  #status.bad { color: crimson; }
+  @media (max-width: 800px) { .panes { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Caldril <small>caldril-compile and caldril-run, compiled to WebAssembly</small></h1>
+
+<div class="controls">
+  <button id="run" disabled>Run</button>
+  <label>Stage
+    <select id="stage">
+      <option value="run" id="run-option" selected>compile and run</option>
+      <option value="rmod">compile to RMOD v7</option>
+    </select>
+  </label>
+  <span id="status"></span>
+  <a id="download" download="Main.rmod" hidden>download Main.rmod</a>
+  <a href="typescript.html">TypeScript demo</a>
+</div>
+
+<div class="panes">
+  <textarea id="source" spellcheck="false">console.log("Hello from WebAssembly.");
+</textarea>
+  <pre id="output"></pre>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

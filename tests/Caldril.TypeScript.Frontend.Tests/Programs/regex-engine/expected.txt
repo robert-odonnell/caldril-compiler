@@ -1,0 +1,53 @@
+/a(b|c)*d/ 7 states
+  tree: (cat a (star (group 1 (alt b c))) d)
+  full: ad=yes abd=yes abcbcd=yes abxd=no a=no ""=no
+  search "xxacbdyyad": 2..6 "acbd"
+/^[A-Za-z_]\w*$/ 6 states
+  tree: (cat bol [A-Z_a-z] (star [0-9A-Z_a-z]) eol)
+  full: x=yes _tmp1=yes snake_case=yes 9lives=no has-dash=no ""=no
+/\d{3}-[A-F\d]{2,4}/ 11 states
+  tree: (cat (rep 3..3 [0-9]) \- (rep 2..4 [0-9A-F]))
+  full: 123-AB=yes 123-A=no 123-ABCDE=no 999-0F9E=yes 12-ABC=no
+  search "id 5551-4407-BEEF9, 22-33": 4..12 "551-4407"
+/a|ab|abc/ 9 states
+  tree: (alt a (cat a b) (cat a b c))
+  search "zabcd": 1..4 "abc"
+  all in "ab a abc abab": 5 [0:"ab" 3:"a" 5:"abc" 9:"ab" 11:"ab"]
+/x.*y/ 5 states
+  tree: (cat x (star any) y)
+  search "--x1y2y3--": 2..7 "x1y2y"
+  search "--xy--y": 2..7 "xy--y"
+  search "--y1x2--": none
+/[^,;]*/ 3 states
+  tree: (star [^,;])
+  all in "a,bb;;ccc": 7 [0:"a" 1:"" 2:"bb" 4:"" 5:"" 6:"ccc" 9:""]
+/colou?r|gr[ae]y/ 13 states
+  tree: (alt (cat c o l o (opt u) r) (cat g r [ae] y))
+  all in "grey color, gray colour, griy colr": 4 [0:"grey" 5:"color" 12:"gray" 17:"colour"]
+/[+-]?\d+(\.\d*)?/ 9 states
+  tree: (cat (opt [\+\-]) (plus [0-9]) (opt (group 1 (cat \. (star [0-9])))))
+  full: 42=yes -3.14=yes +7.=yes .5=no --1=no 1.2.3=no
+  all in "x=3.14, y=-2, z=7. w=.5": 4 [2:"3.14" 10:"-2" 16:"7." 22:"5"]
+/^ab|cd$|^$/ 11 states
+  tree: (alt (cat bol a b) (cat c d eol) (cat bol eol))
+  all in "abcdabcd": 2 [0:"ab" 6:"cd"]
+  full: ""=yes ab=yes cd=yes abcd=no
+/(ab){2,}c{0,2}/ 12 states
+  tree: (cat (rep 2..inf (group 1 (cat a b))) (rep 0..2 c))
+  full: abab=yes ab=no abababcc=yes ababccc=no
+/(a?){18}a{18}/ 55 states, a^18: yes
+  532 state visits, within states x (length + 1) = 1045: yes
+  full: a^17=no a^36=yes a^37=no
+-- syntax errors
+  /a(b|c/ offset 1: missing ')'
+  /ab)c/ offset 2: unmatched ')'
+  /*a/ offset 0: nothing to repeat before '*'
+  /a|+b/ offset 2: nothing to repeat before '+'
+  /[z-a]/ offset 1: character range is out of order
+  /[abc/ offset 0: unterminated character class
+  /a{3,1}/ offset 1: repetition bounds {3,1} are out of order
+  /a{,3}/ offset 2: expected a repetition count
+  /x{99}/ offset 1: repetition count exceeds 64
+  /^*/ offset 1: an anchor cannot be repeated
+  /ab\/ offset 2: pattern ends with a backslash
+  /a\q/ offset 1: unknown escape '\q'

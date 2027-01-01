@@ -1,0 +1,53 @@
+-- a diamond recomputes once per change
+before anything is read: ran nothing
+first run: sum 4; ran double next sum watcher
+base = 2: watcher saw 4, 7; ran double next sum watcher
+base = 2 again: ran nothing
+base = 10: watcher saw 4, 7, 31, each 3 * base + 1; ran double next sum watcher
+-- batching
+first paint, then two separate sets: painter saw 6, 12, 20; ran area x3 painter x3
+three sets in a batch: painter saw 6, 12, 20, 70; ran area painter
+a batch that keeps the area at 70: painter saw 6, 12, 20, 70; ran area
+-- dynamic dependencies
+label reads [useNick, fullName]; ran badge label
+nick changed while unused: ran nothing
+label reads [useNick, nick]; ran badge label
+full name changed while unused: ran nothing; badge saw Ada Lovelace | countess
+-- equality functions
+an equal point, compared by value: ran nothing
+an equal point, compared by identity: ran follower
+a move that stays east: ran side (compass reads side)
+a move to the west: ran compass side
+-- cycles
+z = 110; ran x y z
+reading z: CycleError: dependency cycle: y -> x -> y (2 cells); ran x
+reading x: CycleError: dependency cycle: x -> y -> x (2 cells); ran x
+loop opened again: z = 110; ran x y
+-- order form
+2 x 12.50 to NL: net 25.00 + tax 5.25 + shipping 4.95 = 35.20
+  ran: all 13 nodes
+quantity 3: net 37.50 + tax 7.88 + shipping 4.95 = 50.33
+  ran: subtotal bulk discount net tax shipping total errors summary render | idle: code couponRate taxRate
+coupon SAVE10: net 33.75 + tax 7.09 + shipping 4.95 = 45.79
+  ran: code couponRate discount net tax shipping total errors summary render | idle: subtotal bulk taxRate
+coupon retyped as ' save10 ': not rendered again
+  ran: code | idle: subtotal bulk couponRate discount net taxRate tax shipping total errors summary render
+country US: net 33.75 + tax 0.00 + shipping 4.95 = 38.70
+  ran: taxRate tax total summary render | idle: subtotal bulk code couponRate discount net shipping errors
+express: net 33.75 + tax 0.00 + shipping 15.00 = 48.75
+  ran: shipping total summary render | idle: subtotal bulk code couponRate discount net taxRate tax errors
+quantity 12: net 127.50 + tax 0.00 + shipping 15.00 = 142.50
+  ran: subtotal bulk discount net tax total errors summary render | idle: code couponRate taxRate shipping
+DE, standard, VIP20 in one batch: net 112.50 + tax 21.38 + shipping 0.00 = 133.88
+  ran: code couponRate discount net taxRate tax shipping total errors summary render | idle: subtotal bulk
+quantity 0: invalid: quantity must be at least 1
+  ran: errors summary render | idle: subtotal bulk code couponRate discount net taxRate tax shipping total
+unit price 13.00 while invalid: not rendered again
+  ran: nothing
+quantity 4: net 41.60 + tax 7.90 + shipping 4.95 = 54.45
+  ran: subtotal bulk discount net tax shipping total errors summary render | idle: code couponRate taxRate
+render disposed, quantity 5: not rendered again
+  ran: nothing
+total read on demand: 61.88; ran bulk discount net shipping subtotal tax total
+9 renders in 12 steps; most runs of one node in a step: 1
+after disposing every effect: ran nothing; render disposed true

@@ -1,0 +1,59 @@
+-- a clean link: handshake, 8 bytes one way and 4 the other, A closes
+  t= 0 A>B SYN     seq=100
+  t= 1 B>A SYN,ACK seq=300 ack=101
+  t= 2 A>B ACK     seq=101 ack=301
+  t= 3 A>B ACK     seq=101 ack=301 "PING"
+  t= 3 A>B ACK     seq=105 ack=301 "-001"
+  t= 4 B>A ACK     seq=301 ack=105
+  t= 4 B>A ACK     seq=301 ack=105 "PONG"
+  t= 4 B>A ACK     seq=305 ack=109
+  t= 5 A>B ACK     seq=109 ack=305
+  t= 7 A>B FIN,ACK seq=109 ack=305
+  t= 8 B>A ACK     seq=305 ack=110
+  t=10 B>A FIN,ACK seq=305 ack=110
+  t=11 A>B ACK     seq=110 ack=306
+  A: CLOSED > SYN_SENT > ESTABLISHED > FIN_WAIT_1 > FIN_WAIT_2 > TIME_WAIT > CLOSED
+  B: CLOSED > LISTEN > SYN_RCVD > ESTABLISHED > CLOSE_WAIT > LAST_ACK > CLOSED
+clean: 13 segments, 0 lost, 0 duplicated, 0 delayed; retransmissions A=0 B=0; 24 ticks
+  B got 8/8 bytes, A got 4/4, intact=true, sequence space A=10 B=6, ends CLOSED/CLOSED
+15% lost, 6% duplicated: 87 segments, 16 lost, 5 duplicated, 0 delayed; retransmissions A=14 B=3; 69 ticks
+  B got 64/64 bytes, A got 40/40, intact=true, sequence space A=66 B=42, ends CLOSED/CLOSED
+20% delayed: 83 segments, 0 lost, 0 duplicated, 24 delayed; retransmissions A=9 B=3; 50 ticks
+  B got 64/64 bytes, A got 40/40, intact=true, sequence space A=66 B=42, ends CLOSED/CLOSED
+  held back for a gap: 4 segments at B, 3 at A; most in flight 12 of a window of 12
+-- the handshake's last ACK is lost: B repeats its SYN,ACK
+  t= 2 A>B ACK     seq=101 ack=301  << lost
+  t= 5 B>A SYN,ACK seq=300 ack=101  (retransmission)
+  t= 6 A>B ACK     seq=101 ack=301
+-- the teardown's last ACK is lost: B repeats its FIN, and A answers from TIME_WAIT
+  t= 7 A>B FIN,ACK seq=109 ack=305
+  t= 8 B>A ACK     seq=305 ack=110
+  t=10 B>A FIN,ACK seq=305 ack=110
+  t=11 A>B ACK     seq=110 ack=306  << lost
+  t=14 B>A FIN,ACK seq=305 ack=110  (retransmission)
+  t=15 A>B ACK     seq=110 ack=306
+lost final ACK: 15 segments, 1 lost, 0 duplicated, 0 delayed; retransmissions A=0 B=1; 28 ticks
+  B got 8/8 bytes, A got 4/4, intact=true, sequence space A=10 B=6, ends CLOSED/CLOSED
+-- B closes first; then both close at once
+  A: CLOSED > SYN_SENT > ESTABLISHED > CLOSE_WAIT > LAST_ACK > CLOSED
+  B: CLOSED > LISTEN > SYN_RCVD > ESTABLISHED > FIN_WAIT_1 > FIN_WAIT_2 > TIME_WAIT > CLOSED
+  A: CLOSED > SYN_SENT > ESTABLISHED > FIN_WAIT_1 > CLOSING > TIME_WAIT > CLOSED
+  B: CLOSED > LISTEN > SYN_RCVD > ESTABLISHED > FIN_WAIT_1 > CLOSING > TIME_WAIT > CLOSED
+simultaneous close: 13 segments, 0 lost, 0 duplicated, 0 delayed; retransmissions A=0 B=0; 22 ticks
+  B got 8/8 bytes, A got 4/4, intact=true, sequence space A=10 B=6, ends CLOSED/CLOSED
+-- a segment that fits no connection is answered with a reset
+  t= 0 A>B SYN     seq=100 | t= 1 B>A RST,ACK seq=0 ack=101
+  A: CLOSED > SYN_SENT > CLOSED
+  send after the refusal: ConnectionLostError (A in SYN_SENT): connection refused
+  t= 4 A>B ACK     seq=101 ack=301 "DATA" | t= 5 B>A RST     seq=301
+  A: CLOSED > SYN_SENT > ESTABLISHED > CLOSED; B stays in LISTEN
+  send after the reset: ConnectionLostError (A in ESTABLISHED): connection reset by peer
+-- a peer that never answers, and what the API refuses
+  SYN sent at t = 0, 4, 12, 28, 44; A gave up at t = 60
+  send after giving up: ConnectionLostError (A in SYN_SENT): connection timed out: seq 100 sent 5 times
+send before connect: NotConnectedError (A in CLOSED): cannot send: no connection is established
+send during the handshake: NotConnectedError (A in SYN_SENT): cannot send: no connection is established
+connect twice: TransportError (A in SYN_SENT): cannot connect: already in use
+send when established: accepted
+send after close: ConnectionClosedError (A in FIN_WAIT_1): cannot send: this side is closed
+B received "on time", is in CLOSE_WAIT and may still send: true

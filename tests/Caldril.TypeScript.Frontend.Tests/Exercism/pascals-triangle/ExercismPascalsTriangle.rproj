@@ -1,0 +1,6 @@
+module: ExercismPascalsTriangle
+language: typescript
+main: main.ts
+files:
+  main.ts
+  pascals-triangle.ts

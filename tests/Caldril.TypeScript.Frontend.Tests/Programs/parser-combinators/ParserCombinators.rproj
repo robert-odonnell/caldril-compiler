@@ -1,0 +1,8 @@
+module: ParserCombinators
+language: typescript
+main: main.ts
+files:
+  main.ts
+  parser.ts
+  config.ts
+  query.ts

@@ -1,0 +1,6 @@
+module: LinkedList
+language: typescript
+main: main.ts
+files:
+  main.ts
+  list.ts

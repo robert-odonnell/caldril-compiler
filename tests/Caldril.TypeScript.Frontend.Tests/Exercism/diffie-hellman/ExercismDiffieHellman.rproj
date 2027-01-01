@@ -1,0 +1,6 @@
+module: ExercismDiffieHellman
+language: typescript
+main: main.ts
+files:
+  main.ts
+  diffie-hellman.ts

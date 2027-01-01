@@ -1,0 +1,6 @@
+module: ExercismStrain
+language: typescript
+main: main.ts
+files:
+  main.ts
+  strain.ts

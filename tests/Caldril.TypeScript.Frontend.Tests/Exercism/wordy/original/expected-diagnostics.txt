@@ -1,0 +1,3 @@
+wordy.ts:48:39: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+wordy.ts:48:39: RILL0400 OutOfProfile Relying on a library result that can be absent or differ from its declaration is not in Caldril at level 4. Handle the missing result before using it.
+wordy.ts:48:57: RILL0400 OutOfProfile Relying on a library result that can be absent or differ from its declaration is not in Caldril at level 4. Handle the missing result before using it.

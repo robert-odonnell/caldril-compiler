@@ -1,0 +1,181 @@
+module common.cts  (CommonJS)
+  export top
+  export arrow
+
+start @common  @1
+  const top: undefined = module.exports  @3
+  function @arrow  @4
+  const arrow: () => undefined = @arrow  @4
+  %1 = global module                                    ; if the global is intact  @5
+  %2 = object { arrow: arrow }  @5
+  write %1.exports = %2                                 ; if plain data  @5
+
+func @arrow() -> undefined  @4
+  return module.exports  @4
+module module.ts
+  export top
+  export arrow
+
+start @module  @1
+  const top: undefined = undefined  @2
+  function @arrow~2  @2
+  const arrow: () => undefined = @arrow~2  @2
+
+func @arrow~2() -> undefined  @2
+  return undefined  @2
+module script.ts  (a script)
+  global plain is @plain, also globals.plain
+  global strict is @strict, also globals.strict
+  global arrow
+  global Held is class Held
+  global Space is namespace Space, also globals.Space
+  ; TypeScript: A computed property name in a class property declaration must have a simple literal type or a 'unique symbol' type.
+  ; TypeScript: 'this' cannot be referenced in a computed property name.
+  ; TypeScript: 'this' cannot be referenced in a module or namespace body.
+
+class Held
+  [computed]: this
+
+start @script  (not strict)  @1
+  function @arrow~3  @3
+  const arrow: () => typeof globalThis = @arrow~3  @3
+  %1 = text globals  @6
+  class Held with keys %1  @6
+  write globals.added = 1                               ; not known  @7
+  namespace Space { at: at }  @8
+  const at: any = globals  @8
+
+func @arrow~3() -> typeof globalThis  (not strict)  @3
+  return globals  @3
+
+func @plain(let a: any) -> any[]  (not strict, shares `arguments`)  @4
+  %1 = global arguments  @4
+  write %1[0] = 1                                       ; if plain data  @4
+  %2 = a  @4
+  %3 = array [this, %2]  @4
+  return %3  @4
+
+func @strict(a: any) -> any  @5
+  return this  @5
+
+fields @Held.fields  @6
+  define this[key 1 of class Held] = this  @6
+module shared.ts  (a script)
+  global always is @always, also globals.always
+  global replaced, also globals.replaced
+  global byMember, also globals.byMember
+  global outer is @outer, also globals.outer
+  global inBlock, also globals.inBlock
+  global changing
+  global kept
+  global Made is class Made
+  global Kinds is enum Kinds, also globals.Kinds
+  global Named is namespace Named, also globals.Named
+  global each, also globals.each
+  global taken, also globals.taken
+  global others, also globals.others
+  global Swapped
+  global name, also globals.name
+  ; TypeScript: Cannot assign to 'replaced' because it is a function.
+  ; TypeScript: Cannot assign to 'Swapped' because it is a class.
+  ; TypeScript: Cannot assign to 'inner' because it is a function.
+  ; TypeScript: Cannot find name 'missing'.
+  ; TypeScript: Cannot find name 'missing'.
+  ; TypeScript: Cannot find name 'missing'.
+  ; TypeScript: Cannot redeclare block-scoped variable 'name'.
+  ; TypeScript: 'delete' cannot be called on an identifier in strict mode.
+  ; TypeScript: Cannot find name 'missing'.
+  ; TypeScript: The operand of a 'delete' operator must be a property reference.
+
+class Made
+  static one: number
+
+class Swapped
+
+start @shared  (not strict)  @1
+  and what a function it holds does
+  function @replaced  @7
+  replaced = @replaced  @7
+  function @byMember  @7
+  byMember = @byMember  @7
+  var inBlock: number  @2
+  var inBlock: number = 1  @2
+  let hidden: number = 1  @2
+  let changing: number = 1  @2
+  const kept: 1 = 1  @2
+  class Made                                            ; runs @Made.static  @2
+  enum Kinds { a = "a" }  @3
+  namespace Named { inside: inside }  @3
+  const inside: 1 = 1  @3
+  %1 = array [1]  @3
+  for each %2 of %1 L1                                  ; if it is the declared one  @3
+    var each: number = %2  @3
+  %3 = object { taken: 1, b: 2 }  @3
+  %4 = read %3.taken                                    ; if plain data  @3
+  var taken: number = %4  @3
+  %5 = rest %3 without "taken"                          ; if all is shown  @3
+  var others: { b: number; } = %5  @3
+  %6 = replaced  @7
+  %7 = call %6()  @7
+  replaced = @always  @7
+  %8 = global globalThis                                ; if the global is intact  @7
+  %9 = read %8.always                                   ; if plain data  @7
+  %10 = global globalThis                               ; if the global is intact  @7
+  write %10.byMember = @always                          ; if plain data  @7
+  class Swapped  @7
+  let Swapped: typeof Swapped = class Swapped  @7
+  Swapped = class Made  @7
+  %11 = Swapped  @7
+  %12 = new %11()  @7
+  %13 = global promised                                 ; if the global is intact  @11
+  %14 = global given                                    ; if the global is intact  @11
+  %15 = call %14()  @11
+  %16 = global Ready                                    ; if the global is intact  @11
+  %17 = new %16()  @11
+  %18 = read %17.a                                      ; if plain data  @11
+  %19 = global There.deep  @11
+  %20 = global missing, if there is one                 ; not known; if the global is intact  @11
+  %21 = typeof %20  @11
+  %22 = global promised, if there is one                ; if the global is intact  @11
+  %23 = typeof %22  @11
+  %24 = global missing                                  ; not known; if the global is intact  @11
+  write name missing = 1                                ; not known  @11
+  var name: string = "a"  @11
+  %25 = delete names.missing  @11
+
+func @replaced() -> void  (not strict)  @7
+
+func @byMember() -> void  (not strict)  @7
+
+static @Made.static  @2
+  define this.one = 1  @2
+
+func @always() -> number  (not strict)  @3
+  %1 = changing  @3
+  return %1  @3
+
+func @outer() -> () => void  (not strict)  @8
+  and what a function it holds does
+  function @outer/inner  @8
+  inner = @outer/inner  @8
+  %1 = inner  @8
+  %2 = call %1()  @8
+  inner = @always  @8
+  %3 = inner  @8
+  return %3  @8
+
+func @outer/inner() -> void  (not strict)  @8
+module uses.ts  (a script)
+
+start @uses  (not strict)  @1
+  and what a function it holds does
+  %1 = inBlock                                          ; if it has its first value  @2
+  %2 = changing  @2
+  %3 = %2 + 1 as count  @2
+  changing = %3  @2
+  %4 = new Made()  @2
+  %5 = call @always()  @2
+  %6 = replaced  @2
+  %7 = call %6()  @2
+  %8 = read namespace Named.inside  @2
+  %9 = read globals.inBlock  @2

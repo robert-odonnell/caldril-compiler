@@ -1,0 +1,10 @@
+ok Squares > up to 5 > gets the square of sum
+ok Squares > up to 5 > gets the sum of squares
+ok Squares > up to 5 > gets the difference
+ok Squares > up to 10 > gets the square of sum
+ok Squares > up to 10 > gets the sum of squares
+ok Squares > up to 10 > gets the difference
+ok Squares > up to 100 > gets the square of sum
+ok Squares > up to 100 > gets the sum of squares
+ok Squares > up to 100 > gets the difference
+9 passed, 0 failed

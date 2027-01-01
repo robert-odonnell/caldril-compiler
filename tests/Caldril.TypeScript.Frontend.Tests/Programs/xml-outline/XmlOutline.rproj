@@ -1,0 +1,9 @@
+module: XmlOutline
+language: typescript
+main: main.ts
+files:
+  main.ts
+  nodes.ts
+  parser.ts
+  query.ts
+  report.ts

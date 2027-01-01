@@ -1,0 +1,26 @@
+waits until 500 2 3
+   0 #3 email started
+   0 #1 resize started
+  10 #3 email failed (timeout), again in 100
+  50 #1 resize 1/2
+ 100 #1 resize 2/2
+ 100 #1 resize done after 1: ["cat.png@100","cat.png@200"]
+ 100 #2 email started
+ 110 #3 email attempt 2
+ 110 #2 email done after 1: -
+ 110 #4 email started
+ 120 #3 email failed (timeout), again in 150
+ 120 #4 email gave up: bad address nobody
+ 270 #3 email attempt 3
+ 280 #3 email done after 3: -
+ 500 #6 report started
+ 500 #6 report failed (no month 13), again in 100
+ 500 #5 report started
+ 500 #5 report done after 1: {"month":3,"total":300}
+ 600 #6 report attempt 2
+ 600 #6 report failed (no month 13), again in 150
+ 750 #6 report attempt 3
+ 750 #6 report gave up: no month 13 / no month 13 / no month 13
+done=4 failed=2
+ann@example.com: Welcome; slow@example.com: Digest
+done after 1: ["cat.png@100","cat.png@200"]

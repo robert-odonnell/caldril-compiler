@@ -1,0 +1,28 @@
+codes a=0000 m=0001 r=0010 t=0011 e=01 é=1000 î=1001 l=101 space=110 s=111
+[les] 8 bits [175]
+[marées] 21 bits [16,40,120]
+[îles] 12 bits [154,240]
+[les îles] 23 bits [175,211,94]
+[été] 12 bits [131,128]
+[] 0 bits []
+unknown symbol !
+76 bits in 11 bytes, 12 padding bits
+codes x=0
+[x] 1 bits [0]
+[xxxx] 4 bits [0]
+[xxxxxxxxx] 9 bits [0,0]
+unknown symbol y
+14 bits in 4 bytes, 18 padding bits
+codes A=00 B=01 C=10 D=11
+[ABCD] 8 bits [27]
+[DCBA] 8 bits [228]
+[AAABB] 10 bits [1,64]
+[] 0 bits []
+26 bits in 4 bytes, 6 padding bits
+missing first byte: invalid bit count
+stray byte: invalid bit count
+reversed payload: [er am]
+missing first byte: invalid bit count
+stray byte: invalid bit count
+reversed payload: [xxx]
+training: empty alphabet

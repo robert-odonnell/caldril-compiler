@@ -1,0 +1,44 @@
+weekday
+4 min: required tracks won't fit
+6 min: 6 used, score 9: Mare / Reed (edit) | Choir / Dawn
+8 min: 8 used, score 12: Mare / Reed (edit) | Choir / Dusk
+  revise: -[Choir / Dawn] +[Choir / Dusk]
+10 min: 10 used, score 16: Mare / Reed (edit) | Strand / Mill | Choir / Dawn
+  revise: -[Choir / Dusk] +[Strand / Mill, Choir / Dawn]
+12 min: 12 used, score 21: Mare / Reed (edit) | Strand / Flume | Choir / Dawn
+  revise: -[Strand / Mill] +[Strand / Flume]
+15 min: 15 used, score 27: Mare / Reed (live) | Strand / Flume | Choir / Dawn
+  revise: -[Mare / Reed (edit)] +[Mare / Reed (live)]
+18 min: 17 used, score 30: Mare / Reed (live) | Strand / Flume | Choir / Dusk
+  revise: -[Choir / Dawn] +[Choir / Dusk]
+21 min: 21 used, score 36: Mare / Reed (live) | Strand / Flume | Choir / Dusk | Grove / Birch
+  revise: -[] +[Grove / Birch]
+live edition
+10 min: required tracks won't fit
+13 min: 13 used, score 22: Mare / Reed (live) | Strand / Mill | Choir / Dawn
+16 min: 15 used, score 27: Mare / Reed (live) | Strand / Flume | Choir / Dawn
+  revise: -[Strand / Mill] +[Strand / Flume]
+19 min: 19 used, score 33: Mare / Reed (live) | Strand / Flume | Choir / Dawn | Grove / Birch
+  revise: -[] +[Grove / Birch]
+23 min: 23 used, score 39: Mare / Reed (live) | Strand / Flume | Choir / Dawn | Vela / Sail | Grove / Birch
+  revise: -[] +[Vela / Sail]
+transmission 18:47-19:05
+  18:47-18:53 Mare / Reed (live)
+  18:53-18:54 station ID
+  18:54-18:59 Strand / Flume
+  18:59-19:00 station ID
+  19:00-19:04 Choir / Dusk
+  19:04-19:05 announcer
+music 15, idents 2, continuity 1 minutes
+transmission 23:52-00:07
+  23:52-23:55 Mare / Reed (edit)
+  23:55-23:56 station ID
+  23:56-23:59 Strand / Mill
+  23:59-00:00 station ID
+  00:00-00:02 Choir / Dawn
+  00:02-00:03 station ID
+  00:03-00:07 Grove / Ash
+music 12, idents 3, continuity 0 minutes
+without Mare / Reed (live): lose 3 points, bring in [Mare / Reed (edit), Choir / Dusk]
+without Strand / Flume: lose 2 points, bring in [Strand / Mill, Choir / Dusk]
+without Choir / Dawn: lose 2 points, bring in [Strand / Mill, Choir / Dusk]

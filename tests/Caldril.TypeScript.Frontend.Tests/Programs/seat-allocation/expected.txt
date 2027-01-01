@@ -1,0 +1,30 @@
+council of 0
+  Port: 0, remainder 0
+  Meadow: 0, remainder 0
+  Market: 0, remainder 0
+  Hill: 0, remainder 0
+  Annex: 0, remainder 0
+  assigned 0
+council of 3
+  Port: 1, remainder 525
+  Meadow: 1, remainder 1800
+  Market: 1, remainder 1800
+  Hill: 0, remainder 675
+  Annex: 0, remainder 0
+  assigned 3
+council of 4
+  Port: 2, remainder 1500
+  Meadow: 1, remainder 0
+  Market: 1, remainder 0
+  Hill: 0, remainder 900
+  Annex: 0, remainder 0
+  assigned 4
+council of 16
+  Port: 6, remainder 1200
+  Meadow: 4, remainder 0
+  Market: 4, remainder 0
+  Hill: 2, remainder 1200
+  Annex: 0, remainder 0
+  assigned 16
+council of 2
+population outside allocation range

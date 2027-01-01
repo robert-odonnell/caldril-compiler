@@ -1,0 +1,47 @@
+family: 14 clauses, 8 queries
+  stratum 0 [parent ancestor sibling cousin person has_child] new facts per iteration: 6, 21, 8, 1, 0
+  stratum 1 [leaf] new facts per iteration: 3, 0
+  facts: parent 6, ancestor 11, sibling 4, person 7, has_child 4, cousin 4, leaf 3; total 39
+  ?- ancestor(alice, X).  6: X=bob; X=carol; X=dave; X=erin; X=frank; X=gina
+  ?- ancestor(X, gina).  3: X=alice; X=bob; X=dave
+  ?- sibling(X, Y).  4: X=bob, Y=carol; X=carol, Y=bob; X=dave, Y=erin; X=erin, Y=dave
+  ?- cousin(X, Y).  4: X=dave, Y=frank; X=erin, Y=frank; X=frank, Y=dave; X=frank, Y=erin
+  ?- leaf(X).  3: X=erin; X=frank; X=gina
+  ?- ancestor(alice, gina).  yes
+  ?- ancestor(gina, alice).  no
+  ?- parent(X, X).  no
+graph: 18 clauses, 9 queries
+  stratum 0 [edge start node reach path cyclic] new facts per iteration: 8, 15, 7, 7, 4, 0
+  stratum 1 [unreachable stranded] new facts per iteration: 3, 4, 0
+  stratum 2 [safe] new facts per iteration: 1, 0
+  facts: edge 7, start 1, reach 4, path 17, node 7, cyclic 5, unreachable 3, stranded 4, safe 1; total 49
+  ?- reach(X).  4: X=a; X=b; X=c; X=d
+  ?- unreachable(X).  3: X=e; X=f; X=g
+  ?- cyclic(X).  5: X=a; X=b; X=c; X=e; X=f
+  ?- safe(X).  1: X=d
+  ?- path(g, X).  1: X=d
+  ?- stranded(X, Y).  4: X=e, Y=g; X=f, Y=g; X=g, Y=e; X=g, Y=f
+  ?- path(d, _).  no
+  ?- path(_, d).  yes
+  ?- edge(X, X).  no
+chain: 12 clauses, 4 queries
+  stratum 0 [next before even] new facts per iteration: 8, 8, 7, 6, 4, 3, 2, 1, 0
+  stratum 1 [odd] new facts per iteration: 4, 0
+  facts: next 7, even 4, before 28, odd 4; total 43
+  ?- before(X, 4).  3: X=1; X=2; X=3
+  ?- even(X).  4: X=2; X=4; X=6; X=8
+  ?- odd(X).  4: X=1; X=3; X=5; X=7
+  ?- before(5, 2).  no
+refused programs:
+  unbound head: unsafe rule on line 2: variable Y in the head of ancestor is not bound by a positive literal
+  variable in a fact: unsafe rule on line 1: variable X in the head of likes is not bound by a positive literal
+  unbound negation: unsafe rule on line 2: variable Y under 'not friend' is not bound by a positive literal
+  anonymous negation: unsafe rule on line 2: variable _ under 'not parent' is not bound by a positive literal
+  unbound comparison: unsafe rule on line 2: variable Y in a comparison is not bound by a positive literal
+  negative cycle: not stratifiable, negation in a cycle: p -> r -> s -> p
+  win-move: not stratifiable, negation in a cycle: win -> win
+  missing paren: syntax error at 1:18: expected ',' or ')' but found '.'
+  arity: syntax error at 2:1: edge has 3 argument(s) here but had 2 before
+  bad predicate: syntax error at 2:1: expected a predicate name
+  bad body: syntax error at 1:15: expected a term
+  unfinished: syntax error at 2:13: expected ',' or '.' but found the end of the text

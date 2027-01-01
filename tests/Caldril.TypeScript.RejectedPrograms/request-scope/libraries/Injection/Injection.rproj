@@ -1,0 +1,5 @@
+module: Injection
+language: typescript
+files:
+  key.ts
+  container.ts

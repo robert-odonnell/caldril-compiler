@@ -1,0 +1,21 @@
+ok Matching Brackets > paired square brackets
+ok Matching Brackets > empty string
+ok Matching Brackets > unpaired brackets
+ok Matching Brackets > wrong ordered brackets
+ok Matching Brackets > wrong closing bracket
+ok Matching Brackets > paired with whitespace
+ok Matching Brackets > partially paired brackets
+ok Matching Brackets > simple nested brackets
+ok Matching Brackets > several paired brackets
+ok Matching Brackets > paired and nested brackets
+ok Matching Brackets > unopened closing brackets
+ok Matching Brackets > unpaired and nested brackets
+ok Matching Brackets > paired and wrong nested brackets
+ok Matching Brackets > paired and wrong nested brackets but innermost are correct
+ok Matching Brackets > paired and incomplete brackets
+ok Matching Brackets > too many closing brackets
+ok Matching Brackets > early unexpected brackets
+ok Matching Brackets > early mismatched brackets
+ok Matching Brackets > math expression
+ok Matching Brackets > complex latex expression
+20 passed, 0 failed

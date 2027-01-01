@@ -1,0 +1,6 @@
+module: ExercismSumOfMultiples
+language: typescript
+main: main.ts
+files:
+  main.ts
+  sum-of-multiples.ts

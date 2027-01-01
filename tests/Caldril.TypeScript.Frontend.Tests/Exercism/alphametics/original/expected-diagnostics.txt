@@ -1,0 +1,15 @@
+main.ts:28:75: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.
+alphametics.ts:12:49: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+alphametics.ts:48:22: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+alphametics.ts:48:40: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+alphametics.ts:68:39: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.
+alphametics.ts:86:5: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+alphametics.ts:90:9: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+alphametics.ts:94:17: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+alphametics.ts:97:7: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+alphametics.ts:97:7: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+alphametics.ts:100:7: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+alphametics.ts:107:15: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+alphametics.ts:108:3: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+alphametics.ts:108:13: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+alphametics.ts:109:3: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.

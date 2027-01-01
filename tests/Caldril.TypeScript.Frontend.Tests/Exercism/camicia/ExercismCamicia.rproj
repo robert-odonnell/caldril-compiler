@@ -1,0 +1,6 @@
+module: ExercismCamicia
+language: typescript
+main: main.ts
+files:
+  main.ts
+  camicia.ts

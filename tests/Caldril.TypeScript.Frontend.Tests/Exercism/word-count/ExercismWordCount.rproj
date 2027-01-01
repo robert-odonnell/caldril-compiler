@@ -1,0 +1,6 @@
+module: ExercismWordCount
+language: typescript
+main: main.ts
+files:
+  main.ts
+  word-count.ts

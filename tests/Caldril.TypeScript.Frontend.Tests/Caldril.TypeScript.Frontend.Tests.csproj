@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+    <!-- The tests compile on every processor at once, and the workstation collector stops
+         all of them for each collection, on one thread. The server collector cut the suite's
+         wall time by about a quarter at the same CPU time (engineering/test-suite-speed.html). -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <None Update="Binding/ParserEvidence.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="AssignmentLevelForms.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Core/*.ts" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="SchemaLibrary/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Wanted/*.ts;Wanted/not-yet.txt" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Checking/regex-coverage.json"
+                      LogicalName="regex-coverage.json" />
+    <EmbeddedResource Include="Checking/safety-reductions.json"
+                      LogicalName="safety-reductions.json" />
+    <EmbeddedResource Include="Checking/grammar-coverage.json"
+                      LogicalName="grammar-coverage.json" />
+    <None Include="IndexFixture/Sample.rproj" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="IndexFixture/src/*.ts;IndexFixture/*.jsonl" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../caldril-vm/tests/portable/fixtures/regex-vectors.inc"
+          Link="TestData/regex-vectors.inc" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\csharp\Caldril.TypeScript.Frontend\Caldril.TypeScript.Frontend.csproj" />
+    <ProjectReference Include="..\..\src\csharp\tools\caldril-compile\caldril-compile.csproj" />
+    <ProjectReference Include="..\..\src\csharp\tools\caldril-index\caldril-index.csproj" />
+    <!-- Test-only: NativeInterfaceTests registers a native library with the VM through .NET. -->
+    <ProjectReference Include="..\..\..\caldril-vm\hosting\dotnet\Caldril.Hosting\Caldril.Hosting.csproj" />
+  </ItemGroup>
+
+  <!-- Modules compiled from Caldril, with the libraries they were compiled against (CaldrilPrograms.cs). -->
+  <ItemGroup>
+    <None Update="Fixtures/Caldril/*.rmod" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../Caldril.Compiler.Tests/Programs/Prelude.rmod;../Caldril.Compiler.Tests/Programs/Std.rmod"
+          Link="Fixtures/Caldril/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../caldril-contracts/intrinsics.json" Link="TestData/intrinsics.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The TypeScript runtime library's project (34-runtime-library-in-typescript.md): the tests
+       build it with the compiler under test, as the toolchain does, once per test run. -->
+  <ItemGroup>
+    <None Include="..\..\src\csharp\Caldril.TypeScript.Runtime\Library\*.ts;..\..\src\csharp\Caldril.TypeScript.Runtime\Library\*.rproj"
+          Link="TestData\runtime\%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,40 @@
+-- a small list
+L4 head -------------------> 23 -------------------------------------------> end   spans 4 8
+L3 head -------------> 15 -> 23 -------------------------------------------> end   spans 3 1 8
+L2 head --> 4 --> 8 -> 15 -> 23 -> 34 -------> 50 -> 61 -------> 77 -------> end   spans 1 1 1 1 1 2 1 2 2
+L1 head --> 4 --> 8 -> 15 -> 23 -> 34 -> 40 -> 50 -> 61 -> 68 -> 77 -> 92 -> end   spans 1 1 1 1 1 1 1 1 1 1 1 1
+size 11; get 34 oak, get 35 none; overwrite 34 is new: false
+floor   3: none, 34: 34=olive, 35: 34=olive, 92: 92=larch, 93: 92=larch
+ceiling 3: 4=rowan, 34: 34=olive, 35: 40=ash, 92: 92=larch, 93: none
+rank    3: 0, 34: 4, 35: 5, 92: 10, 93: 11
+select  0: 4=rowan, 5: 40=ash, 10: 92=larch
+range 20..61 visits 5: 23=elm 34=olive 40=ash 50=pine 61=fir; range 93..99 visits 0
+delete 23 removed, 4 removed, 92 removed, 41 absent; left 8 15 34 40 50 61 68 77
+L3 head -------> 15 -------------------------------------> end   spans 2 7
+L2 head --> 8 -> 15 -> 34 -------> 50 -> 61 -------> 77 -> end   spans 1 1 1 2 1 2 1
+L1 head --> 8 -> 15 -> 34 -> 40 -> 50 -> 61 -> 68 -> 77 -> end   spans 1 1 1 1 1 1 1 1 1
+select 8: SkipListError: index 8 is outside a list of 8 (size 8)
+select -1: SkipListError: index -1 is outside a list of 8 (size 8)
+select 2.5: SkipListError: index 2.5 is outside a list of 8 (size 8)
+invariants: order and spans hold
+-- tower heights
+1 in 2 grows: 600 towers by height 291 151 84 37 25 4 5 1 0 1 0 1
+  2.012 links per key (expected 2.000); order and spans hold
+1 in 4 grows: 600 towers by height 428 133 28 10 0 0 1 0
+  1.375 links per key (expected 1.333); order and spans hold
+-- generated operations, every answer compared with a sorted array
+number keys: 328 sets, 140 deletes, 170 lookups, 92 rank/selects, 70 range scans
+  final size 160, towers by height 85 38 21 7 4 2 2 1 0 0 0 0, mismatches 0
+string keys: 242 sets, 103 deletes, 121 lookups, 82 rank/selects, 52 range scans
+  final size 123, towers by height 60 34 17 6 1 3 1 0 1 0 0 0, mismatches 0
+-- an ordered set
+added 6 of 8: apple fig kiwi lime pear plum; has kiwi true, has date false
+at 2 kiwi; rank of lime 3, of mango 4; slice 1..4 fig kiwi lime
+delete fig true, delete fig again false: apple kiwi lime pear plum
+-- a leaderboard
+places as scores arrive: mira 1, tobias 2, anouk 1, jun 4, selma 3, otto 6, bea 5, ravi 3, lena 9
+top 5 of 9: anouk 310, mira 310, ravi 275, selma 275, tobias 275
+ravi is 3, between mira 310, ravi 275, selma 275; 2 scored above 275, 9 above 59
+jun improves to 280 and takes place 3; otto drops to 0 and takes place 9
+now: anouk 310, mira 310, jun 280, ravi 275, selma 275, tobias 275, bea 240, lena 60, otto 0
+place of zoe: UnknownPlayerError: zoe has no score

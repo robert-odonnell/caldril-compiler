@@ -1,0 +1,32 @@
+640x480 q80 JPEG -> . [] false true a.png
+320x240 q95 WEBP -> out/small [] true true a.png b.png
+100x75 q80 JPEG -> . [red|blue|a=b] false false -c.png --d.png
+UsageError: --width is required
+UsageError: -w needs a number, and got "wide"
+UsageError: --format is one of png, jpeg, webp, and got "gif"
+UsageError: Unknown option --qual. Did you mean --quality?
+UsageError: Unknown option --bogus
+UsageError: -q needs a value
+UsageError: --verbose is true or false, and got "maybe"
+Usage: resize [options] <file>...
+
+Makes pictures smaller, and writes each beside the one it was
+made from, with the width in its name.
+
+Options:
+  -w, --width <number>    The width of the new picture in pixels
+                          (required)
+  -q, --quality <number>  From 1 to 100 (default: 80)
+  -f, --format <string>   What the pictures are written as,
+                          whatever they were before (one of:
+                          png, jpeg, webp; default: jpeg)
+  -o, --out-dir <string>  Where they go
+  -t, --tag <value...>    Added to the file; may be given again
+  -v, --verbose
+      --metadata          Keep the metadata (default: true)
+hello world hello annhello ann
+Usage: greet [options]
+
+Options:
+      --name <string>
+      --times <number>  (default: 1)

@@ -1,0 +1,1 @@
+main.ts:1:1: TS2304 none Cannot find name 'process'.

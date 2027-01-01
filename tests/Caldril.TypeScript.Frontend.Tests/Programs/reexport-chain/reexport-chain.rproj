@@ -1,0 +1,8 @@
+module: ReexportChain
+language: typescript
+main: main.ts
+files:
+  origin.ts
+  first.ts
+  second.ts
+  main.ts

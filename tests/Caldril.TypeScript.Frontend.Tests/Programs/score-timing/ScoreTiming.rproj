@@ -1,0 +1,6 @@
+module: ScoreTiming
+language: typescript
+main: main.ts
+files:
+  main.ts
+  notation.ts

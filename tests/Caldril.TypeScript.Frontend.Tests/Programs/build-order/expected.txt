@@ -1,0 +1,30 @@
+targets: 12
+order: codegen, config, design-tokens, schema, utils, api-client, i18n, test-kit, ui, app, docs, e2e-tests
+wave 1: codegen, config, design-tokens, utils
+wave 2: schema, i18n, test-kit
+wave 3: api-client, ui
+wave 4: app, docs
+wave 5: e2e-tests
+sequential cost 52, parallel finish 31
+critical path: utils -> i18n -> ui -> app -> e2e-tests
+finish times: codegen@6 config@1 design-tokens@1 schema@9 utils@2 api-client@14 i18n@6 test-kit@5 ui@15 app@19 docs@17 e2e-tests@31
+-- queries
+to build docs: codegen, design-tokens, schema, utils, i18n, ui, docs
+to build config: config
+after changing utils: utils, api-client, i18n, test-kit, ui, app, docs, e2e-tests
+after changing codegen: codegen, schema, api-client, app, docs, e2e-tests
+after changing docs: docs
+-- the same graph added in reverse gives the same order
+true
+-- failures
+cycle: dependency cycle: plugin-host -> plugins -> plugin-sdk -> plugin-host (3 targets)
+self: dependency cycle: a -> a (1 targets)
+two-cycle below a chain: dependency cycle: x -> y -> x (2 targets)
+missing: site depends on theme, which is not defined [theme]
+duplicate: target a is defined twice
+unknown query: unknown target mobile
+empty: [] waves 0
+no cycle to find: []
+-- a diamond with unequal sides
+order: a, b, c, d; critical path: a -> b -> d
+finish: 12 of 14

@@ -1,0 +1,6 @@
+module: ExercismSpiralMatrix
+language: typescript
+main: main.ts
+files:
+  main.ts
+  spiral-matrix.ts

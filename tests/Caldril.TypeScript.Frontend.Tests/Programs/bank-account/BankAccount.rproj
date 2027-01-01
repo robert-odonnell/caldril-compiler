@@ -1,0 +1,9 @@
+module: BankAccount
+language: typescript
+main: main.ts
+files:
+  main.ts
+  money.ts
+  errors.ts
+  accounts.ts
+  bank.ts

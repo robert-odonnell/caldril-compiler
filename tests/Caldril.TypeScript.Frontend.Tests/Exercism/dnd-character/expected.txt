@@ -1,0 +1,26 @@
+ok Ability modifier > Ability modifier for score 3 is -4
+ok Ability modifier > Ability modifier for score 4 is -3
+ok Ability modifier > Ability modifier for score 5 is -3
+ok Ability modifier > Ability modifier for score 6 is -2
+ok Ability modifier > Ability modifier for score 7 is -2
+ok Ability modifier > Ability modifier for score 8 is -1
+ok Ability modifier > Ability modifier for score 9 is -1
+ok Ability modifier > Ability modifier for score 10 is 0
+ok Ability modifier > Ability modifier for score 11 is 0
+ok Ability modifier > Ability modifier for score 12 is 1
+ok Ability modifier > Ability modifier for score 13 is 1
+ok Ability modifier > Ability modifier for score 14 is 2
+ok Ability modifier > Ability modifier for score 15 is 2
+ok Ability modifier > Ability modifier for score 16 is 3
+ok Ability modifier > Ability modifier for score 17 is 3
+ok Ability modifier > Ability modifier for score 18 is 4
+ok Ability generator > Random ability is within range
+ok Character creation > Random character is valid - hitpoints
+ok Character creation > Random character is valid - strength
+ok Character creation > Random character is valid - dexterity
+ok Character creation > Random character is valid - constitution
+ok Character creation > Random character is valid - intelligence
+ok Character creation > Random character is valid - wisdom
+ok Character creation > Random character is valid - charisma
+ok Character creation > Each ability is only calculated once
+25 passed, 0 failed

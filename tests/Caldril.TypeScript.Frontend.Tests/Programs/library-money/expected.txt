@@ -1,0 +1,16 @@
+€1,234.50 €1,469.06 €3,703.50 -€1,234.50
+¥2 ¥4 ¥3 -$0.02
+$33.34 + $33.33 + $33.33 -$0.02 -$0.03
+true true KD 0.000
+KD 1.500 KD 2.000 KD 3.000 {"units":"123450","currency":"EUR"} {"price":"{\"units\":\"123450\",\"currency\":\"EUR\"}"}
+mismatch: Cannot combine EUR with USD
+range: EUR has 2 decimals: 1.234
+range: Not an amount: x
+2024-02-29,2024-03-31,2025-02-28 3 January 329
+2025-02-28 2023-12-31 7 Feb 2024
+31/01 29/02 31/03 30/04 31/05
+true 30 2024-01-01 March 31, 2025
+RangeError No such day: 2023-2-29
+SyntaxError Not a date: soon
+A-2   2023-12-31   €1,000,000.00
+A-1   2024-03-01          €99.99

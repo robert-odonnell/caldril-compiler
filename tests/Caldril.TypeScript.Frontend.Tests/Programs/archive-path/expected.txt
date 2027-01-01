@@ -1,0 +1,26 @@
+member [./chapter/intro.txt]
+  archive /docs/guide/chapter/intro.txt
+  from guide chapter/intro.txt
+member [../images//bird.png]
+  archive /docs/images/bird.png
+  from guide ../images/bird.png
+member [../../]
+  archive /
+  from guide ../../
+member [/docs/guide/./]
+  archive /docs/guide/
+  from guide .
+member [draft/../notes]
+  archive /docs/guide/notes
+  from guide notes
+member [/static/style.css]
+  archive /static/style.css
+  from guide ../../static/style.css
+member [../assets/.]
+  archive /docs/assets/
+  from guide ../assets/
+member [part..two]
+  archive /docs/guide/part..two
+  from guide part..two
+member [../../../outside]
+  rejected: path leaves archive

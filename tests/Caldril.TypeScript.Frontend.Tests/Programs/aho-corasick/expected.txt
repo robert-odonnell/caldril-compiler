@@ -1,0 +1,39 @@
+he/she/his/hers: 4 patterns, 10 nodes, 9 transitions, depth 4, failure links off the root 4, output links 1
+  failure links: sh -> h, she -> he (reports he), his -> s, her -> root, hers -> s, shy is not a node
+  "ushers": she@1 he@2 hers@2
+  fed in pieces: "us" (none) | "he" she@1 he@2 | "rs h" hers@2 | "is" his@7; 10 symbols read
+a/aa/aaa in "aaaa": 9 matches in order of arrival: a@0 aa@0 a@1 aaa@0 aa@1 a@2 aaa@1 aa@2 a@3
+abab/ab/bab/b/abc in "ababab": ab@0 abab@0 b@1 bab@1 ab@2 abab@2 b@3 bab@3 ab@4 b@5
+  failure links: ab -> b (reports b), abab -> bab (reports bab), ba -> a, bab -> ab (reports ab), abc -> root
+tongue twister: 12 patterns, 30 nodes, 29 transitions, depth 6, failure links off the root 18, output links 6
+  83 symbols, 50 matches; a naive search finds 50, the same set: true
+  counts: sea 3, shell 3, shells 3, sells 2, she 5, ells 5, shore 1, sure 1, the 2, he 7, ore 1, s 17
+  chunk sizes (and chunks): 1 (83) same, 7 (12) same, 3+1+4+1+5 (30) same, 40 (3) same, 100 (1) same
+  a KMP search per word agrees with the single pass: true
+prefix table of abacabab: 0 0 1 0 1 2 3 2
+prefix table of aabaaab: 0 1 0 1 2 2 3
+prefix table of abcabcabc: 0 0 0 1 2 3 4 5 6
+prefix table of aaaa: 0 1 2 3
+prefix table of abcd: 0 0 0 0
+aaab in a^40 b: at 37; 78 comparisons with KMP, 152 naive, same positions: true
+abab in abababab: at 0,2,4; 8 comparisons with KMP, 14 naive, same positions: true
+shells in the twister: at 14,43,68; 97 comparisons with KMP, 111 naive, same positions: true
+message:     Heck, the darned classic shell script went to hell: assess the class, you ass! HECK.
+anywhere   : ****, the ****ed cl***ic ***** script went to ****: ***ess the cl***, you ***! ****.
+  33 symbols masked; hits: ass 4, darn 1, heck 2, hell 2, shell 1
+whole words: ####, the darned classic ##### script went to ####: assess the class, you ###! ####.
+  20 symbols masked; hits: ass 1, heck 2, hell 1, shell 1
+DNA: 730 bases read in lines of 60; 6 motifs counted on both strands
+  TATA box    TATAAA  x  1, TTTATA x 0, first at 723
+  EcoRI site  GAATTC  x  1, the same on both strands, first at 280
+  CpG         CG      x 45, the same on both strands, first at 7
+  poly-A      AAAA    x  2, TTTT x 0, first at 292
+  start codon ATG     x  6, CAT x 6, first at 116
+  GATTACA     GATTACA x  0, TGTAATC x 1
+  every count agrees with a naive scan for each strand: true
+empty pattern: PatternError (empty, index 1): pattern #1 is empty
+duplicate pattern: PatternError (duplicate, index 2): pattern #2 "sea" is listed twice
+filter words differing by case: PatternError (duplicate, index 2): pattern #2 "heck" is listed twice
+unknown base in a motif: SequenceError at 2: "N" at position 2 is not one of A, C, G, T
+unknown base in the second chunk: SequenceError at 10: "N" at position 10 is not one of A, C, G, T
+a pattern inside another: accepted

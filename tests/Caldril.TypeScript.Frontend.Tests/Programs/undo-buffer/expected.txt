@@ -1,0 +1,56 @@
+start [cursor 1:1, revision 0]
+  1| The quick fox
+  2| jumps over the dog.
+-- typing merges into words
+after typing [cursor 2:21, revision 11, modified]
+  1| The quick brown fox
+  2| jumps over the lazy dog.
+history: insert " " at 1:10; insert "brown" at 1:11; insert "lazy " at 2:16
+-- multi-line edits
+after edits [cursor 2:1, revision 14, modified]
+  1| The quick brown fox cleverly
+  2| jumps over the lazy dog.
+  3| 
+  4| The end.
+words: 12, lines: 4
+-- undo and redo
+undone: insert " cleverly\n" at 1:20; delete 1:20-2:1; insert "\n\nThe end." at 2:25
+three steps back [cursor 2:25, revision 17, modified]
+  1| The quick brown fox
+  2| jumps over the lazy dog.
+redo: insert "\n\nThe end." at 2:25; redoable 2
+typing clears the redo stack: redoable 0, redo gives (nothing)
+new branch [cursor 1:7, revision 19, modified]
+  1| Once, The quick brown fox
+  2| jumps over the lazy dog.
+  3| 
+  4| The end.
+-- replace all is one step
+replaced 2, none found for 'xyz': 0
+after replace [cursor 4:2, revision 23, modified]
+  1| Once, A quick brown fox
+  2| jumps over the lazy dog.
+  3| 
+  4| A end.
+undo: replace all The (2 edits)
+line 1 again: Once, The quick brown fox
+redo: replace all The (2 edits)
+-- backspace
+joined lines [cursor 1:23, revision 33, modified]
+  1| Once, A quick brown fojumps over the lazy dog.
+  2| 
+  3| A end.
+restored: 4 lines, line 1 = Once, A quick brown fox
+-- back to the beginning
+after 6 more undos [cursor 1:10, revision 44, modified]
+  1| The quick fox
+  2| jumps over the dog.
+redone 8 steps, first line: Once, A quick brown fojumps over the lazy dog.
+-- a short history forgets
+undid 3 of 5, dropped 2, left with 'one two '
+-- invalid edits
+refused: position 100:1 is outside the buffer; buffer unchanged true
+refused: position 1:1000 is outside the buffer; buffer unchanged true
+refused: range ends before it starts; buffer unchanged true
+refused: line 0 does not exist; buffer unchanged true
+clamped cursor: 3:7, found 'dog' at 1:43

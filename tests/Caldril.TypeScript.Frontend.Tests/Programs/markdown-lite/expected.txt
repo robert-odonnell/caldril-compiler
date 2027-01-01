@@ -1,0 +1,30 @@
+11 blocks
+<h1>Caldril notes</h1>
+<p>Caldril is a <em>small</em> language with a <strong>deterministic</strong> VM. It runs the same programs natively and in the browser.</p>
+<h2>Getting started</h2>
+<ol>
+  <li>Install the toolchain</li>
+  <li>Run <code>rl run vm.build</code></li>
+  <li>Read <a href="spec/README.md">the spec</a></li>
+</ol>
+<h2>Rules</h2>
+<ul>
+  <li>Safe by default</li>
+  <li>Native = WASM, <em>always</em></li>
+  <li>No hidden rules &amp; no &lt;surprises&gt;</li>
+</ul>
+<blockquote>Determinism and correctness come before speed and cleverness.</blockquote>
+<hr>
+<h3>Example</h3>
+<pre><code class="language-ts">const x = 1 &lt; 2 &amp;&amp; &quot;a&quot; !== &quot;b&quot;;
+console.log(x);</code></pre>
+<p>Unclosed *emphasis and `code stay as text.</p>
+contents:
+- Caldril notes (#caldril-notes)
+  - Getting started (#getting-started)
+  - Rules (#rules)
+    - Example (#example)
+**bold *and* nested** => <strong>bold <em>and</em> nested</strong>
+[**link**](a?b=1&c=2) => <a href="a?b=1&amp;c=2"><strong>link</strong></a>
+a * b * c => a <em> b </em> c
+`x` and `y` => <code>x</code> and <code>y</code>

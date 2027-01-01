@@ -1,0 +1,15 @@
+ok Prism > zero prisms
+ok Prism > one prism one hit
+ok Prism > one prism zero hits
+ok Prism > going up zero hits
+ok Prism > going down zero hits
+ok Prism > going left zero hits
+ok Prism > negative angle
+ok Prism > large angle
+ok Prism > upward refraction two hits
+ok Prism > downward refraction two hits
+ok Prism > same prism twice
+ok Prism > simple path
+ok Prism > multiple prisms floating point precision
+ok Prism > complex path with multiple prisms floating point precision
+14 passed, 0 failed

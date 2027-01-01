@@ -1,0 +1,10 @@
+module: CollectionKit
+language: typescript
+main: main.ts
+files:
+  main.ts
+  shared.ts
+  maps.ts
+  counter.ts
+  ordered-set.ts
+  deque.ts

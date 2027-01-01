@@ -1,0 +1,14 @@
+ok Change > change for 1 cent
+ok Change > single coin change
+ok Change > multiple coin change
+ok Change > change with Lilliputian Coins
+ok Change > change with Lower Elbonia Coins
+ok Change > large target values
+ok Change > possible change without unit coins available
+ok Change > another possible change without unit coins available
+ok Change > a greedy approach is not optimal
+ok Change > no coins make 0 change
+ok Change > error testing for change smaller than the smallest of coins
+ok Change > error if no combination can add up to target
+ok Change > cannot find negative change values
+13 passed, 0 failed

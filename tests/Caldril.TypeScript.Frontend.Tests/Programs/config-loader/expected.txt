@@ -1,0 +1,4 @@
+edge a.test:443,b.test:8443+b.pem 50
+ConfigError $.servers[1].host: expected text false
+ConfigError $.servers: expected a list false
+ConfigError $: not JSON true

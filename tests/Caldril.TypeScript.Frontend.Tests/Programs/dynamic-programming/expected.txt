@@ -1,0 +1,13 @@
+fib(30) = 832040, fib(70) = 190392490709135
+lcs(ABCBDAB, BDCABA) = "BCBA", edit distance 5
+lcs(dynamic, programming) = "ami", edit distance 8
+lcs(kitten, sitting) = "ittn", edit distance 3
+knapsack 5: value 150 with camera, food
+knapsack 8: value 200 with stove, camera, food
+knapsack 12: value 230 with stove, camera, books, food
+change for 11: 1+10 (4 ways)
+change for 63: 1+1+1+10+25+25 (73 ways)
+change for 7: 1+1+5 (2 ways)
+change for 7 with 4 and 6: impossible
+longest increasing in 10,9,2,5,3,7,101,18,4,19,20: 2,5,7,18,19,20
+grid paths 3x7: 28, with obstacles: 4

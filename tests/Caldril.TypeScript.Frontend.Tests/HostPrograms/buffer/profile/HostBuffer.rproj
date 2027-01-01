@@ -1,0 +1,5 @@
+module: HostBuffer
+language: typescript
+main: main.ts
+files:
+  main.ts

@@ -1,0 +1,6 @@
+module: ExercismScrabbleScore
+language: typescript
+main: main.ts
+files:
+  main.ts
+  scrabble-score.ts

@@ -1,0 +1,35 @@
+workload: 212 puts, 85 deletes, 63 reads (0 wrong); model has 23 keys
+flushes 20, compactions 8, entries dropped by merges 151
+runs per level 2 0 2; memtable 9, log 10 lines
+  L0 #28 k02..k39 12 entries, 5 tombstones, filter 52% set
+  L0 #27 k08..k37 12 entries, 5 tombstones, filter 53% set
+  L2 #26 k00..k39 39 entries, 14 tombstones, filter 49% set
+  L2 #13 k01..k39 26 entries, 0 tombstones, filter 48% set
+get k03: deleted (seq 229); source L2 #26; model (none)
+get k07: v248 (seq 205); source L2 #26; model v248
+get k12: deleted (seq 295); source memtable; model (none)
+get k21: v323 (seq 269); source L0 #27; model v323
+get k30: v339 (seq 282); source L0 #28; model v339
+get k38: deleted (seq 148); source L2 #26; model (none)
+get k44: never written; source none; model (none)
+keys differing from the model: 0 of 50
+run lookups: 60 skipped by key range, 159 filter checks, 76 ruled out, 83 blocks read, 3 false positives
+scan k10..k20: k10=v340 k11=v306 k14=v252 k16=v353 k19=v334
+  model:       k10=v340 k11=v306 k14=v252 k16=v353 k19=v334
+scan k25.. limit 4: k25=v290 k26=v280 k29=v266 k30=v339
+full scan: 23 pairs, equal to the model true
+recovery: replayed 10 log records, gave up 0; differing keys 0
+torn tail: replayed 10, gave up 1; k07 is v248, as before the lost write
+  differing keys 0; the live store has k07=last-write
+after a flush: runs per level 0 1 2, log 0 lines, differing keys 0
+  L1 #30 k00..k39 26 entries, 10 tombstones, filter 50% set
+  L2 #26 k00..k39 39 entries, 14 tombstones, filter 49% set
+  L2 #13 k01..k39 26 entries, 0 tombstones, filter 48% set
+log line 'put|7|k01|hello|f8d34189' decodes to put seq 7 key k01
+  delete encodes as 'del|8|k01|29fd960c'
+WalError (checksum) line 3: checksum of 'put|7|k01|hullo' is 26c11299
+WalError (checksum) line 3: checksum of 'put|7' is c754a233
+WalError (format) line 3: no checksum field
+WalError (format) line 3: 'del|9|a|b' is not a put or a del
+StoreError: key 'bad|key' is empty or contains '|'
+StoreError: value '' is empty or contains '|'

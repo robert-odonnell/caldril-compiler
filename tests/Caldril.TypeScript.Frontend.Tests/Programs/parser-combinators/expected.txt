@@ -1,0 +1,47 @@
+sum of "3, 14, 15, 92, 65": 189
+pairs: 3, oldest grace at 85
+nesting of "((()())(()))": 3, of "()": 1
+values: 2 boolean, 5 list, 12 number, 6 section, 9 string
+queries:
+  name -> string "edge-gateway"
+  version -> number 3
+  ratio -> number -0.75
+  tags[2] -> string "eu-west"
+  motd -> string "two\nlines, \"quoted\", tab\tAB"
+  limits.windows -> list [1, 5, 15]
+  server.tls.enabled -> boolean true
+  server.tls.ciphers -> list []
+  server.routes[1].path -> string "/static"
+  server.routes[0] -> section { path = "/api" weight = 3 }
+  limits -> section { burst = 250 rate = 12.5 windows = [1, 5, 15] }
+  ports: 3, sum 8966; windows sum 21
+  server.tls.key -> error: no key 'key' in 'server.tls'
+  colour -> error: no key 'colour' in the root
+  server.ports[3] -> error: index 3 is out of range for 'server.ports' (3 items)
+  name.first -> error: 'name' is a string, not a section
+  version[0] -> error: 'version' is a number, not a list
+  tags.[0] -> error: line 1, column 6: expected key but found '['
+  server..host -> error: line 1, column 8: expected key but found '.'
+canonical layout of server:
+  host = "10.0.0.7"
+  ports = [80, 443, 8443]
+  tls {
+    enabled = true
+    cert = "/etc/ssl/gw.pem"
+    ciphers = []
+  }
+  routes = [{ path = "/api" weight = 3 }, { path = "/static" weight = 1 }]
+round trip: 21 lines, 410 characters, stable true
+malformed files:
+  port =  -> line 1, column 8: expected boolean, list, number, section or string but found end of input
+  tags = [1, 2,, 3] -> line 1, column 14: expected boolean, list, number, section or string but found ','
+  tags = [1, 2 -> line 1, column 13: expected ',', '.' or ']' but found end of input
+  name = "unterminated -> line 1, column 21: expected '"', '\' or string character but found end of input
+  path = "C:\q" -> line 1, column 12: expected escape code but found 'q'
+  code = "\u12G4" -> line 1, column 13: expected hex digit but found 'G'
+  server { host = "a"\n  port = 80\n -> line 3, column 1: expected '}' or key but found end of input
+  ratio = 12.\nnext = 1 -> line 1, column 12: expected digit but found end of line
+  debug = truthy -> line 1, column 9: expected boolean, list, number, section or string but found 't'
+  limit = 5 = 6 -> line 1, column 11: expected end of input or key but found '='
+  a = 1\nb { c = 2\n  c = 3 } -> line 3: 'b.c' is defined twice (first on line 2)
+  list = [{ x = 1 x = 2 }]\n -> line 1: 'list[0].x' is defined twice (first on line 1)

@@ -1,0 +1,30 @@
+ok SplitSecondStopwatch > new stopwatch starts in ready state
+ok SplitSecondStopwatch > new stopwatch's current lap has no elapsed time
+ok SplitSecondStopwatch > new stopwatch's total has no elapsed time
+ok SplitSecondStopwatch > new stopwatch does not have previous laps
+ok SplitSecondStopwatch > start from ready state changes state to running
+ok SplitSecondStopwatch > start does not change previous laps
+ok SplitSecondStopwatch > start initiates time tracking for current lap
+ok SplitSecondStopwatch > start initiates time tracking for total
+ok SplitSecondStopwatch > start cannot be called from running state
+ok SplitSecondStopwatch > stop from running state changes state to stopped
+ok SplitSecondStopwatch > stop pauses time tracking for current lap
+ok SplitSecondStopwatch > stop pauses time tracking for total
+ok SplitSecondStopwatch > stop cannot be called from ready state
+ok SplitSecondStopwatch > stop cannot be called from stopped state
+ok SplitSecondStopwatch > start from stopped state changes state to running
+ok SplitSecondStopwatch > start from stopped state resumes time tracking for current lap
+ok SplitSecondStopwatch > start from stopped state resumes time tracking for total
+ok SplitSecondStopwatch > lap adds current lap to previous laps
+ok SplitSecondStopwatch > lap resets current lap and resumes time tracking
+ok SplitSecondStopwatch > lap continues time tracking for total
+ok SplitSecondStopwatch > lap cannot be called from ready state
+ok SplitSecondStopwatch > lap cannot be called from stopped state
+ok SplitSecondStopwatch > stop does not change previous laps
+ok SplitSecondStopwatch > reset from stopped state changes state to ready
+ok SplitSecondStopwatch > reset resets current lap
+ok SplitSecondStopwatch > reset clears previous laps
+ok SplitSecondStopwatch > reset cannot be called from ready state
+ok SplitSecondStopwatch > reset cannot be called from running state
+ok SplitSecondStopwatch > supports very long laps
+29 passed, 0 failed

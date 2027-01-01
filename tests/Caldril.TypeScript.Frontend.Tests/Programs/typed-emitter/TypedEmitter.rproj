@@ -1,0 +1,7 @@
+module: TypedEmitter
+language: typescript
+main: main.ts
+files:
+  main.ts
+  emitter.ts
+  chat.ts

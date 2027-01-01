@@ -1,0 +1,7 @@
+module: EventSystem
+language: typescript
+main: main.ts
+files:
+  main.ts
+  signal.ts
+  bus.ts

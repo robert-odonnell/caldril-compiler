@@ -1,0 +1,22 @@
+ada: Ada (admin), of unknown age, Main St 1, 0 tags
+aged: Ada (admin), 36 years old, Main St 1, 2 tags
+broken: 7 issues
+  range name: needs 1 characters or more
+  range age: 200 is not between 0 and 150
+  type role: expected "admin" or "member"
+  range address.street: needs 3 characters or more
+  format address.zip: is not a zip code
+  type tags[1]: expected string, got number
+  type tags[2]: expected string, got null
+text: 1 issues
+  type expected object, got string
+bob@example.com Bob (member), of unknown age, High St, 0 tags false name,role,address,tags,email,accepted
+strict: 4 issues
+  type age: expected number, got string
+  format email: is not an address
+  custom accepted: must be accepted
+  unknown_key admin: is not known
+Ada & Eve
+SchemaError
+[1].address: expected object, got null
+[2]: expected object, got number

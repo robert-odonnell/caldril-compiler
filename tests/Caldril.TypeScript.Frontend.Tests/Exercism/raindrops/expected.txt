@@ -1,0 +1,17 @@
+ok Raindrops > converts 1
+ok Raindrops > converts 3
+ok Raindrops > converts 5
+ok Raindrops > converts 7
+ok Raindrops > converts 6
+ok Raindrops > converts 9
+ok Raindrops > converts 10
+ok Raindrops > converts 14
+ok Raindrops > converts 15
+ok Raindrops > converts 21
+ok Raindrops > converts 25
+ok Raindrops > converts 35
+ok Raindrops > converts 49
+ok Raindrops > converts 52
+ok Raindrops > converts 105
+ok Raindrops > converts 12121
+16 passed, 0 failed

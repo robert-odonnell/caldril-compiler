@@ -1,0 +1,16 @@
+ok verse > first day a partridge in a pear tree
+ok verse > second day two turtle doves
+ok verse > third day three french hens
+ok verse > fourth day four calling birds
+ok verse > fifth day five gold rings
+ok verse > sixth day six geese-a-laying
+ok verse > seventh day seven swans-a-swimming
+ok verse > eighth day eight maids-a-milking
+ok verse > ninth day nine ladies dancing
+ok verse > tenth day ten lords-a-leaping
+ok verse > eleventh day eleven pipers piping
+ok verse > twelfth day twelve drummers drumming
+ok lyrics > recites first three verses of the song
+ok lyrics > recites three verses from the middle of the song
+ok lyrics > recites the whole song
+15 passed, 0 failed

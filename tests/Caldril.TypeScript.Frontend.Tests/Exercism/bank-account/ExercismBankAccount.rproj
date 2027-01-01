@@ -1,0 +1,6 @@
+module: ExercismBankAccount
+language: typescript
+main: main.ts
+files:
+  main.ts
+  bank-account.ts

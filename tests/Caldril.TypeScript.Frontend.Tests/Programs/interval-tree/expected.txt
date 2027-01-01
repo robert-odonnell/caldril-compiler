@@ -1,0 +1,45 @@
+-- a small tree
+size 9, height 4: d[5,20] b[10,30] e[12,15] a[15,20] c[17,19] h[17,19] g[25,25] f[30,40] i[41,60]
+shape (([5,20]^20 [10,30]^30 [12,15]^15) [15,20]^60 ((. [17,19]^19 [17,19]^19) [25,25]^60 (. [30,40]^60 [41,60]^60)))
+stab  4: none
+stab 15: d[5,20] b[10,30] e[12,15] a[15,20]
+stab 25: b[10,30] g[25,25]
+stab 61: none
+overlap [21,29]: b[10,30] g[25,25]; overlap [31,45]: f[30,40] i[41,60]
+first conflict: [16,18] d[5,20]; [0,4] none; [26,29] b[10,30]; [61,70] none
+removed c[17,19] (the older twin) and b[10,30]: d[5,20] e[12,15] a[15,20] h[17,19] g[25,25] f[30,40] i[41,60]
+shape (([5,20]^20 [12,15]^20 .) [15,20]^60 ([17,19]^19 [25,25]^60 (. [30,40]^60 [41,60]^60)))
+invariants: ordering, balance, max-end and count hold
+-- errors
+insert [9,3]: InvertedIntervalError: [9,3] ends before it starts
+overlap [50,49]: InvertedIntervalError: [50,49] ends before it starts
+remove [10,30] again: IntervalNotFoundError: [10,30] is not stored (same end points: 0)
+remove [17,19] named z: IntervalNotFoundError: [17,19] is stored 1 time(s), but not with that payload (same end points: 1)
+after the errors: size 7, ordering, balance, max-end and count hold
+-- generated workloads, every answer compared with a brute-force list
+mixed   seed 2024: 241 inserts, 78 removes, 65 stabs, 53 overlaps, 62 first-conflicts
+        704 result entries compared, peak size 163 at height 9 (AVL bound 10), final size 163, mismatches 0
+crowded seed 7: 207 inserts, 77 removes, 53 stabs, 44 overlaps, 17 first-conflicts
+        2369 result entries compared, peak size 131 at height 8 (AVL bound 9), final size 130, mismatches 0
+points  seed 99: 126 inserts, 60 removes, 39 stabs, 29 overlaps, 46 first-conflicts
+        92 result entries compared, peak size 66 at height 7 (AVL bound 8), final size 66, mismatches 0
+255 ascending inserts: height 8, ordering, balance, max-end and count hold
+  [1284,1291] first meets #127; 1284 is inside #127 and 128
+-- meeting rooms, 08:00 to 18:00
+Planning: booked in Atlas 09:00-10:30
+Stand-up: booked in Atlas 10:30-11:00
+Vendor call: BookingError: Vendor call in Atlas clashes with Planning (09:00-10:30)
+Interview: booked in Birch 09:30-10:00
+Workshop: BookingError: Workshop needs 9 seats, Birch has 6
+Workshop: booked in Atlas 13:00-15:00
+Retro: BookingError: 17:30-18:30 is outside opening hours 08:00-18:00
+Sync: BookingError: a meeting from 14:00 to 14:00 has no length
+Sync: BookingError: there is no room called Cedar
+Demo: booked in Atlas 16:00-17:45
+Sync: BookingError: '9:60' is not a time of day
+1:1: booked in Birch 10:30-11:30
+at 10:45: Atlas Stand-up until 11:00; Birch 1:1 until 11:30
+cancel: Stand-up; at 10:45: Atlas free; Birch 1:1 until 11:30
+cancel again: BookingError: Stand-up is not booked in Atlas at 10:30-11:00
+Atlas: 315 min booked; free for an hour or more 08:00-09:00 10:30-13:00 15:00-16:00
+Birch: 90 min booked; free for an hour or more 08:00-09:30 11:30-18:00

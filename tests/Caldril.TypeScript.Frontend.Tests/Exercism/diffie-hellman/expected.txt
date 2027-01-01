@@ -1,0 +1,12 @@
+ok diffie-hellman > throws an error if the constructor arguments are out of range
+ok diffie-hellman > throws an error if the constructor arguments are not prime
+ok diffie-hellman > input validation > throws an error if private key is negative
+ok diffie-hellman > input validation > throws an error if private key is zero
+ok diffie-hellman > input validation > throws an error if private key is one
+ok diffie-hellman > input validation > throws an error if private key equals the modulus parameter p
+ok diffie-hellman > input validation > throws an error if private key is greater than the modulus parameter p
+ok diffie-hellman > stateless calculation > can calculate public key using private key
+ok diffie-hellman > stateless calculation > can calculate public key when given a different private key
+ok diffie-hellman > can calculate secret using other party's public key
+ok diffie-hellman > key exchange
+11 passed, 0 failed

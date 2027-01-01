@@ -1,0 +1,33 @@
+skipped: duplicate A01
+skipped: invalid quantity 0
+┌───────────────┬───────┬───────────┐
+│     Port      │ Units │ Kilograms │
+├───────────────┼───────┼───────────┤
+│ Malmö         │     9 │      4.00 │
+│ Trieste       │     2 │      3.60 │
+│ North, dock 2 │    12 │      3.00 │
+└───────────────┴───────┴───────────┘
+accepted 4 lots for 3 ports
+skipped: missing lot or port
+┌───────────────┬───────┬───────────┐
+│     Port      │ Units │ Kilograms │
+├───────────────┼───────┼───────────┤
+│ Rīga          │     5 │      6.00 │
+│ North, dock 2 │    14 │      4.60 │
+│ Trieste       │     3 │      4.50 │
+│ Malmö         │     9 │      4.00 │
+└───────────────┴───────┴───────────┘
+accepted 7 lots for 4 ports
+┌───────────────┬───────┬───────────┐
+│     Port      │ Units │ Kilograms │
+├───────────────┼───────┼───────────┤
+│ Rīga          │     5 │      6.00 │
+│ North, dock 2 │    14 │      4.60 │
+│ Trieste       │     3 │      4.50 │
+│ Malmö         │     9 │      4.00 │
+│ Pier "B"      │     1 │      1.85 │
+│ Rīga Annex    │     3 │      0.66 │
+└───────────────┴───────┴───────────┘
+accepted 9 lots for 6 ports
+file rejected: line 1: invalid column names
+file rejected: line 3: text after closing quote

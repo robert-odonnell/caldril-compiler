@@ -1,0 +1,10 @@
+rdbg 3
+module name-sidecar
+bytes f087866d3a48549fdb75637f91e6e86e09f82a6a71fbd7bca2880f97944f7bf8
+fn 0 add
+  arg 0 a
+  arg 1 b
+  let 2 sum
+fn 1 main
+  mut 0 total
+  mut 1 index

@@ -1,0 +1,50 @@
+-- three feeds joined with Promise.all, reported in the order given
+web     completed pages 1-4: read 14 loaded 9 quarantined 4 duplicates 1
+  sink retries 2, customer lookups 5, cache hits 6
+retail  failed    pages 1-2: read 10 loaded 9 quarantined 1 duplicates 0
+  sink retries 2, customer lookups 3, cache hits 10
+  SinkOutage: sink 'retail' still refused 1 of batch 5's rows after 3 attempts
+partner completed pages 1-3: read 9 loaded 4 quarantined 5 duplicates 0
+  sink retries 0, customer lookups 3, cache hits 3
+-- quarantine: feed:line [stage] reason
+  web:5 [parse] quantity 'two' is not a whole number
+  web:8 [enrich] unknown customer C-09
+  web:10 [parse] price '229.0' is not <digits>.<2 digits>
+  web:13 [parse] expected 5 fields, found 3
+  retail:7 [parse] quantity must be positive
+  partner:3 [parse] sku 'kbd-104' is not AAA-999
+  partner:5 [parse] expected 5 fields, found 1
+  partner:7 [enrich] unknown customer C-12
+  partner:8 [enrich] unknown customer C-12
+  partner:9 [parse] price '229,00' is not <digits>.<2 digits>
+-- retail after the outage
+checkpoint: etl1 page=3 done=0 read=10 loaded=9 quarantined=1 duplicates=0 sum=51faef15
+sink holds 11 rows, 2 of them from the page that did not commit
+-- retail resumed from its checkpoint
+retail  completed pages 3-4: read 7 loaded 5 quarantined 1 duplicates 1
+  sink retries 0, customer lookups 4, cache hits 2
+  retail:13 [parse] order id 'X-2013' is not O-<digits>
+rows found in the sink from the interrupted run and not written again: 2
+checkpoint: etl1 page=5 done=1 read=17 loaded=14 quarantined=2 duplicates=1 sum=2761587d
+-- reconciliation: committed totals against what the sinks hold
+web     read 14 loaded 9 quarantined 4 duplicates 1 | sink rows 9 writes 9 | balanced true
+retail  read 17 loaded 14 quarantined 2 duplicates 1 | sink rows 14 writes 14 | balanced true
+partner read 9 loaded 4 quarantined 5 duplicates 0 | sink rows 4 writes 4 | balanced true
+all     read 40 loaded 27 quarantined 11 duplicates 2 | sink rows 27 writes 27
+read = loaded + quarantined + duplicates: true
+every loaded row is in a sink and was written once: true
+-- loaded revenue by region
+north   8 rows    878.35
+south   8 rows    325.30
+west   11 rows   1086.70
+total  27 rows   2290.35
+-- a finished feed run again
+web     completed no pages: read 0 loaded 0 quarantined 0 duplicates 0
+  sink retries 0, customer lookups 0, cache hits 0
+new sink calls: 0
+-- checkpoints that are refused, and a source read past its end
+digit changed: CorruptCheckpoint: the checkpoint of 'web' says checksum 8c52e502, its contents give 9330da33
+cut short: CorruptCheckpoint: the checkpoint of 'web' has no checksum
+a field left out: CorruptCheckpoint: the checkpoint of 'web' has no number for 'quarantined'
+left by a longer source: SourceExhausted: source 'partner' has 3 pages, page 9 was requested
+sink writes afterwards: web 9, partner 4

@@ -1,0 +1,21 @@
+ok say > zero
+ok say > one
+ok say > fourteen
+ok say > twenty
+ok say > twenty-two
+ok say > thirty
+ok say > ninety-nine
+ok say > one hundred
+ok say > one hundred twenty-three
+ok say > two hundred
+ok say > nine hundred ninety-nine
+ok say > one thousand
+ok say > one thousand two hundred thirty-four
+ok say > one million
+ok say > one million two
+ok say > one million two thousand three hundred forty-five
+ok say > one billion
+ok say > a really big number
+ok say > raises an error below zero
+ok say > raises an error above 999,999,999,999
+20 passed, 0 failed

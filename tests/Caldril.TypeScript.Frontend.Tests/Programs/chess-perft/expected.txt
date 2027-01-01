@@ -1,0 +1,45 @@
+start: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+  perft depths 1 to 3: 20 400 8902 (published 20 400 8902)
+  depth 3: captures 34, en passant 0, castles 0, promotions 0, checks 12
+kiwipete: r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1
+  perft depths 1 to 2: 48 2039 (published 48 2039)
+  depth 2: captures 351, en passant 1, castles 91, promotions 0, checks 3
+  moves: a1b1 a1c1 a1d1 a2a3 a2a4 b2b3 c3a4 c3b1 c3b5 c3d1 d2c1 d2e3 d2f4 d2g5 d2h6 d5d6
+  moves: d5e6 e1c1 e1d1 e1f1 e1g1 e2a6 e2b5 e2c4 e2d1 e2d3 e2f1 e5c4 e5c6 e5d3 e5d7 e5f7
+  moves: e5g4 e5g6 f3d3 f3e3 f3f4 f3f5 f3f6 f3g3 f3g4 f3h3 f3h5 g2g3 g2g4 g2h3 h1f1 h1g1
+position 3: 8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1
+  perft depths 1 to 3: 14 191 2812 (published 14 191 2812)
+  depth 3: captures 209, en passant 2, castles 0, promotions 0, checks 267
+  moves: a5a4 a5a6 b4a4 b4b1 b4b2 b4b3 b4c4 b4d4 b4e4 b4f4 e2e3 e2e4 g2g3 g2g4
+position 4: r3k2r/Pppp1ppp/1b3nbN/nP6/BBP1P3/q4N2/Pp1P2PP/R2Q1RK1 w kq - 0 1
+  perft depths 1 to 2: 6 264 (published 6 264)
+  depth 2: captures 87, en passant 0, castles 6, promotions 48, checks 10
+  moves: b4c5 c4c5 d2d4 f1f2 f3d4 g1h1
+agree with the published counts: 4 of 4; boards unchanged: 4; leaves: 14696
+-- games
+scholar's mate: r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4
+  after 7 plies checkmate, 0 legal
+en passant: rnbqkbnr/1pp1pppp/p2P4/8/8/8/PPPP1PPP/RNBQKBNR b KQkq - 0 3
+  after 5 plies ongoing, 28 legal: a6a5 a8a7 b7b5 b7b6 b8c6 b8d7 ...
+castling: r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 6 5
+  after 8 plies ongoing, 30 legal: a2a3 a2a4 b1a3 b1c3 b2b3 b2b4 ...
+rights lost: 3k3r/7R/8/8/8/8/4K3/r7 w - - 2 3
+  after 4 plies ongoing, 19 legal: e2d2 e2d3 e2e3 e2f2 e2f3 h7a7 ...
+underpromotion: 7k/8/6N1/8/8/8/8/K7 b - - 2 2
+  after 3 plies check, 3 legal: h8g7 h8g8 h8h7
+stalemate: 7k/5Q2/6K1/8/8/8/8/8 b - - 1 1
+  after 1 plies stalemate, 0 legal
+pinned knight: 4k3/8/8/8/1b6/8/3N4/4K2R w K - 1 2
+  after 1 plies ongoing, 14 legal: e1d1 e1e2 e1f1 e1f2 e1g1 h1f1 ...
+-- errors
+FenError at 34: placement: ends on rank 2 after 8 files
+FenError at 23: placement: unknown piece 'x'
+FenError at 17: placement: rank 7 is too long
+FenError at 42: placement: pawn on rank 1
+FenError at 0: placement: needs one king a side, found 'K'
+FenError at 48: castling: 'x' is not a right
+FenError at 55: en passant: 'e3' is not a square on rank 6
+FenError at 55: fullmove: 'one' is not a number
+FenError at 0: fields: expected 4 or 6 fields, found 3
+IllegalMoveError at ply 3: 'e1e3' is not one of the 29 legal moves; position is ongoing
+IllegalMoveError at ply 5: 'a3a4' is not one of the 3 legal moves; position is check

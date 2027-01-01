@@ -1,0 +1,1428 @@
+async function* g(): any { let a: any, b: any; a || yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 || b; }
+async function* g(): any { let a: any, b: any; a ?? yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 ?? b; }
+async function* g(): any { let a: any, b: any; a && yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 && b; }
+async function* g(): any { let a: any, b: any; a | yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 | b; }
+async function* g(): any { let a: any, b: any; a ^ yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 ^ b; }
+async function* g(): any { let a: any, b: any; a & yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 & b; }
+async function* g(): any { let a: any, b: any; a == yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 == b; }
+async function* g(): any { let a: any, b: any; a != yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 != b; }
+async function* g(): any { let a: any, b: any; a === yield 0; }	1109:53
+async function* g(): any { let a: any, b: any; yield 0 === b; }
+async function* g(): any { let a: any, b: any; a !== yield 0; }	1109:53
+async function* g(): any { let a: any, b: any; yield 0 !== b; }
+async function* g(): any { let a: any, b: any; a < yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 < b; }
+async function* g(): any { let a: any, b: any; a > yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 > b; }
+async function* g(): any { let a: any, b: any; a <= yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 <= b; }
+async function* g(): any { let a: any, b: any; a >= yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 >= b; }
+async function* g(): any { let a: any, b: any; a instanceof yield 0; }	1109:60
+async function* g(): any { let a: any, b: any; yield 0 instanceof b; }
+async function* g(): any { let a: any, b: any; a in yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 in b; }
+async function* g(): any { let a: any, b: any; a << yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 << b; }
+async function* g(): any { let a: any, b: any; a >> yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 >> b; }
+async function* g(): any { let a: any, b: any; a >>> yield 0; }	1109:53
+async function* g(): any { let a: any, b: any; yield 0 >>> b; }
+async function* g(): any { let a: any, b: any; a + yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 + b; }
+async function* g(): any { let a: any, b: any; a - yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 - b; }
+async function* g(): any { let a: any, b: any; a * yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 * b; }
+async function* g(): any { let a: any, b: any; a / yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 / b; }
+async function* g(): any { let a: any, b: any; a % yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0 % b; }
+async function* g(): any { let a: any, b: any; a ** yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; yield 0 ** b; }
+async function* g(): any { let a: any, b: any; a = yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 = b; }
+async function* g(): any { let a: any, b: any; a += yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 += b; }
+async function* g(): any { let a: any, b: any; a -= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 -= b; }
+async function* g(): any { let a: any, b: any; a *= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 *= b; }
+async function* g(): any { let a: any, b: any; a /= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 /= b; }
+async function* g(): any { let a: any, b: any; a %= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 %= b; }
+async function* g(): any { let a: any, b: any; a **= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 **= b; }
+async function* g(): any { let a: any, b: any; a <<= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 <<= b; }
+async function* g(): any { let a: any, b: any; a >>= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 >>= b; }
+async function* g(): any { let a: any, b: any; a >>>= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 >>>= b; }
+async function* g(): any { let a: any, b: any; a &= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 &= b; }
+async function* g(): any { let a: any, b: any; a |= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 |= b; }
+async function* g(): any { let a: any, b: any; a ^= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 ^= b; }
+async function* g(): any { let a: any, b: any; a &&= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 &&= b; }
+async function* g(): any { let a: any, b: any; a ||= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 ||= b; }
+async function* g(): any { let a: any, b: any; a ??= yield 0; }
+async function* g(): any { let a: any, b: any; yield 0 ??= b; }
+async function* g(): any { let a: any, b: any; delete yield 0; }	1109:54
+async function* g(): any { let a: any, b: any; void yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; typeof yield 0; }	1109:54
+async function* g(): any { let a: any, b: any; +yield 0; }	1109:48
+async function* g(): any { let a: any, b: any; -yield 0; }	1109:48
+async function* g(): any { let a: any, b: any; ~yield 0; }	1109:48
+async function* g(): any { let a: any, b: any; !yield 0; }	1109:48
+async function* g(): any { let a: any, b: any; await yield 0; }	1109:53
+async function* g(): any { let a: any, b: any; ++yield 0; }	1109:49
+async function* g(): any { let a: any, b: any; --yield 0; }	1109:49
+async function* g(): any { let a: any, b: any; <any>yield 0; }	1109:52
+async function* g(): any { let a: any, b: any; new yield 0; }	1109:51
+async function* g(): any { let a: any, b: any; yield 0++; }
+async function* g(): any { let a: any, b: any; yield 0--; }
+async function* g(): any { let a: any, b: any; yield 0!; }
+async function* g(): any { let a: any, b: any; yield 0.x; }	1351:55
+async function* g(): any { let a: any, b: any; yield 0?.x; }
+async function* g(): any { let a: any, b: any; yield 0[0]; }
+async function* g(): any { let a: any, b: any; yield 0(0); }
+async function* g(): any { let a: any, b: any; yield 0`t`; }
+async function* g(): any { let a: any, b: any; yield 0 as any; }
+async function* g(): any { let a: any, b: any; yield 0 satisfies any; }
+async function* g(): any { let a: any, b: any; yield 0 ? a : b; }
+async function* g(): any { let a: any, b: any; yield 0, b; }
+async function* g(): any { let a: any, b: any; let v = yield 0; }
+async function* g(): any { let a: any, b: any; a(yield 0); }
+async function* g(): any { let a: any, b: any; (yield 0); }
+async function* g(): any { let a: any, b: any; return yield 0; }
+async function* g(): any { let a: any, b: any; [yield 0]; }
+async function* g(): any { let a: any, b: any; ({ p: yield 0 }); }
+async function* g(): any { let a: any, b: any; a ? yield 0 : b; }
+async function* g(): any { let a: any, b: any; a ? b : yield 0; }
+async function* g(): any { let a: any, b: any; [...yield 0]; }
+async function* g(): any { let a: any, b: any; `${yield 0}`; }
+async function* g(): any { let a: any, b: any; a, yield 0; }
+async function* g(): any { let a: any, b: any; class C extends yield 0 {} }	1109:63	1005:71
+async function* g(): any { let a: any, b: any; @yield 0 class D {} }	1109:48	1005:56
+async function* g(): any { let a: any, b: any; a || yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b || b; }
+async function* g(): any { let a: any, b: any; a ?? yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b ?? b; }
+async function* g(): any { let a: any, b: any; a && yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b && b; }
+async function* g(): any { let a: any, b: any; a | yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b | b; }
+async function* g(): any { let a: any, b: any; a ^ yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b ^ b; }
+async function* g(): any { let a: any, b: any; a & yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b & b; }
+async function* g(): any { let a: any, b: any; a == yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b == b; }
+async function* g(): any { let a: any, b: any; a != yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b != b; }
+async function* g(): any { let a: any, b: any; a === yield* b; }	1109:53
+async function* g(): any { let a: any, b: any; yield* b === b; }
+async function* g(): any { let a: any, b: any; a !== yield* b; }	1109:53
+async function* g(): any { let a: any, b: any; yield* b !== b; }
+async function* g(): any { let a: any, b: any; a < yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b < b; }
+async function* g(): any { let a: any, b: any; a > yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b > b; }
+async function* g(): any { let a: any, b: any; a <= yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b <= b; }
+async function* g(): any { let a: any, b: any; a >= yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b >= b; }
+async function* g(): any { let a: any, b: any; a instanceof yield* b; }	1109:60
+async function* g(): any { let a: any, b: any; yield* b instanceof b; }
+async function* g(): any { let a: any, b: any; a in yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b in b; }
+async function* g(): any { let a: any, b: any; a << yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b << b; }
+async function* g(): any { let a: any, b: any; a >> yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b >> b; }
+async function* g(): any { let a: any, b: any; a >>> yield* b; }	1109:53
+async function* g(): any { let a: any, b: any; yield* b >>> b; }
+async function* g(): any { let a: any, b: any; a + yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b + b; }
+async function* g(): any { let a: any, b: any; a - yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b - b; }
+async function* g(): any { let a: any, b: any; a * yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b * b; }
+async function* g(): any { let a: any, b: any; a / yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b / b; }
+async function* g(): any { let a: any, b: any; a % yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b % b; }
+async function* g(): any { let a: any, b: any; a ** yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; yield* b ** b; }
+async function* g(): any { let a: any, b: any; a = yield* b; }
+async function* g(): any { let a: any, b: any; yield* b = b; }
+async function* g(): any { let a: any, b: any; a += yield* b; }
+async function* g(): any { let a: any, b: any; yield* b += b; }
+async function* g(): any { let a: any, b: any; a -= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b -= b; }
+async function* g(): any { let a: any, b: any; a *= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b *= b; }
+async function* g(): any { let a: any, b: any; a /= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b /= b; }
+async function* g(): any { let a: any, b: any; a %= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b %= b; }
+async function* g(): any { let a: any, b: any; a **= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b **= b; }
+async function* g(): any { let a: any, b: any; a <<= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b <<= b; }
+async function* g(): any { let a: any, b: any; a >>= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b >>= b; }
+async function* g(): any { let a: any, b: any; a >>>= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b >>>= b; }
+async function* g(): any { let a: any, b: any; a &= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b &= b; }
+async function* g(): any { let a: any, b: any; a |= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b |= b; }
+async function* g(): any { let a: any, b: any; a ^= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b ^= b; }
+async function* g(): any { let a: any, b: any; a &&= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b &&= b; }
+async function* g(): any { let a: any, b: any; a ||= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b ||= b; }
+async function* g(): any { let a: any, b: any; a ??= yield* b; }
+async function* g(): any { let a: any, b: any; yield* b ??= b; }
+async function* g(): any { let a: any, b: any; delete yield* b; }	1109:54
+async function* g(): any { let a: any, b: any; void yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; typeof yield* b; }	1109:54
+async function* g(): any { let a: any, b: any; +yield* b; }	1109:48
+async function* g(): any { let a: any, b: any; -yield* b; }	1109:48
+async function* g(): any { let a: any, b: any; ~yield* b; }	1109:48
+async function* g(): any { let a: any, b: any; !yield* b; }	1109:48
+async function* g(): any { let a: any, b: any; await yield* b; }	1109:53
+async function* g(): any { let a: any, b: any; ++yield* b; }	1109:49
+async function* g(): any { let a: any, b: any; --yield* b; }	1109:49
+async function* g(): any { let a: any, b: any; <any>yield* b; }	1109:52
+async function* g(): any { let a: any, b: any; new yield* b; }	1109:51
+async function* g(): any { let a: any, b: any; yield* b++; }
+async function* g(): any { let a: any, b: any; yield* b--; }
+async function* g(): any { let a: any, b: any; yield* b!; }
+async function* g(): any { let a: any, b: any; yield* b.x; }
+async function* g(): any { let a: any, b: any; yield* b?.x; }
+async function* g(): any { let a: any, b: any; yield* b[0]; }
+async function* g(): any { let a: any, b: any; yield* b(0); }
+async function* g(): any { let a: any, b: any; yield* b`t`; }
+async function* g(): any { let a: any, b: any; yield* b as any; }
+async function* g(): any { let a: any, b: any; yield* b satisfies any; }
+async function* g(): any { let a: any, b: any; yield* b ? a : b; }
+async function* g(): any { let a: any, b: any; yield* b, b; }
+async function* g(): any { let a: any, b: any; let v = yield* b; }
+async function* g(): any { let a: any, b: any; a(yield* b); }
+async function* g(): any { let a: any, b: any; (yield* b); }
+async function* g(): any { let a: any, b: any; return yield* b; }
+async function* g(): any { let a: any, b: any; [yield* b]; }
+async function* g(): any { let a: any, b: any; ({ p: yield* b }); }
+async function* g(): any { let a: any, b: any; a ? yield* b : b; }
+async function* g(): any { let a: any, b: any; a ? b : yield* b; }
+async function* g(): any { let a: any, b: any; [...yield* b]; }
+async function* g(): any { let a: any, b: any; `${yield* b}`; }
+async function* g(): any { let a: any, b: any; a, yield* b; }
+async function* g(): any { let a: any, b: any; class C extends yield* b {} }	1109:63	1005:72
+async function* g(): any { let a: any, b: any; @yield* b class D {} }	1109:48	1005:57
+async function* g(): any { let a: any, b: any; a || (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x || b; }
+async function* g(): any { let a: any, b: any; a ?? (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x ?? b; }
+async function* g(): any { let a: any, b: any; a && (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x && b; }
+async function* g(): any { let a: any, b: any; a | (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x | b; }
+async function* g(): any { let a: any, b: any; a ^ (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x ^ b; }
+async function* g(): any { let a: any, b: any; a & (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x & b; }
+async function* g(): any { let a: any, b: any; a == (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x == b; }
+async function* g(): any { let a: any, b: any; a != (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x != b; }
+async function* g(): any { let a: any, b: any; a === (x) => x; }	1005:57
+async function* g(): any { let a: any, b: any; (x) => x === b; }
+async function* g(): any { let a: any, b: any; a !== (x) => x; }	1005:57
+async function* g(): any { let a: any, b: any; (x) => x !== b; }
+async function* g(): any { let a: any, b: any; a < (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x < b; }
+async function* g(): any { let a: any, b: any; a > (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x > b; }
+async function* g(): any { let a: any, b: any; a <= (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x <= b; }
+async function* g(): any { let a: any, b: any; a >= (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x >= b; }
+async function* g(): any { let a: any, b: any; a instanceof (x) => x; }	1005:64
+async function* g(): any { let a: any, b: any; (x) => x instanceof b; }
+async function* g(): any { let a: any, b: any; a in (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x in b; }
+async function* g(): any { let a: any, b: any; a << (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x << b; }
+async function* g(): any { let a: any, b: any; a >> (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x >> b; }
+async function* g(): any { let a: any, b: any; a >>> (x) => x; }	1005:57
+async function* g(): any { let a: any, b: any; (x) => x >>> b; }
+async function* g(): any { let a: any, b: any; a + (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x + b; }
+async function* g(): any { let a: any, b: any; a - (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x - b; }
+async function* g(): any { let a: any, b: any; a * (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x * b; }
+async function* g(): any { let a: any, b: any; a / (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x / b; }
+async function* g(): any { let a: any, b: any; a % (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x % b; }
+async function* g(): any { let a: any, b: any; a ** (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; (x) => x ** b; }
+async function* g(): any { let a: any, b: any; a = (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x = b; }
+async function* g(): any { let a: any, b: any; a += (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x += b; }
+async function* g(): any { let a: any, b: any; a -= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x -= b; }
+async function* g(): any { let a: any, b: any; a *= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x *= b; }
+async function* g(): any { let a: any, b: any; a /= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x /= b; }
+async function* g(): any { let a: any, b: any; a %= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x %= b; }
+async function* g(): any { let a: any, b: any; a **= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x **= b; }
+async function* g(): any { let a: any, b: any; a <<= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x <<= b; }
+async function* g(): any { let a: any, b: any; a >>= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x >>= b; }
+async function* g(): any { let a: any, b: any; a >>>= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x >>>= b; }
+async function* g(): any { let a: any, b: any; a &= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x &= b; }
+async function* g(): any { let a: any, b: any; a |= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x |= b; }
+async function* g(): any { let a: any, b: any; a ^= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x ^= b; }
+async function* g(): any { let a: any, b: any; a &&= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x &&= b; }
+async function* g(): any { let a: any, b: any; a ||= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x ||= b; }
+async function* g(): any { let a: any, b: any; a ??= (x) => x; }
+async function* g(): any { let a: any, b: any; (x) => x ??= b; }
+async function* g(): any { let a: any, b: any; delete (x) => x; }	1005:58
+async function* g(): any { let a: any, b: any; void (x) => x; }	1005:56
+async function* g(): any { let a: any, b: any; typeof (x) => x; }	1005:58
+async function* g(): any { let a: any, b: any; +(x) => x; }	1005:52
+async function* g(): any { let a: any, b: any; -(x) => x; }	1005:52
+async function* g(): any { let a: any, b: any; ~(x) => x; }	1005:52
+async function* g(): any { let a: any, b: any; !(x) => x; }	1005:52
+async function* g(): any { let a: any, b: any; await (x) => x; }	1005:57
+async function* g(): any { let a: any, b: any; ++(x) => x; }	1005:53
+async function* g(): any { let a: any, b: any; --(x) => x; }	1005:53
+async function* g(): any { let a: any, b: any; <any>(x) => x; }
+async function* g(): any { let a: any, b: any; new (x) => x; }	1005:55
+async function* g(): any { let a: any, b: any; (x) => x++; }
+async function* g(): any { let a: any, b: any; (x) => x--; }
+async function* g(): any { let a: any, b: any; (x) => x!; }
+async function* g(): any { let a: any, b: any; (x) => x.x; }
+async function* g(): any { let a: any, b: any; (x) => x?.x; }
+async function* g(): any { let a: any, b: any; (x) => x[0]; }
+async function* g(): any { let a: any, b: any; (x) => x(0); }
+async function* g(): any { let a: any, b: any; (x) => x`t`; }
+async function* g(): any { let a: any, b: any; (x) => x as any; }
+async function* g(): any { let a: any, b: any; (x) => x satisfies any; }
+async function* g(): any { let a: any, b: any; (x) => x ? a : b; }
+async function* g(): any { let a: any, b: any; (x) => x, b; }
+async function* g(): any { let a: any, b: any; let v = (x) => x; }
+async function* g(): any { let a: any, b: any; a((x) => x); }
+async function* g(): any { let a: any, b: any; ((x) => x); }
+async function* g(): any { let a: any, b: any; return (x) => x; }
+async function* g(): any { let a: any, b: any; [(x) => x]; }
+async function* g(): any { let a: any, b: any; ({ p: (x) => x }); }
+async function* g(): any { let a: any, b: any; a ? (x) => x : b; }
+async function* g(): any { let a: any, b: any; a ? b : (x) => x; }
+async function* g(): any { let a: any, b: any; [...(x) => x]; }
+async function* g(): any { let a: any, b: any; `${(x) => x}`; }
+async function* g(): any { let a: any, b: any; a, (x) => x; }
+async function* g(): any { let a: any, b: any; class C extends (x) => x {} }	1005:67
+async function* g(): any { let a: any, b: any; @(x) => x class D {} }	1146:51	1128:52	1434:55
+async function* g(): any { let a: any, b: any; a || x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x || b; }
+async function* g(): any { let a: any, b: any; a ?? x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x ?? b; }
+async function* g(): any { let a: any, b: any; a && x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x && b; }
+async function* g(): any { let a: any, b: any; a | x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x | b; }
+async function* g(): any { let a: any, b: any; a ^ x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x ^ b; }
+async function* g(): any { let a: any, b: any; a & x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x & b; }
+async function* g(): any { let a: any, b: any; a == x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x == b; }
+async function* g(): any { let a: any, b: any; a != x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x != b; }
+async function* g(): any { let a: any, b: any; a === x => x; }	1005:55
+async function* g(): any { let a: any, b: any; x => x === b; }
+async function* g(): any { let a: any, b: any; a !== x => x; }	1005:55
+async function* g(): any { let a: any, b: any; x => x !== b; }
+async function* g(): any { let a: any, b: any; a < x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x < b; }
+async function* g(): any { let a: any, b: any; a > x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x > b; }
+async function* g(): any { let a: any, b: any; a <= x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x <= b; }
+async function* g(): any { let a: any, b: any; a >= x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x >= b; }
+async function* g(): any { let a: any, b: any; a instanceof x => x; }	1005:62
+async function* g(): any { let a: any, b: any; x => x instanceof b; }
+async function* g(): any { let a: any, b: any; a in x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x in b; }
+async function* g(): any { let a: any, b: any; a << x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x << b; }
+async function* g(): any { let a: any, b: any; a >> x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x >> b; }
+async function* g(): any { let a: any, b: any; a >>> x => x; }	1005:55
+async function* g(): any { let a: any, b: any; x => x >>> b; }
+async function* g(): any { let a: any, b: any; a + x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x + b; }
+async function* g(): any { let a: any, b: any; a - x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x - b; }
+async function* g(): any { let a: any, b: any; a * x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x * b; }
+async function* g(): any { let a: any, b: any; a / x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x / b; }
+async function* g(): any { let a: any, b: any; a % x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x % b; }
+async function* g(): any { let a: any, b: any; a ** x => x; }	1005:54
+async function* g(): any { let a: any, b: any; x => x ** b; }
+async function* g(): any { let a: any, b: any; a = x => x; }
+async function* g(): any { let a: any, b: any; x => x = b; }
+async function* g(): any { let a: any, b: any; a += x => x; }
+async function* g(): any { let a: any, b: any; x => x += b; }
+async function* g(): any { let a: any, b: any; a -= x => x; }
+async function* g(): any { let a: any, b: any; x => x -= b; }
+async function* g(): any { let a: any, b: any; a *= x => x; }
+async function* g(): any { let a: any, b: any; x => x *= b; }
+async function* g(): any { let a: any, b: any; a /= x => x; }
+async function* g(): any { let a: any, b: any; x => x /= b; }
+async function* g(): any { let a: any, b: any; a %= x => x; }
+async function* g(): any { let a: any, b: any; x => x %= b; }
+async function* g(): any { let a: any, b: any; a **= x => x; }
+async function* g(): any { let a: any, b: any; x => x **= b; }
+async function* g(): any { let a: any, b: any; a <<= x => x; }
+async function* g(): any { let a: any, b: any; x => x <<= b; }
+async function* g(): any { let a: any, b: any; a >>= x => x; }
+async function* g(): any { let a: any, b: any; x => x >>= b; }
+async function* g(): any { let a: any, b: any; a >>>= x => x; }
+async function* g(): any { let a: any, b: any; x => x >>>= b; }
+async function* g(): any { let a: any, b: any; a &= x => x; }
+async function* g(): any { let a: any, b: any; x => x &= b; }
+async function* g(): any { let a: any, b: any; a |= x => x; }
+async function* g(): any { let a: any, b: any; x => x |= b; }
+async function* g(): any { let a: any, b: any; a ^= x => x; }
+async function* g(): any { let a: any, b: any; x => x ^= b; }
+async function* g(): any { let a: any, b: any; a &&= x => x; }
+async function* g(): any { let a: any, b: any; x => x &&= b; }
+async function* g(): any { let a: any, b: any; a ||= x => x; }
+async function* g(): any { let a: any, b: any; x => x ||= b; }
+async function* g(): any { let a: any, b: any; a ??= x => x; }
+async function* g(): any { let a: any, b: any; x => x ??= b; }
+async function* g(): any { let a: any, b: any; delete x => x; }	1005:56
+async function* g(): any { let a: any, b: any; void x => x; }	1005:54
+async function* g(): any { let a: any, b: any; typeof x => x; }	1005:56
+async function* g(): any { let a: any, b: any; +x => x; }	1005:50
+async function* g(): any { let a: any, b: any; -x => x; }	1005:50
+async function* g(): any { let a: any, b: any; ~x => x; }	1005:50
+async function* g(): any { let a: any, b: any; !x => x; }	1005:50
+async function* g(): any { let a: any, b: any; await x => x; }	1005:55
+async function* g(): any { let a: any, b: any; ++x => x; }	1005:51
+async function* g(): any { let a: any, b: any; --x => x; }	1005:51
+async function* g(): any { let a: any, b: any; <any>x => x; }	1005:54
+async function* g(): any { let a: any, b: any; new x => x; }	1005:53
+async function* g(): any { let a: any, b: any; x => x++; }
+async function* g(): any { let a: any, b: any; x => x--; }
+async function* g(): any { let a: any, b: any; x => x!; }
+async function* g(): any { let a: any, b: any; x => x.x; }
+async function* g(): any { let a: any, b: any; x => x?.x; }
+async function* g(): any { let a: any, b: any; x => x[0]; }
+async function* g(): any { let a: any, b: any; x => x(0); }
+async function* g(): any { let a: any, b: any; x => x`t`; }
+async function* g(): any { let a: any, b: any; x => x as any; }
+async function* g(): any { let a: any, b: any; x => x satisfies any; }
+async function* g(): any { let a: any, b: any; x => x ? a : b; }
+async function* g(): any { let a: any, b: any; x => x, b; }
+async function* g(): any { let a: any, b: any; let v = x => x; }
+async function* g(): any { let a: any, b: any; a(x => x); }
+async function* g(): any { let a: any, b: any; (x => x); }
+async function* g(): any { let a: any, b: any; return x => x; }
+async function* g(): any { let a: any, b: any; [x => x]; }
+async function* g(): any { let a: any, b: any; ({ p: x => x }); }
+async function* g(): any { let a: any, b: any; a ? x => x : b; }
+async function* g(): any { let a: any, b: any; a ? b : x => x; }
+async function* g(): any { let a: any, b: any; [...x => x]; }
+async function* g(): any { let a: any, b: any; `${x => x}`; }
+async function* g(): any { let a: any, b: any; a, x => x; }
+async function* g(): any { let a: any, b: any; class C extends x => x {} }	1005:65
+async function* g(): any { let a: any, b: any; @x => x class D {} }	1146:49	1128:50	1434:53
+async function* g(): any { let a: any, b: any; a || async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x || b; }
+async function* g(): any { let a: any, b: any; a ?? async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x ?? b; }
+async function* g(): any { let a: any, b: any; a && async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x && b; }
+async function* g(): any { let a: any, b: any; a | async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x | b; }
+async function* g(): any { let a: any, b: any; a ^ async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x ^ b; }
+async function* g(): any { let a: any, b: any; a & async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x & b; }
+async function* g(): any { let a: any, b: any; a == async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x == b; }
+async function* g(): any { let a: any, b: any; a != async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x != b; }
+async function* g(): any { let a: any, b: any; a === async (x) => x; }	1005:63
+async function* g(): any { let a: any, b: any; async (x) => x === b; }
+async function* g(): any { let a: any, b: any; a !== async (x) => x; }	1005:63
+async function* g(): any { let a: any, b: any; async (x) => x !== b; }
+async function* g(): any { let a: any, b: any; a < async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x < b; }
+async function* g(): any { let a: any, b: any; a > async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x > b; }
+async function* g(): any { let a: any, b: any; a <= async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x <= b; }
+async function* g(): any { let a: any, b: any; a >= async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x >= b; }
+async function* g(): any { let a: any, b: any; a instanceof async (x) => x; }	1005:70
+async function* g(): any { let a: any, b: any; async (x) => x instanceof b; }
+async function* g(): any { let a: any, b: any; a in async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x in b; }
+async function* g(): any { let a: any, b: any; a << async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x << b; }
+async function* g(): any { let a: any, b: any; a >> async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x >> b; }
+async function* g(): any { let a: any, b: any; a >>> async (x) => x; }	1005:63
+async function* g(): any { let a: any, b: any; async (x) => x >>> b; }
+async function* g(): any { let a: any, b: any; a + async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x + b; }
+async function* g(): any { let a: any, b: any; a - async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x - b; }
+async function* g(): any { let a: any, b: any; a * async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x * b; }
+async function* g(): any { let a: any, b: any; a / async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x / b; }
+async function* g(): any { let a: any, b: any; a % async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x % b; }
+async function* g(): any { let a: any, b: any; a ** async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; async (x) => x ** b; }
+async function* g(): any { let a: any, b: any; a = async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x = b; }
+async function* g(): any { let a: any, b: any; a += async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x += b; }
+async function* g(): any { let a: any, b: any; a -= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x -= b; }
+async function* g(): any { let a: any, b: any; a *= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x *= b; }
+async function* g(): any { let a: any, b: any; a /= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x /= b; }
+async function* g(): any { let a: any, b: any; a %= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x %= b; }
+async function* g(): any { let a: any, b: any; a **= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x **= b; }
+async function* g(): any { let a: any, b: any; a <<= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x <<= b; }
+async function* g(): any { let a: any, b: any; a >>= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x >>= b; }
+async function* g(): any { let a: any, b: any; a >>>= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x >>>= b; }
+async function* g(): any { let a: any, b: any; a &= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x &= b; }
+async function* g(): any { let a: any, b: any; a |= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x |= b; }
+async function* g(): any { let a: any, b: any; a ^= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x ^= b; }
+async function* g(): any { let a: any, b: any; a &&= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x &&= b; }
+async function* g(): any { let a: any, b: any; a ||= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x ||= b; }
+async function* g(): any { let a: any, b: any; a ??= async (x) => x; }
+async function* g(): any { let a: any, b: any; async (x) => x ??= b; }
+async function* g(): any { let a: any, b: any; delete async (x) => x; }	1005:64
+async function* g(): any { let a: any, b: any; void async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; typeof async (x) => x; }	1005:64
+async function* g(): any { let a: any, b: any; +async (x) => x; }	1005:58
+async function* g(): any { let a: any, b: any; -async (x) => x; }	1005:58
+async function* g(): any { let a: any, b: any; ~async (x) => x; }	1005:58
+async function* g(): any { let a: any, b: any; !async (x) => x; }	1005:58
+async function* g(): any { let a: any, b: any; await async (x) => x; }	1005:63
+async function* g(): any { let a: any, b: any; ++async (x) => x; }	1005:59
+async function* g(): any { let a: any, b: any; --async (x) => x; }	1005:59
+async function* g(): any { let a: any, b: any; <any>async (x) => x; }	1005:62
+async function* g(): any { let a: any, b: any; new async (x) => x; }	1005:61
+async function* g(): any { let a: any, b: any; async (x) => x++; }
+async function* g(): any { let a: any, b: any; async (x) => x--; }
+async function* g(): any { let a: any, b: any; async (x) => x!; }
+async function* g(): any { let a: any, b: any; async (x) => x.x; }
+async function* g(): any { let a: any, b: any; async (x) => x?.x; }
+async function* g(): any { let a: any, b: any; async (x) => x[0]; }
+async function* g(): any { let a: any, b: any; async (x) => x(0); }
+async function* g(): any { let a: any, b: any; async (x) => x`t`; }
+async function* g(): any { let a: any, b: any; async (x) => x as any; }
+async function* g(): any { let a: any, b: any; async (x) => x satisfies any; }
+async function* g(): any { let a: any, b: any; async (x) => x ? a : b; }
+async function* g(): any { let a: any, b: any; async (x) => x, b; }
+async function* g(): any { let a: any, b: any; let v = async (x) => x; }
+async function* g(): any { let a: any, b: any; a(async (x) => x); }
+async function* g(): any { let a: any, b: any; (async (x) => x); }
+async function* g(): any { let a: any, b: any; return async (x) => x; }
+async function* g(): any { let a: any, b: any; [async (x) => x]; }
+async function* g(): any { let a: any, b: any; ({ p: async (x) => x }); }
+async function* g(): any { let a: any, b: any; a ? async (x) => x : b; }
+async function* g(): any { let a: any, b: any; a ? b : async (x) => x; }
+async function* g(): any { let a: any, b: any; [...async (x) => x]; }
+async function* g(): any { let a: any, b: any; `${async (x) => x}`; }
+async function* g(): any { let a: any, b: any; a, async (x) => x; }
+async function* g(): any { let a: any, b: any; class C extends async (x) => x {} }	1005:73
+async function* g(): any { let a: any, b: any; @async (x) => x class D {} }	1146:57	1128:58	1434:61
+async function* g(): any { let a: any, b: any; a || async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x || b; }
+async function* g(): any { let a: any, b: any; a ?? async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x ?? b; }
+async function* g(): any { let a: any, b: any; a && async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x && b; }
+async function* g(): any { let a: any, b: any; a | async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x | b; }
+async function* g(): any { let a: any, b: any; a ^ async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x ^ b; }
+async function* g(): any { let a: any, b: any; a & async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x & b; }
+async function* g(): any { let a: any, b: any; a == async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x == b; }
+async function* g(): any { let a: any, b: any; a != async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x != b; }
+async function* g(): any { let a: any, b: any; a === async x => x; }	1005:59
+async function* g(): any { let a: any, b: any; async x => x === b; }
+async function* g(): any { let a: any, b: any; a !== async x => x; }	1005:59
+async function* g(): any { let a: any, b: any; async x => x !== b; }
+async function* g(): any { let a: any, b: any; a < async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x < b; }
+async function* g(): any { let a: any, b: any; a > async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x > b; }
+async function* g(): any { let a: any, b: any; a <= async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x <= b; }
+async function* g(): any { let a: any, b: any; a >= async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x >= b; }
+async function* g(): any { let a: any, b: any; a instanceof async x => x; }	1005:66
+async function* g(): any { let a: any, b: any; async x => x instanceof b; }
+async function* g(): any { let a: any, b: any; a in async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x in b; }
+async function* g(): any { let a: any, b: any; a << async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x << b; }
+async function* g(): any { let a: any, b: any; a >> async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x >> b; }
+async function* g(): any { let a: any, b: any; a >>> async x => x; }	1005:59
+async function* g(): any { let a: any, b: any; async x => x >>> b; }
+async function* g(): any { let a: any, b: any; a + async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x + b; }
+async function* g(): any { let a: any, b: any; a - async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x - b; }
+async function* g(): any { let a: any, b: any; a * async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x * b; }
+async function* g(): any { let a: any, b: any; a / async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x / b; }
+async function* g(): any { let a: any, b: any; a % async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x % b; }
+async function* g(): any { let a: any, b: any; a ** async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; async x => x ** b; }
+async function* g(): any { let a: any, b: any; a = async x => x; }
+async function* g(): any { let a: any, b: any; async x => x = b; }
+async function* g(): any { let a: any, b: any; a += async x => x; }
+async function* g(): any { let a: any, b: any; async x => x += b; }
+async function* g(): any { let a: any, b: any; a -= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x -= b; }
+async function* g(): any { let a: any, b: any; a *= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x *= b; }
+async function* g(): any { let a: any, b: any; a /= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x /= b; }
+async function* g(): any { let a: any, b: any; a %= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x %= b; }
+async function* g(): any { let a: any, b: any; a **= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x **= b; }
+async function* g(): any { let a: any, b: any; a <<= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x <<= b; }
+async function* g(): any { let a: any, b: any; a >>= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x >>= b; }
+async function* g(): any { let a: any, b: any; a >>>= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x >>>= b; }
+async function* g(): any { let a: any, b: any; a &= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x &= b; }
+async function* g(): any { let a: any, b: any; a |= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x |= b; }
+async function* g(): any { let a: any, b: any; a ^= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x ^= b; }
+async function* g(): any { let a: any, b: any; a &&= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x &&= b; }
+async function* g(): any { let a: any, b: any; a ||= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x ||= b; }
+async function* g(): any { let a: any, b: any; a ??= async x => x; }
+async function* g(): any { let a: any, b: any; async x => x ??= b; }
+async function* g(): any { let a: any, b: any; delete async x => x; }	1005:60
+async function* g(): any { let a: any, b: any; void async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; typeof async x => x; }	1005:60
+async function* g(): any { let a: any, b: any; +async x => x; }	1005:54
+async function* g(): any { let a: any, b: any; -async x => x; }	1005:54
+async function* g(): any { let a: any, b: any; ~async x => x; }	1005:54
+async function* g(): any { let a: any, b: any; !async x => x; }	1005:54
+async function* g(): any { let a: any, b: any; await async x => x; }	1005:59
+async function* g(): any { let a: any, b: any; ++async x => x; }	1005:55
+async function* g(): any { let a: any, b: any; --async x => x; }	1005:55
+async function* g(): any { let a: any, b: any; <any>async x => x; }	1005:58
+async function* g(): any { let a: any, b: any; new async x => x; }	1005:57
+async function* g(): any { let a: any, b: any; async x => x++; }
+async function* g(): any { let a: any, b: any; async x => x--; }
+async function* g(): any { let a: any, b: any; async x => x!; }
+async function* g(): any { let a: any, b: any; async x => x.x; }
+async function* g(): any { let a: any, b: any; async x => x?.x; }
+async function* g(): any { let a: any, b: any; async x => x[0]; }
+async function* g(): any { let a: any, b: any; async x => x(0); }
+async function* g(): any { let a: any, b: any; async x => x`t`; }
+async function* g(): any { let a: any, b: any; async x => x as any; }
+async function* g(): any { let a: any, b: any; async x => x satisfies any; }
+async function* g(): any { let a: any, b: any; async x => x ? a : b; }
+async function* g(): any { let a: any, b: any; async x => x, b; }
+async function* g(): any { let a: any, b: any; let v = async x => x; }
+async function* g(): any { let a: any, b: any; a(async x => x); }
+async function* g(): any { let a: any, b: any; (async x => x); }
+async function* g(): any { let a: any, b: any; return async x => x; }
+async function* g(): any { let a: any, b: any; [async x => x]; }
+async function* g(): any { let a: any, b: any; ({ p: async x => x }); }
+async function* g(): any { let a: any, b: any; a ? async x => x : b; }
+async function* g(): any { let a: any, b: any; a ? b : async x => x; }
+async function* g(): any { let a: any, b: any; [...async x => x]; }
+async function* g(): any { let a: any, b: any; `${async x => x}`; }
+async function* g(): any { let a: any, b: any; a, async x => x; }
+async function* g(): any { let a: any, b: any; class C extends async x => x {} }	1005:69	1005:71
+async function* g(): any { let a: any, b: any; @async x => x class D {} }	1146:53	1005:61
+async function* g(): any { let a: any, b: any; a || (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x || b; }
+async function* g(): any { let a: any, b: any; a ?? (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x ?? b; }
+async function* g(): any { let a: any, b: any; a && (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x && b; }
+async function* g(): any { let a: any, b: any; a | (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x | b; }
+async function* g(): any { let a: any, b: any; a ^ (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x ^ b; }
+async function* g(): any { let a: any, b: any; a & (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x & b; }
+async function* g(): any { let a: any, b: any; a == (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x == b; }
+async function* g(): any { let a: any, b: any; a != (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x != b; }
+async function* g(): any { let a: any, b: any; a === (x: any): any => x; }	1005:55	1434:57	1128:60	1128:61
+async function* g(): any { let a: any, b: any; (x: any): any => x === b; }
+async function* g(): any { let a: any, b: any; a !== (x: any): any => x; }	1005:55	1434:57	1128:60	1128:61
+async function* g(): any { let a: any, b: any; (x: any): any => x !== b; }
+async function* g(): any { let a: any, b: any; a < (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x < b; }
+async function* g(): any { let a: any, b: any; a > (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x > b; }
+async function* g(): any { let a: any, b: any; a <= (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x <= b; }
+async function* g(): any { let a: any, b: any; a >= (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x >= b; }
+async function* g(): any { let a: any, b: any; a instanceof (x: any): any => x; }	1005:62	1434:64	1128:67	1128:68
+async function* g(): any { let a: any, b: any; (x: any): any => x instanceof b; }
+async function* g(): any { let a: any, b: any; a in (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x in b; }
+async function* g(): any { let a: any, b: any; a << (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x << b; }
+async function* g(): any { let a: any, b: any; a >> (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x >> b; }
+async function* g(): any { let a: any, b: any; a >>> (x: any): any => x; }	1005:55	1434:57	1128:60	1128:61
+async function* g(): any { let a: any, b: any; (x: any): any => x >>> b; }
+async function* g(): any { let a: any, b: any; a + (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x + b; }
+async function* g(): any { let a: any, b: any; a - (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x - b; }
+async function* g(): any { let a: any, b: any; a * (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x * b; }
+async function* g(): any { let a: any, b: any; a / (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x / b; }
+async function* g(): any { let a: any, b: any; a % (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x % b; }
+async function* g(): any { let a: any, b: any; a ** (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; (x: any): any => x ** b; }
+async function* g(): any { let a: any, b: any; a = (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x = b; }
+async function* g(): any { let a: any, b: any; a += (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x += b; }
+async function* g(): any { let a: any, b: any; a -= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x -= b; }
+async function* g(): any { let a: any, b: any; a *= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x *= b; }
+async function* g(): any { let a: any, b: any; a /= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x /= b; }
+async function* g(): any { let a: any, b: any; a %= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x %= b; }
+async function* g(): any { let a: any, b: any; a **= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x **= b; }
+async function* g(): any { let a: any, b: any; a <<= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x <<= b; }
+async function* g(): any { let a: any, b: any; a >>= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x >>= b; }
+async function* g(): any { let a: any, b: any; a >>>= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x >>>= b; }
+async function* g(): any { let a: any, b: any; a &= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x &= b; }
+async function* g(): any { let a: any, b: any; a |= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x |= b; }
+async function* g(): any { let a: any, b: any; a ^= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x ^= b; }
+async function* g(): any { let a: any, b: any; a &&= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x &&= b; }
+async function* g(): any { let a: any, b: any; a ||= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x ||= b; }
+async function* g(): any { let a: any, b: any; a ??= (x: any): any => x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x ??= b; }
+async function* g(): any { let a: any, b: any; delete (x: any): any => x; }	1005:56	1434:58	1128:61	1128:62
+async function* g(): any { let a: any, b: any; void (x: any): any => x; }	1005:54	1434:56	1128:59	1128:60
+async function* g(): any { let a: any, b: any; typeof (x: any): any => x; }	1005:56	1434:58	1128:61	1128:62
+async function* g(): any { let a: any, b: any; +(x: any): any => x; }	1005:50	1434:52	1128:55	1128:56
+async function* g(): any { let a: any, b: any; -(x: any): any => x; }	1005:50	1434:52	1128:55	1128:56
+async function* g(): any { let a: any, b: any; ~(x: any): any => x; }	1005:50	1434:52	1128:55	1128:56
+async function* g(): any { let a: any, b: any; !(x: any): any => x; }	1005:50	1434:52	1128:55	1128:56
+async function* g(): any { let a: any, b: any; await (x: any): any => x; }	1005:55	1434:57	1128:60	1128:61
+async function* g(): any { let a: any, b: any; ++(x: any): any => x; }	1005:51	1434:53	1128:56	1128:57
+async function* g(): any { let a: any, b: any; --(x: any): any => x; }	1005:51	1434:53	1128:56	1128:57
+async function* g(): any { let a: any, b: any; <any>(x: any): any => x; }
+async function* g(): any { let a: any, b: any; new (x: any): any => x; }	1005:53	1434:55	1128:58	1128:59
+async function* g(): any { let a: any, b: any; (x: any): any => x++; }
+async function* g(): any { let a: any, b: any; (x: any): any => x--; }
+async function* g(): any { let a: any, b: any; (x: any): any => x!; }
+async function* g(): any { let a: any, b: any; (x: any): any => x.x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x?.x; }
+async function* g(): any { let a: any, b: any; (x: any): any => x[0]; }
+async function* g(): any { let a: any, b: any; (x: any): any => x(0); }
+async function* g(): any { let a: any, b: any; (x: any): any => x`t`; }
+async function* g(): any { let a: any, b: any; (x: any): any => x as any; }
+async function* g(): any { let a: any, b: any; (x: any): any => x satisfies any; }
+async function* g(): any { let a: any, b: any; (x: any): any => x ? a : b; }
+async function* g(): any { let a: any, b: any; (x: any): any => x, b; }
+async function* g(): any { let a: any, b: any; let v = (x: any): any => x; }
+async function* g(): any { let a: any, b: any; a((x: any): any => x); }
+async function* g(): any { let a: any, b: any; ((x: any): any => x); }
+async function* g(): any { let a: any, b: any; return (x: any): any => x; }
+async function* g(): any { let a: any, b: any; [(x: any): any => x]; }
+async function* g(): any { let a: any, b: any; ({ p: (x: any): any => x }); }
+async function* g(): any { let a: any, b: any; a ? (x: any): any => x : b; }
+async function* g(): any { let a: any, b: any; a ? b : (x: any): any => x; }
+async function* g(): any { let a: any, b: any; [...(x: any): any => x]; }
+async function* g(): any { let a: any, b: any; `${(x: any): any => x}`; }
+async function* g(): any { let a: any, b: any; a, (x: any): any => x; }
+async function* g(): any { let a: any, b: any; class C extends (x: any): any => x {} }	1005:65	1005:70	1109:71	1005:77
+async function* g(): any { let a: any, b: any; @(x: any): any => x class D {} }	1005:50	1434:52	1128:55	1128:56	1005:67
+async function* g(): any { let a: any, b: any; a || <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x || b; }
+async function* g(): any { let a: any, b: any; a ?? <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x ?? b; }
+async function* g(): any { let a: any, b: any; a && <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x && b; }
+async function* g(): any { let a: any, b: any; a | <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x | b; }
+async function* g(): any { let a: any, b: any; a ^ <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x ^ b; }
+async function* g(): any { let a: any, b: any; a & <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x & b; }
+async function* g(): any { let a: any, b: any; a == <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x == b; }
+async function* g(): any { let a: any, b: any; a != <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x != b; }
+async function* g(): any { let a: any, b: any; a === <T,>(x: T) => x; }	1005:55	1109:56	1005:59	1434:61	1128:62	1128:64
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x === b; }
+async function* g(): any { let a: any, b: any; a !== <T,>(x: T) => x; }	1005:55	1109:56	1005:59	1434:61	1128:62	1128:64
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x !== b; }
+async function* g(): any { let a: any, b: any; a < <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x < b; }
+async function* g(): any { let a: any, b: any; a > <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x > b; }
+async function* g(): any { let a: any, b: any; a <= <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x <= b; }
+async function* g(): any { let a: any, b: any; a >= <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x >= b; }
+async function* g(): any { let a: any, b: any; a instanceof <T,>(x: T) => x; }	1005:62	1109:63	1005:66	1434:68	1128:69	1128:71
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x instanceof b; }
+async function* g(): any { let a: any, b: any; a in <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x in b; }
+async function* g(): any { let a: any, b: any; a << <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x << b; }
+async function* g(): any { let a: any, b: any; a >> <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x >> b; }
+async function* g(): any { let a: any, b: any; a >>> <T,>(x: T) => x; }	1005:55	1109:56	1005:59	1434:61	1128:62	1128:64
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x >>> b; }
+async function* g(): any { let a: any, b: any; a + <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x + b; }
+async function* g(): any { let a: any, b: any; a - <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x - b; }
+async function* g(): any { let a: any, b: any; a * <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x * b; }
+async function* g(): any { let a: any, b: any; a / <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x / b; }
+async function* g(): any { let a: any, b: any; a % <T,>(x: T) => x; }	1005:53	1109:54	1005:57	1434:59	1128:60	1128:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x % b; }
+async function* g(): any { let a: any, b: any; a ** <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x ** b; }
+async function* g(): any { let a: any, b: any; a = <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x = b; }
+async function* g(): any { let a: any, b: any; a += <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x += b; }
+async function* g(): any { let a: any, b: any; a -= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x -= b; }
+async function* g(): any { let a: any, b: any; a *= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x *= b; }
+async function* g(): any { let a: any, b: any; a /= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x /= b; }
+async function* g(): any { let a: any, b: any; a %= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x %= b; }
+async function* g(): any { let a: any, b: any; a **= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x **= b; }
+async function* g(): any { let a: any, b: any; a <<= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x <<= b; }
+async function* g(): any { let a: any, b: any; a >>= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x >>= b; }
+async function* g(): any { let a: any, b: any; a >>>= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x >>>= b; }
+async function* g(): any { let a: any, b: any; a &= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x &= b; }
+async function* g(): any { let a: any, b: any; a |= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x |= b; }
+async function* g(): any { let a: any, b: any; a ^= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x ^= b; }
+async function* g(): any { let a: any, b: any; a &&= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x &&= b; }
+async function* g(): any { let a: any, b: any; a ||= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x ||= b; }
+async function* g(): any { let a: any, b: any; a ??= <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x ??= b; }
+async function* g(): any { let a: any, b: any; delete <T,>(x: T) => x; }	1005:56	1109:57	1005:60	1434:62	1128:63	1128:65
+async function* g(): any { let a: any, b: any; void <T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; typeof <T,>(x: T) => x; }	1005:56	1109:57	1005:60	1434:62	1128:63	1128:65
+async function* g(): any { let a: any, b: any; +<T,>(x: T) => x; }	1005:50	1109:51	1005:54	1434:56	1128:57	1128:59
+async function* g(): any { let a: any, b: any; -<T,>(x: T) => x; }	1005:50	1109:51	1005:54	1434:56	1128:57	1128:59
+async function* g(): any { let a: any, b: any; ~<T,>(x: T) => x; }	1005:50	1109:51	1005:54	1434:56	1128:57	1128:59
+async function* g(): any { let a: any, b: any; !<T,>(x: T) => x; }	1005:50	1109:51	1005:54	1434:56	1128:57	1128:59
+async function* g(): any { let a: any, b: any; await <T,>(x: T) => x; }	1005:55	1109:56	1005:59	1434:61	1128:62	1128:64
+async function* g(): any { let a: any, b: any; ++<T,>(x: T) => x; }	1109:49	1005:55	1005:60
+async function* g(): any { let a: any, b: any; --<T,>(x: T) => x; }	1109:49	1005:55	1005:60
+async function* g(): any { let a: any, b: any; <any><T,>(x: T) => x; }	1005:54	1109:55	1005:58	1434:60	1128:61	1128:63
+async function* g(): any { let a: any, b: any; new <T,>(x: T) => x; }	1109:51	1005:57	1005:62
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x++; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x--; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x!; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x.x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x?.x; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x[0]; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x(0); }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x`t`; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x as any; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x satisfies any; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x ? a : b; }
+async function* g(): any { let a: any, b: any; <T,>(x: T) => x, b; }
+async function* g(): any { let a: any, b: any; let v = <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; a(<T,>(x: T) => x); }
+async function* g(): any { let a: any, b: any; (<T,>(x: T) => x); }
+async function* g(): any { let a: any, b: any; return <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; [<T,>(x: T) => x]; }
+async function* g(): any { let a: any, b: any; ({ p: <T,>(x: T) => x }); }
+async function* g(): any { let a: any, b: any; a ? <T,>(x: T) => x : b; }
+async function* g(): any { let a: any, b: any; a ? b : <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; [...<T,>(x: T) => x]; }
+async function* g(): any { let a: any, b: any; `${<T,>(x: T) => x}`; }
+async function* g(): any { let a: any, b: any; a, <T,>(x: T) => x; }
+async function* g(): any { let a: any, b: any; class C extends <T,>(x: T) => x {} }	1109:63	1005:79
+async function* g(): any { let a: any, b: any; @<T,>(x: T) => x class D {} }	1109:48	1005:54	1146:58	1128:59	1434:62
+async function* g(): any { let a: any, b: any; a || yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield || b; }	1109:53
+async function* g(): any { let a: any, b: any; a ?? yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield ?? b; }	1109:53
+async function* g(): any { let a: any, b: any; a && yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield && b; }	1109:53
+async function* g(): any { let a: any, b: any; a | yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield | b; }	1109:53
+async function* g(): any { let a: any, b: any; a ^ yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield ^ b; }	1109:53
+async function* g(): any { let a: any, b: any; a & yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield & b; }	1109:53
+async function* g(): any { let a: any, b: any; a == yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield == b; }	1109:53
+async function* g(): any { let a: any, b: any; a != yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield != b; }	1109:53
+async function* g(): any { let a: any, b: any; a === yield; }	1109:53
+async function* g(): any { let a: any, b: any; yield === b; }	1109:53
+async function* g(): any { let a: any, b: any; a !== yield; }	1109:53
+async function* g(): any { let a: any, b: any; yield !== b; }	1109:53
+async function* g(): any { let a: any, b: any; a < yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield < b; }	1005:56
+async function* g(): any { let a: any, b: any; a > yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield > b; }	1109:53
+async function* g(): any { let a: any, b: any; a <= yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield <= b; }	1109:53
+async function* g(): any { let a: any, b: any; a >= yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield >= b; }	1109:53
+async function* g(): any { let a: any, b: any; a instanceof yield; }	1109:60
+async function* g(): any { let a: any, b: any; yield instanceof b; }	1109:53
+async function* g(): any { let a: any, b: any; a in yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield in b; }	1109:53
+async function* g(): any { let a: any, b: any; a << yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield << b; }	1109:53
+async function* g(): any { let a: any, b: any; a >> yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield >> b; }	1109:53
+async function* g(): any { let a: any, b: any; a >>> yield; }	1109:53
+async function* g(): any { let a: any, b: any; yield >>> b; }	1109:53
+async function* g(): any { let a: any, b: any; a + yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield + b; }
+async function* g(): any { let a: any, b: any; a - yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield - b; }
+async function* g(): any { let a: any, b: any; a * yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield * b; }
+async function* g(): any { let a: any, b: any; a / yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield / b; }	1161:53
+async function* g(): any { let a: any, b: any; a % yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield % b; }	1109:53
+async function* g(): any { let a: any, b: any; a ** yield; }	1109:52
+async function* g(): any { let a: any, b: any; yield ** b; }	1109:53
+async function* g(): any { let a: any, b: any; a = yield; }
+async function* g(): any { let a: any, b: any; yield = b; }	1005:53
+async function* g(): any { let a: any, b: any; a += yield; }
+async function* g(): any { let a: any, b: any; yield += b; }	1005:53
+async function* g(): any { let a: any, b: any; a -= yield; }
+async function* g(): any { let a: any, b: any; yield -= b; }	1005:53
+async function* g(): any { let a: any, b: any; a *= yield; }
+async function* g(): any { let a: any, b: any; yield *= b; }	1005:53
+async function* g(): any { let a: any, b: any; a /= yield; }
+async function* g(): any { let a: any, b: any; yield /= b; }	1161:53
+async function* g(): any { let a: any, b: any; a %= yield; }
+async function* g(): any { let a: any, b: any; yield %= b; }	1005:53
+async function* g(): any { let a: any, b: any; a **= yield; }
+async function* g(): any { let a: any, b: any; yield **= b; }	1005:53
+async function* g(): any { let a: any, b: any; a <<= yield; }
+async function* g(): any { let a: any, b: any; yield <<= b; }	1005:53
+async function* g(): any { let a: any, b: any; a >>= yield; }
+async function* g(): any { let a: any, b: any; yield >>= b; }	1109:53
+async function* g(): any { let a: any, b: any; a >>>= yield; }
+async function* g(): any { let a: any, b: any; yield >>>= b; }	1109:53
+async function* g(): any { let a: any, b: any; a &= yield; }
+async function* g(): any { let a: any, b: any; yield &= b; }	1005:53
+async function* g(): any { let a: any, b: any; a |= yield; }
+async function* g(): any { let a: any, b: any; yield |= b; }	1005:53
+async function* g(): any { let a: any, b: any; a ^= yield; }
+async function* g(): any { let a: any, b: any; yield ^= b; }	1005:53
+async function* g(): any { let a: any, b: any; a &&= yield; }
+async function* g(): any { let a: any, b: any; yield &&= b; }	1005:53
+async function* g(): any { let a: any, b: any; a ||= yield; }
+async function* g(): any { let a: any, b: any; yield ||= b; }	1005:53
+async function* g(): any { let a: any, b: any; a ??= yield; }
+async function* g(): any { let a: any, b: any; yield ??= b; }	1005:53
+async function* g(): any { let a: any, b: any; delete yield; }	1109:54
+async function* g(): any { let a: any, b: any; void yield; }	1109:52
+async function* g(): any { let a: any, b: any; typeof yield; }	1109:54
+async function* g(): any { let a: any, b: any; +yield; }	1109:48
+async function* g(): any { let a: any, b: any; -yield; }	1109:48
+async function* g(): any { let a: any, b: any; ~yield; }	1109:48
+async function* g(): any { let a: any, b: any; !yield; }	1109:48
+async function* g(): any { let a: any, b: any; await yield; }	1109:53
+async function* g(): any { let a: any, b: any; ++yield; }	1109:49
+async function* g(): any { let a: any, b: any; --yield; }	1109:49
+async function* g(): any { let a: any, b: any; <any>yield; }	1109:52
+async function* g(): any { let a: any, b: any; new yield; }	1109:51
+async function* g(): any { let a: any, b: any; yield++; }	1109:54
+async function* g(): any { let a: any, b: any; yield--; }	1109:54
+async function* g(): any { let a: any, b: any; yield!; }	1109:53
+async function* g(): any { let a: any, b: any; yield.x; }	1005:52
+async function* g(): any { let a: any, b: any; yield?.x; }	1005:52
+async function* g(): any { let a: any, b: any; yield[0]; }
+async function* g(): any { let a: any, b: any; yield(0); }
+async function* g(): any { let a: any, b: any; yield`t`; }
+async function* g(): any { let a: any, b: any; yield as any; }	1005:56
+async function* g(): any { let a: any, b: any; yield satisfies any; }	1005:63
+async function* g(): any { let a: any, b: any; yield ? a : b; }	1005:53
+async function* g(): any { let a: any, b: any; yield, b; }
+async function* g(): any { let a: any, b: any; let v = yield; }
+async function* g(): any { let a: any, b: any; a(yield); }
+async function* g(): any { let a: any, b: any; (yield); }
+async function* g(): any { let a: any, b: any; return yield; }
+async function* g(): any { let a: any, b: any; [yield]; }
+async function* g(): any { let a: any, b: any; ({ p: yield }); }
+async function* g(): any { let a: any, b: any; a ? yield : b; }
+async function* g(): any { let a: any, b: any; a ? b : yield; }
+async function* g(): any { let a: any, b: any; [...yield]; }
+async function* g(): any { let a: any, b: any; `${yield}`; }
+async function* g(): any { let a: any, b: any; a, yield; }
+async function* g(): any { let a: any, b: any; class C extends yield {} }	1109:63
+async function* g(): any { let a: any, b: any; @yield class D {} }	1109:48
+async function* g(): any { let a: any, b: any; a || () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} || b; }	1005:56
+async function* g(): any { let a: any, b: any; a ?? () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} ?? b; }	1005:56
+async function* g(): any { let a: any, b: any; a && () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} && b; }	1005:56
+async function* g(): any { let a: any, b: any; a | () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} | b; }	1005:56
+async function* g(): any { let a: any, b: any; a ^ () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} ^ b; }	1005:56
+async function* g(): any { let a: any, b: any; a & () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} & b; }	1005:56
+async function* g(): any { let a: any, b: any; a == () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} == b; }	1005:56
+async function* g(): any { let a: any, b: any; a != () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} != b; }	1005:56
+async function* g(): any { let a: any, b: any; a === () => {}; }	1109:54	1005:56
+async function* g(): any { let a: any, b: any; () => {} === b; }	1005:56
+async function* g(): any { let a: any, b: any; a !== () => {}; }	1109:54	1005:56
+async function* g(): any { let a: any, b: any; () => {} !== b; }	1005:56
+async function* g(): any { let a: any, b: any; a < () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} < b; }	1005:56	1005:59
+async function* g(): any { let a: any, b: any; a > () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} > b; }	1005:56
+async function* g(): any { let a: any, b: any; a <= () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} <= b; }	1005:56
+async function* g(): any { let a: any, b: any; a >= () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} >= b; }	1005:56
+async function* g(): any { let a: any, b: any; a instanceof () => {}; }	1109:61	1005:63
+async function* g(): any { let a: any, b: any; () => {} instanceof b; }	1005:56
+async function* g(): any { let a: any, b: any; a in () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} in b; }	1005:56
+async function* g(): any { let a: any, b: any; a << () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} << b; }	1005:56
+async function* g(): any { let a: any, b: any; a >> () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} >> b; }	1005:56
+async function* g(): any { let a: any, b: any; a >>> () => {}; }	1109:54	1005:56
+async function* g(): any { let a: any, b: any; () => {} >>> b; }	1005:56
+async function* g(): any { let a: any, b: any; a + () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} + b; }	1005:56
+async function* g(): any { let a: any, b: any; a - () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} - b; }	1005:56
+async function* g(): any { let a: any, b: any; a * () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} * b; }	1005:56
+async function* g(): any { let a: any, b: any; a / () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} / b; }	1005:56
+async function* g(): any { let a: any, b: any; a % () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {} % b; }	1005:56
+async function* g(): any { let a: any, b: any; a ** () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; () => {} ** b; }	1005:56
+async function* g(): any { let a: any, b: any; a = () => {}; }
+async function* g(): any { let a: any, b: any; () => {} = b; }	2809:56	1005:58
+async function* g(): any { let a: any, b: any; a += () => {}; }
+async function* g(): any { let a: any, b: any; () => {} += b; }	1005:56
+async function* g(): any { let a: any, b: any; a -= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} -= b; }	1005:56
+async function* g(): any { let a: any, b: any; a *= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} *= b; }	1005:56
+async function* g(): any { let a: any, b: any; a /= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} /= b; }	1005:56
+async function* g(): any { let a: any, b: any; a %= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} %= b; }	1005:56
+async function* g(): any { let a: any, b: any; a **= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} **= b; }	1005:56
+async function* g(): any { let a: any, b: any; a <<= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} <<= b; }	1005:56
+async function* g(): any { let a: any, b: any; a >>= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} >>= b; }	1005:56
+async function* g(): any { let a: any, b: any; a >>>= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} >>>= b; }	1005:56
+async function* g(): any { let a: any, b: any; a &= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} &= b; }	1005:56
+async function* g(): any { let a: any, b: any; a |= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} |= b; }	1005:56
+async function* g(): any { let a: any, b: any; a ^= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} ^= b; }	1005:56
+async function* g(): any { let a: any, b: any; a &&= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} &&= b; }	1005:56
+async function* g(): any { let a: any, b: any; a ||= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} ||= b; }	1005:56
+async function* g(): any { let a: any, b: any; a ??= () => {}; }
+async function* g(): any { let a: any, b: any; () => {} ??= b; }	1005:56
+async function* g(): any { let a: any, b: any; delete () => {}; }	1109:55	1005:57
+async function* g(): any { let a: any, b: any; void () => {}; }	1109:53	1005:55
+async function* g(): any { let a: any, b: any; typeof () => {}; }	1109:55	1005:57
+async function* g(): any { let a: any, b: any; +() => {}; }	1109:49	1005:51
+async function* g(): any { let a: any, b: any; -() => {}; }	1109:49	1005:51
+async function* g(): any { let a: any, b: any; ~() => {}; }	1109:49	1005:51
+async function* g(): any { let a: any, b: any; !() => {}; }	1109:49	1005:51
+async function* g(): any { let a: any, b: any; await () => {}; }	1109:54	1005:56
+async function* g(): any { let a: any, b: any; ++() => {}; }	1109:50	1005:52
+async function* g(): any { let a: any, b: any; --() => {}; }	1109:50	1005:52
+async function* g(): any { let a: any, b: any; <any>() => {}; }
+async function* g(): any { let a: any, b: any; new () => {}; }	1109:52	1005:54
+async function* g(): any { let a: any, b: any; () => {}++; }	1005:55	1109:57
+async function* g(): any { let a: any, b: any; () => {}--; }	1005:55	1109:57
+async function* g(): any { let a: any, b: any; () => {}!; }	1005:55	1109:56
+async function* g(): any { let a: any, b: any; () => {}.x; }	1005:55
+async function* g(): any { let a: any, b: any; () => {}?.x; }	1005:55
+async function* g(): any { let a: any, b: any; () => {}[0]; }	1005:55
+async function* g(): any { let a: any, b: any; () => {}(0); }	1005:55
+async function* g(): any { let a: any, b: any; () => {}`t`; }	1005:55
+async function* g(): any { let a: any, b: any; () => {} as any; }	1005:56
+async function* g(): any { let a: any, b: any; () => {} satisfies any; }	1005:56
+async function* g(): any { let a: any, b: any; () => {} ? a : b; }	1005:56
+async function* g(): any { let a: any, b: any; () => {}, b; }
+async function* g(): any { let a: any, b: any; let v = () => {}; }
+async function* g(): any { let a: any, b: any; a(() => {}); }
+async function* g(): any { let a: any, b: any; (() => {}); }
+async function* g(): any { let a: any, b: any; return () => {}; }
+async function* g(): any { let a: any, b: any; [() => {}]; }
+async function* g(): any { let a: any, b: any; ({ p: () => {} }); }
+async function* g(): any { let a: any, b: any; a ? () => {} : b; }
+async function* g(): any { let a: any, b: any; a ? b : () => {}; }
+async function* g(): any { let a: any, b: any; [...() => {}]; }
+async function* g(): any { let a: any, b: any; `${() => {}}`; }
+async function* g(): any { let a: any, b: any; a, () => {}; }
+async function* g(): any { let a: any, b: any; class C extends () => {} {} }	1109:64	1005:66
+async function* g(): any { let a: any, b: any; @() => {} class D {} }	1109:49	1146:50	1128:51
+async function* g(): any { let a: any, b: any; a || async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} || b; }	1005:62
+async function* g(): any { let a: any, b: any; a ?? async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} ?? b; }	1005:62
+async function* g(): any { let a: any, b: any; a && async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} && b; }	1005:62
+async function* g(): any { let a: any, b: any; a | async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} | b; }	1005:62
+async function* g(): any { let a: any, b: any; a ^ async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} ^ b; }	1005:62
+async function* g(): any { let a: any, b: any; a & async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} & b; }	1005:62
+async function* g(): any { let a: any, b: any; a == async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} == b; }	1005:62
+async function* g(): any { let a: any, b: any; a != async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} != b; }	1005:62
+async function* g(): any { let a: any, b: any; a === async () => {}; }	1005:62
+async function* g(): any { let a: any, b: any; async () => {} === b; }	1005:62
+async function* g(): any { let a: any, b: any; a !== async () => {}; }	1005:62
+async function* g(): any { let a: any, b: any; async () => {} !== b; }	1005:62
+async function* g(): any { let a: any, b: any; a < async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} < b; }	1005:62	1005:65
+async function* g(): any { let a: any, b: any; a > async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} > b; }	1005:62
+async function* g(): any { let a: any, b: any; a <= async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} <= b; }	1005:62
+async function* g(): any { let a: any, b: any; a >= async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} >= b; }	1005:62
+async function* g(): any { let a: any, b: any; a instanceof async () => {}; }	1005:69
+async function* g(): any { let a: any, b: any; async () => {} instanceof b; }	1005:62
+async function* g(): any { let a: any, b: any; a in async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} in b; }	1005:62
+async function* g(): any { let a: any, b: any; a << async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} << b; }	1005:62
+async function* g(): any { let a: any, b: any; a >> async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} >> b; }	1005:62
+async function* g(): any { let a: any, b: any; a >>> async () => {}; }	1005:62
+async function* g(): any { let a: any, b: any; async () => {} >>> b; }	1005:62
+async function* g(): any { let a: any, b: any; a + async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} + b; }	1005:62
+async function* g(): any { let a: any, b: any; a - async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} - b; }	1005:62
+async function* g(): any { let a: any, b: any; a * async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} * b; }	1005:62
+async function* g(): any { let a: any, b: any; a / async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} / b; }	1005:62
+async function* g(): any { let a: any, b: any; a % async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {} % b; }	1005:62
+async function* g(): any { let a: any, b: any; a ** async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} ** b; }	1005:62
+async function* g(): any { let a: any, b: any; a = async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} = b; }	2809:62	1005:64
+async function* g(): any { let a: any, b: any; a += async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} += b; }	1005:62
+async function* g(): any { let a: any, b: any; a -= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} -= b; }	1005:62
+async function* g(): any { let a: any, b: any; a *= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} *= b; }	1005:62
+async function* g(): any { let a: any, b: any; a /= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} /= b; }	1005:62
+async function* g(): any { let a: any, b: any; a %= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} %= b; }	1005:62
+async function* g(): any { let a: any, b: any; a **= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} **= b; }	1005:62
+async function* g(): any { let a: any, b: any; a <<= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} <<= b; }	1005:62
+async function* g(): any { let a: any, b: any; a >>= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} >>= b; }	1005:62
+async function* g(): any { let a: any, b: any; a >>>= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} >>>= b; }	1005:62
+async function* g(): any { let a: any, b: any; a &= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} &= b; }	1005:62
+async function* g(): any { let a: any, b: any; a |= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} |= b; }	1005:62
+async function* g(): any { let a: any, b: any; a ^= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} ^= b; }	1005:62
+async function* g(): any { let a: any, b: any; a &&= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} &&= b; }	1005:62
+async function* g(): any { let a: any, b: any; a ||= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} ||= b; }	1005:62
+async function* g(): any { let a: any, b: any; a ??= async () => {}; }
+async function* g(): any { let a: any, b: any; async () => {} ??= b; }	1005:62
+async function* g(): any { let a: any, b: any; delete async () => {}; }	1005:63
+async function* g(): any { let a: any, b: any; void async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; typeof async () => {}; }	1005:63
+async function* g(): any { let a: any, b: any; +async () => {}; }	1005:57
+async function* g(): any { let a: any, b: any; -async () => {}; }	1005:57
+async function* g(): any { let a: any, b: any; ~async () => {}; }	1005:57
+async function* g(): any { let a: any, b: any; !async () => {}; }	1005:57
+async function* g(): any { let a: any, b: any; await async () => {}; }	1005:62
+async function* g(): any { let a: any, b: any; ++async () => {}; }	1005:58
+async function* g(): any { let a: any, b: any; --async () => {}; }	1005:58
+async function* g(): any { let a: any, b: any; <any>async () => {}; }	1005:61
+async function* g(): any { let a: any, b: any; new async () => {}; }	1005:60
+async function* g(): any { let a: any, b: any; async () => {}++; }	1005:61	1109:63
+async function* g(): any { let a: any, b: any; async () => {}--; }	1005:61	1109:63
+async function* g(): any { let a: any, b: any; async () => {}!; }	1005:61	1109:62
+async function* g(): any { let a: any, b: any; async () => {}.x; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {}?.x; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {}[0]; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {}(0); }	1005:61
+async function* g(): any { let a: any, b: any; async () => {}`t`; }	1005:61
+async function* g(): any { let a: any, b: any; async () => {} as any; }	1005:62
+async function* g(): any { let a: any, b: any; async () => {} satisfies any; }	1005:62
+async function* g(): any { let a: any, b: any; async () => {} ? a : b; }	1005:62
+async function* g(): any { let a: any, b: any; async () => {}, b; }
+async function* g(): any { let a: any, b: any; let v = async () => {}; }
+async function* g(): any { let a: any, b: any; a(async () => {}); }
+async function* g(): any { let a: any, b: any; (async () => {}); }
+async function* g(): any { let a: any, b: any; return async () => {}; }
+async function* g(): any { let a: any, b: any; [async () => {}]; }
+async function* g(): any { let a: any, b: any; ({ p: async () => {} }); }
+async function* g(): any { let a: any, b: any; a ? async () => {} : b; }
+async function* g(): any { let a: any, b: any; a ? b : async () => {}; }
+async function* g(): any { let a: any, b: any; [...async () => {}]; }
+async function* g(): any { let a: any, b: any; `${async () => {}}`; }
+async function* g(): any { let a: any, b: any; a, async () => {}; }
+async function* g(): any { let a: any, b: any; class C extends async () => {} {} }	1005:72
+async function* g(): any { let a: any, b: any; @async () => {} class D {} }	1146:56	1128:57
+async function* g(): any { let a: any, b: any; a || x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} || b; }	1005:55
+async function* g(): any { let a: any, b: any; a ?? x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} ?? b; }	1005:55
+async function* g(): any { let a: any, b: any; a && x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} && b; }	1005:55
+async function* g(): any { let a: any, b: any; a | x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} | b; }	1005:55
+async function* g(): any { let a: any, b: any; a ^ x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} ^ b; }	1005:55
+async function* g(): any { let a: any, b: any; a & x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} & b; }	1005:55
+async function* g(): any { let a: any, b: any; a == x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} == b; }	1005:55
+async function* g(): any { let a: any, b: any; a != x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} != b; }	1005:55
+async function* g(): any { let a: any, b: any; a === x => {}; }	1005:55
+async function* g(): any { let a: any, b: any; x => {} === b; }	1005:55
+async function* g(): any { let a: any, b: any; a !== x => {}; }	1005:55
+async function* g(): any { let a: any, b: any; x => {} !== b; }	1005:55
+async function* g(): any { let a: any, b: any; a < x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} < b; }	1005:55	1005:58
+async function* g(): any { let a: any, b: any; a > x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} > b; }	1005:55
+async function* g(): any { let a: any, b: any; a <= x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} <= b; }	1005:55
+async function* g(): any { let a: any, b: any; a >= x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} >= b; }	1005:55
+async function* g(): any { let a: any, b: any; a instanceof x => {}; }	1005:62
+async function* g(): any { let a: any, b: any; x => {} instanceof b; }	1005:55
+async function* g(): any { let a: any, b: any; a in x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} in b; }	1005:55
+async function* g(): any { let a: any, b: any; a << x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} << b; }	1005:55
+async function* g(): any { let a: any, b: any; a >> x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} >> b; }	1005:55
+async function* g(): any { let a: any, b: any; a >>> x => {}; }	1005:55
+async function* g(): any { let a: any, b: any; x => {} >>> b; }	1005:55
+async function* g(): any { let a: any, b: any; a + x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} + b; }	1005:55
+async function* g(): any { let a: any, b: any; a - x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} - b; }	1005:55
+async function* g(): any { let a: any, b: any; a * x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} * b; }	1005:55
+async function* g(): any { let a: any, b: any; a / x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} / b; }	1005:55
+async function* g(): any { let a: any, b: any; a % x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {} % b; }	1005:55
+async function* g(): any { let a: any, b: any; a ** x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} ** b; }	1005:55
+async function* g(): any { let a: any, b: any; a = x => {}; }
+async function* g(): any { let a: any, b: any; x => {} = b; }	2809:55	1005:57
+async function* g(): any { let a: any, b: any; a += x => {}; }
+async function* g(): any { let a: any, b: any; x => {} += b; }	1005:55
+async function* g(): any { let a: any, b: any; a -= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} -= b; }	1005:55
+async function* g(): any { let a: any, b: any; a *= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} *= b; }	1005:55
+async function* g(): any { let a: any, b: any; a /= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} /= b; }	1005:55
+async function* g(): any { let a: any, b: any; a %= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} %= b; }	1005:55
+async function* g(): any { let a: any, b: any; a **= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} **= b; }	1005:55
+async function* g(): any { let a: any, b: any; a <<= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} <<= b; }	1005:55
+async function* g(): any { let a: any, b: any; a >>= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} >>= b; }	1005:55
+async function* g(): any { let a: any, b: any; a >>>= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} >>>= b; }	1005:55
+async function* g(): any { let a: any, b: any; a &= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} &= b; }	1005:55
+async function* g(): any { let a: any, b: any; a |= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} |= b; }	1005:55
+async function* g(): any { let a: any, b: any; a ^= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} ^= b; }	1005:55
+async function* g(): any { let a: any, b: any; a &&= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} &&= b; }	1005:55
+async function* g(): any { let a: any, b: any; a ||= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} ||= b; }	1005:55
+async function* g(): any { let a: any, b: any; a ??= x => {}; }
+async function* g(): any { let a: any, b: any; x => {} ??= b; }	1005:55
+async function* g(): any { let a: any, b: any; delete x => {}; }	1005:56
+async function* g(): any { let a: any, b: any; void x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; typeof x => {}; }	1005:56
+async function* g(): any { let a: any, b: any; +x => {}; }	1005:50
+async function* g(): any { let a: any, b: any; -x => {}; }	1005:50
+async function* g(): any { let a: any, b: any; ~x => {}; }	1005:50
+async function* g(): any { let a: any, b: any; !x => {}; }	1005:50
+async function* g(): any { let a: any, b: any; await x => {}; }	1005:55
+async function* g(): any { let a: any, b: any; ++x => {}; }	1005:51
+async function* g(): any { let a: any, b: any; --x => {}; }	1005:51
+async function* g(): any { let a: any, b: any; <any>x => {}; }	1005:54
+async function* g(): any { let a: any, b: any; new x => {}; }	1005:53
+async function* g(): any { let a: any, b: any; x => {}++; }	1005:54	1109:56
+async function* g(): any { let a: any, b: any; x => {}--; }	1005:54	1109:56
+async function* g(): any { let a: any, b: any; x => {}!; }	1005:54	1109:55
+async function* g(): any { let a: any, b: any; x => {}.x; }	1005:54
+async function* g(): any { let a: any, b: any; x => {}?.x; }	1005:54
+async function* g(): any { let a: any, b: any; x => {}[0]; }	1005:54
+async function* g(): any { let a: any, b: any; x => {}(0); }	1005:54
+async function* g(): any { let a: any, b: any; x => {}`t`; }	1005:54
+async function* g(): any { let a: any, b: any; x => {} as any; }	1005:55
+async function* g(): any { let a: any, b: any; x => {} satisfies any; }	1005:55
+async function* g(): any { let a: any, b: any; x => {} ? a : b; }	1005:55
+async function* g(): any { let a: any, b: any; x => {}, b; }
+async function* g(): any { let a: any, b: any; let v = x => {}; }
+async function* g(): any { let a: any, b: any; a(x => {}); }
+async function* g(): any { let a: any, b: any; (x => {}); }
+async function* g(): any { let a: any, b: any; return x => {}; }
+async function* g(): any { let a: any, b: any; [x => {}]; }
+async function* g(): any { let a: any, b: any; ({ p: x => {} }); }
+async function* g(): any { let a: any, b: any; a ? x => {} : b; }
+async function* g(): any { let a: any, b: any; a ? b : x => {}; }
+async function* g(): any { let a: any, b: any; [...x => {}]; }
+async function* g(): any { let a: any, b: any; `${x => {}}`; }
+async function* g(): any { let a: any, b: any; a, x => {}; }
+async function* g(): any { let a: any, b: any; class C extends x => {} {} }	1005:65
+async function* g(): any { let a: any, b: any; @x => {} class D {} }	1146:49	1128:50

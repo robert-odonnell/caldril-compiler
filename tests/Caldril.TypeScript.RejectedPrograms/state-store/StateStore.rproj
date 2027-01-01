@@ -1,0 +1,8 @@
+module: StateStore
+language: typescript
+main: main.ts
+files:
+  main.ts
+  todos.ts
+references:
+  libraries/Store/Store.rhil

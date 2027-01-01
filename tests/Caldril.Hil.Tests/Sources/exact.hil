@@ -1,0 +1,510 @@
+module exact.ts
+  export order is @order
+  export chain is @chain
+  export loops is @loops
+  export middle is @middle
+  export leaves is @leaves
+  export both is @both
+  export late
+  export shades
+  export whole
+  export comma is @comma
+  export either
+  export args is @args
+  export tag
+  export spreads is @spreads
+  export early
+  export walked
+  export nested is @nested
+
+class Base
+  static count: number
+  value: number
+
+class Sub extends Base
+  late: () => string
+  #secret: number
+
+class Gauge
+  #n: number
+
+class Wide extends Gauge
+
+class Listed
+  #all: number[]
+  #hidden: () => number
+
+start @exact
+  and what a function it holds, typeof Deep.go does
+  class Base                                            ; runs @Base.static
+  class Sub                                             ; runs @Sub.static
+  function @late
+  const late: (s: Sub) => Promise<string> = @late
+  enum Color { Red = 1, Blue = 4 }
+  namespace Deep { inner: inner, go: @go }
+  const inner: Color.Blue = 4
+  %1 = read namespace Deep.go
+  %2 = call %1 of namespace Deep()                      ; whatever typeof Deep.go is
+  %3 = read namespace Deep.inner
+  %4 = typeof enum Color
+  %5 = array [1, 4, %2, %3, %4]
+  const shades: ("bigint" | "boolean" | "function" | "number" | "object" | "string" | "symbol" | "undefined" | Co... = %5
+  const whole: typeof Deep = namespace Deep
+  let x1: number | undefined
+  function @either
+  const either: () => number | undefined = @either
+  %6 = global String.raw                                ; if the global is intact
+  %7 = global f                                         ; if the global is intact
+  %8 = call %7(1)
+  %9 = call %6 of String with (text "a", %8, text "b")  ; if the global is intact
+  const tag: string = %9
+  class Gauge
+  class Wide
+  function @early
+  const early: (list: Listed) => number = @early
+  class Listed
+  function @walked
+  const walked: (list: Listed) => Generator<number, void, unknown> = @walked
+
+func @order(let i: number) -> (number | { [x: string]: number | undefined; } | undefined)[]
+  and what a function it holds does
+  %1 = global obj                                       ; if the global is intact
+  %2 = call %1()
+  %3 = read %2.list                                     ; if plain data
+  %4 = global f                                         ; if the global is intact
+  %5 = call %4(1)
+  %6 = global f                                         ; if the global is intact
+  %7 = call %6(2)
+  write %3[%5] = %7                                     ; if no item is left out
+  %8 = global obj                                       ; if the global is intact
+  %9 = call %8()
+  %10 = read %9.list                                    ; if plain data
+  %11 = i
+  %12 = numeric %11
+  %13 = %12 + 1 as count
+  i = %13
+  %14 = read %10[%12]                                   ; if in range
+  %15 = global f                                        ; if the global is intact
+  %16 = call %15(3)
+  %17 = %14 + %16 as number
+  write %10[%12] = %17                                  ; if no item is left out
+  %18 = object { a: undefined, k5: 1 }
+  %19 = read %18.a                                      ; if plain data
+  %20 = missing %19
+  %23 = if %20
+  then:
+    %21 = global f                                      ; if the global is intact
+    %22 = call %21(4)
+    give %22
+  else:
+    give %19
+  const a: number = %23
+  %24 = global f                                        ; if the global is intact
+  %25 = call %24(5)
+  %26 = text "k", %25
+  %27 = read %18[%26]                                   ; if plain data
+  const z: number | undefined = %27
+  %28 = rest %18 without "a", %26                       ; if all is shown
+  const rest: { [x: string]: number | undefined; } = %28
+  %29 = array [a, z, rest]
+  return %29
+
+func @chain(o: { a: { b(x: number): number; n: number; }; list: number[]; k?: (() => number) | undefined; } | null) -> number
+  and what a function it holds, { a: { b(x: number): number; n: number; }; list: number[]; k?: (() => number) | undefined; }.k, { b(x: number): number; n: number; }.b does
+  %1 = absent o
+  %7 = if %1
+  then:
+    give undefined
+  else:
+    %2 = read o.a                                       ; if plain data
+    %3 = read %2.b                                      ; if plain data
+    %4 = global f                                       ; if the global is intact
+    %5 = call %4(1)
+    %6 = call %3 of %2(%5)                              ; whatever { b(x: number): number; n: number; }.b is
+    give %6
+  %8 = absent o
+  %13 = if %8
+  then:
+    give undefined
+  else:
+    %9 = read o.k                                       ; if plain data
+    %10 = absent %9
+    %12 = if %10
+    then:
+      give undefined
+    else:
+      %11 = call %9 of o()                              ; whatever { a: { b(x: number): number; n: number; }; list: number[]; k?: (() => number) | undefined; }.k is
+      give %11
+    give %12
+  %14 = absent o
+  %16 = if %14
+  then:
+    give undefined
+  else:
+    %15 = delete o.k
+    give %15
+  %17 = missing %16
+  %18 = if %17
+  then:
+    give true
+  else:
+    give %16
+  %19 = absent o
+  %21 = if %19
+  then:
+    give undefined
+  else:
+    %20 = read o.a                                      ; if plain data
+    give %20
+  %22 = claim %21 : { b(x: number): number; n: number; }  ; was { b(x: number): number; n: number; } | undefined; written `!`; if the claim holds
+  %23 = read %22.n                                      ; if plain data
+  return %23
+
+func @loops() -> (() => number)[]
+  %1 = array []
+  const all: (() => number)[] = %1
+  let i: number (a new one each turn) = 0
+  loop L1
+  test:
+    %2 = i
+    %3 = %2 < 3 as number
+    give %3
+  body:
+    function @loops/push
+    %4 = call all.push(@loops/push)                     ; Array.push; if it is the declared one
+  update:
+    %5 = i
+    %6 = %5 + 1 as count
+    i = %6
+  var j: number = 0
+  loop L2
+  test:
+    %7 = j
+    %8 = %7 < 3 as number
+    give %8
+  body:
+    function @loops/push~2
+    %9 = call all.push(@loops/push~2)                   ; Array.push; if it is the declared one
+  update:
+    %10 = j
+    %11 = %10 + 1 as count
+    j = %11
+  label block
+    %12 = read all.length
+    %13 = %12 > 5 as number
+    if %13
+      break block
+    %14 = call all.pop()                                ; Array.pop; if it is the declared one
+  loop L3
+  body:
+    %15 = read all.length
+    %16 = %15 === 2
+    if %16
+      continue L3
+    %17 = call all.pop()                                ; Array.pop; if it is the declared one
+  test:
+    %18 = read all.length
+    %19 = %18 > 2 as number
+    give %19
+  return all
+
+func @middle(let n: number) -> string
+  and what a function it holds does
+  %1 = n
+  switch %1 L1
+  test:
+    %2 = global f                                       ; if the global is intact
+    %3 = call %2(1)
+    give %3
+  case:
+    return "a"
+  default:
+    %4 = n
+    %5 = %4 + 1 as count
+    n = %5
+  test:
+    %6 = global f                                       ; if the global is intact
+    %7 = call %6(2)
+    give %7
+  case:
+    %8 = n
+    %9 = "b" + %8 as text
+    return %9
+
+func @leaves() -> number
+  and what a function it holds does
+  try
+  body:
+    %1 = global f                                       ; if the global is intact
+    %2 = call %1(1)
+    return %2
+  finally:
+    %3 = global f                                       ; if the global is intact
+    %4 = call %3(2)
+
+get @Base.get twice() -> number
+  %1 = read this.value                                  ; if plain data
+  %2 = %1 * 2 as number
+  return %2
+
+method @Base.hi() -> string
+  return "base"
+
+fields @Base.fields
+  define this.value = 1
+
+static @Base.static
+  define this.count = 0
+
+method @Sub.has(o: object) -> boolean
+  %1 = #secret in o                                     ; private to Sub
+  return %1
+
+get @Sub.get twice() -> number
+  %1 = run get super.twice                              ; @Base.get twice; if it is the declared one
+  %2 = read this.#secret                                ; private to Sub
+  %3 = %1 + %2 as number
+  return %3
+
+fields @Sub.fields
+  function @Sub.fields/late
+  define this.late = @Sub.fields/late
+  define this.#secret = 2                               ; private to Sub
+
+static @Sub.static
+  %1 = read class Sub.count                             ; if plain data
+  %2 = %1 + 1 as number
+  write class Sub.count = %2                            ; if plain data
+
+func* @both() -> Generator<number, void, unknown>
+  suspends
+  %1 = array [1, 2]
+  %2 = yield* %1
+  %3 = yield 3
+
+async func @late(s: Sub) -> Promise<string>
+  and what Sub.late, a function it holds does
+  suspends
+  %1 = call Promise.resolve(1)                          ; if the global is intact
+  %2 = array [%1]
+  for each %3 await of %2 L1                            ; if it is the declared one
+    const x: number = %3
+    %4 = global f                                       ; if the global is intact
+    %5 = call %4(x)
+  %6 = absent s
+  %9 = if %6
+  then:
+    give undefined
+  else:
+    %7 = read s.late                                    ; if plain data
+    %8 = call %7 of s()                                 ; whatever Sub.late is
+    give %8
+  return %9
+
+func @go() -> Color
+  return inner
+
+func @comma(let a: number) -> 3 | undefined
+  and what a function it holds does
+  %1 = a
+  %2 = numeric %1
+  %3 = %2 + 1 as count
+  a = %3
+  %4 = a
+  %5 = %4 * 2 as number
+  let b: number = %5
+  %6 = b
+  %7 = a
+  %8 = array [%6, %7]
+  with items %9 of %8, first 2                          ; if it is the declared one
+    %10 = read %9[0]
+    a = %10
+    %11 = read %9[1]
+    b = %11
+  %12 = a
+  %13 = b
+  %14 = %12 > %13 as number
+  %17 = if %14
+  then:
+    b = 3
+    give 3
+  else:
+    %15 = global f                                      ; if the global is intact
+    %16 = call %15(9)
+    give undefined
+  return %17
+
+func @either() -> number | undefined
+  and what a function it holds does
+  %1 = x1
+  %2 = absent %1
+  %5 = if %2
+  then:
+    %3 = global f                                       ; if the global is intact
+    %4 = call %3(1)
+    x1 = %4
+    give %4
+  else:
+    give %1
+  %6 = truth %5                                         ; was number
+  %12 = if %6
+  then:
+    give %5
+  else:
+    %7 = x1
+    %8 = truth %7                                       ; was number | undefined
+    %11 = if %8
+    then:
+      %9 = global f                                     ; if the global is intact
+      %10 = call %9(2)
+      x1 = %10
+      give %10
+    else:
+      give %7
+    give %11
+  return %12
+
+func @args(...rest: number[]) -> number
+  %1 = global Math.max                                  ; if the global is intact
+  %2 = items rest all now                               ; if it is the declared one
+  %3 = new Set(rest)                                    ; if the global is intact
+  %4 = call %1 of Math(0, ...all %2, ...all %3)         ; if the global is intact
+  return %4
+
+get @Gauge.get size() -> number
+  %1 = read this.#n                                     ; private to Gauge
+  return %1
+
+set @Gauge.set size(v: number) -> void
+  write this.#n = v                                     ; private to Gauge
+
+get @Gauge.get twice() -> number
+  return 2
+
+method @Gauge.valueOf() -> number
+  %1 = read this.#n                                     ; private to Gauge
+  return %1
+
+method @Gauge.toString() -> string
+  return "g"
+
+fields @Gauge.fields
+  define this.#n = 1                                    ; private to Gauge
+
+get @Wide.get twice() -> number
+  run set super.size = 4                                ; @Gauge.set size; if it is the declared one
+  %1 = run get super.twice                              ; @Gauge.get twice; if it is the declared one
+  return %1
+
+func @spreads(g: Gauge, o: { a: number; go: (n: number) => number; }, xs: number[]) -> {}[]
+  and what a function it holds, { a: number; go: (n: number) => number; }.go does
+  %1 = run get g.size                                   ; @Gauge.get size; if it is the declared one
+  const size: number = %1
+  %2 = rest g without "size"                            ; if all is shown
+  const others: {} = %2
+  %3 = object { ...all o }                              ; if all is shown
+  %4 = global f                                         ; if the global is intact
+  %5 = read o.a                                         ; if plain data
+  %6 = call %4(%5)
+  %7 = object { ...all %3, b: %6 }
+  const early: { a: number; go: (n: number) => number; b: number; } = %7
+  %8 = object { ...all o }                              ; if all is shown
+  function @spreads/map
+  %9 = call xs.map(@spreads/map)                        ; Array.map; if it is the declared one
+  %10 = object { ...all %8, b: %9 }
+  const plain: { a: number; go: (n: number) => number; b: number[]; } = %10
+  %11 = items xs all now                                ; if it is the declared one
+  %12 = call xs.pop()                                   ; Array.pop; if it is the declared one
+  %13 = array [...all %11, %12]
+  const list: (number | undefined)[] = %13
+  %14 = read o.go                                       ; if plain data
+  write o.a = 2                                         ; if plain data
+  %15 = call %14 of o(2)                                ; whatever { a: number; go: (n: number) => number; }.go is
+  %16 = call g.valueOf()                                ; @Gauge.valueOf; if it is the declared one
+  %17 = call g.valueOf()                                ; @Gauge.valueOf; if it is the declared one
+  %18 = %16 < %17 as number
+  %19 = call g.toString()                               ; @Gauge.toString; if it is the declared one
+  %20 = text %19
+  %21 = array [size, others, early, plain, list, %18, %20]
+  return %21
+
+func @early(list: Listed) -> number
+  %1 = call list.size()                                 ; @Listed.size; if it is the declared one
+  return %1
+
+method @Listed.size() -> number
+  %1 = read this.#all                                   ; private to Listed
+  %2 = read %1.length
+  return %2
+
+method @Listed.show() -> number
+  and what this.#hidden does
+  %1 = read this.#hidden                                ; private to Listed
+  %2 = call %1 of this()                                ; whatever this.#hidden is; private to Listed
+  return %2
+
+method* @Listed.[Symbol.iterator]() -> Generator<number, void, unknown>
+  suspends
+  %1 = read this.#all                                   ; private to Listed
+  %2 = yield* %1
+
+fields @Listed.fields
+  %1 = array [1]
+  define this.#all = %1                                 ; private to Listed
+  function @Listed.fields/#hidden
+  define this.#hidden = @Listed.fields/#hidden          ; private to Listed
+
+func @walked(list: Listed) -> Generator<number, void, unknown>
+  %1 = call list.[Symbol.iterator]()                    ; @Listed.[Symbol.iterator]; if it is the declared one
+  return %1
+
+func @nested(start: number) -> { twice: (n: number) => void; both: () => void; }
+  function @nested/twice
+  let total: number = start
+  function @nested/add
+  const add: (n: number) => void = @nested/add
+  function @nested/both
+  %1 = object { twice: @nested/twice, both: @nested/both }
+  return %1
+
+func @loops/push() -> number
+  captures let i
+  %1 = i
+  return %1
+
+func @loops/push~2() -> number
+  captures let j
+  %1 = j
+  return %1
+
+func @Sub.fields/late() -> string
+  captures this
+  %1 = call super.hi()                                  ; @Base.hi; if it is the declared one
+  %2 = read this.value                                  ; if plain data
+  %3 = %1 + %2 as text
+  return %3
+
+func @spreads/map(x: number) -> number
+  %1 = x + 1 as number
+  return %1
+
+func @Listed.fields/#hidden() -> number
+  captures this
+  %1 = call this.size()                                 ; @Listed.size; if it is the declared one
+  return %1
+
+func @nested/twice(n: number) -> void
+  captures let total
+  %1 = call @nested/add(n)
+  %2 = call @nested/add(n)
+
+func @nested/add(n: number) -> void
+  captures let total
+  %1 = total
+  %2 = %1 + n as number
+  total = %2
+
+func @nested/both() -> void
+  captures let total
+  %1 = call @nested/twice(1)
+  return %1

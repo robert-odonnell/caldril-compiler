@@ -1,0 +1,12 @@
+ok Secret Handshake > Create A Handshake For A Number > wink for 1
+ok Secret Handshake > Create A Handshake For A Number > double blink for 10
+ok Secret Handshake > Create A Handshake For A Number > close your eyes for 100
+ok Secret Handshake > Create A Handshake For A Number > jump for 1000
+ok Secret Handshake > Create A Handshake For A Number > combine two actions
+ok Secret Handshake > Create A Handshake For A Number > reverse two actions
+ok Secret Handshake > Create A Handshake For A Number > reversing one action gives the same action
+ok Secret Handshake > Create A Handshake For A Number > reversing no actions still gives no actions
+ok Secret Handshake > Create A Handshake For A Number > all possible actions
+ok Secret Handshake > Create A Handshake For A Number > reverse all possible actions
+ok Secret Handshake > Create A Handshake For A Number > do nothing for zero
+11 passed, 0 failed

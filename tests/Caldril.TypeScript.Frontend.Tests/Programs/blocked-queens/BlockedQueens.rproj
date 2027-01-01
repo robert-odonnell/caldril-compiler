@@ -1,0 +1,5 @@
+module: BlockedQueens
+language: typescript
+main: main.ts
+files:
+  main.ts

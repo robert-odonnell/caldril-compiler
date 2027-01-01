@@ -1,0 +1,50 @@
+1. A fills the cart; its state reaches B at once, and C late
+  m1 A>B <A:5> is after: merged
+  m3 B>C <A:5 B:3> is after: merged
+  m2 A>C <A:5> is before: ignored
+  m3 B>C <A:5 B:3> is equal: ignored
+  m4 B>A <A:5 B:3> is after: merged
+  A <A:5 B:3> [apples x5, pears x2] note "leave at door" coupons {SPRING, VIP} visits 2
+  B <A:5 B:3> [apples x5, pears x2] note "leave at door" coupons {SPRING, VIP} visits 2
+  C <A:5 B:3> [apples x5, pears x2] note "leave at door" coupons {SPRING, VIP} visits 2
+  clocks: A-B equal, A-C equal, B-C equal, B-A equal
+2. a partition separates A from B and C; each side keeps working
+  sends across the partition lost: 3 (network counts 3)
+  m5 B>C <A:5 B:7> is concurrent: merged
+  m6 C>B <A:5 B:7 C:4> is after: merged
+  A <A:9 B:3> [apples x4] note "ring bell" coupons {VIP} visits 2
+  B <A:5 B:7 C:4> [apples x9, pears x3, plums x1] note "call first" coupons {SPRING} visits 4
+  C <A:5 B:7 C:4> [apples x9, pears x3, plums x1] note "call first" coupons {SPRING} visits 4
+  clocks: A-B concurrent, A-C concurrent, B-C equal, B-A concurrent
+3. the partition heals; everyone sends to everyone, delivered newest first, one twice
+  m12 C>B <A:5 B:7 C:4> is equal: ignored
+  m12 C>B <A:5 B:7 C:4> is equal: ignored
+  m11 C>A <A:5 B:7 C:4> is concurrent: merged
+  m10 B>C <A:5 B:7 C:4> is equal: ignored
+  m9 B>A <A:5 B:7 C:4> is before: ignored
+  m8 A>C <A:9 B:3> is concurrent: merged
+  m7 A>B <A:9 B:3> is concurrent: merged
+  A <A:9 B:7 C:4> [apples x8, pears x3, plums x1] note "call first" coupons {SPRING} visits 4
+  B <A:9 B:7 C:4> [apples x8, pears x3, plums x1] note "call first" coupons {SPRING} visits 4
+  C <A:9 B:7 C:4> [apples x8, pears x3, plums x1] note "call first" coupons {SPRING} visits 4
+  converged: true; clocks: A-B equal, A-C equal, B-C equal, B-A equal; messages still queued: 0
+  merged/ignored: A 2/1, B 3/2, C 3/3
+  apples 8 (+9 -1); pears 3 (+3 -0)
+  note call first (stamp 12 by B); visits 4 [A:1 B:2 C:1]
+4. six merge orders of the partitioned states agree with the replicas: true
+5. merge laws
+  vector clock: 4 samples, 100 checks, all hold
+  G-counter: 4 samples, 100 checks, all hold
+  PN-counter: 4 samples, 100 checks, all hold
+  LWW register: 4 samples, 100 checks, all hold
+  OR-set: 5 samples, 180 checks, all hold
+  map of PN-counters: 4 samples, 100 checks, all hold
+  cart: 4 samples, 100 checks, all hold
+  maximum: 4 samples, 100 checks, all hold
+  sum: 4 samples, 100 checks, 20 fail (idempotence)
+  keep mine: 4 samples, 100 checks, 12 fail (commutativity)
+  average: 4 samples, 100 checks, 60 fail (associativity, idempotence)
+6. errors
+  NetworkError (message): no message m1
+  NetworkError (replica): no replica D
+  NetworkError (message): no message m99

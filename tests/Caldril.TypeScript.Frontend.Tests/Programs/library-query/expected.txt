@@ -1,0 +1,17 @@
+Ada Bo
+Cy Di
+Cy Di
+Di Ada
+Ada Di Bo Cy Ed / Bo Cy Di Ada Ed
+10,30
+Di 80
+Ed 55
+core 2  160   90.0
+web  2  145   80.0
+ops  1   55   55.0
+Ada@3 Bo@3 Cy@1 Di@1 Ed@0 Ed@9
+0 1,4,16 4
+1 5 0,4,8 none
+Di < Cy < Ada 5
+l3 o2 2
+core 3

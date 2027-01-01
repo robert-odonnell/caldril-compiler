@@ -1,0 +1,7 @@
+module: OrderProjections
+language: typescript
+main: main.ts
+files:
+  main.ts
+  order.ts
+  signal.ts

@@ -1,0 +1,8 @@
+module: CalendarCron
+language: typescript
+main: main.ts
+files:
+  main.ts
+  civil.ts
+  cron.ts
+  schedule.ts

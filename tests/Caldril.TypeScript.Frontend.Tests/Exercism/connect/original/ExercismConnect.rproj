@@ -1,0 +1,6 @@
+module: ExercismConnect
+language: typescript
+main: main.ts
+files:
+  main.ts
+  connect.ts

@@ -1,0 +1,20 @@
+initial: 3 changed paths
+  + docs/api aad0
+  + docs/index c51b
+  + logo 00c4
+  byte delta 1343
+refresh: 4 changed paths
+  - docs/api aad0
+  + docs/faq bf01
+  ~ docs/index c51b -> 0c45
+  + map 2e8a
+  byte delta -59
+unchanged: 0 changed paths
+  byte delta 0
+retire: 4 changed paths
+  - docs/faq bf01
+  - docs/index 0c45
+  - logo 00c4
+  - map 2e8a
+  byte delta -1284
+duplicate or unordered path: docs/faq

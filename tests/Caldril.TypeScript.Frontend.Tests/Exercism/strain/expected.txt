@@ -1,0 +1,15 @@
+ok strain > keeps on empty array returns empty array
+ok strain > keeps everything
+ok strain > keeps nothing
+ok strain > keeps first and last
+ok strain > keeps neither first nor last
+ok strain > keeps strings
+ok strain > keeps arrays
+ok strain > empty discard
+ok strain > discards everything
+ok strain > discards nothing
+ok strain > discards first and last
+ok strain > discards neither first nor last
+ok strain > discards strings
+ok strain > discards arrays
+14 passed, 0 failed

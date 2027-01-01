@@ -1,0 +1,6 @@
+module: ExercismLinkedList
+language: typescript
+main: main.ts
+files:
+  main.ts
+  linked-list.ts

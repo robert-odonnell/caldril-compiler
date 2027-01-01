@@ -1,0 +1,8 @@
+module: ComponentDemand
+language: typescript
+main: main.ts
+files:
+  main.ts
+  graph.ts
+  matrix.ts
+  topology.ts

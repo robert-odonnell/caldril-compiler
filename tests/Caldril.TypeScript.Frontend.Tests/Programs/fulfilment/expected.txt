@@ -1,0 +1,15 @@
+order collection
+  pay ignored: basket 0
+  add accepted: basket 2
+  pay accepted: paid R1 for 2
+  dispatch accepted: sent P1
+  cancel ignored: sent P1
+  deliver accepted: received P1
+  deliver ignored: received P1
+order return
+  add accepted: basket 4
+  pay accepted: paid R2 for 4
+  cancel accepted: refund R2
+  dispatch ignored: refund R2
+order empty
+  cancel accepted: void

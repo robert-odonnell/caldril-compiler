@@ -1,0 +1,10 @@
+module: LispEval
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  values.ts
+  reader.ts
+  primitives.ts
+  evaluator.ts

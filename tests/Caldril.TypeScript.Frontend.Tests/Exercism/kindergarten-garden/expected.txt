@@ -1,0 +1,23 @@
+ok partial Garden > garden with single student
+ok partial Garden > different garden with single student
+ok partial Garden > garden with two students
+ok partial Garden > multiple students for the same garden with three students > second student's garden
+ok partial Garden > multiple students for the same garden with three students > third student's garden
+ok full garden > for Alice, first student's garden
+ok full garden > for Bob, second student's garden
+ok full garden > for Charlie
+ok full garden > for David
+ok full garden > for Eve
+ok full garden > for Fred
+ok full garden > for Ginny
+ok full garden > for Harriet
+ok full garden > for Ileana
+ok full garden > for Joseph
+ok full garden > for Kincaid, second to last student's garden
+ok full garden > for Larry, last student's garden
+ok disordered class > for Patricia
+ok disordered class > for Roger
+ok disordered class > for Samantha
+ok disordered class > for Xander
+ok Two gardens, different students > Bob and Charlie for each garden
+22 passed, 0 failed

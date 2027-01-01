@@ -1,0 +1,8 @@
+module: RequestSchemas
+language: typescript
+main: main.ts
+files:
+  main.ts
+  requests.ts
+  shape/result.ts
+  shape/schema.ts

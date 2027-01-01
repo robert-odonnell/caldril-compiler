@@ -1,0 +1,24 @@
+playing So What
+first play, 545 seconds
+playing Blue in Green
+Blue in Green: 29.7%
+true 1
+volume 7
+volume off
+false false progress,volume
+warning: "stop" has 3 listeners
+stopped
+stopped
+really
+stopped
+really
+0 false
+resuming
+volume 1
+volume 2
+volume 5
+mirror 5
+volume 6
+ListenerError / stop / A listener for "stop" failed: no needle / true
+So What: 50.0%
+awaited So What 272.5

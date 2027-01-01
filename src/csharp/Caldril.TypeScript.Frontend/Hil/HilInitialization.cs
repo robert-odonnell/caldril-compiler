@@ -1,0 +1,314 @@
+using Caldril.TypeScript.Frontend.Findings;
+using Caldril.Core;
+using Caldril.Diagnostics;
+using Caldril.Hil;
+using Caldril.TypeScript.Frontend.Projects;
+
+namespace Caldril.TypeScript.Frontend.Hil;
+
+internal sealed partial class HilProject
+{
+    // A child runs only the unconditional initializers of a library.
+    // Compute the roots from the checked bodies, including after decoding.
+    private readonly HashSet<Function> deferred = [];
+
+    internal bool VerifyStarts(Program unit, HilLink link)
+    {
+        if (IsRuntimeLibrary) return !Effectful;
+        var start = new Startup(this, link);
+        foreach (var module in unit.Modules)
+            if (start.FirstEffect(module.Start) != null) deferred.Add(module.Start);
+        return Effectful == (deferred.Count != 0);
+    }
+
+    // spec: CMP-HIL-013(7), CMP-HIL-024(2). A file that relies on a deferred
+    // initializer must itself wait. Walk the reverse edges so cycles agree.
+    internal HashSet<string> DeferredStarts(List<Module> modules)
+    {
+        var skipped = new HashSet<string>(StringComparer.Ordinal);
+        var dependents = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        foreach (var module in modules)
+        {
+            var owner = sources.TryGetValue(module.File, out var id) && origins.TryGetValue(id, out var origin)
+                ? origin.Owner : this;
+            if (owner.deferred.Contains(module.Start)) skipped.Add(module.File);
+            foreach (var request in module.Requests)
+                if (request.File is { } dependency)
+                {
+                    if (!dependents.TryGetValue(dependency, out var users))
+                        dependents.Add(dependency, users = []);
+                    users.Add(module.File);
+                }
+        }
+        var pending = new Stack<string>(skipped);
+        while (pending.TryPop(out var next))
+            if (dependents.TryGetValue(next, out var users))
+                foreach (var file in users)
+                    if (skipped.Add(file)) pending.Push(file);
+        return skipped;
+    }
+
+    // spec: CMP-TOKEN-004(3). An object owns its own start functions. The
+    // objects it imports have separate initializers, even after linking.
+    internal void CheckStarts(Program own, Func<Place, SourceSpan> span, DiagnosticBag errors)
+    {
+        if (IsRuntimeLibrary || project.MainFile is { } main && own.Modules.Count == 1 && LocalProviders.Count == 0 &&
+            !own.Modules[0].Requests.Any(request => request.File == main)) return;
+        var start = new Startup(this);
+        if (project.MainFile is { } root) start.CheckFirstValues(own, root);
+        var effects = new List<(Module Module, Op Effect)>();
+        foreach (var module in own.Modules)
+            if (start.FirstEffect(module.Start) is { } op)
+                effects.Add((module, op));
+        Effectful = effects.Count != 0;
+        if (!Effectful) return;
+        if (CheckingBodies)
+            foreach (var (module, _) in effects) deferred.Add(module.Start);
+        var effect = Where(effects[0].Module, effects[0].Effect);
+        foreach (var (_, _, at) in LocalProviders)
+        {
+            errors.Report(Diagnostic.Error(DiagnosticCode.TypeCheckError, span(at),
+                $"A file with 'provide' does nothing else when it is loaded, and this one does: {effect}. Move that into a function (CMP-TOKEN-004(3)).")
+                .Refused(Refusals.ProvideDeclaration));
+        }
+
+        // A program must reach each effect and order any pair of them by
+        // value imports. Type-only imports leave no request in the HIL.
+        if (project.MainFile is not { } entry) return;
+        var files = own.Modules.ToDictionary(m => m.File, StringComparer.Ordinal);
+        var reached = Reach(entry);
+        var ordered = new List<(Module Module, Op Effect, HashSet<string> Reached)>();
+        foreach (var (module, op) in effects.OrderBy(item => item.Module.File, StringComparer.Ordinal))
+        {
+            if (module.File == entry) continue;
+            if (!reached.Contains(module.File))
+            {
+                errors.Report(Diagnostic.Error(DiagnosticCode.TypeCheckError, span(op.At),
+                    $"'{module.File}' does something when it is loaded, but the program '{entry}' does not import it, directly or not, so nothing says when. {Where(module, op)}.")
+                    .Refused(Refusals.UnreachedEffectfulFile) with { Fixes = [Importing(entry, module.File)] });
+                continue;
+            }
+            var uses = Reach(module.File);
+            foreach (var (other, previous, imports) in ordered)
+            {
+                CompilationBudget.Checkpoint();
+                var cycle = uses.Contains(other.File);
+                if (cycle != imports.Contains(module.File)) continue;
+                var why = cycle ? "import each other" : "neither imports the other";
+                var diagnostic = Diagnostic.Error(DiagnosticCode.TypeCheckError, span(op.At),
+                    $"'{other.File}' and '{module.File}' both do something when they are loaded, and {why}, directly or not, so nothing says which goes first. {Where(other, previous)}. {Where(module, op)}.")
+                    .Refused(cycle ? Refusals.EffectfulFilesInCycle : Refusals.UnorderedEffectfulFiles);
+                errors.Report(cycle ? diagnostic : diagnostic with { Fixes = [Importing(module.File, other.File)] });
+            }
+            ordered.Add((module, op, uses));
+        }
+
+        HashSet<string> Reach(string name)
+        {
+            HashSet<string> visited = new(StringComparer.Ordinal);
+            Stack<string> pending = new();
+            pending.Push(name);
+            while (pending.TryPop(out var next))
+                if (visited.Add(next) && files.TryGetValue(next, out var file))
+                    foreach (var request in file.Requests)
+                        if (request.File is { } dependency)
+                            pending.Push(dependency);
+            return visited;
+        }
+
+        string Where(Module module, Op op)
+        {
+            var source = layout.Files.First(file => file.File.FileName == module.File);
+            var at = op.At;
+            var what = at.Start >= 0 && at.End > at.Start && at.End <= source.Text.Length
+                ? source.Text[at.Start..Math.Min(at.End, at.Start + 120)] : op.Kind.ToString();
+            return $"{source.Path}:{at.Line}:{at.Column}: {what}";
+        }
+
+        DiagnosticFix Importing(string from, string to)
+        {
+            var file = layout.Files.First(item => item.Path == from);
+            var literal = ProjectDeclarations.StringLiteral(ModuleResolution.RelativeSpecifier(from, to));
+            var end = new SourceSpan(new SourceId(file.Index + 1), file.Text.Length, 0);
+            return new($"Write 'import {literal};' in '{from}'.", [new(end, $"\nimport {literal};\n")]) { Name = RepairNames.SideEffectImport };
+        }
+    }
+
+    // Follow checked call targets, including those in other objects. Do not
+    // trust a declaration comment as a proof of what a body does. A recursive
+    // or open call cannot be proved to finish without effects.
+    private sealed class Startup(HilProject owner, HilLink? imports = null)
+    {
+        private readonly Dictionary<Function, bool> inert = [];
+        private readonly Dictionary<Variable, Function?> closures = [];
+        private readonly HashSet<Op> earlyCalls = [];
+
+        // spec: CMP-HIL-013(3,4), CMP-HIL-024(2). A cycle can read a
+        // binding before its declaration runs. Check a direct read in
+        // the file's startup order. A call that can make such a read is
+        // effectful here, but its body can also be called after startup.
+        internal void CheckFirstValues(Program program, string entry)
+        {
+            var files = program.Modules.ToDictionary(m => m.File, StringComparer.Ordinal);
+            HashSet<Variable> pending = [];
+            HashSet<Class> classes = [];
+            foreach (var module in program.Modules)
+                foreach (var op in module.Start.Body)
+                    if (op is { Kind: OpKind.Declare, Variable: { Kind: VariableKind.Const or VariableKind.Let } binding })
+                        pending.Add(binding);
+                    else if (op is { Kind: OpKind.Class, Class: { } declared }) classes.Add(declared);
+            var started = new HashSet<string>(StringComparer.Ordinal);
+            HashSet<Function> safe = [];
+            foreach (var (_, code, _) in owner.LocalProviders) Start(code.File);
+            Start(entry);
+
+            void Start(string file)
+            {
+                System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+                if (!started.Add(file) || !files.TryGetValue(file, out var module)) return;
+                foreach (var request in module.Requests)
+                    if (request.File is { } dependency) Start(dependency);
+                foreach (var op in Program.Walk(module.Start.Body))
+                {
+                    CompilationBudget.Checkpoint();
+                    if (op.Kind == OpKind.Declare && op.Variable != null) pending.Remove(op.Variable);
+                    if (op.Kind == OpKind.Class && op.Class != null) classes.Remove(op.Class);
+                    if (Early(op)) op.Relies |= Relies.FirstValue;
+                    if (CallsEarly(op)) earlyCalls.Add(op);
+                }
+            }
+
+            // A namespace object installs getters. Its member operands
+            // name bindings to read later, not values read at construction.
+            bool Early(Op op) => op is not { Kind: OpKind.Object, Space.Kind: SpaceKind.Namespace } && (
+                op is { Kind: OpKind.Load, Variable: { } binding } && pending.Contains(binding) ||
+                op.Uses.Any(value => value is Operand.Named name && pending.Contains(name.Variable) ||
+                    value is Operand.Made type && classes.Contains(type.Class)));
+
+            bool CallsEarly(Op op) => op.Target switch
+            {
+                Target.One one => ReadsEarly(one.Function),
+                Target.OneOf many => many.Functions.Any(ReadsEarly),
+                Target.Value { Held: Operand.Code code } => ReadsEarly(code.Function),
+                Target.Value { Held: Operand.Named named } => Closure(named.Variable) is { } call && ReadsEarly(call),
+                Target.Library when Mapper(op) is { } map => ReadsEarly(map),
+                _ => false,
+            };
+
+            bool ReadsEarly(Function function)
+            {
+                System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+                if (!files.ContainsKey(function.File) || !safe.Add(function)) return false;
+                foreach (var op in Program.Walk(function.Body))
+                {
+                    CompilationBudget.Checkpoint();
+                    if (!Early(op) && !CallsEarly(op)) continue;
+                    safe.Remove(function);
+                    return true;
+                }
+                return false;
+            }
+        }
+
+        internal Op? FirstEffect(Function body)
+        {
+            Op? previous = null;
+            foreach (var op in Program.Walk(body.Body))
+            {
+                CompilationBudget.Checkpoint();
+                if (earlyCalls.Contains(op) || HasEffect(body, op, previous)) return op;
+                previous = op;
+            }
+            return null;
+        }
+
+        private bool Pure(Function body)
+        {
+            if (body.IsAsync || body.IsGenerator) return false;
+            if (inert.TryGetValue(body, out var known)) return known;
+            System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+            inert.Add(body, false);
+            return inert[body] = FirstEffect(body) == null;
+        }
+
+        private Function? Closure(Variable variable)
+        {
+            if (variable.Kind != VariableKind.Const) return null;
+            if (closures.TryGetValue(variable, out var known)) return known;
+            var operations = variable.Owner.Body;
+            foreach (var op in operations)
+                if (op.Kind == OpKind.Store && op.Variable == variable && op.Operands is [var value])
+                    return closures[variable] = value switch
+                    {
+                        Operand.Code code => code.Function,
+                        Operand.Temp temp => operations.FirstOrDefault(item => item.Kind == OpKind.Function && item.Result == temp)?.Function,
+                        _ => null,
+                    };
+            return closures[variable] = null;
+        }
+
+        private static bool ReadsMutableStatic(Function body, Op op)
+        {
+            var type = op.Operands[0] switch
+            {
+                Operand.Made made => made.Class,
+                Operand.Named { Variable.Kind: VariableKind.This } when body.IsStatic => body.Class,
+                _ => null,
+            };
+            if (type == null) return false;
+            HashSet<Class> visited = [];
+            while (type != null && visited.Add(type))
+            {
+                foreach (var field in type.Fields)
+                    if (field.IsStatic && (op.Name == null || field.Name == op.Name) && !field.IsReadonly)
+                        return true;
+                type = (type.Base as Operand.Made)?.Class;
+            }
+            return false;
+        }
+
+        private bool HasEffect(Function body, Op op, Op? previous) => op.Kind switch
+        {
+            // The prologue stores a parameter's default in its own
+            // binding. The expression computing it is checked separately.
+            OpKind.Store when op.Variable is { Kind: VariableKind.Parameter, Changes: false } parameter &&
+                parameter.Owner == body && body.Body.Take(body.ParameterSteps).Contains(op) => false,
+            OpKind.Store => previous?.Kind != OpKind.Declare || previous.Variable != op.Variable || op.Variable?.Owner != body,
+            OpKind.Load => op.Variable is { Kind: VariableKind.Let or VariableKind.Var } variable && variable.Owner != body,
+            OpKind.Read or OpKind.ReadAt => ReadsMutableStatic(body, op),
+            OpKind.Write or OpKind.WriteAt => op.Detail is not ("define" or "first") &&
+                !(body.Kind == FunctionKind.Constructor && op.Operands[0] is Operand.Named { Variable.Kind: VariableKind.This }),
+            OpKind.Class => op.Target != null && !PureCall(op),
+            OpKind.Call or OpKind.New or OpKind.CallSuper or OpKind.CallTagged => !PureCall(op),
+            OpKind.ReadAccessor or OpKind.WriteAccessor or OpKind.Delete or OpKind.Decorate or OpKind.Isolate or
+                OpKind.Await or OpKind.Yield or OpKind.YieldAll or OpKind.Throw or OpKind.Loop or OpKind.ForEach or
+                OpKind.Using or OpKind.With or OpKind.Debugger or OpKind.Unsupported => true,
+            OpKind.Import => op.Request == null,
+            _ => false,
+        };
+
+        // Only the declared array operation and a directly supplied
+        // function give both analyses a known callback body to inspect.
+        private static Function? Mapper(Op op) =>
+            op.Target is Target.Library { Name: "Array.map" or "ReadonlyArray.map" } &&
+            op.Parts is [{ Kind: PartKind.Item, Value: Operand.Code { Function.IsDeclared: false } code }] ? code.Function : null;
+
+        private bool PureCall(Op op) => op.Target switch
+        {
+            Target.One one => Pure(one.Function),
+            Target.OneOf { And: null } set => (set.Functions.Count != 0 || op.Kind == OpKind.New) && set.Functions.All(Pure),
+            Target.Value { Held: Operand.Code code } => Pure(code.Function),
+            Target.Value { Held: Operand.Named named } => Closure(named.Variable) is { } function && Pure(function),
+            Target.Package package => owner.NativeCalls.TryGetValue(package, out var native) ? native.IsFactory :
+                imports?.Libraries.Any(unit => unit.Project.NativeCalls.TryGetValue(package, out var call) && call.IsFactory) == true,
+            Target.Library { Name: "provide" or "Symbol" } => true,
+            Target.Library { Name: "Map" or "Set" or "WeakMap" or "WeakSet" } => op.Kind == OpKind.New && op.Parts.Count == 0,
+            Target.Library { Name: "Error" or "TypeError" or "RangeError" or "SyntaxError" or "URIError" } =>
+                op.Parts.Count == 0 || op.Parts is [{ Kind: PartKind.Item } message] && message.Value.TypeOf.Only(Kinds.Primitive),
+            Target.Library when Mapper(op) is { } map => Pure(map),
+            Target.Library { Name: "String" } => op.Parts.All(part => part.Value.TypeOf.Only(Kinds.Primitive)),
+            Target.Library call => call.Name.StartsWith("Math.", StringComparison.Ordinal) && call.Name is not ("Math.random" or "Math.sumPrecise"),
+            _ => false,
+        };
+    }
+}

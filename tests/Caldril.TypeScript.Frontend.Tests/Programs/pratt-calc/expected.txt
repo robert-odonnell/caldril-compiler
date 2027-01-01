@@ -1,0 +1,51 @@
+-- precedence and associativity
+1 + 2 * 3  =>  (+ 1 (* 2 3))  =  7
+(1 + 2) * 3  =>  (* (+ 1 2) 3)  =  9
+10 - 4 - 3  =>  (- (- 10 4) 3)  =  3
+2 ^ 3 ^ 2  =>  (^ 2 (^ 3 2))  =  512
+-2 ^ 2  =>  (- (^ 2 2))  =  -4
+2 * -x  =>  (* 2 (- x))  =  -6
+3! + 4!  =>  (+ (post! 3) (post! 4))  =  30
+-3!  =>  (- (post! 3))  =  -6
+2 ^ 3!  =>  (^ 2 (post! 3))  =  64
+18 / 3 / 2 % 2  =>  (% (/ (/ 18 3) 2) 2)  =  1
+-- comparisons, logic and conditionals
+x < y && y < 5  =>  (&& (< x y) (< y 5))  =  1
+x == 3 || 1 / 0  =>  (|| (== x 3) (/ 1 0))  =  1
+!(x > y) != 0  =>  (!= (! (> x y)) 0)  =  1
+x > y ? x : y  =>  (if (> x y) x y)  =  4
+x > 1 ? y > 1 ? 11 : 10 : 0  =>  (if (> x 1) (if (> y 1) 11 10) 0)  =  11
+x > 9 ? 1 : y > 9 ? 2 : 3  =>  (if (> x 9) 1 (if (> y 9) 2 3))  =  3
+1 + (x >= 3 ? 10 : 20) * 2  =>  (+ 1 (* (if (>= x 3) 10 20) 2))  =  21
+-- functions
+max(x, y, 2) + min(x, y, 2)  =>  (+ (max x y 2) (min x y 2))  =  6
+sqrt(x * x + y * y)  =>  (sqrt (+ (* x x) (* y y)))  =  5
+clamp(x * rate * 10, 0, 5)  =>  (clamp (* (* x rate) 10) 0 5)  =  5
+abs(-max(1, 2))  =>  (abs (- (max 1 2)))  =  2
+max(1)  =>  (max 1)  =  1
+-- errors
+1 + * 2
+    ^ unexpected '*'
+(1 + 2
+      ^ expected ')'
+max(1, 2
+        ^ expected ')' to close the call of max
+1 2
+  ^ unexpected '2'
+3 $ 4
+  ^ unexpected character '$'
+1.2.3
+   ^ a number has one decimal point
+x = 3
+  ^ unexpected '='
+x ? 1
+     ^ expected ':'
+
+^ unexpected end of input
+4 / (x - 3)  =>  error: division by zero at column 3
+zeta + 1  =>  error: unknown variable zeta
+sqrt(1, 2)  =>  error: sqrt takes 1 argument, got 2
+cube(2)  =>  error: unknown function cube
+2 ^ 0.5  =>  error: the exponent must be a non-negative integer
+(0 - 1)!  =>  error: factorial needs a non-negative integer
+nodes: 1, 5, 9, 11

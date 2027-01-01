@@ -1,0 +1,54 @@
+5 people on the payroll:
+  E001 Ada Lindqvist (salaried), 96,000.00 a year
+  E002 Bram Okafor (hourly), 28.50 an hour
+  E003 Chidi Varga (commissioned), 36,000.00 a year plus commission
+  E004 Dee Santos (contractor), paid on invoice without withholding
+  E005 Eli Brandt (hourly), 19.00 an hour
+monthly tax: 500.00 -> 0.00, 2,000.00 -> 100.00, 4,500.00 -> 500.00, 10,000.00 -> 2,000.00
+                             gross   pre-tax       tax  post-tax       net
+P1 E001 Ada Lindqvist     8,000.00    580.00  1,226.00    496.00  5,698.00
+P1 E002 Bram Okafor       5,094.38    254.72    567.93    590.85  3,680.88
+P1 E003 Chidi Varga       3,925.00    196.25    345.75    243.35  3,139.65
+P1 E004 Dee Santos        2,050.00      0.00      0.00      0.00  2,050.00
+P1 E005 Eli Brandt        1,140.00    180.00      0.00    125.00    835.00
+Payslip for period 1: E002 Bram Okafor (hourly), 28.50 an hour
+  regular 160.00 h                              4,560.00
+  overtime 12.50 h at 1.5x                        534.38
+  GROSS PAY                                     5,094.38
+  PEN pension 5%                                 -254.72
+  taxable pay                                   4,839.66
+  income tax                                     -567.93
+  SOC social insurance 6.2%                      -315.85
+  UNI union dues                                  -25.00
+  GAR court order                                -250.00
+  NET PAY                                       3,680.88
+P2 E001 Ada Lindqvist    10,500.00    705.00  1,938.50    651.00  7,205.50
+P2 E003 Chidi Varga       4,900.00    245.00    531.00    303.80  3,820.20
+P2 E005 Eli Brandt          228.00    180.00      0.00     48.00      0.00  ADV limited by pay left
+P2 rejected: ValidationError for E002: hours cannot be negative (hours = -8)
+P2 E002 Bram Okafor       4,310.63    215.53    419.02    542.26  3,133.82
+P3 E001 Ada Lindqvist     8,000.00    255.00  1,323.50     93.00  6,328.50  PEN annual cap; SOC wage base
+P3 E002 Bram Okafor       4,560.00    228.00    466.40    407.72  3,457.88  GAR last instalment
+P3 E003 Chidi Varga       3,000.00    150.00    185.00    186.00  2,479.00
+P3 E004 Dee Santos        3,400.00      0.00      0.00      0.00  3,400.00
+P3 E005 Eli Brandt        1,529.50    180.00     34.95    125.00  1,189.55
+Payslip for period 3: E001 Ada Lindqvist (salaried), 96,000.00 a year
+  salary                                        8,000.00
+  GROSS PAY                                     8,000.00
+  PEN pension 5% [annual cap]                     -75.00
+  HLT health plan                                -180.00
+  taxable pay                                   7,745.00
+  income tax                                   -1,323.50
+  SOC social insurance 6.2% [wage base]           -93.00
+  NET PAY                                       6,328.50
+period 1, 5 payslips     20,209.38  1,210.97  2,139.68  1,455.20 15,403.53
+period 2, 4 payslips     19,938.63  1,345.53  2,888.52  1,545.06 14,159.52
+period 3, 5 payslips     20,489.50    813.00  2,009.85    811.72 16,854.93
+sum of the payslips      60,637.51  3,369.50  7,038.05  3,811.98 46,417.98
+company books            60,637.51  3,369.50  7,038.05  3,811.98 46,417.98
+books match the payslips: true; gross less withholdings is net: true
+withheld this year: Ada PEN 1,000.00, Bram GAR 600.00, Eli ADV 223.00
+P4 rejected: ValidationError for E003: sales cannot be negative (sales = -100)
+P4 rejected: ValidationError for E004: invoice cannot be negative (invoice = -1)
+hire rejected: UnknownDeductionError for E006: code DEN
+after the rejections: 14 payslips, 6 employee records created

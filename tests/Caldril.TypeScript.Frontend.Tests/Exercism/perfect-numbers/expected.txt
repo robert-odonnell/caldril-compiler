@@ -1,0 +1,15 @@
+ok Perfect numbers > Smallest perfect number is classified correctly
+ok Perfect numbers > Medium perfect number is classified correctly
+ok Perfect numbers > Large perfect number is classified correctly
+ok Abundant numbers > Smallest abundant number is classified correctly
+ok Abundant numbers > Medium abundant number is classified correctly
+ok Abundant numbers > Large abundant number is classified correctly
+ok Abundant numbers > Perfect square abundant number is classified correctly
+ok Deficient numbers > Smallest prime deficient number is classified correctly
+ok Deficient numbers > Smallest non-prime deficient number is classified correctly
+ok Deficient numbers > Medium deficient number is classified correctly
+ok Deficient numbers > Large deficient number is classified correctly
+ok Deficient numbers > Edge case (no factors other than itself) is classified correctly
+ok Invalid inputs > Zero is rejected (not a natural number)
+ok Invalid inputs > Negative integer is rejected (not a natural number)
+14 passed, 0 failed

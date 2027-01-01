@@ -1,0 +1,15 @@
+bundle nl
+  start: Starten
+  save: Opslaan
+  close: Close
+  help: [missing]
+  fallback phrases: 1
+skip de: duplicate key close
+bundle en
+  start: Start
+  save: Save
+  close: Close
+  help: [missing]
+  fallback phrases: 0
+skip cy: catalogue unavailable
+ready 2 of 4

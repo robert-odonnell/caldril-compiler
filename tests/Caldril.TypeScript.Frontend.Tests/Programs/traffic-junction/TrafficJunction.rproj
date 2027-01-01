@@ -1,0 +1,5 @@
+module: TrafficJunction
+language: typescript
+main: main.ts
+files:
+  main.ts

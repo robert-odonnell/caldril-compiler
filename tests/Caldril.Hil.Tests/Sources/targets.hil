@@ -1,0 +1,173 @@
+module targets.ts
+  export both
+  export replaced
+  export goes
+  export pushed
+  export stack
+  export use is @use
+  export views
+  export walks
+  export plain
+
+class Greeter
+
+class Stack extends Array
+
+class Tracked
+
+class Plain
+  readonly kept: number
+  value: number
+
+start @targets
+  and what Array.push does
+  class Greeter
+  %1 = new Greeter()
+  const made: Greeter = %1
+  function @hi
+  function @bye
+  %2 = object { hi: @hi, name: "plain", bye: @bye }
+  %3 = view %2 : Greeter                                ; was { hi: (n: number) => number; name: string; bye: () => number; }; was not made by the class its place names; if the view holds
+  const like: Greeter = %3
+  function @both
+  const both: () => (string | number)[] = @both
+  function @targets/inner
+  write made.bye = @targets/inner                       ; if plain data
+  function @replaced
+  const replaced: () => number = @replaced
+  function @go
+  %4 = object { go: @go, run(): @run }
+  const fixed: { go: () => number; run(): number; } = %4
+  function @go~2
+  %5 = object { go: @go~2 }
+  const written: { go: () => number; } = %5
+  function @targets/inner~2
+  write written.go = @targets/inner~2                   ; if plain data
+  function @go~3
+  %6 = object { go: @go~3 }
+  let other: { go: () => number; } = %6
+  function @go~4
+  %7 = object { go: @go~4 }
+  other = %7
+  function @goes
+  const goes: (given: { go: () => number; run(): number; }) => number[] = @goes
+  %8 = global Array                                     ; if the global is intact
+  class Stack
+  function @pushed
+  const pushed: (all: number[]) => number = @pushed
+  %9 = new Stack()
+  %10 = view %9 : number[]                              ; was Stack; does not fit by the algebra; if the view holds
+  %11 = call @pushed(%10)
+  const stack: number = %11
+  class Tracked
+  function @hi~2
+  function @bye~2
+  %12 = object { hi: @hi~2, name: "x", bye: @bye~2 }
+  %13 = view %12 : Greeter                              ; was { hi: (n: number) => number; name: string; bye: () => number; }; was not made by the class its place names; if the view holds
+  %14 = array [like, %13]
+  const views: Greeter[] = %14
+  %15 = new Tracked()
+  %16 = array [...all %15]
+  const walks: number[] = %16
+  class Plain
+  %17 = new Plain(2)
+  %18 = read %17.value                                  ; if plain data
+  const plain: number = %18
+
+method @Greeter.hi(n: number) -> number
+  return n
+
+get @Greeter.get name() -> string
+  return "class"
+
+method @Greeter.bye() -> number
+  return 0
+
+func @hi(n: number) -> number
+  %1 = n + 1 as number
+  return %1
+
+func @bye() -> number
+  return 1
+
+func @both() -> (string | number)[]
+  %1 = call made.hi(1)                                  ; @Greeter.hi; if it is the declared one
+  %2 = call like.hi(1)                                  ; @Greeter.hi; if it is the declared one
+  %3 = run get like.name                                ; @Greeter.get name; if it is the declared one
+  %4 = array [%1, %2, %3]
+  return %4
+
+func @targets/inner() -> number
+  return 2
+
+func @replaced() -> number
+  and what Greeter.bye does
+  %1 = read made.bye                                    ; if plain data
+  %2 = call %1 of made()                                ; whatever Greeter.bye is
+  return %2
+
+func @go() -> number
+  return 1
+
+method @run() -> number
+  return 2
+
+func @go~2() -> number
+  return 1
+
+func @targets/inner~2() -> number
+  return 2
+
+func @go~3() -> number
+  return 1
+
+func @go~4() -> number
+  return 3
+
+func @goes(given: { go: () => number; run(): number; }) -> number[]
+  and what { go: () => number; run(): number; }.go, { go: () => number; }.go does
+  %1 = call fixed.go()                                  ; @go; if it is the declared one
+  %2 = call fixed.run()                                 ; @run; if it is the declared one
+  %3 = read written.go                                  ; if plain data
+  %4 = call %3 of written()                             ; whatever { go: () => number; }.go is
+  %5 = other
+  %6 = read %5.go                                       ; if plain data
+  %7 = call %6 of %5()                                  ; whatever { go: () => number; }.go is
+  %8 = read given.go                                    ; if plain data
+  %9 = call %8 of given()                               ; whatever { go: () => number; run(): number; }.go is
+  %10 = array [%1, %2, %4, %7, %9]
+  return %10
+
+method @Stack.push(...items: number[]) -> number
+  %1 = read super.push
+  %2 = call %1 of this(...all items, 0)                 ; Array.push; if it is the declared one
+  return %2
+
+func @pushed(all: number[]) -> number
+  and what Array.push does
+  %1 = read all.push
+  %2 = call %1 of all(1)                                ; whatever Array.push is
+  %3 = call all.unshift(2)                              ; Array.unshift; if it is the declared one
+  %4 = %2 + %3 as number
+  return %4
+
+method* @Tracked.[Symbol.iterator]() -> Generator<number, void, unknown>
+  suspends
+  %1 = yield 1
+
+func @use(from: Map<string, number>) -> number | undefined
+  %1 = call from.get("a")                               ; Map.get; if it is the declared one
+  return %1
+
+func @hi~2(n: number) -> number
+  return n
+
+func @bye~2() -> number
+  return 3
+
+constructor @Plain.new(kept: number) -> void
+  define this.kept = kept
+
+fields @Plain.fields
+  define this.kept = undefined
+  define this.value = 1

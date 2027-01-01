@@ -1,0 +1,2176 @@
+# Programs that compile on the install line and on main, with what each prints there (caldril-compiler 190ca95a and
+# 8b2df5a7, on the VM of the same side; those named j. on 017cfb55 and 80511803). ### name, the program, then the two outputs.
+### g.extends
+class Store<T> { v: T | undefined; has(): boolean { return this.v !== undefined; } }
+class Named<V> extends Store<V> { constructor(v: V) { super(); this.v = v; } }
+console.log(new Named<string | null>(null).has());
+=== false
+=== true
+### g.extendsConcrete
+class Store<T> { v: T | undefined; has(): boolean { return this.v !== undefined; } }
+class Named extends Store<string | null> { constructor() { super(); this.v = null; } }
+console.log(new Named().has());
+=== false
+=== true
+### g.interfaceMethod
+interface Eq { is<T>(a: T): boolean; }
+class Impl implements Eq { is<U>(a: U): boolean { return a === undefined; } }
+const e: Eq = new Impl(); console.log(e.is<number | null>(null));
+=== true
+=== false
+### g.interfaceGeneric
+interface Box<T> { empty(): boolean; }
+class Impl<U> implements Box<U> { constructor(private readonly u: U) {} empty(): boolean { return this.u === undefined; } }
+function make<T>(t: T): Box<T> { return new Impl(t); }
+console.log(make<number | null>(null).empty());
+=== true
+=== false
+### g.chain
+function a<A>(x: A): boolean { return x === undefined; }
+function b<B>(x: B): boolean { return a(x); }
+function c<C>(x: C): boolean { return b<C>(x); }
+console.log(c<number | null>(null));
+=== true
+=== false
+### g.chainAdds
+function a<A>(x: A): boolean { return x === undefined; }
+function b<B>(x: B | null): boolean { return a(x); }
+console.log(b<number>(null));
+=== true
+=== false
+### g.inferred
+function a<A>(x: A): boolean { return x === undefined; }
+const v: number | null = [null, 1][0]; console.log(a(v));
+=== true
+=== false
+### g.callback
+function map<A, B>(xs: readonly A[], f: (a: A) => B): number { let n = 0; for (const x of xs) if (f(x) !== undefined) n++; return n; }
+console.log(map([1, 2], x => x > 1 ? x : null));
+=== 1
+=== 2
+### g.valueArrow
+const none = <A>(x: A): boolean => x === undefined;
+console.log(none<number | null>(null));
+=== true
+=== false
+### g.field
+class R<T> { constructor(readonly v: T) {} }
+function f<T>(r: R<T>): string { return r.v === undefined ? "u" : "d"; }
+console.log(f(new R<number | null>(null)));
+=== u
+=== d
+### g.objectOf
+interface P<T> { readonly v: T; }
+function f<T>(p: P<T>): boolean { return p.v === undefined; }
+console.log(f<string | null>({ v: null }));
+=== true
+=== false
+### g.memo
+class Memo<K, V> { private readonly m = new Map<K, V>(); n = 0; get(k: K, f: () => V): V { const c = this.m.get(k); if (c !== undefined) return c; this.n++; const v = f(); this.m.set(k, v); return v; } }
+const m = new Memo<string, number | null>(); m.get("a", () => null); m.get("a", () => null); console.log(m.n);
+=== 2
+=== 1
+### g.narrowed
+function f<T>(x: T): string { if (x !== undefined) { return "d" + (x === null); } return "u"; }
+console.log(f<number | null>(null));
+=== u
+=== dtrue
+### g.orNull
+function f<T>(x: T | null): string { return x === null ? "n" : "d"; }
+console.log(f<number | undefined>(undefined));
+=== n
+=== d
+### g.static
+class S { static has<T>(x: T): boolean { return x !== undefined; } }
+console.log(S.has<number | null>(null));
+=== false
+=== true
+### g.closure
+function f<T>(x: T): () => boolean { return () => x === undefined; }
+console.log(f<number | null>(null)());
+=== true
+=== false
+### g.constrained
+function f<T extends { a: number } | null>(x: T): boolean { return x === null; }
+console.log(f<{ a: number } | null>(null));
+=== true
+=== true
+### g.noNull
+function f<T>(x: T): boolean { return x === undefined; }
+console.log(f(1), f("a"));
+=== false false
+=== false false
+### g.undefinedOnly
+function f<T>(x: T | undefined, d: T): T { return x === undefined ? d : x; }
+console.log(f<number>(undefined, 1), f<number | undefined>(undefined, 2));
+=== 1 2
+=== 1 2
+### g.separate
+function same<T>(a: T, b: T): boolean { return a === b; }
+console.log(same<number | null>(null, null), same<number | undefined>(undefined, undefined), same(1, 2));
+=== true true false
+=== true true false
+### g.keys
+class Bag<T> { private readonly m = new Map<T, number>(); add(x: T): void { this.m.set(x, (this.m.get(x) ?? 0) + 1); } get size(): number { return this.m.size; } }
+const b = new Bag<string | null | undefined>(); b.add(null); b.add(undefined); console.log(b.size);
+=== 1
+=== 2
+### g.keysOne
+class Bag<T> { private readonly m = new Map<T, number>(); add(x: T): void { this.m.set(x, (this.m.get(x) ?? 0) + 1); } get size(): number { return this.m.size; } }
+const b = new Bag<string | null>(); b.add(null); b.add("a"); console.log(b.size);
+=== 2
+=== 2
+### g.objectMethod
+const o = { is<T>(x: T): boolean { return x === undefined; } };
+console.log(o.is<number | null>(null));
+=== true
+=== false
+### g.typeofPair
+function f(x: unknown): string { return typeof x === "object" && x !== null ? "o" : "n"; }
+console.log(f(null), f(undefined));
+=== n n
+=== n n
+### g.both
+function f(x: string | null | undefined): boolean { return x === null || x === undefined; }
+console.log(f(null), f(undefined), f("a"));
+=== true true false
+=== true true false
+### g.bothT
+function f<T>(x: T): boolean { return x === undefined || x === null; }
+console.log(f<number | null>(null), f(1));
+=== true false
+=== true false
+### g.loose
+function f<T>(x: T): boolean { return x == null; }
+console.log(f<number | null>(null), f(1));
+=== true false
+=== true false
+### g.expected
+function check<T>(actual: T, expected: T): string { return actual === expected ? "ok" : `got ${JSON.stringify([actual === expected])}`; }
+console.log(check<number | null | undefined>(null, undefined));
+=== ok
+=== got [false]
+### g.tuple
+function f<T>(p: readonly [T, number]): boolean { const [x] = p; return x === undefined; }
+console.log(f<number | null>([null, 1]));
+=== true
+=== false
+### g.rest
+function f<T>(...xs: T[]): number { return xs.filter(x => x !== undefined).length; }
+console.log(f<number | null>(null, 1));
+=== 1
+=== 2
+### g.reduce
+function last<T>(xs: T[]): T | undefined { return xs.length === 0 ? undefined : xs[xs.length - 1]; }
+const l = last<number | null>([null]); console.log(`${l}`);
+=== undefined
+=== null
+### g.listener
+class Signal<T> { private last: T | undefined; private readonly fs: ((t: T) => void)[] = []; on(f: (t: T) => void): void { this.fs.push(f); if (this.last !== undefined) f(this.last); } emit(t: T): void { this.last = t; } }
+const s = new Signal<string | null>(); s.emit(null); let n = 0; s.on(() => { n++; }); console.log(n);
+=== 0
+=== 1
+### g.abstractMethod
+abstract class Op { abstract run<T>(x: T): boolean; }
+class Is extends Op { run<T>(x: T): boolean { return x === undefined; } }
+const o: Op = new Is(); console.log(o.run<number | null>(null));
+=== true
+=== false
+### g.functionType
+type Is = <T>(x: T) => boolean;
+const f: Is = <T>(x: T): boolean => x === undefined;
+console.log(f<number | null>(null));
+=== true
+=== false
+### g.dictRead
+function size<T>(r: Record<string, T>, k: string): boolean { return r[k] === undefined; }
+console.log(size<number | null>({ a: null }, "a"));
+=== true
+=== false
+### g.assignDefault
+function f<T>(o: { v?: T }, d: T): T { let v: T; ({ v = d } = o); return v; }
+console.log(f<number | null>({ v: null }, 7));
+=== 7
+=== null
+### g.nestedDefault
+function f<T>(o: { p: { v?: T } }, d: T): T { const { p: { v = d } } = o; return v; }
+console.log(f<number | null>({ p: { v: null } }, 7));
+=== 7
+=== null
+### g.paramPattern
+function f<T>({ v = undefined }: { v?: T }): boolean { return v === undefined; }
+console.log(f<number | null>({ v: null }));
+=== true
+=== false
+### g.objKey
+const xs: unknown[] = [null, undefined, 1]; console.log(new Set(xs).size);
+=== 2
+=== 3
+### m.eqU.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(x === undefined); }
+f(undefined, undefined);
+=== true
+=== true
+### m.eqU.GN
+function f<X>(x: X, y: X): void { console.log(x === undefined); }
+f<number | null>(null, null);
+=== true
+=== false
+### m.eqU.GB
+function f<X>(x: X, y: X): void { console.log(x === undefined); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.eqU.GBr
+function f<X>(x: X, y: X): void { console.log(x === undefined); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.eqU.GU
+function f<X>(x: X, y: X): void { console.log(x === undefined); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.eqN.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(x === null); }
+f(null, null);
+=== true
+=== true
+### m.eqN.GN
+function f<X>(x: X, y: X): void { console.log(x === null); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.eqN.GB
+function f<X>(x: X, y: X): void { console.log(x === null); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== true
+### m.eqN.GBr
+function f<X>(x: X, y: X): void { console.log(x === null); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== false
+### m.eqN.GU
+function f<X>(x: X, y: X): void { console.log(x === null); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== false
+### m.neU.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(x !== undefined); }
+f(undefined, undefined);
+=== false
+=== false
+### m.neU.GN
+function f<X>(x: X, y: X): void { console.log(x !== undefined); }
+f<number | null>(null, null);
+=== false
+=== true
+### m.neU.GB
+function f<X>(x: X, y: X): void { console.log(x !== undefined); }
+f<number | null | undefined>(null, undefined);
+=== false
+=== true
+### m.neU.GBr
+function f<X>(x: X, y: X): void { console.log(x !== undefined); }
+f<number | null | undefined>(undefined, null);
+=== false
+=== false
+### m.neU.GU
+function f<X>(x: X, y: X): void { console.log(x !== undefined); }
+f<number | undefined>(undefined, undefined);
+=== false
+=== false
+### m.sw.U
+type X = number | undefined;
+function f(x: X, y: X): void { switch (x) { case undefined: console.log("u"); break; default: console.log("d"); } }
+f(undefined, undefined);
+=== u
+=== u
+### m.sw.GN
+function f<X>(x: X, y: X): void { switch (x) { case undefined: console.log("u"); break; default: console.log("d"); } }
+f<number | null>(null, null);
+=== u
+=== d
+### m.sw.GB
+function f<X>(x: X, y: X): void { switch (x) { case undefined: console.log("u"); break; default: console.log("d"); } }
+f<number | null | undefined>(null, undefined);
+=== u
+=== d
+### m.sw.GBr
+function f<X>(x: X, y: X): void { switch (x) { case undefined: console.log("u"); break; default: console.log("d"); } }
+f<number | null | undefined>(undefined, null);
+=== u
+=== u
+### m.sw.GU
+function f<X>(x: X, y: X): void { switch (x) { case undefined: console.log("u"); break; default: console.log("d"); } }
+f<number | undefined>(undefined, undefined);
+=== u
+=== u
+### m.swN.N
+type X = number | null;
+function f(x: X, y: X): void { switch (x) { case null: console.log("n"); break; default: console.log("d"); } }
+f(null, null);
+=== n
+=== n
+### m.swN.GN
+function f<X>(x: X, y: X): void { switch (x) { case null: console.log("n"); break; default: console.log("d"); } }
+f<number | null>(null, null);
+=== n
+=== n
+### m.swN.GB
+function f<X>(x: X, y: X): void { switch (x) { case null: console.log("n"); break; default: console.log("d"); } }
+f<number | null | undefined>(null, undefined);
+=== n
+=== n
+### m.swN.GBr
+function f<X>(x: X, y: X): void { switch (x) { case null: console.log("n"); break; default: console.log("d"); } }
+f<number | null | undefined>(undefined, null);
+=== n
+=== d
+### m.swN.GU
+function f<X>(x: X, y: X): void { switch (x) { case null: console.log("n"); break; default: console.log("d"); } }
+f<number | undefined>(undefined, undefined);
+=== n
+=== d
+### m.typU.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(typeof x === "undefined"); }
+f(null, null);
+=== false
+=== false
+### m.typU.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(typeof x === "undefined"); }
+f(undefined, undefined);
+=== true
+=== true
+### m.typU.GN
+function f<X>(x: X, y: X): void { console.log(typeof x === "undefined"); }
+f<number | null>(null, null);
+=== true
+=== false
+### m.typU.GB
+function f<X>(x: X, y: X): void { console.log(typeof x === "undefined"); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.typU.GBr
+function f<X>(x: X, y: X): void { console.log(typeof x === "undefined"); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.typU.GU
+function f<X>(x: X, y: X): void { console.log(typeof x === "undefined"); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.typO.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(typeof x === "object"); }
+f(null, null);
+=== true
+=== true
+### m.typO.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(typeof x === "object"); }
+f(undefined, undefined);
+=== false
+=== false
+### m.typT.N
+type X = number | null;
+function f(x: X, y: X): void { console.log("k " + typeof x); }
+f(null, null);
+=== k object
+=== k object
+### m.typT.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log("k " + typeof x); }
+f(undefined, undefined);
+=== k undefined
+=== k undefined
+### m.typT.unk
+type X = unknown;
+function f(x: X, y: X): void { console.log("k " + typeof x); }
+f(null, undefined);
+=== k undefined
+=== k object
+### m.typT.unkr
+type X = unknown;
+function f(x: X, y: X): void { console.log("k " + typeof x); }
+f(undefined, null);
+=== k undefined
+=== k undefined
+### m.typT.GN
+function f<X>(x: X, y: X): void { console.log("k " + typeof x); }
+f<number | null>(null, null);
+=== k undefined
+=== k object
+### m.typT.GB
+function f<X>(x: X, y: X): void { console.log("k " + typeof x); }
+f<number | null | undefined>(null, undefined);
+=== k undefined
+=== k object
+### m.typT.GBr
+function f<X>(x: X, y: X): void { console.log("k " + typeof x); }
+f<number | null | undefined>(undefined, null);
+=== k undefined
+=== k undefined
+### m.typT.GU
+function f<X>(x: X, y: X): void { console.log("k " + typeof x); }
+f<number | undefined>(undefined, undefined);
+=== k undefined
+=== k undefined
+### m.swT.N
+type X = number | null;
+function f(x: X, y: X): void { switch (typeof x) { case "undefined": console.log("u"); break; case "object": console.log("o"); break; default: console.log("d"); } }
+f(null, null);
+=== o
+=== o
+### m.swT.U
+type X = number | undefined;
+function f(x: X, y: X): void { switch (typeof x) { case "undefined": console.log("u"); break; case "object": console.log("o"); break; default: console.log("d"); } }
+f(undefined, undefined);
+=== u
+=== u
+### m.swT.GN
+function f<X>(x: X, y: X): void { switch (typeof x) { case "undefined": console.log("u"); break; case "object": console.log("o"); break; default: console.log("d"); } }
+f<number | null>(null, null);
+=== u
+=== o
+### m.swT.GB
+function f<X>(x: X, y: X): void { switch (typeof x) { case "undefined": console.log("u"); break; case "object": console.log("o"); break; default: console.log("d"); } }
+f<number | null | undefined>(null, undefined);
+=== u
+=== o
+### m.swT.GBr
+function f<X>(x: X, y: X): void { switch (typeof x) { case "undefined": console.log("u"); break; case "object": console.log("o"); break; default: console.log("d"); } }
+f<number | null | undefined>(undefined, null);
+=== u
+=== u
+### m.swT.GU
+function f<X>(x: X, y: X): void { switch (typeof x) { case "undefined": console.log("u"); break; case "object": console.log("o"); break; default: console.log("d"); } }
+f<number | undefined>(undefined, undefined);
+=== u
+=== u
+### m.tpl.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(`${x}`); }
+f(null, null);
+=== null
+=== null
+### m.tpl.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(`${x}`); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.tpl.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(`${x}`); }
+f(null, undefined);
+=== undefined
+=== null
+### m.tpl.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(`${x}`); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.tpl.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(`${x}`); }
+f(null, undefined);
+=== undefined
+=== null
+### m.tpl.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(`${x}`); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.cat.N
+type X = number | null;
+function f(x: X, y: X): void { console.log("a" + x); }
+f(null, null);
+=== anull
+=== anull
+### m.cat.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log("a" + x); }
+f(undefined, undefined);
+=== aundefined
+=== aundefined
+### m.cat.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log("a" + x); }
+f(null, undefined);
+=== aundefined
+=== anull
+### m.cat.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log("a" + x); }
+f(undefined, null);
+=== aundefined
+=== aundefined
+### m.cat.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log("a" + x); }
+f(null, undefined);
+=== aundefined
+=== anull
+### m.cat.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log("a" + x); }
+f(undefined, null);
+=== aundefined
+=== aundefined
+### m.str.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(String(x)); }
+f(null, null);
+=== null
+=== null
+### m.str.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(String(x)); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.str.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(String(x)); }
+f(null, undefined);
+=== undefined
+=== null
+### m.str.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(String(x)); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.str.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(String(x)); }
+f(null, undefined);
+=== undefined
+=== null
+### m.str.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(String(x)); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.log.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(x); }
+f(null, null);
+=== null
+=== null
+### m.log.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(x); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.log.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(x); }
+f(null, undefined);
+=== undefined
+=== null
+### m.log.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(x); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.log.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(x); }
+f(null, undefined);
+=== undefined
+=== null
+### m.log.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(x); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.plus.N
+type X = number | null;
+function f(x: X, y: X): void { let s = "a"; s += x; console.log(s); }
+f(null, null);
+=== anull
+=== anull
+### m.plus.U
+type X = number | undefined;
+function f(x: X, y: X): void { let s = "a"; s += x; console.log(s); }
+f(undefined, undefined);
+=== aundefined
+=== aundefined
+### m.plus.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { let s = "a"; s += x; console.log(s); }
+f(null, undefined);
+=== aundefined
+=== anull
+### m.plus.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { let s = "a"; s += x; console.log(s); }
+f(undefined, null);
+=== aundefined
+=== aundefined
+### m.plus.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { let s = "a"; s += x; console.log(s); }
+f(null, undefined);
+=== aundefined
+=== anull
+### m.plus.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { let s = "a"; s += x; console.log(s); }
+f(undefined, null);
+=== aundefined
+=== aundefined
+### m.join.N
+type X = number | null;
+function f(x: X, y: X): void { console.log([x, x].join("-")); }
+f(null, null);
+=== -
+=== -
+### m.join.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([x, x].join("-")); }
+f(undefined, undefined);
+=== -
+=== -
+### m.join.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log([x, x].join("-")); }
+f(null, undefined);
+=== -
+=== -
+### m.join.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log([x, x].join("-")); }
+f(undefined, null);
+=== -
+=== -
+### m.join.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log([x, x].join("-")); }
+f(null, undefined);
+=== -
+=== -
+### m.join.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log([x, x].join("-")); }
+f(undefined, null);
+=== -
+=== -
+### m.join.GN
+function f<X>(x: X, y: X): void { console.log([x, x].join("-")); }
+f<number | null>(null, null);
+=== -
+=== -
+### m.join.GB
+function f<X>(x: X, y: X): void { console.log([x, x].join("-")); }
+f<number | null | undefined>(null, undefined);
+=== -
+=== -
+### m.join.GBr
+function f<X>(x: X, y: X): void { console.log([x, x].join("-")); }
+f<number | null | undefined>(undefined, null);
+=== -
+=== -
+### m.join.GU
+function f<X>(x: X, y: X): void { console.log([x, x].join("-")); }
+f<number | undefined>(undefined, undefined);
+=== -
+=== -
+### m.mapStr.N
+type X = number | null;
+function f(x: X, y: X): void { console.log([x].map(String).join()); }
+f(null, null);
+=== null
+=== null
+### m.mapStr.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([x].map(String).join()); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.mapStr.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log([x].map(String).join()); }
+f(null, undefined);
+=== undefined
+=== null
+### m.mapStr.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log([x].map(String).join()); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.mapStr.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log([x].map(String).join()); }
+f(null, undefined);
+=== undefined
+=== null
+### m.mapStr.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log([x].map(String).join()); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.mapStr2.N
+type X = number | null;
+function f(x: X, y: X): void { console.log([x].map(e => String(e)).join()); }
+f(null, null);
+=== null
+=== null
+### m.mapStr2.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([x].map(e => String(e)).join()); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.mapStr2.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log([x].map(e => String(e)).join()); }
+f(null, undefined);
+=== undefined
+=== null
+### m.mapStr2.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log([x].map(e => String(e)).join()); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.mapStr2.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log([x].map(e => String(e)).join()); }
+f(null, undefined);
+=== undefined
+=== null
+### m.mapStr2.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log([x].map(e => String(e)).join()); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.eq2.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(x === y); }
+f(null, null);
+=== true
+=== true
+### m.eq2.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(x === y); }
+f(undefined, undefined);
+=== true
+=== true
+### m.eq2.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(x === y); }
+f(null, undefined);
+=== true
+=== false
+### m.eq2.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(x === y); }
+f(undefined, null);
+=== true
+=== false
+### m.eq2.unk
+type X = unknown;
+function f(x: X, y: X): void { console.log(x === y); }
+f(null, undefined);
+=== true
+=== false
+### m.eq2.unkr
+type X = unknown;
+function f(x: X, y: X): void { console.log(x === y); }
+f(undefined, null);
+=== true
+=== false
+### m.eq2.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(x === y); }
+f(null, undefined);
+=== true
+=== false
+### m.eq2.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(x === y); }
+f(undefined, null);
+=== true
+=== false
+### m.eq2.GN
+function f<X>(x: X, y: X): void { console.log(x === y); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.eq2.GB
+function f<X>(x: X, y: X): void { console.log(x === y); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.eq2.GBr
+function f<X>(x: X, y: X): void { console.log(x === y); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== false
+### m.eq2.GU
+function f<X>(x: X, y: X): void { console.log(x === y); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.incl.N
+type X = number | null;
+function f(x: X, y: X): void { console.log([x].includes(y), [x].indexOf(y), [x].lastIndexOf(y)); }
+f(null, null);
+=== true 0 0
+=== true 0 0
+### m.incl.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([x].includes(y), [x].indexOf(y), [x].lastIndexOf(y)); }
+f(undefined, undefined);
+=== true 0 0
+=== true 0 0
+### m.incl.unk
+type X = unknown;
+function f(x: X, y: X): void { console.log([x].includes(y), [x].indexOf(y), [x].lastIndexOf(y)); }
+f(null, undefined);
+=== true 0 0
+=== false -1 -1
+### m.incl.unkr
+type X = unknown;
+function f(x: X, y: X): void { console.log([x].includes(y), [x].indexOf(y), [x].lastIndexOf(y)); }
+f(undefined, null);
+=== true 0 0
+=== false -1 -1
+### m.incl.GN
+function f<X>(x: X, y: X): void { console.log([x].includes(y), [x].indexOf(y), [x].lastIndexOf(y)); }
+f<number | null>(null, null);
+=== true 0 0
+=== true 0 0
+### m.incl.GB
+function f<X>(x: X, y: X): void { console.log([x].includes(y), [x].indexOf(y), [x].lastIndexOf(y)); }
+f<number | null | undefined>(null, undefined);
+=== true 0 0
+=== false -1 -1
+### m.incl.GBr
+function f<X>(x: X, y: X): void { console.log([x].includes(y), [x].indexOf(y), [x].lastIndexOf(y)); }
+f<number | null | undefined>(undefined, null);
+=== true 0 0
+=== false -1 -1
+### m.incl.GU
+function f<X>(x: X, y: X): void { console.log([x].includes(y), [x].indexOf(y), [x].lastIndexOf(y)); }
+f<number | undefined>(undefined, undefined);
+=== true 0 0
+=== true 0 0
+### m.set.N
+type X = number | null;
+function f(x: X, y: X): void { const q = new Set([x]); q.add(y); console.log(q.size); }
+f(null, null);
+=== 1
+=== 1
+### m.set.U
+type X = number | undefined;
+function f(x: X, y: X): void { const q = new Set([x]); q.add(y); console.log(q.size); }
+f(undefined, undefined);
+=== 1
+=== 1
+### m.set.unk
+type X = unknown;
+function f(x: X, y: X): void { const q = new Set([x]); q.add(y); console.log(q.size); }
+f(null, undefined);
+=== 1
+=== 2
+### m.set.unkr
+type X = unknown;
+function f(x: X, y: X): void { const q = new Set([x]); q.add(y); console.log(q.size); }
+f(undefined, null);
+=== 1
+=== 2
+### m.set.GN
+function f<X>(x: X, y: X): void { const q = new Set([x]); q.add(y); console.log(q.size); }
+f<number | null>(null, null);
+=== 1
+=== 1
+### m.set.GB
+function f<X>(x: X, y: X): void { const q = new Set([x]); q.add(y); console.log(q.size); }
+f<number | null | undefined>(null, undefined);
+=== 1
+=== 2
+### m.set.GBr
+function f<X>(x: X, y: X): void { const q = new Set([x]); q.add(y); console.log(q.size); }
+f<number | null | undefined>(undefined, null);
+=== 1
+=== 2
+### m.set.GU
+function f<X>(x: X, y: X): void { const q = new Set([x]); q.add(y); console.log(q.size); }
+f<number | undefined>(undefined, undefined);
+=== 1
+=== 1
+### m.setctor.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(new Set([x, y]).size); }
+f(null, null);
+=== 1
+=== 1
+### m.setctor.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(new Set([x, y]).size); }
+f(undefined, undefined);
+=== 1
+=== 1
+### m.setctor.unk
+type X = unknown;
+function f(x: X, y: X): void { console.log(new Set([x, y]).size); }
+f(null, undefined);
+=== 1
+=== 2
+### m.setctor.unkr
+type X = unknown;
+function f(x: X, y: X): void { console.log(new Set([x, y]).size); }
+f(undefined, null);
+=== 1
+=== 2
+### m.setctor.GN
+function f<X>(x: X, y: X): void { console.log(new Set([x, y]).size); }
+f<number | null>(null, null);
+=== 1
+=== 1
+### m.setctor.GB
+function f<X>(x: X, y: X): void { console.log(new Set([x, y]).size); }
+f<number | null | undefined>(null, undefined);
+=== 1
+=== 2
+### m.setctor.GBr
+function f<X>(x: X, y: X): void { console.log(new Set([x, y]).size); }
+f<number | null | undefined>(undefined, null);
+=== 1
+=== 2
+### m.setctor.GU
+function f<X>(x: X, y: X): void { console.log(new Set([x, y]).size); }
+f<number | undefined>(undefined, undefined);
+=== 1
+=== 1
+### m.map.N
+type X = number | null;
+function f(x: X, y: X): void { const q = new Map([[x, 1]]); q.set(y, 2); console.log(q.size, q.has(y), q.get(y)); }
+f(null, null);
+=== 1 true 2
+=== 1 true 2
+### m.map.U
+type X = number | undefined;
+function f(x: X, y: X): void { const q = new Map([[x, 1]]); q.set(y, 2); console.log(q.size, q.has(y), q.get(y)); }
+f(undefined, undefined);
+=== 1 true 2
+=== 1 true 2
+### m.map.unk
+type X = unknown;
+function f(x: X, y: X): void { const q = new Map([[x, 1]]); q.set(y, 2); console.log(q.size, q.has(y), q.get(y)); }
+f(null, undefined);
+=== 1 true 2
+=== 2 true 2
+### m.map.unkr
+type X = unknown;
+function f(x: X, y: X): void { const q = new Map([[x, 1]]); q.set(y, 2); console.log(q.size, q.has(y), q.get(y)); }
+f(undefined, null);
+=== 1 true 2
+=== 2 true 2
+### m.map.GN
+function f<X>(x: X, y: X): void { const q = new Map([[x, 1]]); q.set(y, 2); console.log(q.size, q.has(y), q.get(y)); }
+f<number | null>(null, null);
+=== 1 true 2
+=== 1 true 2
+### m.map.GB
+function f<X>(x: X, y: X): void { const q = new Map([[x, 1]]); q.set(y, 2); console.log(q.size, q.has(y), q.get(y)); }
+f<number | null | undefined>(null, undefined);
+=== 1 true 2
+=== 2 true 2
+### m.map.GBr
+function f<X>(x: X, y: X): void { const q = new Map([[x, 1]]); q.set(y, 2); console.log(q.size, q.has(y), q.get(y)); }
+f<number | null | undefined>(undefined, null);
+=== 1 true 2
+=== 2 true 2
+### m.map.GU
+function f<X>(x: X, y: X): void { const q = new Map([[x, 1]]); q.set(y, 2); console.log(q.size, q.has(y), q.get(y)); }
+f<number | undefined>(undefined, undefined);
+=== 1 true 2
+=== 1 true 2
+### m.setdel.N
+type X = number | null;
+function f(x: X, y: X): void { const q = new Set([x]); console.log(q.delete(y)); }
+f(null, null);
+=== true
+=== true
+### m.setdel.U
+type X = number | undefined;
+function f(x: X, y: X): void { const q = new Set([x]); console.log(q.delete(y)); }
+f(undefined, undefined);
+=== true
+=== true
+### m.setdel.unk
+type X = unknown;
+function f(x: X, y: X): void { const q = new Set([x]); console.log(q.delete(y)); }
+f(null, undefined);
+=== true
+=== false
+### m.setdel.unkr
+type X = unknown;
+function f(x: X, y: X): void { const q = new Set([x]); console.log(q.delete(y)); }
+f(undefined, null);
+=== true
+=== false
+### m.setdel.GN
+function f<X>(x: X, y: X): void { const q = new Set([x]); console.log(q.delete(y)); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.setdel.GB
+function f<X>(x: X, y: X): void { const q = new Set([x]); console.log(q.delete(y)); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.setdel.GBr
+function f<X>(x: X, y: X): void { const q = new Set([x]); console.log(q.delete(y)); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== false
+### m.setdel.GU
+function f<X>(x: X, y: X): void { const q = new Set([x]); console.log(q.delete(y)); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.union.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(new Set([x]).union(new Set([y])).size); }
+f(null, null);
+=== 1
+=== 1
+### m.union.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(new Set([x]).union(new Set([y])).size); }
+f(undefined, undefined);
+=== 1
+=== 1
+### m.union.unk
+type X = unknown;
+function f(x: X, y: X): void { console.log(new Set([x]).union(new Set([y])).size); }
+f(null, undefined);
+=== 1
+=== 2
+### m.union.unkr
+type X = unknown;
+function f(x: X, y: X): void { console.log(new Set([x]).union(new Set([y])).size); }
+f(undefined, null);
+=== 1
+=== 2
+### m.union.GN
+function f<X>(x: X, y: X): void { console.log(new Set([x]).union(new Set([y])).size); }
+f<number | null>(null, null);
+=== 1
+=== 1
+### m.union.GB
+function f<X>(x: X, y: X): void { console.log(new Set([x]).union(new Set([y])).size); }
+f<number | null | undefined>(null, undefined);
+=== 1
+=== 2
+### m.union.GBr
+function f<X>(x: X, y: X): void { console.log(new Set([x]).union(new Set([y])).size); }
+f<number | null | undefined>(undefined, null);
+=== 1
+=== 2
+### m.union.GU
+function f<X>(x: X, y: X): void { console.log(new Set([x]).union(new Set([y])).size); }
+f<number | undefined>(undefined, undefined);
+=== 1
+=== 1
+### m.sub.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(new Set([x]).isSubsetOf(new Set([y]))); }
+f(null, null);
+=== true
+=== true
+### m.sub.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(new Set([x]).isSubsetOf(new Set([y]))); }
+f(undefined, undefined);
+=== true
+=== true
+### m.sub.unk
+type X = unknown;
+function f(x: X, y: X): void { console.log(new Set([x]).isSubsetOf(new Set([y]))); }
+f(null, undefined);
+=== true
+=== false
+### m.sub.unkr
+type X = unknown;
+function f(x: X, y: X): void { console.log(new Set([x]).isSubsetOf(new Set([y]))); }
+f(undefined, null);
+=== true
+=== false
+### m.sub.GN
+function f<X>(x: X, y: X): void { console.log(new Set([x]).isSubsetOf(new Set([y]))); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.sub.GB
+function f<X>(x: X, y: X): void { console.log(new Set([x]).isSubsetOf(new Set([y]))); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.sub.GBr
+function f<X>(x: X, y: X): void { console.log(new Set([x]).isSubsetOf(new Set([y]))); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== false
+### m.sub.GU
+function f<X>(x: X, y: X): void { console.log(new Set([x]).isSubsetOf(new Set([y]))); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.json.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(JSON.stringify({ a: x })); }
+f(null, null);
+=== {"a":null}
+=== {"a":null}
+### m.jsonarr.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(JSON.stringify([x])); }
+f(null, null);
+=== [null]
+=== [null]
+### m.jsonarr.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(JSON.stringify([x])); }
+f(undefined, undefined);
+=== [null]
+=== [null]
+### m.jsonarr.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(JSON.stringify([x])); }
+f(null, undefined);
+=== [null]
+=== [null]
+### m.jsonarr.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(JSON.stringify([x])); }
+f(undefined, null);
+=== [null]
+=== [null]
+### m.jsonarr.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(JSON.stringify([x])); }
+f(null, undefined);
+=== [null]
+=== [null]
+### m.jsonarr.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(JSON.stringify([x])); }
+f(undefined, null);
+=== [null]
+=== [null]
+### m.json1.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(JSON.stringify(x)); }
+f(null, null);
+=== null
+=== null
+### m.dobj.U
+type X = number | undefined;
+function f(x: X, y: X): void { const { v = 7 } = { v: x }; console.log(v == null); }
+f(undefined, undefined);
+=== false
+=== false
+### m.dobj.GN
+function f<X>(x: X, y: X): void { const { v = 7 } = { v: x }; console.log(v == null); }
+f<number | null>(null, null);
+=== false
+=== true
+### m.dobj.GB
+function f<X>(x: X, y: X): void { const { v = 7 } = { v: x }; console.log(v == null); }
+f<number | null | undefined>(null, undefined);
+=== false
+=== true
+### m.dobj.GBr
+function f<X>(x: X, y: X): void { const { v = 7 } = { v: x }; console.log(v == null); }
+f<number | null | undefined>(undefined, null);
+=== false
+=== false
+### m.dobj.GU
+function f<X>(x: X, y: X): void { const { v = 7 } = { v: x }; console.log(v == null); }
+f<number | undefined>(undefined, undefined);
+=== false
+=== false
+### m.darr.U
+type X = number | undefined;
+function f(x: X, y: X): void { const [v = 7] = [x]; console.log(v == null); }
+f(undefined, undefined);
+=== false
+=== false
+### m.darr.GN
+function f<X>(x: X, y: X): void { const [v = 7] = [x]; console.log(v == null); }
+f<number | null>(null, null);
+=== false
+=== true
+### m.darr.GB
+function f<X>(x: X, y: X): void { const [v = 7] = [x]; console.log(v == null); }
+f<number | null | undefined>(null, undefined);
+=== false
+=== true
+### m.darr.GBr
+function f<X>(x: X, y: X): void { const [v = 7] = [x]; console.log(v == null); }
+f<number | null | undefined>(undefined, null);
+=== false
+=== false
+### m.darr.GU
+function f<X>(x: X, y: X): void { const [v = 7] = [x]; console.log(v == null); }
+f<number | undefined>(undefined, undefined);
+=== false
+=== false
+### m.spread.N
+type X = number | null;
+function f(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f(null, null);
+=== true
+=== true
+### m.spread.U
+type X = number | undefined;
+function f(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f(undefined, undefined);
+=== true
+=== true
+### m.spread.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f(null, undefined);
+=== true
+=== true
+### m.spread.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f(undefined, null);
+=== true
+=== true
+### m.spread.unk
+type X = unknown;
+function f(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f(null, undefined);
+=== true
+=== true
+### m.spread.unkr
+type X = unknown;
+function f(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f(undefined, null);
+=== true
+=== true
+### m.spread.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f(null, undefined);
+=== true
+=== true
+### m.spread.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f(undefined, null);
+=== true
+=== true
+### m.spread.GN
+function f<X>(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.spread.GB
+function f<X>(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== true
+### m.spread.GBr
+function f<X>(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.spread.GU
+function f<X>(x: X, y: X): void { const o: { v?: X } = { v: x }; const r = { v: 3 as X | number, ...o }; console.log(r.v == null); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.find.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([x].find(() => true) === undefined); }
+f(undefined, undefined);
+=== true
+=== true
+### m.find.GN
+function f<X>(x: X, y: X): void { console.log([x].find(() => true) === undefined); }
+f<number | null>(null, null);
+=== true
+=== false
+### m.find.GB
+function f<X>(x: X, y: X): void { console.log([x].find(() => true) === undefined); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.find.GBr
+function f<X>(x: X, y: X): void { console.log([x].find(() => true) === undefined); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.find.GU
+function f<X>(x: X, y: X): void { console.log([x].find(() => true) === undefined); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.at.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([x].at(0) === undefined, [x].pop() === undefined); }
+f(undefined, undefined);
+=== true true
+=== true true
+### m.at.GN
+function f<X>(x: X, y: X): void { console.log([x].at(0) === undefined, [x].pop() === undefined); }
+f<number | null>(null, null);
+=== true true
+=== false false
+### m.at.GB
+function f<X>(x: X, y: X): void { console.log([x].at(0) === undefined, [x].pop() === undefined); }
+f<number | null | undefined>(null, undefined);
+=== true true
+=== false false
+### m.at.GBr
+function f<X>(x: X, y: X): void { console.log([x].at(0) === undefined, [x].pop() === undefined); }
+f<number | null | undefined>(undefined, null);
+=== true true
+=== true true
+### m.at.GU
+function f<X>(x: X, y: X): void { console.log([x].at(0) === undefined, [x].pop() === undefined); }
+f<number | undefined>(undefined, undefined);
+=== true true
+=== true true
+### m.get.U
+type X = number | undefined;
+function f(x: X, y: X): void { const m = new Map([[1, x]]); console.log(m.get(1) === undefined, m.get(2) === undefined); }
+f(undefined, undefined);
+=== true true
+=== true true
+### m.get.GN
+function f<X>(x: X, y: X): void { const m = new Map([[1, x]]); console.log(m.get(1) === undefined, m.get(2) === undefined); }
+f<number | null>(null, null);
+=== true true
+=== false true
+### m.get.GB
+function f<X>(x: X, y: X): void { const m = new Map([[1, x]]); console.log(m.get(1) === undefined, m.get(2) === undefined); }
+f<number | null | undefined>(null, undefined);
+=== true true
+=== false true
+### m.get.GBr
+function f<X>(x: X, y: X): void { const m = new Map([[1, x]]); console.log(m.get(1) === undefined, m.get(2) === undefined); }
+f<number | null | undefined>(undefined, null);
+=== true true
+=== true true
+### m.get.GU
+function f<X>(x: X, y: X): void { const m = new Map([[1, x]]); console.log(m.get(1) === undefined, m.get(2) === undefined); }
+f<number | undefined>(undefined, undefined);
+=== true true
+=== true true
+### m.gettext.N
+type X = number | null;
+function f(x: X, y: X): void { const m = new Map([[1, x]]); console.log(`${m.get(1)}`); }
+f(null, null);
+=== undefined
+=== null
+### m.gettext.U
+type X = number | undefined;
+function f(x: X, y: X): void { const m = new Map([[1, x]]); console.log(`${m.get(1)}`); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.gettext.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { const m = new Map([[1, x]]); console.log(`${m.get(1)}`); }
+f(null, undefined);
+=== undefined
+=== null
+### m.gettext.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { const m = new Map([[1, x]]); console.log(`${m.get(1)}`); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.gettext.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { const m = new Map([[1, x]]); console.log(`${m.get(1)}`); }
+f(null, undefined);
+=== undefined
+=== null
+### m.gettext.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { const m = new Map([[1, x]]); console.log(`${m.get(1)}`); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.keyof.N
+type X = number | null;
+function f(x: X, y: X): void { const r: Record<string, number> = {}; r[`${x}`] = 1; console.log(Object.keys(r).join()); }
+f(null, null);
+=== null
+=== null
+### m.keyof.U
+type X = number | undefined;
+function f(x: X, y: X): void { const r: Record<string, number> = {}; r[`${x}`] = 1; console.log(Object.keys(r).join()); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.keyof.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { const r: Record<string, number> = {}; r[`${x}`] = 1; console.log(Object.keys(r).join()); }
+f(null, undefined);
+=== undefined
+=== null
+### m.keyof.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { const r: Record<string, number> = {}; r[`${x}`] = 1; console.log(Object.keys(r).join()); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.keyof.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { const r: Record<string, number> = {}; r[`${x}`] = 1; console.log(Object.keys(r).join()); }
+f(null, undefined);
+=== undefined
+=== null
+### m.keyof.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { const r: Record<string, number> = {}; r[`${x}`] = 1; console.log(Object.keys(r).join()); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.coal.N
+type X = number | null;
+function f(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f(null, null);
+=== true true true
+=== true true true
+### m.coal.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f(undefined, undefined);
+=== true true true
+=== true true true
+### m.coal.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f(null, undefined);
+=== true true true
+=== true true true
+### m.coal.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f(undefined, null);
+=== true true true
+=== true true true
+### m.coal.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f(null, undefined);
+=== true true true
+=== true true true
+### m.coal.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f(undefined, null);
+=== true true true
+=== true true true
+### m.coal.GN
+function f<X>(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f<number | null>(null, null);
+=== true true true
+=== true true true
+### m.coal.GB
+function f<X>(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f<number | null | undefined>(null, undefined);
+=== true true true
+=== true true true
+### m.coal.GBr
+function f<X>(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f<number | null | undefined>(undefined, null);
+=== true true true
+=== true true true
+### m.coal.GU
+function f<X>(x: X, y: X): void { console.log((x ?? 5) === 5, x == null, x == undefined); }
+f<number | undefined>(undefined, undefined);
+=== true true true
+=== true true true
+### m.cond.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f(null, null);
+=== a
+=== a
+### m.cond.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f(undefined, undefined);
+=== a
+=== a
+### m.cond.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f(null, undefined);
+=== a
+=== a
+### m.cond.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f(undefined, null);
+=== a
+=== a
+### m.cond.unk
+type X = unknown;
+function f(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f(null, undefined);
+=== a
+=== a
+### m.cond.unkr
+type X = unknown;
+function f(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f(undefined, null);
+=== a
+=== a
+### m.cond.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f(null, undefined);
+=== a
+=== a
+### m.cond.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f(undefined, null);
+=== a
+=== a
+### m.cond.GN
+function f<X>(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f<number | null>(null, null);
+=== a
+=== a
+### m.cond.GB
+function f<X>(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f<number | null | undefined>(null, undefined);
+=== a
+=== a
+### m.cond.GBr
+function f<X>(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f<number | null | undefined>(undefined, null);
+=== a
+=== a
+### m.cond.GU
+function f<X>(x: X, y: X): void { console.log(x == null ? "a" : "p"); }
+f<number | undefined>(undefined, undefined);
+=== a
+=== a
+### m.err.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(new Error(`${x}`).message); }
+f(null, null);
+=== null
+=== null
+### m.err.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(new Error(`${x}`).message); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.err.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(new Error(`${x}`).message); }
+f(null, undefined);
+=== undefined
+=== null
+### m.err.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log(new Error(`${x}`).message); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.err.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(new Error(`${x}`).message); }
+f(null, undefined);
+=== undefined
+=== null
+### m.err.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log(new Error(`${x}`).message); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.concat.N
+type X = number | null;
+function f(x: X, y: X): void { console.log("a".concat(`${x}`)); }
+f(null, null);
+=== anull
+=== anull
+### m.concat.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log("a".concat(`${x}`)); }
+f(undefined, undefined);
+=== aundefined
+=== aundefined
+### m.concat.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log("a".concat(`${x}`)); }
+f(null, undefined);
+=== aundefined
+=== anull
+### m.concat.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { console.log("a".concat(`${x}`)); }
+f(undefined, null);
+=== aundefined
+=== aundefined
+### m.concat.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log("a".concat(`${x}`)); }
+f(null, undefined);
+=== aundefined
+=== anull
+### m.concat.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { console.log("a".concat(`${x}`)); }
+f(undefined, null);
+=== aundefined
+=== aundefined
+### m.gen.U
+type X = number | undefined;
+function f(x: X, y: X): void { function* g() { yield x; } for (const v of g()) console.log(v === undefined); }
+f(undefined, undefined);
+=== true
+=== true
+### m.next.U
+type X = number | undefined;
+function f(x: X, y: X): void { function* g() { yield x; } console.log(g().next().value === undefined); }
+f(undefined, undefined);
+=== true
+=== true
+### m.flatmap.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([[x]].flat().filter(e => e !== undefined).length); }
+f(undefined, undefined);
+=== 0
+=== 0
+### m.flatmap.GN
+function f<X>(x: X, y: X): void { console.log([[x]].flat().filter(e => e !== undefined).length); }
+f<number | null>(null, null);
+=== 0
+=== 1
+### m.flatmap.GB
+function f<X>(x: X, y: X): void { console.log([[x]].flat().filter(e => e !== undefined).length); }
+f<number | null | undefined>(null, undefined);
+=== 0
+=== 1
+### m.flatmap.GBr
+function f<X>(x: X, y: X): void { console.log([[x]].flat().filter(e => e !== undefined).length); }
+f<number | null | undefined>(undefined, null);
+=== 0
+=== 0
+### m.flatmap.GU
+function f<X>(x: X, y: X): void { console.log([[x]].flat().filter(e => e !== undefined).length); }
+f<number | undefined>(undefined, undefined);
+=== 0
+=== 0
+### m.rest.N
+type X = number | null;
+function f(x: X, y: X): void { const f = (...r: X[]) => r[0] === undefined; console.log(f(x)); }
+f(null, null);
+=== false
+=== false
+### m.rest.U
+type X = number | undefined;
+function f(x: X, y: X): void { const f = (...r: X[]) => r[0] === undefined; console.log(f(x)); }
+f(undefined, undefined);
+=== true
+=== true
+### m.rest.GN
+function f<X>(x: X, y: X): void { const f = (...r: X[]) => r[0] === undefined; console.log(f(x)); }
+f<number | null>(null, null);
+=== true
+=== false
+### m.rest.GB
+function f<X>(x: X, y: X): void { const f = (...r: X[]) => r[0] === undefined; console.log(f(x)); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.rest.GBr
+function f<X>(x: X, y: X): void { const f = (...r: X[]) => r[0] === undefined; console.log(f(x)); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.rest.GU
+function f<X>(x: X, y: X): void { const f = (...r: X[]) => r[0] === undefined; console.log(f(x)); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.cb.U
+type X = number | undefined;
+function f(x: X, y: X): void { const f = (g: (v: X) => boolean) => g(x); console.log(f(v => v === undefined)); }
+f(undefined, undefined);
+=== true
+=== true
+### m.cb.GN
+function f<X>(x: X, y: X): void { const f = (g: (v: X) => boolean) => g(x); console.log(f(v => v === undefined)); }
+f<number | null>(null, null);
+=== true
+=== false
+### m.cb.GB
+function f<X>(x: X, y: X): void { const f = (g: (v: X) => boolean) => g(x); console.log(f(v => v === undefined)); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.cb.GBr
+function f<X>(x: X, y: X): void { const f = (g: (v: X) => boolean) => g(x); console.log(f(v => v === undefined)); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.cb.GU
+function f<X>(x: X, y: X): void { const f = (g: (v: X) => boolean) => g(x); console.log(f(v => v === undefined)); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.param.U
+type X = number | undefined;
+function f(x: X, y: X): void { const f = (v: X | undefined = y) => v === y; console.log(f(x)); }
+f(undefined, undefined);
+=== true
+=== true
+### m.param.GN
+function f<X>(x: X, y: X): void { const f = (v: X | undefined = y) => v === y; console.log(f(x)); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.param.GB
+function f<X>(x: X, y: X): void { const f = (v: X | undefined = y) => v === y; console.log(f(x)); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.param.GBr
+function f<X>(x: X, y: X): void { const f = (v: X | undefined = y) => v === y; console.log(f(x)); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.param.GU
+function f<X>(x: X, y: X): void { const f = (v: X | undefined = y) => v === y; console.log(f(x)); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.fill.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(new Array<X>(2).fill(x)[1] === undefined); }
+f(null, null);
+=== false
+=== false
+### m.fill.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log(new Array<X>(2).fill(x)[1] === undefined); }
+f(undefined, undefined);
+=== true
+=== true
+### m.asunk.N
+type X = number | null;
+function f(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f(null, null);
+=== true
+=== true
+### m.asunk.U
+type X = number | undefined;
+function f(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f(undefined, undefined);
+=== true
+=== true
+### m.asunk.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f(null, undefined);
+=== true
+=== false
+### m.asunk.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f(undefined, null);
+=== true
+=== false
+### m.asunk.unk
+type X = unknown;
+function f(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f(null, undefined);
+=== true
+=== false
+### m.asunk.unkr
+type X = unknown;
+function f(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f(undefined, null);
+=== true
+=== false
+### m.asunk.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f(null, undefined);
+=== true
+=== false
+### m.asunk.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f(undefined, null);
+=== true
+=== false
+### m.asunk.GN
+function f<X>(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.asunk.GB
+function f<X>(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.asunk.GBr
+function f<X>(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== false
+### m.asunk.GU
+function f<X>(x: X, y: X): void { const u: unknown = x; const w: unknown = y; console.log(u === w); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.asunkT.N
+type X = number | null;
+function f(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f(null, null);
+=== undefined
+=== object
+### m.asunkT.U
+type X = number | undefined;
+function f(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f(undefined, undefined);
+=== undefined
+=== undefined
+### m.asunkT.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f(null, undefined);
+=== undefined
+=== object
+### m.asunkT.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.asunkT.unk
+type X = unknown;
+function f(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f(null, undefined);
+=== undefined
+=== object
+### m.asunkT.unkr
+type X = unknown;
+function f(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.asunkT.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f(null, undefined);
+=== undefined
+=== object
+### m.asunkT.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f(undefined, null);
+=== undefined
+=== undefined
+### m.asunkT.GN
+function f<X>(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f<number | null>(null, null);
+=== undefined
+=== object
+### m.asunkT.GB
+function f<X>(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f<number | null | undefined>(null, undefined);
+=== undefined
+=== object
+### m.asunkT.GBr
+function f<X>(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f<number | null | undefined>(undefined, null);
+=== undefined
+=== undefined
+### m.asunkT.GU
+function f<X>(x: X, y: X): void { const u: unknown = x; console.log("" + typeof u); }
+f<number | undefined>(undefined, undefined);
+=== undefined
+=== undefined
+### m.ident.N
+type X = number | null;
+function f(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f(null, null);
+=== true
+=== true
+### m.ident.U
+type X = number | undefined;
+function f(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f(undefined, undefined);
+=== true
+=== true
+### m.ident.B
+type X = number | null | undefined;
+function f(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f(null, undefined);
+=== true
+=== false
+### m.ident.Br
+type X = number | null | undefined;
+function f(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f(undefined, null);
+=== true
+=== false
+### m.ident.unk
+type X = unknown;
+function f(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f(null, undefined);
+=== true
+=== false
+### m.ident.unkr
+type X = unknown;
+function f(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f(undefined, null);
+=== true
+=== false
+### m.ident.Bs
+type X = string | null | undefined;
+function f(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f(null, undefined);
+=== true
+=== false
+### m.ident.Bsr
+type X = string | null | undefined;
+function f(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f(undefined, null);
+=== true
+=== false
+### m.ident.GN
+function f<X>(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.ident.GB
+function f<X>(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.ident.GBr
+function f<X>(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== false
+### m.ident.GU
+function f<X>(x: X, y: X): void { const o = { a: x, b: y }; console.log(o.a === o.b); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.dedupe.N
+type X = number | null;
+function f(x: X, y: X): void { console.log([x, y].filter((v, i, a) => a.indexOf(v) === i).length); }
+f(null, null);
+=== 1
+=== 1
+### m.dedupe.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([x, y].filter((v, i, a) => a.indexOf(v) === i).length); }
+f(undefined, undefined);
+=== 1
+=== 1
+### m.dedupe.unk
+type X = unknown;
+function f(x: X, y: X): void { console.log([x, y].filter((v, i, a) => a.indexOf(v) === i).length); }
+f(null, undefined);
+=== 1
+=== 2
+### m.dedupe.unkr
+type X = unknown;
+function f(x: X, y: X): void { console.log([x, y].filter((v, i, a) => a.indexOf(v) === i).length); }
+f(undefined, null);
+=== 1
+=== 2
+### m.dedupe.GN
+function f<X>(x: X, y: X): void { console.log([x, y].filter((v, i, a) => a.indexOf(v) === i).length); }
+f<number | null>(null, null);
+=== 1
+=== 1
+### m.dedupe.GB
+function f<X>(x: X, y: X): void { console.log([x, y].filter((v, i, a) => a.indexOf(v) === i).length); }
+f<number | null | undefined>(null, undefined);
+=== 1
+=== 2
+### m.dedupe.GBr
+function f<X>(x: X, y: X): void { console.log([x, y].filter((v, i, a) => a.indexOf(v) === i).length); }
+f<number | null | undefined>(undefined, null);
+=== 1
+=== 2
+### m.dedupe.GU
+function f<X>(x: X, y: X): void { console.log([x, y].filter((v, i, a) => a.indexOf(v) === i).length); }
+f<number | undefined>(undefined, undefined);
+=== 1
+=== 1
+### m.structs.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([{ v: x }].some(o => o.v === undefined)); }
+f(undefined, undefined);
+=== true
+=== true
+### m.structs.GN
+function f<X>(x: X, y: X): void { console.log([{ v: x }].some(o => o.v === undefined)); }
+f<number | null>(null, null);
+=== true
+=== false
+### m.structs.GB
+function f<X>(x: X, y: X): void { console.log([{ v: x }].some(o => o.v === undefined)); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== false
+### m.structs.GBr
+function f<X>(x: X, y: X): void { console.log([{ v: x }].some(o => o.v === undefined)); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.structs.GU
+function f<X>(x: X, y: X): void { console.log([{ v: x }].some(o => o.v === undefined)); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.every.U
+type X = number | undefined;
+function f(x: X, y: X): void { console.log([x].every(v => v !== undefined)); }
+f(undefined, undefined);
+=== false
+=== false
+### m.every.GN
+function f<X>(x: X, y: X): void { console.log([x].every(v => v !== undefined)); }
+f<number | null>(null, null);
+=== false
+=== true
+### m.every.GB
+function f<X>(x: X, y: X): void { console.log([x].every(v => v !== undefined)); }
+f<number | null | undefined>(null, undefined);
+=== false
+=== true
+### m.every.GBr
+function f<X>(x: X, y: X): void { console.log([x].every(v => v !== undefined)); }
+f<number | null | undefined>(undefined, null);
+=== false
+=== false
+### m.every.GU
+function f<X>(x: X, y: X): void { console.log([x].every(v => v !== undefined)); }
+f<number | undefined>(undefined, undefined);
+=== false
+=== false
+### m.assign.GN
+function f<X>(x: X, y: X): void { let z: X = x; z ??= 9 as never; console.log(z == null); }
+f<number | null>(null, null);
+=== true
+=== true
+### m.assign.GB
+function f<X>(x: X, y: X): void { let z: X = x; z ??= 9 as never; console.log(z == null); }
+f<number | null | undefined>(null, undefined);
+=== true
+=== true
+### m.assign.GBr
+function f<X>(x: X, y: X): void { let z: X = x; z ??= 9 as never; console.log(z == null); }
+f<number | null | undefined>(undefined, null);
+=== true
+=== true
+### m.assign.GU
+function f<X>(x: X, y: X): void { let z: X = x; z ??= 9 as never; console.log(z == null); }
+f<number | undefined>(undefined, undefined);
+=== true
+=== true
+### m.bigj.N
+type X = number | null;
+function f(x: X, y: X): void { console.log(JSON.stringify({ a: [x, { b: x }] })); }
+f(null, null);
+=== {"a":[null,{"b":null}]}
+=== {"a":[null,{"b":null}]}
+### j.rec-str
+const r: Record<string, string> = {}; r["b"] = "z"; r["10"] = "a"; r["2"] = "b"; console.log(JSON.stringify(r), Object.keys(r).join());
+=== {"2":"b","10":"a","b":"z"} b,10,2
+=== {"b":"z","10":"a","2":"b"} b,10,2
+### j.parsed
+const v = JSON.parse('{"b":1,"10":2,"2":3}'); console.log(JSON.stringify(v));
+=== {"2":3,"10":2,"b":1}
+=== {"b":1,"10":2,"2":3}
+### j.ascending
+const r: Record<string, string> = {}; r["2"] = "z"; r["10"] = "a"; r["b"] = "b"; console.log(JSON.stringify(r));
+=== {"2":"z","10":"a","b":"b"}
+=== {"2":"z","10":"a","b":"b"}
+### j.mixedabc
+const r: Record<string, string> = {}; r["b"] = "z"; r["a"] = "a"; r["01"] = "b"; r["-1"]="c"; r["1.5"]="d"; r["4294967295"]="e"; r["4294967294"]="f"; console.log(JSON.stringify(r));
+=== {"4294967294":"f","b":"z","a":"a","01":"b","-1":"c","1.5":"d","4294967295":"e"}
+=== {"b":"z","a":"a","01":"b","-1":"c","1.5":"d","4294967295":"e","4294967294":"f"}
+### j.nested
+const r: { m: Record<string, number>[] } = { m: [{ b: 1, "1": 2 }] }; console.log(JSON.stringify(r));
+=== {"m":[{"1":2,"b":1}]}
+=== {"m":[{"b":1,"1":2}]}
+### j.fromEntries
+const r = Object.fromEntries([["b", 1], ["1", 2]]); console.log(JSON.stringify(r));
+=== {"1":2,"b":1}
+=== {"b":1,"1":2}
+### j.lit
+console.log(JSON.stringify({ b: 1, "10": 2, 2: 3 }));
+=== {"2":3,"10":2,"b":1}
+=== {"b":1,"10":2,"2":3}
+### j.lit-nested
+console.log(JSON.stringify({ x: { b: 1, "2": 3 } }));
+=== {"x":{"2":3,"b":1}}
+=== {"x":{"b":1,"2":3}}
+### j.dict-in-lit
+const d: Record<string, number> = { b: 1, "2": 3 }; console.log(JSON.stringify({ d, l: [d] }));
+=== {"d":{"2":3,"b":1},"l":[{"2":3,"b":1}]}
+=== {"d":{"b":1,"2":3},"l":[{"b":1,"2":3}]}
+### j.callback
+const d: Record<string, number>[] = [{ b: 1, "2": 3 }]; console.log(d.map(x => JSON.stringify(x)).join());
+=== {"2":3,"b":1}
+=== {"b":1,"2":3}
+### j.overwritten
+const d: Record<string, number> = { b: 1, "2": 3 }; d["b"] = 5; delete d["2"]; d["2"] = 1; d["1"] = 1; console.log(JSON.stringify(d));
+=== {"1":1,"2":1,"b":5}
+=== {"b":5,"2":1,"1":1}
+### j.interface-index
+interface D { [k: string]: number } const d: D = { b: 1, "2": 3 }; console.log(JSON.stringify(d));
+=== {"2":3,"b":1}
+=== {"b":1,"2":3}
+### j.class-dict
+class C { constructor(readonly d: Record<string, number>) {} } const c = new C({ b: 1, "2": 3 }); console.log(JSON.stringify({ d: c.d }));
+=== {"d":{"2":3,"b":1}}
+=== {"d":{"b":1,"2":3}}
+### j.stored-json
+let t: JsonValue = {}; const o: Record<string, JsonValue> = {}; o["z"] = 1; o["3"] = [1]; t = o; console.log(JSON.stringify(t));
+=== {"3":[1],"z":1}
+=== {"z":1,"3":[1]}
+### j.fixed
+const id = 1; console.log(JSON.stringify({ id, names: ["a"], at: { x: 1 } }));
+=== {"id":1,"names":["a"],"at":{"x":1}}
+=== {"id":1,"names":["a"],"at":{"x":1}}

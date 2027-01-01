@@ -1,0 +1,9 @@
+module: SemverResolver
+language: typescript
+main: main.ts
+files:
+  main.ts
+  version.ts
+  range.ts
+  registry.ts
+  resolver.ts

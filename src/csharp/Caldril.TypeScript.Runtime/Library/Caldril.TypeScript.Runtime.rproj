@@ -1,0 +1,34 @@
+# The TypeScript runtime library
+# The toolchain writes std/Caldril.TypeScript.Runtime.rhil once. The linker selects
+# the runtime definitions used by each program and lowers them alongside
+# that program. This source set alone can declare private runtime intrinsics.
+module: Caldril.TypeScript.Runtime
+language: typescript
+files:
+  collections.ts
+  errors.ts
+  generic-functions.ts
+  keyed-members.ts
+  key-order.ts
+  function-adapters.ts
+  object-types.ts
+  generators.ts
+  json.ts
+  bigint.ts
+  regex.ts
+  regexp.ts
+  date.ts
+  byte-views.ts
+  math.ts
+  number.ts
+  string.ts
+  timers.ts
+  isolates.ts
+  authority.ts
+  providers.ts
+  service.ts
+  args.ts
+  clock.ts
+  console.ts
+  fs.ts
+  utf8.ts

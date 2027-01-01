@@ -1,0 +1,64 @@
+module unknown.ts
+  asks for nowhere, which is not here
+  export found
+  export isOpen
+  export sent
+
+start @unknown
+  enters   nowhere
+  %1 = global nowhere#ns
+  %2 = read %1.find                                     ; not known
+  %3 = global nowhere#ns
+  %4 = read %3.sys                                      ; not known
+  %5 = read %4.dir                                      ; not known
+  %6 = call %5 of %4()                                  ; nowhere#dir
+  %7 = global nowhere#ns
+  %8 = read %7.sys                                      ; not known
+  %9 = read %8.exists                                   ; not known
+  %10 = call %2 of %1(%6, %9, "x")                      ; nowhere#find
+  const found: any = %10
+  function @isOpen
+  const isOpen: (state: number) => boolean = @isOpen
+  %11 = global nowhere#Adapter
+  %12 = read %11.prototype                              ; not known
+  %13 = global nowhere#ns
+  %14 = read %13.sys                                    ; not known
+  %15 = read %14.exists                                 ; not known
+  write %12.addAll = %15                                ; not known
+  %16 = global nowhere#Adapter
+  %17 = read %16.prototype                              ; not known
+  %18 = global nowhere#ns
+  %19 = read %18.key                                    ; not known
+  function @unknown/inner
+  write %17[%19] = @unknown/inner                       ; not known
+  %20 = global nowhere#Adapter
+  %21 = read %20.prototype                              ; not known
+  %22 = read %21.sent                                   ; not known
+  const sent: any = %22
+
+func @isOpen(state: number) -> boolean
+  %1 = global nowhere#State
+  %2 = read %1.OPEN                                     ; not known
+  %3 = state === %2
+  %9 = if %3
+  then:
+    give %3
+  else:
+    %4 = global nowhere#ns
+    %5 = read %4.sys                                    ; not known
+    %6 = read %5.now                                    ; not known
+    %7 = typeof %6
+    %8 = %7 === "function"
+    give %8
+  return %9
+
+func @unknown/inner() -> any
+  enters   nowhere
+  %1 = global nowhere#ns
+  %2 = read %1.parts                                    ; not known
+  %3 = read %2.Wheel                                    ; not known
+  %4 = global nowhere#ns
+  %5 = read %4.sys                                      ; not known
+  %6 = read %5.size                                     ; not known
+  %7 = new %3(%6)                                       ; nowhere#ns.parts.Wheel
+  return %7

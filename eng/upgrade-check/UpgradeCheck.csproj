@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- For the move from the install line only (README.md). Not packed. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <InternalsVisibleTo Include="UpgradeCheck.Tests" />
+    <ProjectReference Include="../../src/csharp/Caldril.TypeScript.Frontend/Caldril.TypeScript.Frontend.csproj" />
+    <!-- Compiled at each start, for the types that a program imports from it. -->
+    <None Include="../../src/csharp/Caldril.TypeScript.Runtime/Library/*.*" Link="runtime/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

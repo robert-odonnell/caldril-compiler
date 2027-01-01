@@ -1,0 +1,54 @@
+four: 2 placements, 1 orbits
+  row attempts: 4 16 24 16
+  orbit histogram: [2x1]
+.Q..
+...Q
+Q...
+..Q.
+corners: 2 placements, 1 orbits
+  row attempts: 3 15 30 40 24
+  orbit histogram: [2x1]
+#Q..#
+....Q
+..Q..
+Q....
+#..Q#
+side entrance: 3 placements, 3 orbits
+  row attempts: 5 30 102 180 222 186
+  orbit histogram: [1x3]
+.#Q...
+.....Q
+.Q....
+....Q.
+Q.....
+...Q..
+broken diagonal: 4 placements, 1 orbits
+  row attempts: 4 20 36 45 32
+  orbit histogram: [4x1]
+closed rank: 0 placements, 0 orbits
+  row attempts: 4 0 0 0
+  orbit histogram: []
+classic eight: 92 placements, 12 orbits
+  row attempts: 8 64 336 1120 2752 4544 4400 2496
+  orbit histogram: [4x1 8x11]
+Q.......
+....Q...
+.......Q
+.....Q..
+..Q.....
+......Q.
+.Q......
+...Q....
+six near: 4 placements, 1 clues
+  b1 leaves 1; removing it from the card leaves 4
+  solution b1 d2 f3 a4 c5 e6
+six far: 4 placements, 1 clues
+  e1 leaves 1; removing it from the card leaves 4
+  solution e1 c2 a3 f4 d5 b6
+asymmetric near: 8 placements, 1 clues
+  e3 leaves 1; removing it from the card leaves 8
+  solution a1 c2 e3 b4 d5
+asymmetric far: 8 placements, 1 clues
+  d1 leaves 1; removing it from the card leaves 8
+  solution d1 a2 c3 e4 b5
+forced [b1,d2,a3,c4] never used [a2,b2,c2,b3,c3,d3,a4,b4,d4]

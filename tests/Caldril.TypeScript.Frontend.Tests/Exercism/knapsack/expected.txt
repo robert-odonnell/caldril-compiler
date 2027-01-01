@@ -1,0 +1,8 @@
+ok Check if max carriable value is returned > No items
+ok Check if max carriable value is returned > One item, but too heavy
+ok Check if max carriable value is returned > Five items. Can't be greedy by weight
+ok Check if max carriable value is returned > Five items. Can't be greedy by value
+ok Check if max carriable value is returned > Example knapsack
+ok Check if max carriable value is returned > 8 items
+ok Check if max carriable value is returned > 15 items
+7 passed, 0 failed

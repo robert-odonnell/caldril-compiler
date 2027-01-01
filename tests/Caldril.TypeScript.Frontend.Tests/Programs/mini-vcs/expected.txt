@@ -1,0 +1,36 @@
+fnv1a: "" 811c9dc5, "a" e40c292c, "foobar" bf9cf968
+checkout HEAD in an empty repository: UnknownRefError for "HEAD": there are no commits yet
+c1 94d61021 on main: "Initial import" parents []
+after c1: 9 objects: 4 blobs, 4 trees and the commit
+c2 39374cc5 on main: "Add a farewell and dates" parents [c1]
+diff c1..c2: M src/main.ts, A src/util/dates.ts; equal subtrees skipped: 1
+c3 a6160b92 on feature: "Document the API" parents [c2]
+c4 023c0f92 on feature: "Drop the README, add math" parents [c3]
+c5 cab3ee4e on main: "License and a shorter greeting" parents [c2]
+diff c2..c4: D README.md, A docs/api/index.md, M docs/guide.md, A src/util/math.ts; equal subtrees skipped: 0
+merge base of main and feature: c2
+merge feature into main: c6 over base c2, took README.md, docs/api/index.md, docs/guide.md, src/util/math.ts
+diff c5..c6: D README.md, A docs/api/index.md, M docs/guide.md, A src/util/math.ts; equal subtrees skipped: 0
+diff c4..c6: A LICENSE, M src/util/strings.ts; equal subtrees skipped: 1
+merge feature again: already up to date
+merge main into feature: fast-forward c4 -> c6
+c7 c0b44c06 on left: "Left: new greeting, no guide, notes" parents [c6]
+c8 e6b6e020 on right: "Right: another greeting, guide edited, notes, math" parents [c6]
+merge left into right: MergeConflictError (ours c8, theirs c7): merge stopped with 3 conflicting path(s)
+  docs/guide.md: modify-delete; notes.txt: both-added; src/main.ts: both-modified
+merge right into left: MergeConflictError (ours c7, theirs c8): merge stopped with 3 conflicting path(s)
+  docs/guide.md: delete-modify; notes.txt: both-added; src/main.ts: both-modified
+left is still at c7: true
+c9 41633896 on right: "Right: adopt left's choices" parents [c8]
+merge right into left: c10 over base c6, took src/util/math.ts
+diff c7..c10: M src/util/math.ts; equal subtrees skipped: 1
+log left: c10(c7+c9) c9(c8) c8(c6) c7(c6) c6(c5+c4) c5(c2) c4(c3) c3(c2) c2(c1) c1()
+branches: main c6, feature c6, left c10, right c9
+checkout 94d610: HEAD is detached at 94d61021
+files: README.md docs/guide.md src/main.ts src/util/strings.ts; same as the first snapshot: true
+checkout nope: UnknownRefError for "nope": no such branch or commit
+commit without changes: VcsError: nothing to commit
+commit src//x.ts: VcsError: invalid path "src//x.ts"
+branch feature: VcsError: branch "feature" already exists
+read c1 as a blob: VcsError: object 94d610211c679230 is a commit, not a blob
+store: 55 objects, 55 verified by re-hashing

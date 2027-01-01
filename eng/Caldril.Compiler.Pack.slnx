@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../src/csharp/Caldril.Backend/Caldril.Backend.csproj" />
+  <Project Path="../src/csharp/Caldril.Hil/Caldril.Hil.csproj" />
+  <Project Path="../src/csharp/Caldril.Rmod.Assembler/Caldril.Rmod.Assembler.csproj" />
+  <Project Path="../src/csharp/Caldril.TypeScript.Frontend/Caldril.TypeScript.Frontend.csproj" />
+</Solution>

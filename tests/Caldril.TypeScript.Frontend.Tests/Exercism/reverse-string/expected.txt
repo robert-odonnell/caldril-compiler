@@ -1,0 +1,8 @@
+ok Reverse String > an empty string
+ok Reverse String > a word
+ok Reverse String > a capitalized word
+ok Reverse String > a sentence with punctuation
+ok Reverse String > a palindrome
+ok Reverse String > an even-sized word
+ok Reverse String > wide characters
+7 passed, 0 failed

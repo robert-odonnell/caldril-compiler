@@ -1,0 +1,12 @@
+ok Binary Search > finds a value in an array with one element
+ok Binary Search > finds a value in the middle of an array
+ok Binary Search > finds a value at the beginning of an array
+ok Binary Search > finds a value at the end of an array
+ok Binary Search > finds a value in an array of odd length
+ok Binary Search > finds a value in an array of even length
+ok Binary Search > identifies that a value is not included in the array
+ok Binary Search > a value smaller than the array's smallest value is not found
+ok Binary Search > a value larger than the array's largest value is not found
+ok Binary Search > nothing is found in an empty array
+ok Binary Search > nothing is found when the left and right bounds cross
+11 passed, 0 failed

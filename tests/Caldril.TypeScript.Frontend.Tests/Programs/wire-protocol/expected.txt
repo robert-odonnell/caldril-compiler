@@ -1,0 +1,40 @@
+u8 u16 u32: a5 12 34 de ad be ef -> 165 4660 3735928559
+varint: 0=00, 1=01, 127=7f, 128=80 01, 300=ac 02, 16384=80 80 01, 4294967295=ff ff ff ff 0f; read back: true
+zigzag: 0=00, -1=01, -2=03, 64=80 01, 2147483647=fe ff ff ff 0f, -2147483648=ff ff ff ff 0f; read back: true
+string of 10 code points: 0f 68 c3 a9 6c 6c 6f 20 e2 82 ac 35 20 e2 98 83; read back: true
+fletcher16: abcde=c8f0 abcdef=2057 abcdefgh=0627
+hello v3 client="probe" features=[zip,tls]
+  frame a5 00 15 01 01 00 03 02 05 70 72 6f 62 65 03 03 7a 69 70 03 03 74 6c 73 a1 da; round trip: true
+data stream=300 seq=1 body=[de ad be ef]
+  frame a5 00 0f 02 01 ac 02 02 00 00 00 01 03 04 de ad be ef 3e f6; round trip: true
+data stream=300 seq=4000000000 body=[] last
+  frame a5 00 0c 02 01 ac 02 02 ee 6b 28 00 03 00 04 e6 3d; round trip: true
+ack stream=300 seq=4000000000 window-4096
+  frame a5 00 0c 03 01 ac 02 02 ee 6b 28 00 03 ff 3f 2e 79; round trip: true
+error 503 "busy" retry-after=120
+  frame a5 00 0c 04 01 01 f7 02 04 62 75 73 79 03 78 7b 44; round trip: true
+error 400 ""
+  frame a5 00 06 04 01 01 90 02 00 d6 98; round trip: true
+108 bytes, 6 messages; same events in 108 chunks of 1: true, 16 chunks of 7: true, 21 chunks of 1 to 9: true
+@0 hello v3 client="probe" features=[zip,tls]
+@26 skipped 3 byte(s) before the next frame
+@29 rejected, ChecksumError at offset 29: stored 3ef6, computed 4af7
+@49 ack stream=300 seq=4000000000 window-4096
+@66 rejected, UnknownTagError at offset 0: tag 9 is not a message type
+@74 rejected, UnknownTagError at offset 1: tag 7 is not a field of ack
+@82 rejected, WireError at offset 3: data lacks a required field
+@90 rejected, TruncatedError at offset 2: needed 2, available 1
+6 bytes of an unfinished frame are held back
+the rest arrives: @98 error 503 "busy" retry-after=120
+u32 from 2 bytes: TruncatedError at offset 0: needed 4, available 2
+string of 5 bytes from 2: TruncatedError at offset 1: needed 5, available 2
+varint 80: TruncatedError at offset 1: needed 1, available 0
+varint ff ff ff ff ff 01: VarintError at offset 0: varint runs past 5 bytes (5 bytes read)
+varint ff ff ff ff 7f: VarintError at offset 0: varint exceeds 32 bits (5 bytes read)
+utf-8 61 80: Utf8Error at offset 1: stray continuation byte (byte 80)
+utf-8 61 c3 28: Utf8Error at offset 2: expected a continuation byte (byte 28)
+utf-8 e2 98: Utf8Error at offset 0: sequence of 3 bytes is cut short (byte e2)
+utf-8 e0 80 80: Utf8Error at offset 0: overlong encoding (byte e0)
+utf-8 ed a0 80: Utf8Error at offset 0: encoded surrogate (byte ed)
+utf-8 f4 90 80 80: Utf8Error at offset 0: code point past U+10FFFF (byte f4)
+utf-8 ff: Utf8Error at offset 0: invalid lead byte (byte ff)

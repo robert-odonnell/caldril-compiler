@@ -1,0 +1,36 @@
+SKU  | Article      |  Price |     stock |   Since    | tags
+-----+--------------+--------+-----------+------------+--------------
+A-1  | Kettle       | €24.50 |        12 | 2024-03-01 | kitchen
+B-22 | Extension c… |  €9.00 | none (20) |            | power/outdoor
+C-3  | Lämpchen ☀   |  €3.33 |       140 | 2023-11-20 | -
+SKU │ Article │  Price │ stock │   Since    │ tags
+────┼─────────┼────────┼───────┼────────────┼────────
+A-1 │ Kettle  │ €24.50 │    12 │ 2024-03-01 │ kitchen
+SKU  Article  Price  stock  Since  tags
+(no rows)
+B-22|Extension c…|€9.00|none (20)||power/outdoor
+who      points  ok
+ann           3  true
+bernard   11.25  false
+ 1 |
+22 | x
+[-k][+s]itt[-e][+i]n[+g] [+a] 3
+=1.1 =2.7 -9 +3
+- SKU  | Article      |  Price |     stock |   Since    | tags
+- -----+--------------+--------+-----------+------------+--------------
+- A-1  | Kettle       | €24.50 |        12 | 2024-03-01 | kitchen
+- B-22 | Extension c… |  €9.00 | none (20) |            | power/outdoor
+- C-3  | Lämpchen ☀   |  €3.33 |       140 | 2023-11-20 | -
++ SKU  | Article      |  Price | stock |   Since    | tags
++ -----+--------------+--------+-------+------------+--------------
++ A-1  | Kettle       | €24.50 |    12 | 2024-03-01 | kitchen
++ B-22 | Extension c… |  €9.00 |    30 |            | power/outdoor
++ C-3  | Lämpchen ☀   |  €3.33 |   140 | 2023-11-20 | -
++ D-4  | Mug          |  €5.00 |     7 |            | kitchen
+6 5 0
+…
+  violets are blue
+- sugar is sweet
++ honey is sweet
+  and so are you
+… 4

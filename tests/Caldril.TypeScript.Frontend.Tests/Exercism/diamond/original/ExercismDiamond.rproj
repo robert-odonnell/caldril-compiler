@@ -1,0 +1,6 @@
+module: ExercismDiamond
+language: typescript
+main: main.ts
+files:
+  main.ts
+  diamond.ts

@@ -1,0 +1,37 @@
+-- Kepler's equation
+M= 30 e=0.10  E= 33.131579  true anomaly  36.4077  iterations 3  residual below 1e-12: true
+M= 90 e=0.50  E=115.793621  true anomaly 140.1776  iterations 4  residual below 1e-12: true
+M=200 e=0.20  E=196.705951  true anomaly 193.6726  iterations 3  residual below 1e-12: true
+M=  5 e=0.90  E= 33.344447  true anomaly 105.0935  iterations 7  residual below 1e-12: true
+M=355 e=0.90  E=326.655553  true anomaly 254.9065  iterations 7  residual below 1e-12: true
+M=180 e=0.99  E=180.000000  true anomaly 180.0000  iterations 0  residual below 1e-12: true
+M=  0 e=0.30  E=  0.000000  true anomaly   0.0000  iterations 0  residual below 1e-12: true
+-- periods and distances
+Mercury    0.241 y  r 0.3075..0.4667 au, mean over time 0.3953, speed at perihelion 58.98 km/s
+Venus      0.615 y  r 0.7184..0.7282 au, mean over time 0.7233, speed at perihelion 35.26 km/s
+Earth      1.000 y  r 0.9833..1.0167 au, mean over time 1.0001, speed at perihelion 30.29 km/s
+Mars       1.881 y  r 1.3814..1.6660 au, mean over time 1.5303, speed at perihelion 26.50 km/s
+Jupiter   11.873 y  r 4.9499..5.4589 au, mean over time 5.2106, speed at perihelion 13.71 km/s
+Halley    75.314 y  r 0.6377..35.0820 au, mean over time 26.1745, speed at perihelion 54.57 km/s
+-- positions five years after the epoch
+Mercury x  -0.3961  y  -0.0635  r  0.4012  longitude 189d06'42"  (3 iterations)
+Venus   x  -0.4778  y  -0.5438  r  0.7239  longitude 228d41'37"  (2 iterations)
+Earth   x  -0.1770  y   0.9672  r  0.9833  longitude 100d22'19"  (2 iterations)
+Mars    x  -1.1587  y  -1.0582  r  1.5692  longitude 222d24'15"  (3 iterations)
+Jupiter x  -5.4182  y  -0.6426  r  5.4562  longitude 186d45'47"  (2 iterations)
+Halley  x  23.0992  y  -8.4171  r 24.5850  longitude 339d58'43"  (5 iterations)
+-- consistency checks
+Earth returns after one period: true
+radius equals the length of the position vector: true
+Halley sweeps 6.7461 au2 in two years near the Sun and 6.7461 far out
+Mars is closest on day 538 at 0.4498 au
+-- angles
+         0 deg =   0d00'00"
+      45.5 deg =  45d30'00"
+123.456789 deg = 123d27'24"
+ 359.99999 deg = 360d00'00"
+       -30 deg = 330d00'00"
+    725.25 deg =   5d15'00"
+refused: eccentricity 1 is not an ellipse
+refused: eccentricity 1.5 is not an ellipse
+refused: eccentricity -0.1 is not an ellipse

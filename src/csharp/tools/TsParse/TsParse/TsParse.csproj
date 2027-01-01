@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>tsparse</AssemblyName>
+    <RootNamespace>TsParse</RootNamespace>
+    <DefineConstants>$(DefineConstants);TSPARSE</DefineConstants>
+    <!-- The grammar the parser is generated from; override with -p:TypeScriptGrammar=path. -->
+    <TypeScriptGrammar Condition="'$(TypeScriptGrammar)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\..\..\grammar\TypeScript.ebnf'))</TypeScriptGrammar>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(RdpgRoot)\Rdpg.Runtime\Rdpg.Runtime.csproj" />
+    <!-- rdpg completes TypeScriptParser and TypeScriptLexer from the grammar
+         on every build (RDPG-SOURCEGEN). -->
+    <ProjectReference Include="$(RdpgRoot)\Rdpg.SourceGenerator\Rdpg.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <AdditionalFiles Include="$(TypeScriptGrammar)" />
+    <Compile Include="../../../Caldril.TypeScript.Frontend/Syntax/TypeScriptLexer.TokenRules.cs" Link="TypeScriptLexer.TokenRules.cs" />
+    <Compile Include="../../../Caldril.TypeScript.Frontend/Syntax/TypeScriptParser.Diagnostics.cs" Link="TypeScriptParser.Diagnostics.cs" />
+  </ItemGroup>
+</Project>

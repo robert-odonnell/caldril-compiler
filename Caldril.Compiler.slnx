@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/csharp/Caldril.Rmod.Assembler/Caldril.Rmod.Assembler.csproj" />
+    <Project Path="src/csharp/Caldril.Backend/Caldril.Backend.csproj" />
+    <Project Path="src/csharp/Caldril.Hil/Caldril.Hil.csproj" />
+    <Project Path="src/csharp/Caldril.Hil.Run/Caldril.Hil.Run.csproj" />
+    <Project Path="src/csharp/Caldril.TypeScript.Frontend/Caldril.TypeScript.Frontend.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Caldril.Backend.Tests/Caldril.Backend.Tests.csproj" />
+    <Project Path="tests/Caldril.Compiler.Tests/Caldril.Compiler.Tests.csproj" />
+    <Project Path="tests/Caldril.Hil.Tests/Caldril.Hil.Tests.csproj" />
+    <Project Path="tests/Caldril.Hil.Run.Tests/Caldril.Hil.Run.Tests.csproj" />
+    <Project Path="tests/Caldril.ModuleGuard.Tests/Caldril.ModuleGuard.Tests.csproj" />
+    <Project Path="tests/Caldril.Rmod.FragmentTests/Caldril.Rmod.FragmentTests.csproj" />
+    <Project Path="tests/Caldril.TypeScript.Frontend.Tests/Caldril.TypeScript.Frontend.Tests.csproj" />
+    <Project Path="tests/Caldril.TypeScriptGrammarCheck.Tests/Caldril.TypeScriptGrammarCheck.Tests.csproj" />
+    <Project Path="eng/upgrade-check/tests/UpgradeCheck.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="eng/upgrade-check/UpgradeCheck.csproj" />
+    <Project Path="src/csharp/tools/Caldril.ModuleGuard/Caldril.ModuleGuard.csproj" />
+    <Project Path="src/csharp/tools/caldril-compile/caldril-compile.csproj" />
+    <Project Path="src/csharp/tools/Caldril.DeclarationWriter/Caldril.DeclarationWriter.csproj" />
+    <Project Path="src/csharp/tools/caldril-index/caldril-index.csproj" />
+    <Project Path="src/csharp/tools/hil/hil.csproj" />
+    <Project Path="src/csharp/tools/productions/productions.csproj" />
+    <Project Path="src/csharp/tools/RdpgParserInspector.TypeScript/RdpgParserInspector.TypeScript.csproj" />
+  </Folder>
+</Solution>

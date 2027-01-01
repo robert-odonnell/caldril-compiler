@@ -1,0 +1,28 @@
+factorial: 3628800
+  18 instructions, 119 steps, stack depth 2, call depth 1
+fibonacci: 0 1 1 2 3 5 8 13 21 34 55 89
+  32 instructions, 8243 steps, stack depth 7, call depth 12
+gcd: 21 1 -3 -1
+  30 instructions, 83 steps, stack depth 2, call depth 2
+primes: 2 3 5 7 11 13 17 19 23 29 31 37
+  31 instructions, 1381 steps, stack depth 2, call depth 1
+listing:
+  00  push 3
+  01  dup
+  02  mul
+  03  print
+  04  jmp 5
+  05  halt
+labels: start=0, start2=5
+underflow: fault: stack underflow at pc 1
+divide: fault: division by zero at pc 2
+runaway: fault: step limit of 50 reached at pc 0
+no-halt: fault: ran off the program at pc 2
+deep: fault: call depth exceeded at pc 0
+stray-return: fault: return outside a call at pc 0
+bad-word: assembly error on line 2: unknown instruction 'frobnicate'
+bad-label: assembly error on line 1: undefined label 'nowhere'
+twice: assembly error on line 2: label 'a' is defined twice
+bad-slot: assembly error on line 1: slot 16 is out of range
+bad-number: assembly error on line 1: expected an integer, found '1.5'
+extra: assembly error on line 1: pop takes no operand

@@ -1,0 +1,6 @@
+knapsack.ts:15:16: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+knapsack.ts:41:5: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+knapsack.ts:51:3: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+knapsack.ts:51:3: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+knapsack.ts:65:19: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+knapsack.ts:73:54: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.

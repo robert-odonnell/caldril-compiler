@@ -1,0 +1,10 @@
+module: InvoiceAging
+language: typescript
+main: main.ts
+files:
+  main.ts
+  money.ts
+  errors.ts
+  ledger.ts
+  aging.ts
+  statement.ts

@@ -1,0 +1,20 @@
+departing port
+  port: 0 via port
+  market: 3 via port > mill > market
+  museum: 3 via port > mill > market > museum
+  pier: no service
+departing park
+  port: 2 via park > port
+  market: 5 via park > port > mill > market
+  museum: 5 via park > port > mill > market > museum
+  pier: no service
+departing museum
+  port: no service
+  market: no service
+  museum: 0 via museum
+  pier: no service
+departing island
+  port: no service
+  market: no service
+  museum: no service
+  pier: 1 via island > pier

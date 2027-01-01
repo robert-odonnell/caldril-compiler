@@ -1,0 +1,21 @@
+call Ada: 0->5
+call Rae: 3->1
+tick 0, floor 0: off [] on [Ada] next 1
+call Lin: 2->4
+tick 1, floor 1: off [] on [] next 2
+tick 2, floor 2: off [] on [Lin] next 3
+call Paz: 4->0
+tick 3, floor 3: off [] on [] next 4
+tick 4, floor 4: off [Lin] on [] next 5
+tick 5, floor 5: off [Ada] on [] next 4
+call Sol: 1->3
+tick 6, floor 4: off [] on [Paz] next 3
+tick 7, floor 3: off [] on [Rae] next 2
+tick 8, floor 2: off [] on [] next 1
+tick 9, floor 1: off [Rae] on [] next 0
+tick 10, floor 0: off [Paz] on [] next 1
+tick 11, floor 1: off [] on [Sol] next 2
+tick 12, floor 2: off [] on [] next 3
+tick 13, floor 3: off [Sol] on [] next 3
+idle on floor 3 after 14 ticks
+already on requested floor

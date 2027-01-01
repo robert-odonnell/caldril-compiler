@@ -1,0 +1,60 @@
+depth 4, leaves 26
+-- width 60
+{
+  name: "tide-gauge",
+  version: 3,
+  enabled: true,
+  "poll interval": 2.5,
+  stations: [
+    {
+      id: "HW1",
+      position: [51.5, -0.12],
+      tags: ["river", "tidal"],
+      offset: null
+    },
+    {
+      id: "LW9",
+      position: [50.1, -5.53],
+      tags: [],
+      offset: -0.25
+    }
+  ],
+  thresholds: {
+    warn: 4.2,
+    alarm: 5,
+    note: "above \"datum\"\n(see chart)"
+  },
+  matrix: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+}
+-- matrix at width 40
+[[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+-- matrix at width 20
+[
+  [1, 0, 0],
+  [0, 1, 0],
+  [0, 0, 1]
+]
+-- strict style, thresholds only, width 40
+{
+    "alarm": 5,
+    "note": "above \"datum\"\n(see chart)",
+    "warn": 4.2
+}
+-- lookups
+stations[1].id = "LW9"
+stations[0].position[1] = -0.12
+thresholds.note = "above \"datum\"\n(see chart)"
+stations[2] = (missing)
+name.length = (missing)
+-- round trip
+lines at width 20: 39
+same when re-read: true
+-- errors
+<> -> unexpected end of text at offset 0
+<[1, 2> -> expected ',' or ']' at offset 5
+<{a: 1, a: 2}> -> duplicate key a at offset 7
+<{a 1}> -> expected ':' at offset 3
+<"open> -> unterminated string at offset 0
+<[1 2]> -> expected ',' or ']' at offset 3
+<nil> -> unknown word nil at offset 0
+<"bad \q escape"> -> unknown escape at offset 6

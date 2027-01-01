@@ -1,0 +1,7 @@
+module: ReexportLiveAlias
+language: typescript
+main: main.ts
+files:
+  counter.ts
+  public.ts
+  main.ts

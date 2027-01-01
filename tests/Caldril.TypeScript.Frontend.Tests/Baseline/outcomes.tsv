@@ -1,0 +1,561 @@
+# The coverage baseline (CoverageBaseline.cs). One row per program; see the class for each column.
+group	program	checker	accepted	publication	execution	match	limit	exception	expectation	unclassified	neutral	defect	measurement
+exercism	accumulate	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	acronym	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	affine-cipher	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	all-your-base	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	allergies	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	alphametics	clean	yes	module types=0 callables=0 tokens=0	budget: instruction	no: budget: instruction budget 1000000000 exhausted	run: instruction budget 1000000000	known failure: budget: instruction budget 1000000000 exhausted	expected.txt	0	yes	none	complete
+exercism	anagram	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	armstrong-numbers	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	atbash-cipher	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	bank-account	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	beer-song	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	binary-search	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	binary-search-tree	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	bob	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	bottle-song	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	bowling	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	camicia	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	change	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	circular-buffer	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	clock	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	collatz-conjecture	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	complex-numbers	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	connect	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	crypto-square	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	custom-set	errors 1 (TS2345)	no	none	not-run: not accepted	no: not accepted	none	known failure: compile: custom-set.ts:79:26: Argument of type 'Set<T>' is not assignable to parameter of type 'Record<string, T>'.	expected.txt	0	yes	none	complete
+exercism	darts	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	diamond	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	difference-of-squares	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	diffie-hellman	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	dnd-character	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	eliuds-eggs	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	etl	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	flatten-array	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	flower-field	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	food-chain	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	game-of-life	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	gigasecond	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	grade-school	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	grains	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	hamming	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	hello-world	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	house	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	isbn-verifier	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	isogram	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	kindergarten-garden	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	knapsack	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	largest-series-product	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	leap	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	line-up	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	linked-list	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	list-ops	clean	no	none	not-run: not accepted	no: not accepted	none	known failure: compile: list-ops.ts:1:31: An object literal is not an instance of the class 'Cons': class types are nominal in this profile. Construct it with 'new Cons(...)', or declare an interface for the structure.	expected.txt	0	yes	none	complete
+exercism	luhn	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	matching-brackets	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	matrix	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	minesweeper	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	nth-prime	clean	yes	module types=0 callables=0 tokens=0	budget: instruction	no: budget: instruction budget 1000000000 exhausted	run: instruction budget 1000000000	known failure: budget: instruction budget 1000000000 exhausted	expected.txt	0	yes	none	complete
+exercism	nucleotide-count	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	ocr-numbers	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	palindrome-products	clean	yes	module types=0 callables=0 tokens=0	budget: instruction	no: budget: instruction budget 1000000000 exhausted	run: instruction budget 1000000000	known failure: budget: instruction budget 1000000000 exhausted	expected.txt	0	yes	none	complete
+exercism	pangram	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	pascals-triangle	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	perfect-numbers	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	phone-number	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	pig-latin	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	poker	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	prime-factors	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	prism	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	protein-translation	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	proverb	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	pythagorean-triplet	clean	yes	module types=0 callables=0 tokens=0	budget: instruction	no: budget: instruction budget 1000000000 exhausted	run: instruction budget 1000000000	known failure: budget: instruction budget 1000000000 exhausted	expected.txt	0	yes	none	complete
+exercism	queen-attack	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	raindrops	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	rational-numbers	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	react	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	rectangles	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	relative-distance	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	resistor-color	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	resistor-color-duo	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	resistor-color-trio	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	reverse-string	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	rna-transcription	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	robot-name	clean	yes	module types=0 callables=0 tokens=0	exit 1: trap BudgetExhausted: live allocation count budget exhausted	no: run: exit 1: trap BudgetExhausted: live allocation count budget exhausted	run: trap BudgetExhausted: live allocation count budget exhausted	known failure: run: exit 1: trap BudgetExhausted: live allocation count budget exhausted	expected.txt	0	yes	none	complete
+exercism	robot-simulator	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	roman-numerals	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	rotational-cipher	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	run-length-encoding	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	saddle-points	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	satellite	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	say	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	scrabble-score	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	secret-handshake	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	series	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	sieve	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	simple-cipher	errors 9 (TS2339x9)	no	none	not-run: not accepted	no: not accepted	none	known failure: compile: simple-cipher.ts:9:28: Property 'fromCharCode' does not exist on type 'StringConstructor'.	expected.txt	0	yes	none	complete
+exercism	space-age	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	spiral-matrix	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	split-second-stopwatch	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	square-root	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	state-of-tic-tac-toe	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	strain	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	sublist	errors 1 (TS2345)	no	none	not-run: not accepted	no: not accepted	none	known failure: compile: sublist.ts:31:40: Argument of type 'string' is not assignable to parameter of type 'RegExp'.	expected.txt	0	yes	none	complete
+exercism	sum-of-multiples	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	tournament	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	transpose	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	triangle	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	twelve-days	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	two-bucket	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	two-fer	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	variable-length-quantity	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	word-count	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	word-search	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	wordy	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism	yacht	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism-original	affine-cipher	errors 4 (TS2339x4)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	all-your-base	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	allergies	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	alphametics	errors 4 (TS2348x2 TS7006x2)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	armstrong-numbers	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	bowling	clean	yes	module types=0 callables=0 tokens=0	exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	no: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	none	recorded runtime failure: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	expected.txt	0	yes	none	complete
+exercism-original	change	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	clock	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism-original	connect	clean	yes	module types=0 callables=0 tokens=0	exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	no: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	none	recorded runtime failure: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	expected.txt	0	yes	none	complete
+exercism-original	crypto-square	clean	yes	module types=0 callables=0 tokens=0	exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	no: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	none	recorded runtime failure: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	expected.txt	0	yes	none	complete
+exercism-original	diamond	errors 2 (TS2339x2)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	diffie-hellman	errors 2 (TS2348x2)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	dnd-character	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	etl	errors 1 (TS2339)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	flower-field	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	game-of-life	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	grade-school	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	isogram	errors 4 (TS2339x4)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	kindergarten-garden	clean	yes	module types=0 callables=0 tokens=0	exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	no: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	none	recorded runtime failure: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	expected.txt	0	yes	none	complete
+exercism-original	knapsack	errors 3 (TS2345x2 TS2348)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	largest-series-product	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	linked-list	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism-original	minesweeper	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	nucleotide-count	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	ocr-numbers	errors 2 (TS2339 TS2345)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	palindrome-products	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	pangram	errors 2 (TS2339 TS2348)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	pig-latin	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+exercism-original	poker	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	protein-translation	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	pythagorean-triplet	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	raindrops	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	react	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	rectangles	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	robot-name	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	robot-simulator	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	rotational-cipher	errors 3 (TS2339x3)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	run-length-encoding	errors 1 (TS2345)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	say	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	scrabble-score	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	secret-handshake	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	series	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	sieve	clean	yes	module types=0 callables=0 tokens=0	exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	no: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	none	recorded runtime failure: run: exit 1: trap InvalidArray: array index must be an integer from zero to length minus one	expected.txt	0	yes	none	complete
+exercism-original	spiral-matrix	errors 3 (TS2348x3)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	state-of-tic-tac-toe	errors 3 (TS2348 TS7006x2)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	tournament	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	transpose	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	variable-length-quantity	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	word-count	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	word-search	errors 3 (TS2339 TS2345 TS7006)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	wordy	errors 1 (TS2345)	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+exercism-original	yacht	clean	no	none	not-run: not accepted	no: not accepted	none	recorded compile refusal: original/expected-diagnostics.txt	expected.txt	0	yes	none	complete
+programs	absence-guards	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	access-policies	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	aho-corasick	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	approval-workflow	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	archive-path	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	arith-parser	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	async-circuit-breaker	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	async-crawler	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	async-etl-batches	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	async-migrations	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	async-pipeline	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	async-task-graph	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	bank-account	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	bank-queue	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	batch-translations	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	big-decimal	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	binary-search-tree	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	bit-fields	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	blocked-queens	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	branch-loans	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	btree-index	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	build-order	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	bulletin-editions	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	cable-groups	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	calendar-cron	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	call-graph-scc	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	cart-promotions	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	chess-perft	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	clearing-ledger	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	clock-cache	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	codec-combinators	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	cold-chain	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	collection-kit	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	colony-census	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	component-demand	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	concordance	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	connect-four	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	consignment-import	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	crdt-replicas	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	csp-solver	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	csv-report	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	datalog-rules	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	di-container	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	dictionary-pairs	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	dispatch-heap	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	doc-layout	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	dynamic-programming	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	edition-ingest	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	ensemble-parts	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	event-ledger	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	event-system	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	exhibit-publisher	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	feed-aggregator	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	ferry-diversions	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	field-kit	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	firing-cells	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	formula-workbook	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	fp-toolkit	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	fractions	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	fulfilment	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	game-of-life	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	glossary-editor	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	graph-search	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	grid-astar	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	hindley-milner	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	interface-rows	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	interlibrary-holds	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	interval-tree	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	inventory	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	invoice-aging	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	ir-optimizer	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	island-survey	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	job-runner	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	json-printer	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	kit-assembly	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	layered-ini	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	lazy-seq	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	lfu-cache	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	lift-dispatch	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	lift-sweep	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	line-diff	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	linked-list	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	lisp-eval	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	lru-cache	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	lsm-store	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	lz-compress	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	mail-template	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	map-set	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	markdown-lite	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	matrix	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	max-flow	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	md-table-format	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	meadow-ecosystem	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	meter-contracts	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	mini-interpreter	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	mini-vcs	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	number-formatting	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	order-book	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	order-projections	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	parcel-rates	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	parser-combinators	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	payment-errors	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	payroll-run	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	persistent-map	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	pivot-tables	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	poker-hands	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	pratt-calc	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	preference-count	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	press-deadlines	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	priority-queue	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	protocol-handshake	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	pump-calibration	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	queens-orbits	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	query-engine	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	query-tokens	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	radio-lineup	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	rational-mixing	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	reactive-cells	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	reexport-chain	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	reexport-live-alias	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	reexport-type	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	regex-engine	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	report-plugins	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	result-option	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	retry-policies	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	room-overlaps	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	rope-text	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	route-trie	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	saga-orchestrator	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	sample-window	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	scanline-codec	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	score-timing	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	search-index	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	seat-allocation	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	segment-monoids	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	semver-resolver	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	settings-patches	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	settlement-batches	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	shift-roster	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	signal-codebook	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	site-link-audit	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	skip-list	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	snapshot-diff	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	sorting	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	sparse-grid	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	spelling-edits	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	stack-vm	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	state-machine	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-curve-fit	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-geometry	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-harbour-survey	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-kmeans-clusters	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-orbit-table	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-password-audit	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-pendulum-lab	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-process-control	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-sky-angles	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-statistics	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-swatch-book	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-text	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-text-metrics	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-token-scan	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	std-tone-analysis	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	stock-movements	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	studio-reservations	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	subscription-billing	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	sudoku	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	symbolic-diff	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	term-emulator	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	text-table	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	toy-typecheck	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	traffic-junction	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	transit-fares	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	trie	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	two-pass-assembler	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	typed-emitter	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	underwriting-rules	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	undo-buffer	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	unicode-wrap	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	unit-measures	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	validation	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	vfs-shell	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	wire-protocol	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	word-count	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	workcell-schedule	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+programs	xml-outline	clean	yes	module types=0 callables=0 tokens=0	exit 0	yes	none	none	expected.txt	0	yes	none	complete
+upstream	conformance/es2021/intlDateTimeFormatRangeES2021.ts	errors 3 (TS2304x2 TS2554)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/genericFunctions1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/for-ofStatements/for-of18.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/largeDiscriminantUnionArrayPredicate.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/constEnums/constEnum1.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/constraintPropagationThroughReturnTypes.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/taggedTemplateStringsHexadecimalEscapesES6.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/classExpressionWithStaticPropertiesES64.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/templates/templateStringTermination3_ES6.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/controlFlow/controlFlowWithTemplateLiterals.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/forOfStringConstituents.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/functionOverloads10.ts	errors 2 (TS7010x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/genericArray1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/genericClassPropertyInheritanceSpecialization.ts	errors 4 (TS2564x3 TS7008)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/subtypeRelationForNever.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/destructuring/emptyArrayBindingPatternParameter03.ts	errors 1 (TS7006)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/downlevelLetConst18.ts	errors 5 (TS7006 TS7027x3 TS7032)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/inferenceAndSelfReferentialConstraint.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/controlFlowPropertyDeclarations.ts	errors 16 (TS2339 TS2564x3 TS7006x12)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/es5-commonjs5.ts	clean	yes	module types=0 callables=1 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/modularizeLibrary_Worker.asynciterable.ts	errors 2 (TS2304 TS7006)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/yieldExpressions/generatorTypeCheck13.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/sourceMapValidationDestructuringForOfArrayBindingPatternDefaultValues2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/objectFromEntries.ts	errors 4 (TS2304 TS2339x2 TS2345)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/parser/ecmascript5/EnumDeclarations/parserEnum3.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/internalAliasEnumInsideLocalModuleWithoutExport.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/mappedTypeGenericIndexedAccess.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/capturedLetConstInLoop9.ts	errors 11 (TS2339x4 TS2454x3 TS2678 TS7010 TS7030 TS18048)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/declarationEmitInferredUndefinedPropFromFunctionInArray.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/fetchReplacementInputCompatibility.ts	errors 6 (TS2304x6)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/templates/templateStringTermination1_ES6.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/collisionCodeGenModuleWithFunctionChildren.ts	errors 1 (TS7006)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/enums/enumExportMergingES6.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/computedProperties/computedPropertyNames47_ES5.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/contextualParamTypeVsNestedReturnTypeInference4.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/declarationEmitProtectedMembers.ts	errors 11 (TS2564x2 TS2612 TS4114x7 TS7006)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/overloadWithCallbacksWithDifferingOptionalityOnArgs.ts	errors 2 (TS7010x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/commentsArgumentsOfCallExpression1.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/mapped/mappedTypesArraysTuples.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/capturedLetConstInLoop12.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/interfaceDeclaration2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/statements/for-ofStatements/ES5For-of1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/parser/ecmascript5/MethodSignatures/parserMethodSignature4.ts	errors 1 (TS7010)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/numericCompoundAssignmentsAfterConjunction.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/declarationEmitClassMemberWithComputedPropertyName.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/superAccessInFatArrow1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInRegularExpressions09.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/emitAccessExpressionOfCastedObjectLiteralExpressionInArrowFunctionES6.ts	errors 2 (TS7006x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/defaultNamedExportWithType4.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/contextuallyTypedParametersWithInitializers3.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/genericFunctionInference2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/ClassDeclarationWithInvalidConstOnPropertyDeclaration2.ts	errors 1 (TS7008)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/exportEqualsCommonJs.ts	errors 1 (TS1203)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/es5ModuleWithModuleGenCommonjs.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/genericCallInferenceUsingThisTypeNoInvalidCacheReuseAfterMappedTypeApplication1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/typeRelationships/widenedTypes/strictNullChecksNoWidening.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/staticMethodWithTypeParameterExtendsClauseDeclFile.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/targetTypeArgs.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/unusedLocalsAndParametersTypeAliases.ts	errors 2 (TS2454x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/targetTypeObjectLiteral.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/augmentedTypesExternalModule1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/recursiveConditionalTypes2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/expressions/thisKeyword/typeOfThisInConstructorParamList.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/templates/templateStringMultiline3_ES6.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/noCircularitySelfReferentialGetter3.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/funcdecl.ts	errors 2 (TS7006x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/objectLitPropertyScoping.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/varianceProblingAndZeroOrderIndexSignatureRelationsAlign.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/sourceMapValidationDestructuringVariableStatementArrayBindingPatternDefaultValues2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/overloadReturnTypes.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/typeGuardNarrowsIndexedAccessOfKnownProperty11.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/conditional/variance.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/downlevelLetConst9.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/freshLiteralTypesInIntersections.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/spread/spreadUnion4.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/commentsTypeParameters.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/moduleNoEmit.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/controlFlow/controlFlowTruthiness.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/extendedUnicodeEscapeSequenceIdentifiers.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/contextuallyTypedParametersWithInitializers2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/typeRelationships/typeAndMemberIdentity/objectTypesIdentityWithGenericCallSignaturesOptionalParams.ts	errors 41 (TS2322x3 TS7010x38)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/spread/iteratorSpreadInArray.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/functionOverloads22.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/controlFlowDestructuringParameters.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/objectFromEntriesBrandedTemplateKeys.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/fromAsIdentifier1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/checkSuperCallBeforeThisAccessing7.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/commentLeadingCloseBrace.ts	errors 1 (TS7019)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/noObjectKeysToKeyofT.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/typeRelationships/typeAndMemberIdentity/objectTypesIdentityWithGenericCallSignaturesOptionalParams2.ts	errors 41 (TS2322x3 TS7010x38)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/objectInstantiationFromUnionSpread.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/expandoFunctionExpressionsWithDynamicNames2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/typePredicateWithThisParameter.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/contextualParamTypeVsNestedReturnTypeInference1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/discriminantOrderIndependence.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/discriminantPropertyCheck.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/typedArrays-es6.ts	errors 1 (TS2552)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/parser/ecmascript5/PropertySignatures/parserPropertySignature2.ts	errors 1 (TS7008)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/arrowFunction/emitArrowFunction.ts	errors 1 (TS7019)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/quotedAccessorName1.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/inferringAnyFunctionType1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/primitives/boolean/booleanPropertyAccess.ts	errors 2 (TS2339 TS7053)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/yieldExpressions/generatorTypeCheck1.ts	errors 1 (TS2355)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/Symbols/symbolProperty13.ts	errors 5 (TS2454 TS2564 TS7008x3)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/statements/continueStatements/forContinueStatements.ts	errors 1 (TS7027)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/expressions/functions/contextuallyTypedIife.ts	errors 5 (TS7006x2 TS18048x3)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/async/es5/asyncArrowFunction/asyncArrowFunction1_es5.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/enumMemberTypeCacheConsistency.ts	errors 1 (TS2339)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/forLoopWithDestructuringDoesNotElideFollowingStatement.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/discriminantsAndPrimitives.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/templates/taggedTemplateStringsPlainCharactersThatArePartsOfEscapes01_ES6.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/intersection/intersectionTypeInference2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/requiredInitializedParameter4.ts	errors 1 (TS7006)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/compositeContextualSignature.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/undefinedPropertyDeclarationOrder.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/contextualTypingReturnStatementWithReturnTypeAnnotation.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/controlFlow/typeGuardsNestedAssignments.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/sourceMapValidationDestructuringVariableStatementObjectBindingPattern2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/collisionSuperAndLocalVarInAccessors.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/expressions/typeSatisfaction/typeSatisfaction_ensureInterfaceImpl.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/bom-utf8.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/internalAliasInterfaceInsideTopLevelModuleWithExport.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/classDeclaration/superCallBeforeThisAccessing8.ts	errors 2 (TS7006 TS7008)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/inferenceContextualReturnTypeUnion4.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/Symbols/symbolProperty45.ts	errors 2 (TS2339x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es2020/intlNumberFormatES2020.ts	errors 8 (TS2304x7 TS2503)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/noUsedBeforeDefinedErrorInTypeContext.ts	errors 3 (TS7022x3)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/statements/throwStatements/throwStatements.ts	errors 11 (TS2351x2 TS2554 TS2564x5 TS7006 TS7027x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/stringLiteral/stringLiteralTypesAsTypeParameterConstraint02.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/genericFunctionSpecializations1.ts	errors 2 (TS7010x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/genericTypeWithCallableMembers.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/higherOrderMappedIndexLookupInference.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/computedProperties/computedPropertyNames16_ES6.ts	errors 10 (TS7006x5 TS7032x5)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/templates/templateStringWithEmbeddedUnaryPlusES6.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/contextualTyping32.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/declarationEmit/exportDefaultNamespace.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/thisType/thisTypeInTuples.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/inheritanceStaticFuncOverridingAccessorOfFuncType.ts	errors 2 (TS2322 TS4114)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/nestedBlockScopedBindings15.ts	errors 4 (TS7027x4)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/emptyFile.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/expandoFunctionContextualTypesJSDocInTs.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/classes/classExpressions/classExpression1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/genericClassesInModule2.ts	errors 1 (TS7013)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/lambdaExpression.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/parser/ecmascript5/PropertyAssignments/parserFunctionPropertyAssignment1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/modularizeLibrary_UsingES5LibAndES6FeatureLibs.ts	errors 2 (TS2304 TS2583)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/contextualSignature_objectLiteralMethodMayReturnNever.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es7/exponentiationOperator/emitCompoundExponentiationAssignmentWithPropertyAccessingOnLHS1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/uniqueSymbolAssignmentOnGlobalAugmentationSuceeds.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/getParameterNameAtPosition.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/parser/ecmascript5/ArrayLiteralExpressions/parserArrayLiteralExpression11.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/detachedCommentAtStartOfConstructor1.ts	errors 1 (TS7008)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/stringLiteral/stringLiteralTypesAsTags03.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/recursiveMods.ts	errors 1 (TS7027)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/enumPropertyExhaustiveNullableReceiver.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/internalAliasInterfaceInsideLocalModuleWithExport.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/parser/ecmascript5/PropertySignatures/parserPropertySignature4.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/declarationEmitDefaultExport5.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/overload2.ts	errors 5 (TS2394 TS7010x4)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/classes/members/privateNames/privateNameStaticFieldCallExpression.ts	errors 5 (TS2683 TS7006 TS7009x2 TS7019)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/jsdoc/thisPrototypeMethodCompoundAssignment.ts	errors 1 (TS2304)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/sharedMemberLayoutGenericBase1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/homomorphicMappedTypeNesting.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/statements/VariableStatements/everyTypeWithInitializer.ts	errors 7 (TS2351 TS2564x5 TS7006)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/templates/templateStringWithEmbeddedYieldKeywordES6.ts	errors 1 (TS7057)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/iteratorResultNullishValueAssignment.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/expressions/optionalChaining/callChain/callChainInference.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/scanner/ecmascript3/scannerES3NumericLiteral5.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/declFileForFunctionTypeAsTypeParameter.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/emptyOptionalBindingPatternInDeclarationSignature.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/parser/ecmascript6/Symbols/parserSymbolProperty8.ts	errors 1 (TS2339)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/for-ofStatements/for-of58.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/objectLiteralComputedNameNoDeclarationError.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/modularizeLibrary_NoErrorDuplicateLibOptions2.ts	errors 7 (TS2304 TS2339x4 TS2583 TS2741)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/typeRelationships/typeInference/discriminatedUnionInference.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/sourceMap-Comment1.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/prespecializedGenericMembers1.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/inferTInParentheses.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/nonPrimitive/nonPrimitiveRhsSideOfInExpression.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/enumNegativeLiteral1.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/arrayFilter.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/inferFromTupleRestAndVariadic.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/sourceMapValidationDestructuringForObjectBindingPattern2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/expressions/identifiers/scopeResolutionIdentifiers.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es2021/es2021LocalesObjectArgument.ts	errors 7 (TS2304x7)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/varInFunctionInVarInitializer.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/arrowFunctionInExpressionStatement2.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/types/tuple/named/partiallyNamedTuples2.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/expandoFunctionContextualTypes.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/typeGuardConstructorNarrowAny.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/exhaustiveSwitchStatementsGeneric1.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/workerSubtypeHandlerThis.ts	errors 2 (TS2304x2)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/classDeclaration/emitClassDeclarationWithLiteralPropertyNameInES6.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/noCollisionThisExpressionInFunctionAndVarInGlobal.ts	errors 3 (TS2683 TS7006 TS7010)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/capturedLetConstInLoop3.ts	errors 50 (TS2454x15 TS7005x4 TS7006x20 TS7010 TS7034x2 TS18048x8)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/sourceMapValidationDestructuringForOfArrayBindingPattern.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/es6/Symbols/symbolDeclarationEmit4.ts	errors 4 (TS2339x2 TS7006 TS7032)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/partiallyAmbientClodule.ts	clean	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	conformance/scanner/ecmascript3/scannerES3NumericLiteral7.ts	clean	yes	module types=0 callables=0 tokens=0	exit 0	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+upstream	compiler/inheritanceStaticFunctionOverridingInstanceProperty.ts	errors 1 (TS2564)	no	none	not-run: not accepted	unavailable	none	none	unavailable: an upstream test has no expected output	0	yes	none	complete
+usage	bank-accounts	not-run	not-run	none	not-run	unavailable	none	none	unavailable: a usage task, carried out by a usage agent (usage-tasks.txt)	0	not-run	none	not-run
+usage	expression-evaluator	not-run	not-run	none	not-run	unavailable	none	none	unavailable: a usage task, carried out by a usage agent (usage-tasks.txt)	0	not-run	none	not-run
+usage	generic-matrix	not-run	not-run	none	not-run	unavailable	none	none	unavailable: a usage task, carried out by a usage agent (usage-tasks.txt)	0	not-run	none	not-run
+usage	json-orders	not-run	not-run	none	not-run	unavailable	none	none	unavailable: a usage task, carried out by a usage agent (usage-tasks.txt)	0	not-run	none	not-run
+usage	task-graph	not-run	not-run	none	not-run	unavailable	none	none	unavailable: a usage task, carried out by a usage agent (usage-tasks.txt)	0	not-run	none	not-run
+usage	text-template	not-run	not-run	none	not-run	unavailable	none	none	unavailable: a usage task, carried out by a usage agent (usage-tasks.txt)	0	not-run	none	not-run
+usage	two-file-geometry	not-run	not-run	none	not-run	unavailable	none	none	unavailable: a usage task, carried out by a usage agent (usage-tasks.txt)	0	not-run	none	not-run
+usage	word-frequency	not-run	not-run	none	not-run	unavailable	none	none	unavailable: a usage task, carried out by a usage agent (usage-tasks.txt)	0	not-run	none	not-run

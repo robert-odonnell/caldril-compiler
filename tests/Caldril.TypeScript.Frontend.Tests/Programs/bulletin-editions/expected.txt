@@ -1,0 +1,41 @@
+Contents: - Malmö bulletin (#malmö-bulletin) /   - Notices (#notices)
+<h1>Malmö bulletin</h1>
+<h2>Notices</h2>
+<ul>
+  <li><strong>Quay 3</strong> is open</li>
+  <li>Use the <a href="/quays">map</a></li>
+  <li>Code <code>BLUE</code> at reception</li>
+</ul>
+<p>Edited by <em>Inès</em> on Monday.</p>
+Contents: - Rīga bulletin (#rīga-bulletin) /   - Notices (#notices)
+<h1>Rīga bulletin</h1>
+<h2>Notices</h2>
+<ul>
+  <li>Overnight mail at <em>pier 1</em></li>
+  <li>Bring pass &amp; receipt</li>
+</ul>
+<p>Edited by <em>duty desk</em> on Tuesday.</p>
+Contents: - Malmö bulletin (#malmö-bulletin) /   - Notices (#notices)
+<h1>Malmö bulletin</h1>
+<h2>Notices</h2>
+<ul>
+  <li><strong>Use pier 2</strong> during refit.</li>
+  <li><em>Office</em> opens at seven.</li>
+</ul>
+<p>Edited by <em>duty desk</em> on service day 2.</p>
+Contents: - Rīga bulletin (#rīga-bulletin) /   - Notices (#notices)
+<h1>Rīga bulletin</h1>
+<h2>Notices</h2>
+<ul>
+  <li>East ramp for bicycles.</li>
+  <li><em>Office</em> opens at seven.</li>
+</ul>
+<p>Edited by <em>duty desk</em> on service day 3.</p>
+withdraw office notice: true
+Contents: - Rīga bulletin (#rīga-bulletin) /   - Notices (#notices)
+<h1>Rīga bulletin</h1>
+<h2>Notices</h2>
+<ul>
+  <li><a href="/ramps/west">West ramp</a> reopened.</li>
+</ul>
+<p>Edited by <em>duty desk</em> on service day 4.</p>

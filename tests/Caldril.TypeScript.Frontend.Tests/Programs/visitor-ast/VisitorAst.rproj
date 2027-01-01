@@ -1,0 +1,5 @@
+module: VisitorAst
+language: typescript
+main: main.ts
+files:
+  main.ts

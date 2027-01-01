@@ -1,0 +1,8 @@
+module: SettingsPatches
+language: typescript
+main: main.ts
+files:
+  main.ts
+  parser.ts
+  printer.ts
+  value.ts

@@ -1,0 +1,27 @@
+ok single line grids > should accept an initial game grid
+ok single line grids > should accept a target search word
+ok single line grids > should locate a word written left to right
+ok single line grids > should locate the same word written left to right in a different position
+ok single line grids > should locate a different left to right word
+ok single line grids > should locate that different left to right word in a different position
+ok multi line grids > should locate a left to right word in a two line grid
+ok multi line grids > should locate a left to right word in a different position in a two line grid
+ok multi line grids > should locate a left to right word in a three line grid
+ok multi line grids > should locate a left to right word in a ten line grid
+ok multi line grids > should locate a left to right word in a different position in a ten line grid
+ok multi line grids > should locate a different left to right word in a ten line grid
+ok multiple words > should locate two words written left to right
+ok different directions > should locate a single word written right to left
+ok different directions > should locate multiple words written in different horizontal directions
+ok vertical directions > should locate words written top to bottom
+ok vertical directions > should locate words written bottom to top
+ok vertical directions > should locate words written top left to bottom right
+ok vertical directions > should locate words written bottom right to top left
+ok vertical directions > should locate words written bottom left to top right
+ok vertical directions > should locate words written top right to bottom left
+ok avoiding false-positives > should fail to locate a word that is not in the puzzle
+ok avoiding false-positives > should fail to locate words that are not on horizontal, vertical, or diagonal lines
+ok avoiding false-positives > should not concatenate different lines to find a horizontal word
+ok avoiding false-positives > should not wrap around horizontally to find a word
+ok avoiding false-positives > should not wrap around vertically to find a word
+26 passed, 0 failed

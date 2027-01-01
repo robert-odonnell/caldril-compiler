@@ -1,0 +1,21 @@
+ok Anagram > no matches
+ok Anagram > detects two anagrams
+ok Anagram > does not detect anagram subsets
+ok Anagram > detects anagram
+ok Anagram > detects three anagrams
+ok Anagram > detects multiple anagrams with different case
+ok Anagram > does not detect non-anagrams with identical checksum
+ok Anagram > detects anagrams case-insensitively
+ok Anagram > detects anagrams using case-insensitive subject
+ok Anagram > detects anagrams using case-insensitive possible matches
+ok Anagram > does not detect an anagram if the original word is repeated
+ok Anagram > anagrams must use all letters exactly once
+ok Anagram > words are not anagrams of themselves
+ok Anagram > words are not anagrams of themselves even if letter case is partially different
+ok Anagram > words are not anagrams of themselves even if letter case is completely different
+ok Anagram > words other than themselves can be anagrams
+ok Anagram > handles case of greek letters
+ok Anagram > different characters may have the same bytes
+ok Anagram > matches() accepts string arguments
+ok Anagram > matches() accepts single string argument
+20 passed, 0 failed

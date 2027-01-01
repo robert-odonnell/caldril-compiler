@@ -1,0 +1,10 @@
+module: LsmStore
+language: typescript
+main: main.ts
+files:
+  main.ts
+  bloom.ts
+  wal.ts
+  run.ts
+  memtable.ts
+  store.ts

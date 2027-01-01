@@ -1,0 +1,7 @@
+ok Beer > prints an arbitrary verse
+ok Beer > handles 1 bottle
+ok Beer > handles 0 bottles
+ok Beer > sings several verses
+ok Beer > sings the rest of the verses
+ok Beer > sings all the verses
+6 passed, 0 failed

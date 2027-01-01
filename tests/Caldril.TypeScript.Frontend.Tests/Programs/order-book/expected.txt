@@ -1,0 +1,55 @@
+-- the opening book: 14 orders so far, 0 trades since the last view (taker named first)
+   offers 102 x 15 (1) | 103 x 30 (2) | 104 x 10 (1) | 105 x 30 (1) | 106 x 8 (1)
+   bids   100 x 25 (2) | 99 x 25 (2) | 98 x 25 (1) | 97 x 12 (1) | 95 x 14 (1)
+   best bid 25 at 100, best offer 15 at 102, spread 2; no trades
+-- after the morning's trading: 26 orders so far, 12 trades since the last view (taker named first)
+   t1 dev buys 10@102 from ben; t2 cho buys 5@102 from ben; t3 cho buys 5@103 from ana
+   t4 ben sells 10@100 to cho; t5 ben sells 2@100 to dev; t6 eve sells 13@100 to dev
+   t7 eve sells 7@99 to ana; t8 dev sells 10@101 to ana; t9 cho buys 15@101 from dev
+   t10 cho buys 15@103 from ana; t11 ben sells 5@99 to ana; t12 eve buys 6@103 from ben
+   offers 102 x 8 (1) | 103 x 4 (1) | 104 x 10 (1) | 105 x 30 (1) | 106 x 8 (1)
+   bids   100 x 8 (1) | 99 x 13 (2) | 98 x 25 (1) | 97 x 12 (1) | 96 x 7 (1)
+   best bid 8 at 100, best offer 8 at 102, spread 2; VWAP 101.175 over 103, last 103
+   29 "ana amend #a1 qty 12": order 1 goes to the back; the queue at its price is 11, 1
+   30 "ben amend #b2 qty 2": order 7 keeps its place; the queue at its price is 7
+   33 "cho amend #c3 price 104": order 12 goes to the back; the queue at its price is 10, 12
+   34 "eve amend #e1 price 103": order 6 goes to the back; the queue at its price is 7, 6
+   40 "ana amend #a1 qty 5": order 1 keeps its place; the queue at its price is 1, 30
+-- after amendments and cancellations: 31 orders so far, 6 trades since the last view (taker named first)
+   t13 eve sells 8@100 to dev; t14 eve sells 5@99 to ben; t15 eve sells 1@99 to ana
+   t16 cho buys 8@102 from ana; t17 cho buys 2@103 from ben; t18 ana buys 3@103 from eve
+   offers 103 x 27 (1) | 104 x 8 (1)
+   bids   99 x 11 (2) | 98 x 9 (1) | 97 x 12 (1) | 96 x 7 (1) | 95 x 14 (1)
+   best bid 11 at 99, best offer 27 at 103, spread 4; VWAP 101.123 over 130, last 103
+   42 "dev buy 40 @ 104 fok" rejected (fok-unfillable): only 35 of 40 can trade at 104
+   44 "cho buy 5 market" rejected (no-liquidity): there is nothing to buy at any price
+   49 "eve buy 20 @ 101 ioc": order 39 traded 4 and dropped 16
+   50 "dev sell 30 @ 98 ioc" rejected (self-trade): it would trade with dev's own order 30
+   52 "dev sell 30 @ 98 ioc": order 41 traded 14 and dropped 16
+   53 "cho buy 0 @ 100" rejected (bad-quantity): quantity 0 is not a positive whole number
+   54 "cho buy 5 @ -3" rejected (bad-price): price -3 is not a positive whole number of ticks
+   55 "ben cancel 999" rejected (unknown-order): there is no open order 999
+   56 "ben cancel #e2" rejected (not-owner): order 9 belongs to eve
+   57 "eve amend #e2 price 102" rejected (would-cross): a buy at 102 would trade with the 102 facing it
+   58 "eve amend #e2 qty 0" rejected (bad-quantity): quantity 0 is not a positive whole number
+   59 ScriptError: "ana hold 5" is not an instruction
+   60 ScriptError: quantity "ten" is not a whole number
+-- at the close: 51 orders so far, 12 trades since the last view (taker named first)
+   t19 dev buys 27@103 from eve; t20 dev buys 8@104 from cho; t21 eve buys 12@101 from ana
+   t22 eve buys 3@101 from cho; t23 eve buys 4@101 from cho; t24 dev sells 5@99 to ana
+   t25 dev sells 9@98 to ben; t26 eve buys 10@102 from ben; t27 ben sells 10@100 to ana
+   t28 ben sells 6@100 to cho; t29 ben sells 4@97 to eve; t30 cho sells 3@97 to eve
+   offers 103 x 9 (1) | 104 x 4 (1)
+   bids   97 x 5 (1) | 96 x 7 (1) | 95 x 14 (1) | 94 x 8 (1) | 93 x 5 (1)
+   best bid 5 at 97, best offer 9 at 103, spread 6; VWAP 101.100 over 231, last 97
+after the gatherer left: it holds 0 trades, the statistics count 31
+volume 233, turnover 23560, VWAP 101.116, low 97, high 104, last 103
+trader  position     cash     made    taken   at 103
+ana            1      -13       78        3       90
+ben          -56     5680       47       37      -88
+cho           50    -5083       31       55       67
+dev           27    -2825       40       69      -44
+eve          -22     2241       37       69      -25
+total          0        0      233      233        0
+the log holds 126 events, 9 of them rejections; replayed, it gives the same accounts: true
+quantity: 593 accepted, -4 by amendment, 233 traded (off two orders each), 73 withdrawn: 50 open; the book holds 50

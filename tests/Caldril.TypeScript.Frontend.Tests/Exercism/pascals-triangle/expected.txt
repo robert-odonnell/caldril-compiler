@@ -1,0 +1,7 @@
+ok Triangle > with one row
+ok Triangle > with two rows
+ok Triangle > with three rows
+ok Triangle > last row
+ok Triangle > fifth row
+ok Triangle > twentieth row
+6 passed, 0 failed

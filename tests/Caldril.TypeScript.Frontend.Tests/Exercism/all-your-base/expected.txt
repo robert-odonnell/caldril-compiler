@@ -1,0 +1,23 @@
+ok Converter > single bit one to decimal
+ok Converter > binary to single decimal
+ok Converter > single decimal to binary
+ok Converter > binary to multiple decimal
+ok Converter > decimal to binary
+ok Converter > trinary to hexadecimal
+ok Converter > hexadecimal to trinary
+ok Converter > 15-bit integer
+ok Converter > empty list
+ok Converter > single zero
+ok Converter > multiple zeros
+ok Converter > leading zeros
+ok Converter > negative digit
+ok Converter > invalid positive digit
+ok Converter > first base is one
+ok Converter > second base is one
+ok Converter > first base is zero
+ok Converter > second base is zero
+ok Converter > first base is negative
+ok Converter > second base is negative
+ok Converter > both bases are negative
+ok Converter > wrong output_base base not integer
+22 passed, 0 failed

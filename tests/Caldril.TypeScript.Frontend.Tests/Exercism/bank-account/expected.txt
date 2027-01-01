@@ -1,0 +1,15 @@
+ok Bank Account > newly opened account has zero balance
+ok Bank Account > can deposit money
+ok Bank Account > can deposit money sequentially
+ok Bank Account > can withdraw money
+ok Bank Account > can withdraw money sequentially
+ok Bank Account > checking balance of closed account throws error
+ok Bank Account > deposit into closed account throws error
+ok Bank Account > withdraw from closed account throws error
+ok Bank Account > close already closed account throws error
+ok Bank Account > open already opened account throws error
+ok Bank Account > reopened account does not retain balance
+ok Bank Account > cannot withdraw more than deposited
+ok Bank Account > cannot withdraw negative amount
+ok Bank Account > cannot deposit negative amount
+14 passed, 0 failed

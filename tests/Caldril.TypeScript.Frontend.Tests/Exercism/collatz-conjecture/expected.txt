@@ -1,0 +1,8 @@
+ok CollatzConjecture > zero steps for one
+ok CollatzConjecture > divide if even
+ok CollatzConjecture > even and odd steps
+ok CollatzConjecture > Large number of even and odd steps
+ok CollatzConjecture > zero is an error
+ok CollatzConjecture > negative value is an error
+ok CollatzConjecture > non-integer value is an error
+7 passed, 0 failed

@@ -1,0 +1,28 @@
+== factorial
+  fact(1) = 1
+  fact(2) = 2
+  fact(3) = 6
+  fact(4) = 24
+  fact(5) = 120
+  fact(6) = 720
+  (6 loop steps)
+== fibonacci and gcd
+  6765
+  21
+  true
+  (36 loop steps)
+== closures
+  counter at 3
+  fresh counter at 1
+  <fn counter>
+  (0 loop steps)
+== errors
+  3
+  runtime error: line 4: undefined variable 'y'
+  (0 loop steps)
+== bad syntax
+  syntax error: line 2: expected ')' but found ';'
+  (0 loop steps)
+== type error
+  runtime error: line 2: expected a number but got true
+  (0 loop steps)

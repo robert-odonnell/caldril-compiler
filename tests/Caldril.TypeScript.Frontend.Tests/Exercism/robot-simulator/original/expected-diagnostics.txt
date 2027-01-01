@@ -1,0 +1,3 @@
+main.ts:27:99: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+robot-simulator.ts:14:35: RILL0400 OutOfProfile Asserting a primitive type without a check is not in Caldril at level 4. Check the primitive with typeof first.
+robot-simulator.ts:43:10: RILL0400 OutOfProfile Relying on a user-defined type predicate is not in Caldril at level 4. Use an inline typeof or discriminant check.

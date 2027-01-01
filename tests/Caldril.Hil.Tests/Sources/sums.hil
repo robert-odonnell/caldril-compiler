@@ -1,0 +1,57 @@
+module sums.ts
+  export widen is @widen
+  export fresh is @fresh
+  export reading
+  export sum is @sum
+  export join is @join
+  export first is @first
+  export parse
+
+start @sums
+  function @reading
+  const reading: (n: Named) => Readonly<Wide> = @reading
+  function @parse
+  const parse: (text: string) => Named = @parse
+
+func @widen(n: Named) -> Wide
+  %1 = view n : Wide                                    ; was Named; name: can be written as another type here; if the view holds
+  return %1
+
+func @fresh() -> Wide
+  %1 = object { name: "a" }
+  return %1
+
+func @reading(n: Named) -> Readonly<Wide>
+  return n
+
+func @sum(xs: readonly number[]) -> number
+  function @sum/map
+  %1 = call xs.map(@sum/map)                            ; ReadonlyArray.map; if it is the declared one
+  function @sum/reduce
+  %2 = call %1.reduce(@sum/reduce, 0)                   ; Array.reduce; if it is the declared one
+  return %2
+
+func @join(a: string, b: number, c: bigint) -> string
+  %1 = a + b as text
+  %2 = text c
+  %3 = %1 + %2 as text
+  return %3
+
+func @first(xs: string[], pair: [string, number]) -> string
+  %1 = read xs[0]                                       ; if in range
+  %2 = read pair[0]
+  %3 = %1 + %2 as text
+  return %3
+
+func @parse(text: string) -> Named
+  %1 = call JSON.parse(text)                            ; if the global is intact
+  %2 = claim %1 : Named                                 ; was any; written `as`; if the claim holds
+  return %2
+
+func @sum/map(x: number) -> number
+  %1 = x * 2 as number
+  return %1
+
+func @sum/reduce(a: number, b: number) -> number
+  %1 = a + b as number
+  return %1

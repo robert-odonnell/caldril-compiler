@@ -1,0 +1,10 @@
+module: ChessPerft
+language: typescript
+main: main.ts
+files:
+  main.ts
+  board.ts
+  fen.ts
+  movegen.ts
+  perft.ts
+  game.ts

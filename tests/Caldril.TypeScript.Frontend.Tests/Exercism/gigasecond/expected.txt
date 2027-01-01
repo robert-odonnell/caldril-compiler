@@ -1,0 +1,7 @@
+ok Gigasecond > date only specification of time
+ok Gigasecond > second test for date only specification of time
+ok Gigasecond > third test for date only specification of time
+ok Gigasecond > full time specified
+ok Gigasecond > full time with day roll-over
+ok Gigasecond > does not mutate the input
+6 passed, 0 failed

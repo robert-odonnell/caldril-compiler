@@ -1,0 +1,9 @@
+module: CodecCombinators
+language: typescript
+main: main.ts
+files:
+  main.ts
+  core.ts
+  primitives.ts
+  combinators.ts
+  orders.ts

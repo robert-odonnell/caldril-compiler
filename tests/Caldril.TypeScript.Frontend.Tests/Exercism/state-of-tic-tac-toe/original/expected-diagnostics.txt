@@ -1,0 +1,8 @@
+state-of-tic-tac-toe.ts:19:5: RILL0400 OutOfProfile Arithmetic on an unchecked `any` is not in Caldril at level 4. Narrow the value first. Convert strings explicitly and handle bigint separately.
+state-of-tic-tac-toe.ts:19:5: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+state-of-tic-tac-toe.ts:20:5: RILL0400 OutOfProfile Arithmetic on an unchecked `any` is not in Caldril at level 4. Narrow the value first. Convert strings explicitly and handle bigint separately.
+state-of-tic-tac-toe.ts:20:5: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+state-of-tic-tac-toe.ts:22:7: RILL0400 OutOfProfile Arithmetic on an unchecked `any` is not in Caldril at level 4. Narrow the value first. Convert strings explicitly and handle bigint separately.
+state-of-tic-tac-toe.ts:22:7: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+state-of-tic-tac-toe.ts:25:7: RILL0400 OutOfProfile Arithmetic on an unchecked `any` is not in Caldril at level 4. Narrow the value first. Convert strings explicitly and handle bigint separately.
+state-of-tic-tac-toe.ts:25:7: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.

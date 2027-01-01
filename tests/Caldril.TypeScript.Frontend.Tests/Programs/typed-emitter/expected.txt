@@ -1,0 +1,30 @@
+-- a session
++ ada joined lobby
+  first member: ada
++ brook joined lobby
+  (mentions brook, cole)
+  <ada> hello @brook and @cole
++ cole joined lobby
+  <cole> hi all
+* brook is now brooklyn
+  <brooklyn> new name, same @ person
+- cole left (kicked)
+members: ada, brooklyn
+mentions: brook x1, cole x1
+messages recorded: 3, longest 23
+audit entries: join:ada join:brook join:cole; alerts: warning:cole kicked
+-- unsubscribing
+- ada left (timeout)
+- brooklyn left (quit)
+! lobby is empty
+alerts after forwarding stopped: 1
+listeners: joined 2, left 1, message 2
+emitted: joined 3, left 3, message 3, tick 0
+-- order, once and removal during an emit
+ran 4: high1 normal1 once1 self1
+ran 3: high2 normal2 late2
+off again: false, nobody listens to renamed: 0
+-- listener errors
+unhandled: even tick 2; later listeners saw 1
+handled: tick: even tick 4; later listeners saw 1,3,4
+after clear: 0 listeners ran

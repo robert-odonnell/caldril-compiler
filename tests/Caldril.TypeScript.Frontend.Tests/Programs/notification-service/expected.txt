@@ -1,0 +1,14 @@
+Ada<ada@example.com> Bob<555-0142> Cy<cy@example.com>  Dee <dee@example.com> Eli<?>
+  mail ada@example.com: Shipped | Hello Ada, order 1003 is on its way
+  text 555-0142: Hello Bob, order 1003 is on...
+Shipped: 2 of 5
+3 {"email":1,"sms":1}
+1. Ada/email/3
+2. Bob/sms/1
+3. Cy failed after 3: mail server busy for cy@example.com
+4. Dee failed after 1: mail server busy for dee@example.com
+5. Eli failed after 0: no channel
+  mail cy@example.com: Reminder | 3 items wait
+  mail dee@example.com: Reminder | 3 items wait
+{"subject":"Reminder","total":3,"sent":2,"failed":["Eli"],"byChannel":{"email":2}}
+Cy/email/1; Dee/email/1; Eli failed after 0: no channel 0

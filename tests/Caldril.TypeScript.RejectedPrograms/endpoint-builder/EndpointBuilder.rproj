@@ -1,0 +1,8 @@
+module: EndpointBuilder
+language: typescript
+main: main.ts
+files:
+  main.ts
+  middleware.ts
+references:
+  libraries/Web/Web.rhil

@@ -1,0 +1,12 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.targets', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Every test project runs through the gate: the everyday and weekly tiers, the skip of tests that already
+       passed on the same inputs, the machine-wide lock and the thread cap (TestGate.cs). -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)TestGate.cs" Link="TestGate.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TestInputs.cs" Link="TestInputs.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)VmTools.cs" Link="VmTools.cs" />
+    <None Include="$(MSBuildThisFileDirectory)xunit.runner.json" Link="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

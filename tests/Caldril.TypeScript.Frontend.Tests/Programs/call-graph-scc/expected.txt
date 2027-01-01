@@ -1,0 +1,29 @@
+== parser: 13 functions, 17 calls
+components: 10
+  #0 self-recursive: skipSpace
+  #2 mutually recursive: parseExpression parseTerm parseFactor
+  #5 mutually recursive: parseStatement parseBlock
+bottom-up: skipSpace, nextToken, {parseExpression parseTerm parseFactor}, fail, expect, {parseStatement parseBlock}, parseProgram, print, main, dumpTokens
+condensation: 11 edges, 3 leaf components
+longest chain of components: 6
+unreachable from main: dumpTokens
+component sizes 3,2,1,1,1,1,1,1,1,1; reversed graph 3,2,1,1,1,1,1,1,1,1
+== event loop: 12 functions, 14 calls
+components: 7
+  #0 mutually recursive: layout measure
+  #4 mutually recursive: tick dispatch onTimer schedule
+  #6 mutually recursive: legacyRender legacyLayout
+bottom-up: {layout measure}, paint, render, onInput, {tick dispatch onTimer schedule}, start, {legacyRender legacyLayout}
+condensation: 6 edges, 2 leaf components
+longest chain of components: 5
+unreachable from start: legacyRender legacyLayout
+component sizes 4,2,2,1,1,1,1; reversed graph 4,2,2,1,1,1,1
+== pipeline: 4 functions, 4 calls
+components: 4
+bottom-up: d, c, b, a
+condensation: 4 edges, 1 leaf components
+longest chain of components: 4
+unreachable from a: (none)
+component sizes 1,1,1,1; reversed graph 1,1,1,1
+== ring of 2000: 1 component of 2000
+with a tail: 2 components

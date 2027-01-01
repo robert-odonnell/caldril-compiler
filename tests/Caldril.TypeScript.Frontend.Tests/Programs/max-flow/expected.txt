@@ -1,0 +1,41 @@
+pipeline: 8 nodes, 12 edges, maximum flow 24
+  2 phases, 5 augmenting paths
+  field>pump-n 15/16  field>pump-s 9/13  pump-n>hub 8/8  pump-n>depot-e 7/7  pump-s>hub 6/6
+  pump-s>valve 3/9  hub>depot-e 5/5  hub>depot-w 9/10  valve>depot-w 3/4  valve>hub 0/3
+  depot-e>port 12/15  depot-w>port 12/12
+  source side {field, pump-n, pump-s, hub, valve, depot-w}
+  cut pump-n>depot-e 7/7  hub>depot-e 5/5  depot-w>port 12/12: capacity 24, equals flow true
+  audit: unbalanced none, overfull edges 0, 24 leaves the source, 24 enters the sink
+  a second hub>depot-e pipe of 4 adds 3: flow 27, cut capacity 27
+  new cut depot-e>port 15  depot-w>port 12
+textbook: 6 nodes, 9 edges, maximum flow 23
+  2 phases, 3 augmenting paths
+  v0>v1 12/16  v0>v2 11/13  v1>v3 12/12  v2>v1 0/4  v2>v4 11/14
+  v3>v2 0/9  v3>v5 19/20  v4>v3 7/7  v4>v5 4/4
+  source side {v0, v1, v2, v4}
+  cut v1>v3 12/12  v4>v3 7/7  v4>v5 4/4: capacity 23, equals flow true
+  audit: unbalanced none, overfull edges 0, 23 leaves the source, 23 enters the sink
+any assignment: 5 matched: Ana-weld Ben-wire Cy-paint Dee-test Eli-pack
+  unmatched nobody; vertex cover 5; 21 hours; flow cost 0
+cheapest assignment: 5 matched: Ana-weld Ben-wire Cy-pack Dee-test Eli-paint
+  unmatched nobody; vertex cover 5; 19 hours; flow cost 19
+without Ben and Dee: 3 matched: Ana-weld Cy-pack Eli-paint
+  unmatched nobody; vertex cover 3; 12 hours; flow cost 12
+paint shop only: 1 matched: Ana-paint
+  unmatched Ben, Cy, Dee, Eli; vertex cover 1; 6 hours; flow cost 0
+divisor slots: 2|10 3|21 4|12 5|15; unmatched 1 6
+transport everything: 50 units for 125 in 4 rounds: F1>S1 5@2, F1>S3 15@5, F2>S1 5@3, F2>S2 25@1; unbalanced 0
+transport 30: 30 units for 35 in 2 rounds: F1>S1 5@2, F2>S2 25@1; unbalanced 0
+projects: choose app, reports, export, api, auth, design, warehouse
+  value 4 = gains 31 - cut 27
+cheap hardware: choose app, reports, export, kiosk, api, auth, design, warehouse, hardware
+  value 5 = gains 31 - cut 26
+dear warehouse: choose nothing
+  value 0 = gains 31 - cut 31
+edge to a missing node: FlowError unknown-node (harbour)
+negative capacity: FlowError negative-capacity (hub->port with -3)
+node added twice: FlowError duplicate-node (v4)
+edge from a node to itself: FlowError same-endpoints (v2->v2)
+flow to a missing sink: FlowError unknown-node (v9)
+flow from the sink to itself: FlowError same-endpoints (source and sink are both port)
+pipeline still has 13 edges; textbook now has 7 nodes

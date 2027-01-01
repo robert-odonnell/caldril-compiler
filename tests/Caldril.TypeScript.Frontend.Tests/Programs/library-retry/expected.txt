@@ -1,0 +1,12 @@
+ok at 300 on 3
+retry 1 10 no 1
+retry 2 20 no 2
+retry 3 25 no 3
+ok at 355 on 4
+RetryError Failed after 2 attempts Error: no 1, Error: no 2
+gave up: no 2
+enough
+100 TimeoutError: Timed out after 100 ms
+quick
+1@0 2@0 3@100 4@100 5@200
+10,3,10,7,10 2

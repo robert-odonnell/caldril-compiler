@@ -1,0 +1,19 @@
+accepted ada_l <ada@example.org>, age 36, password strong, interests [math|poetry|engines]
+rejected 'Bob!':
+  - username may only contain lowercase letters, digits and _ ('B' found)
+  - 'bob@' is not an email address
+  - 'twelve' is not a whole number
+  - password must be at least 8 characters
+rejected '':
+  - username is required
+  - username must be at least 3 characters
+  - age must be between 13 and 120
+rejected 'dmr':
+  - 'dmr@bell labs.com' is not an email address
+rejected 'grace_hopper_1906_navy':
+  - username must be at most 16 characters
+  - '85.5' is not a whole number
+1 of 5 forms accepted
+bad ages: 'x' is not a whole number; '4.5' is not a whole number
+sum of good ages: 6
+fallback: 0

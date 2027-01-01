@@ -1,0 +1,562 @@
+# The coverage baseline's frozen work set (CoverageBaseline.cs), written once at S0 from caldril-compiler 027a4865.
+# group, program, source (repository:path), revision (commit:git object id of the source), expectation.
+# Never edited: a rewritten source is a new entry of its own, and the frozen one keeps its result.
+exercism	accumulate	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/accumulate	027a4865:295543ed39a5609f414ed603772d5573613d6a98	expected.txt
+exercism	acronym	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/acronym	027a4865:040cc642d8bd63d96fb3efcec6e99f7234a2e177	expected.txt
+exercism	affine-cipher	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/affine-cipher	027a4865:9d45e8099992a913d045dbfdeb5f125c977945b9	expected.txt
+exercism	all-your-base	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/all-your-base	027a4865:485c4665afa90b6b287ec18d522f9a4f8e90aa8c	expected.txt
+exercism	allergies	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/allergies	027a4865:55fc10792ec8ef18466a078e5cd1a5e975f74f35	expected.txt
+exercism	alphametics	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/alphametics	027a4865:3921027666625adeeb1a6e5039f7093cbd145453	expected.txt
+exercism	anagram	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/anagram	027a4865:95565881688964ebfff69b45e4246994d8226c38	expected.txt
+exercism	armstrong-numbers	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/armstrong-numbers	027a4865:73d3d8693645359f215c914d635cd9f93043e9b6	expected.txt
+exercism	atbash-cipher	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/atbash-cipher	027a4865:5d7d6269f00f0998956c22f100aa3f327e21cbce	expected.txt
+exercism	bank-account	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/bank-account	027a4865:62d1fef276c7817924fcf63fd5bda85839690a32	expected.txt
+exercism	beer-song	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/beer-song	027a4865:f2e4202a21867c82df653372023431771351dc12	expected.txt
+exercism	binary-search	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/binary-search	027a4865:7a606ee8f81b9aa34bf4daf5dacb0d750338390a	expected.txt
+exercism	binary-search-tree	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/binary-search-tree	027a4865:3c23dfdaa648b702cd2cd1dd379a9a293173ded2	expected.txt
+exercism	bob	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/bob	027a4865:0a3cb8036df3561a0a79d82efdbccc447351d9fc	expected.txt
+exercism	bottle-song	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/bottle-song	027a4865:4066a6752d541ab154029d4e21a7b9228336e66b	expected.txt
+exercism	bowling	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/bowling	027a4865:e358d21a8714fa5e386294906f3ceadeaab69dd0	expected.txt
+exercism	camicia	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/camicia	027a4865:b1453a0fd90addf87a382f3977e3ab981ce51585	expected.txt
+exercism	change	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/change	027a4865:044e1ef682636120d3194e448cb9c5f189010e0c	expected.txt
+exercism	circular-buffer	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/circular-buffer	027a4865:e33ed46a370eff47c61032c94269a7bdecaca66b	expected.txt
+exercism	clock	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/clock	027a4865:1d424ef4b2131d6a1c0bb0ab7589dcdf912d8e95	expected.txt
+exercism	collatz-conjecture	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/collatz-conjecture	027a4865:afb5f28b15b3905acdbfd1579089bf18ac56c6fe	expected.txt
+exercism	complex-numbers	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/complex-numbers	027a4865:638d041f740506f957b7b90526477fc0f14e476a	expected.txt
+exercism	connect	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/connect	027a4865:b5647ed5e2387f6bb165786aac00980af1ca92ea	expected.txt
+exercism	crypto-square	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/crypto-square	027a4865:a1060ba0972a6646499210151aff099cc1fe05d8	expected.txt
+exercism	custom-set	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/custom-set	027a4865:6c87014dc7ad2d08d95b85168b9e13c1ec7f7c3d	expected.txt
+exercism	darts	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/darts	027a4865:74824322b2097e0f02a7bbf1282405410144a90c	expected.txt
+exercism	diamond	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/diamond	027a4865:81a6b430af1468c307c0a32e66e8bb25d533e6c6	expected.txt
+exercism	difference-of-squares	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/difference-of-squares	027a4865:f78a3272762dd276888441073007373899922f27	expected.txt
+exercism	diffie-hellman	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/diffie-hellman	027a4865:ff8f140fb7a35d5f3c84e0906bc894f0f023a9d6	expected.txt
+exercism	dnd-character	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/dnd-character	027a4865:63065fbab68722d26af7eb00a62fd770cf796969	expected.txt
+exercism	eliuds-eggs	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/eliuds-eggs	027a4865:907dd73704774e949dafe26814875925fc529e9a	expected.txt
+exercism	etl	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/etl	027a4865:1499287764ef82e82e4ff0bad99ee34ad98dec82	expected.txt
+exercism	flatten-array	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/flatten-array	027a4865:25399cb0215b8a062899772d831573527c06159f	expected.txt
+exercism	flower-field	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/flower-field	027a4865:b4ec95c8891107eb21a0bca33bbafc584f3e65df	expected.txt
+exercism	food-chain	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/food-chain	027a4865:e0eee73819bce164fe1915937e57dd9be96ffa36	expected.txt
+exercism	game-of-life	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/game-of-life	027a4865:e7c5dc8120d48420026a36af47c5857fd33eebbc	expected.txt
+exercism	gigasecond	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/gigasecond	027a4865:d5c7b4418ddd2eb99397d2d5efd8dfb3ca14cd3b	expected.txt
+exercism	grade-school	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/grade-school	027a4865:b7136f01ad7c77ad1076bedb9688e5328acc10e1	expected.txt
+exercism	grains	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/grains	027a4865:a9cd3d19a3b78f3aa71becbeaf0480acc50b9e6d	expected.txt
+exercism	hamming	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/hamming	027a4865:40d7319b1c1ebdf50b9a68dc19082b16e9a77df7	expected.txt
+exercism	hello-world	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/hello-world	027a4865:779e816172c26763d15bbc851ad0c21675a9b6d9	expected.txt
+exercism	house	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/house	027a4865:205eb039ee97329636443c9d9c0b980d2d58eb58	expected.txt
+exercism	isbn-verifier	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/isbn-verifier	027a4865:b79fe22afeea2710ac0608856d317d9c4d15d65a	expected.txt
+exercism	isogram	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/isogram	027a4865:f8f8f247887f9486c864d91590cfd9d88c16d8ad	expected.txt
+exercism	kindergarten-garden	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/kindergarten-garden	027a4865:5a28842547c7f9cd95584aa63ac45bcae0b9826b	expected.txt
+exercism	knapsack	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/knapsack	027a4865:bc28f1f32441540e92e366ab07087213c0fbe56d	expected.txt
+exercism	largest-series-product	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/largest-series-product	027a4865:39d34146c96aefc2d53c71faff03455c71a02dad	expected.txt
+exercism	leap	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/leap	027a4865:a5b20e23de9f95e82beaf6c056ac89ba8dd9e469	expected.txt
+exercism	line-up	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/line-up	027a4865:6c077361926c4a599d7da2f7febbe6cabefb397e	expected.txt
+exercism	linked-list	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/linked-list	027a4865:558c652f1c9dc22315537f58c0e1023cf91dc461	expected.txt
+exercism	list-ops	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/list-ops	027a4865:7401554e75d90db4b2ba35e1ab8ae3d33cbcdc1d	expected.txt
+exercism	luhn	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/luhn	027a4865:3faf12d3951227ecd0bd507a83e5aeaea7d3dfbb	expected.txt
+exercism	matching-brackets	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/matching-brackets	027a4865:1f523708bb44544bfa86b063f060e978252949d3	expected.txt
+exercism	matrix	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/matrix	027a4865:e4690a6f87be6a1fbc65edbcb5b1b1653fe3e56e	expected.txt
+exercism	minesweeper	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/minesweeper	027a4865:fb5e9aeb0a3b981b65e2dc4c567507a923176933	expected.txt
+exercism	nth-prime	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/nth-prime	027a4865:19c81925864e95d305874b32f10f81f4e2ab2236	expected.txt
+exercism	nucleotide-count	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/nucleotide-count	027a4865:169e1401322fda86510957bdeaf85701732e65fb	expected.txt
+exercism	ocr-numbers	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/ocr-numbers	027a4865:748cd7772768545d021c98ba2f5e1551a089ca98	expected.txt
+exercism	palindrome-products	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/palindrome-products	027a4865:2061b96673c4e77d0d58cd2cd14c4ba367a586b5	expected.txt
+exercism	pangram	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/pangram	027a4865:ee0a33e45bf12ced5ff4f02a2667d550df7876e4	expected.txt
+exercism	pascals-triangle	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/pascals-triangle	027a4865:6117e92ea4c2c0a44128376fc558413929ea0f4b	expected.txt
+exercism	perfect-numbers	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/perfect-numbers	027a4865:cd10c79e21ba3c614e51d919be5671ce452c3a21	expected.txt
+exercism	phone-number	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/phone-number	027a4865:0e3c4f9a697fdb1c20486b8e63fbc0793ab88de3	expected.txt
+exercism	pig-latin	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/pig-latin	027a4865:2b86e48a7f4889b5d9544ea848af785aff1d0b52	expected.txt
+exercism	poker	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/poker	027a4865:0c40932d27de741739e92231e53e60bd0a29eba4	expected.txt
+exercism	prime-factors	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/prime-factors	027a4865:1ef23e538927075ec70fbdaa6b947674c5491a9d	expected.txt
+exercism	prism	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/prism	027a4865:b71c684e40bf4a74456b4695c0c85e0dabf996af	expected.txt
+exercism	protein-translation	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/protein-translation	027a4865:b8919ab28a0992344a8fea49e7b7bbad7cd985a2	expected.txt
+exercism	proverb	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/proverb	027a4865:1c8ed68807607a2abef0f1d0f4b15ac57a551400	expected.txt
+exercism	pythagorean-triplet	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/pythagorean-triplet	027a4865:d5025b7bd6a16647a76405c52d75fa9e237c071a	expected.txt
+exercism	queen-attack	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/queen-attack	027a4865:592da03c1f73732fd270640629de6d063e44c0a6	expected.txt
+exercism	raindrops	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/raindrops	027a4865:dc65b24e4c8981b22ad779129a44101b9f32f3ca	expected.txt
+exercism	rational-numbers	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/rational-numbers	027a4865:b60382f8394176e488bb5534b247da9390f5eefd	expected.txt
+exercism	react	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/react	027a4865:f19022b2b3e0a4c7ec8a08d84ca85390d79d390d	expected.txt
+exercism	rectangles	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/rectangles	027a4865:04ec2f8beb0129b0c74d047950f2b90680f06189	expected.txt
+exercism	relative-distance	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/relative-distance	027a4865:c5cecb0e065c3863662d8d89344a46c75582221d	expected.txt
+exercism	resistor-color	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/resistor-color	027a4865:e26656645661f4f63209d357e67667fa457a3897	expected.txt
+exercism	resistor-color-duo	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/resistor-color-duo	027a4865:cc39be598df47139e15f25e39059270115a4e880	expected.txt
+exercism	resistor-color-trio	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/resistor-color-trio	027a4865:e932b8d9ebedd330f8a4d068d4767d0e1e9d373f	expected.txt
+exercism	reverse-string	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/reverse-string	027a4865:2317889e906ac5c22e7d0e892ec627f3f491c4de	expected.txt
+exercism	rna-transcription	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/rna-transcription	027a4865:9c88309163114f2333b6b892d34f7f8f6164aaaa	expected.txt
+exercism	robot-name	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/robot-name	027a4865:e9614ddbb00c49bb1257e65925b2154bfe2e2904	expected.txt
+exercism	robot-simulator	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/robot-simulator	027a4865:b84d03d7e67eaeacd5e01e18030f0e2bf96a76d0	expected.txt
+exercism	roman-numerals	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/roman-numerals	027a4865:4954c9e94dd9228b07c867e5b90bf721e85f3e99	expected.txt
+exercism	rotational-cipher	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/rotational-cipher	027a4865:5b85cb9817790339dfa035f51f5c07afc720184e	expected.txt
+exercism	run-length-encoding	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/run-length-encoding	027a4865:17e1ff913a77fea1a63b5e8c1b15d2d982869137	expected.txt
+exercism	saddle-points	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/saddle-points	027a4865:d8ef2658821b17fe63f34481b9b46fb809024703	expected.txt
+exercism	satellite	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/satellite	027a4865:08e5ea04dd2e582d43e95abd91b25e8676904524	expected.txt
+exercism	say	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/say	027a4865:759f1d84f3e57860289debc575fa4086c5e8d627	expected.txt
+exercism	scrabble-score	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/scrabble-score	027a4865:fa39bb716c92d9670cc508394a0e187e2075edf5	expected.txt
+exercism	secret-handshake	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/secret-handshake	027a4865:324beb6bf7cdaf1d179e81d0082ba439bb7c9b22	expected.txt
+exercism	series	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/series	027a4865:7980af6f8d6dcb6545dd6decf8bd63021944c510	expected.txt
+exercism	sieve	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/sieve	027a4865:ac34c81ffeadf6ffc7427c71d308f651d9e10327	expected.txt
+exercism	simple-cipher	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/simple-cipher	027a4865:b46fd3e8a8deafd917135598e52dd331b53842ee	expected.txt
+exercism	space-age	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/space-age	027a4865:edfe603cd9afe391780195e7d6a5018e14fb189d	expected.txt
+exercism	spiral-matrix	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/spiral-matrix	027a4865:9d7adbc9e763eb67bf984dd82aeac6d2d5d84db1	expected.txt
+exercism	split-second-stopwatch	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/split-second-stopwatch	027a4865:63c8e7a0757618bb90395b43126f633819ad4e9d	expected.txt
+exercism	square-root	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/square-root	027a4865:d2c9c3d13266118fc3743758f1e5a187da3c810c	expected.txt
+exercism	state-of-tic-tac-toe	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/state-of-tic-tac-toe	027a4865:957b85991a54d8caffedd78a9eabccac68b0e26b	expected.txt
+exercism	strain	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/strain	027a4865:a7a468b8f6f8b1d4c812aa4c6cf70080e4dec81a	expected.txt
+exercism	sublist	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/sublist	027a4865:448b0a6817fd965186b20fe992983e1d9b6ff465	expected.txt
+exercism	sum-of-multiples	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/sum-of-multiples	027a4865:8c4f250e8a80af135658ed1e66f90a588abab166	expected.txt
+exercism	tournament	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/tournament	027a4865:7a0ed33b68ebc8ac4c390051fd719660c839f060	expected.txt
+exercism	transpose	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/transpose	027a4865:c79251ed7def71bd9d82bb10dcc556ab41a79644	expected.txt
+exercism	triangle	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/triangle	027a4865:2c1d49119bacdf0ce46cdba70d70996025d4dd29	expected.txt
+exercism	twelve-days	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/twelve-days	027a4865:b15d90e602ba0070c291811083fabd891c721cc1	expected.txt
+exercism	two-bucket	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/two-bucket	027a4865:276bcd084ce1868b7a32a18f319e3c47c40c274f	expected.txt
+exercism	two-fer	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/two-fer	027a4865:eb5064a70ddf9957b2e74f7710aa401abb23388b	expected.txt
+exercism	variable-length-quantity	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/variable-length-quantity	027a4865:aa1243ca01cdb4b52c574d48d74534e7fc48c05b	expected.txt
+exercism	word-count	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/word-count	027a4865:5c7927dca39b0e6d86a4f1478157c00acd8d8d3f	expected.txt
+exercism	word-search	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/word-search	027a4865:a55f04b6633eaec4654421d6e6458e1c872a0da9	expected.txt
+exercism	wordy	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/wordy	027a4865:69dbb83f258dd0bee8bf0e0b860d4b5bf0d26f35	expected.txt
+exercism	yacht	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/yacht	027a4865:759a378a5d1f7f6104db1d35fb337a910e8e11ab	expected.txt
+exercism-original	affine-cipher	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/affine-cipher/original	027a4865:b366997787b2200598c469ed354187acf9c2f900	expected.txt, with the recorded refusal or trap
+exercism-original	all-your-base	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/all-your-base/original	027a4865:018fa9b8daf64ac467c3a5180588a3bb80ac1c55	expected.txt, with the recorded refusal or trap
+exercism-original	allergies	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/allergies/original	027a4865:2fa31e86c40f72ce3cf2f53f8fdf8adfd169505a	expected.txt, with the recorded refusal or trap
+exercism-original	alphametics	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/alphametics/original	027a4865:f897f6cebb051ca225eb758aeba1b698d23903de	expected.txt, with the recorded refusal or trap
+exercism-original	armstrong-numbers	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/armstrong-numbers/original	027a4865:f0678df25111d2b81b5dc9d0a1116ace733aa896	expected.txt, with the recorded refusal or trap
+exercism-original	bowling	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/bowling/original	027a4865:bda91364ae5327192cfc29b743c7e389db1a49fa	expected.txt, with the recorded refusal or trap
+exercism-original	change	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/change/original	027a4865:ce45870c2b78c78deee2cc5145d25c84ad457337	expected.txt, with the recorded refusal or trap
+exercism-original	clock	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/clock/original	027a4865:5c5578f4a5b3f12b45b8bf5de184339a68b214da	expected.txt, with the recorded refusal or trap
+exercism-original	connect	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/connect/original	027a4865:b0c095a9c2c45baf97f04183f11a74a61fc463c8	expected.txt, with the recorded refusal or trap
+exercism-original	crypto-square	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/crypto-square/original	027a4865:0ae812cfb296659a8e323d3d07119a70b6545f8f	expected.txt, with the recorded refusal or trap
+exercism-original	diamond	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/diamond/original	027a4865:72238d2ee85ea004fbb6579e36d17780a2dbf4d3	expected.txt, with the recorded refusal or trap
+exercism-original	diffie-hellman	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/diffie-hellman/original	027a4865:ef45392c657a9fb35b318f6a6f09d357cf8ee620	expected.txt, with the recorded refusal or trap
+exercism-original	dnd-character	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/dnd-character/original	027a4865:fa524f6ca8eaa2705ca6ffd2f859b730fb5ac4a0	expected.txt, with the recorded refusal or trap
+exercism-original	etl	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/etl/original	027a4865:ba39cd12f1aba08c590e3d3614ee8b045923e01e	expected.txt, with the recorded refusal or trap
+exercism-original	flower-field	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/flower-field/original	027a4865:ec752e711f7bf516c9744a744f02cc3f6f931cd2	expected.txt, with the recorded refusal or trap
+exercism-original	game-of-life	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/game-of-life/original	027a4865:60bb6f87d33a5fb81a03e788b09dd1827627d142	expected.txt, with the recorded refusal or trap
+exercism-original	grade-school	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/grade-school/original	027a4865:06dc86c2e5afbc5e72a2672dd0c7de3f826bfef8	expected.txt, with the recorded refusal or trap
+exercism-original	isogram	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/isogram/original	027a4865:926563b7ef5a61e92ce94ef0fc6e394baa1baf1b	expected.txt, with the recorded refusal or trap
+exercism-original	kindergarten-garden	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/kindergarten-garden/original	027a4865:273339a5611d30bd0aadec21df792080293d1071	expected.txt, with the recorded refusal or trap
+exercism-original	knapsack	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/knapsack/original	027a4865:1474786032fe5fe4a72c8c1643574c321c8cd979	expected.txt, with the recorded refusal or trap
+exercism-original	largest-series-product	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/largest-series-product/original	027a4865:cd7fe7ef6c385844109070a9f4f1f329115c6a66	expected.txt, with the recorded refusal or trap
+exercism-original	linked-list	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/linked-list/original	027a4865:523f89b79ba8d36ddb9b31136b6168c197318c87	expected.txt, with the recorded refusal or trap
+exercism-original	minesweeper	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/minesweeper/original	027a4865:8994393f2cea19827b5bddd321a379675393304f	expected.txt, with the recorded refusal or trap
+exercism-original	nucleotide-count	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/nucleotide-count/original	027a4865:346b596f19cdf1746282881baa39605ffed0e1b2	expected.txt, with the recorded refusal or trap
+exercism-original	ocr-numbers	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/ocr-numbers/original	027a4865:dae59fa158354fd017a4188dd3704e811125fb3e	expected.txt, with the recorded refusal or trap
+exercism-original	palindrome-products	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/palindrome-products/original	027a4865:785ece6d863a6c7c5e8535d09e5d3aabd35ab95c	expected.txt, with the recorded refusal or trap
+exercism-original	pangram	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/pangram/original	027a4865:82cbc99abc398a0583dd6505421d1e139677327a	expected.txt, with the recorded refusal or trap
+exercism-original	pig-latin	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/pig-latin/original	027a4865:19322dc246cac7627602f002ac46d19828f9f399	expected.txt, with the recorded refusal or trap
+exercism-original	poker	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/poker/original	027a4865:6d02b2e53b3e8d01a88b05ce310baf56e6e62bce	expected.txt, with the recorded refusal or trap
+exercism-original	protein-translation	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/protein-translation/original	027a4865:1caf87c08818d4a48967b17127bd9db30beed77e	expected.txt, with the recorded refusal or trap
+exercism-original	pythagorean-triplet	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/pythagorean-triplet/original	027a4865:4bc7dcc790ffe3e44a6c63418b4bbbf797a1d360	expected.txt, with the recorded refusal or trap
+exercism-original	raindrops	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/raindrops/original	027a4865:d8ec72d0cd18c38dec047074d5b92097bf784e18	expected.txt, with the recorded refusal or trap
+exercism-original	react	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/react/original	027a4865:de47a19eb43d11e7f065dbee73fd857188409341	expected.txt, with the recorded refusal or trap
+exercism-original	rectangles	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/rectangles/original	027a4865:7d0d3ec277a4a9998b1014788a24106356ebc799	expected.txt, with the recorded refusal or trap
+exercism-original	robot-name	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/robot-name/original	027a4865:79cfff816768192d74fcf9b51cfca99bc3180aa8	expected.txt, with the recorded refusal or trap
+exercism-original	robot-simulator	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/robot-simulator/original	027a4865:6fd12b0048a56af752c34538d3340dfba4fa22da	expected.txt, with the recorded refusal or trap
+exercism-original	rotational-cipher	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/rotational-cipher/original	027a4865:b2171015e183f46b891aaeeb4b92d5a7d66a1a09	expected.txt, with the recorded refusal or trap
+exercism-original	run-length-encoding	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/run-length-encoding/original	027a4865:f7ffd0295c0e527c83bc990dac206018ddfe71ea	expected.txt, with the recorded refusal or trap
+exercism-original	say	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/say/original	027a4865:8fcb50dbf97e25dbe5fdb3f22646fafd717deceb	expected.txt, with the recorded refusal or trap
+exercism-original	scrabble-score	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/scrabble-score/original	027a4865:7d5dff983295edf3f13f1f1718d34b15b93f40a8	expected.txt, with the recorded refusal or trap
+exercism-original	secret-handshake	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/secret-handshake/original	027a4865:b1f57d7eed45404ddba829561bd7403ba2b20e71	expected.txt, with the recorded refusal or trap
+exercism-original	series	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/series/original	027a4865:d3b0ddcb97f3eff105e4fa8036b2cfe6a5db0fab	expected.txt, with the recorded refusal or trap
+exercism-original	sieve	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/sieve/original	027a4865:83e1e95d45c196c5773821dd691618bb3ea0db3a	expected.txt, with the recorded refusal or trap
+exercism-original	spiral-matrix	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/spiral-matrix/original	027a4865:f31e77cebbf85bb0bd373723ac00c008250a0f3c	expected.txt, with the recorded refusal or trap
+exercism-original	state-of-tic-tac-toe	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/state-of-tic-tac-toe/original	027a4865:47f61662addb99c9a7144c86628a7e8be0759316	expected.txt, with the recorded refusal or trap
+exercism-original	tournament	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/tournament/original	027a4865:6ac1b7d64975d9556073278413a465915eabae8f	expected.txt, with the recorded refusal or trap
+exercism-original	transpose	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/transpose/original	027a4865:bcecb5c3735e25eb62bdf630bd8a9cf4895cc5a5	expected.txt, with the recorded refusal or trap
+exercism-original	variable-length-quantity	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/variable-length-quantity/original	027a4865:430ac8f41821d92c83f610f8d3e9ea6101f4bdf4	expected.txt, with the recorded refusal or trap
+exercism-original	word-count	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/word-count/original	027a4865:bb6f0717ed0e4bba56d1680cb387a67dec492652	expected.txt, with the recorded refusal or trap
+exercism-original	word-search	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/word-search/original	027a4865:b514337acc698f3048f3cce8fdca67cd47f13617	expected.txt, with the recorded refusal or trap
+exercism-original	wordy	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/wordy/original	027a4865:9e056c6ef74268dc80fa50466da04d929f988335	expected.txt, with the recorded refusal or trap
+exercism-original	yacht	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Exercism/yacht/original	027a4865:fd25713f8958212badd9e3bc2af06c155f902da9	expected.txt, with the recorded refusal or trap
+programs	absence-guards	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/absence-guards	027a4865:17abc77d40574ce3e33cf6e454ff718b3a212ba5	expected.txt
+programs	access-policies	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/access-policies	027a4865:7526596e8a43d79b7e2a5485bc23908ac8b8cbca	expected.txt
+programs	aho-corasick	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/aho-corasick	027a4865:be7ecc3ac1ac82dd357de26975d8090772f01842	expected.txt
+programs	approval-workflow	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/approval-workflow	027a4865:fce6b1d52b580ff10a438f0ab81cbb8719cc3f54	expected.txt
+programs	archive-path	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/archive-path	027a4865:b9f2fa2a3c49a666a358e63f9ff07ddcfe2ff86a	expected.txt
+programs	arith-parser	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/arith-parser	027a4865:c08b171001ff5181b88c9c4fa9243690dbd20489	expected.txt
+programs	async-circuit-breaker	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/async-circuit-breaker	027a4865:293816d2b260c8b17a13b6ba8fd838224db4c93a	expected.txt
+programs	async-crawler	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/async-crawler	027a4865:52ba5ad3e09a5c427b5e2ba559587958d4fc2226	expected.txt
+programs	async-etl-batches	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/async-etl-batches	027a4865:382cc8b38c907383bca8b51cf67f5abbdf6cbe67	expected.txt
+programs	async-migrations	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/async-migrations	027a4865:709b49308236ab6146363750f79915e960e20476	expected.txt
+programs	async-pipeline	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/async-pipeline	027a4865:d84b06aba2e5dea6096814d45a59adf3399c677c	expected.txt
+programs	async-task-graph	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/async-task-graph	027a4865:6a9b173f703cd224082c7dd006af4325351ea7a4	expected.txt
+programs	bank-account	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/bank-account	027a4865:4cd485fded077e14c657d9f01c43e06dba967cb4	expected.txt
+programs	bank-queue	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/bank-queue	027a4865:87324d237f90c6b370d1a366aa62682448292726	expected.txt
+programs	batch-translations	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/batch-translations	027a4865:dd091bd407470cad822dfcc16bf7b4cedec0c53a	expected.txt
+programs	big-decimal	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/big-decimal	027a4865:94c4e6ee3ca7a4ffefe36b0026c4021dad4e9dc4	expected.txt
+programs	binary-search-tree	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/binary-search-tree	027a4865:4ddda14d4d69a38b30ba7a25f04f830136cd475a	expected.txt
+programs	bit-fields	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/bit-fields	027a4865:fee7a63ce2dbb77eb24d78766335e45833005580	expected.txt
+programs	blocked-queens	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/blocked-queens	027a4865:5eb963fcdce9554376b7bd12b6f29eca036e1d2f	expected.txt
+programs	branch-loans	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/branch-loans	027a4865:da30ce6396268ee93aae2f4667b7bdfd5ab829d0	expected.txt
+programs	btree-index	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/btree-index	027a4865:3fc18ebbbb66d497ea69a8364ec57f09637a4aec	expected.txt
+programs	build-order	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/build-order	027a4865:3950f627de6ca76cc4b7cac92a84074f8b348b89	expected.txt
+programs	bulletin-editions	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/bulletin-editions	027a4865:67e402fca6ab6eaf3e4cf3519f1909e9cd97df54	expected.txt
+programs	cable-groups	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/cable-groups	027a4865:0f8851730438414d414c4f8a189d3435ce7bf59a	expected.txt
+programs	calendar-cron	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/calendar-cron	027a4865:f6c93ea61f95c9f33decf98da67fdf729e770745	expected.txt
+programs	call-graph-scc	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/call-graph-scc	027a4865:be2b8f28f292fd4c9b29c84ffad2d6702ff7851a	expected.txt
+programs	cart-promotions	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/cart-promotions	027a4865:50ffab1e751818f0fcd65d96ebdbbc31a8e549eb	expected.txt
+programs	chess-perft	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/chess-perft	027a4865:ab45efe268c80b907bb1158a77b835eefe69b466	expected.txt
+programs	clearing-ledger	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/clearing-ledger	027a4865:5436bc41353836f115ab7a565c0d7e7114358a5c	expected.txt
+programs	clock-cache	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/clock-cache	027a4865:6c4e5637d71b3bc68006140f8753bb71e463ebf7	expected.txt
+programs	codec-combinators	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/codec-combinators	027a4865:e300b66cc9c4534e73318d8913a01d64cffc6fab	expected.txt
+programs	cold-chain	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/cold-chain	027a4865:ee4a4a608147583410e16d1358b7dbfb5de505f1	expected.txt
+programs	collection-kit	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/collection-kit	027a4865:f4d84710c5a0f4cb563279f26b5c29f8f7a7aedf	expected.txt
+programs	colony-census	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/colony-census	027a4865:ed5a56b3154ea957dc257d027109e9ffd9d2aeab	expected.txt
+programs	component-demand	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/component-demand	027a4865:1cba9cb49a0faf2c1cbf1a7faa3b5039ff719de7	expected.txt
+programs	concordance	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/concordance	027a4865:ad87f52ddaa4866a3f6db3392cc768dd1e5be3e3	expected.txt
+programs	connect-four	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/connect-four	027a4865:e30e83a7219fe1a05035825ea209e00fe71c37b6	expected.txt
+programs	consignment-import	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/consignment-import	027a4865:61fcd4bcb16360a6c6b3f1a872ebd8087955b548	expected.txt
+programs	crdt-replicas	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/crdt-replicas	027a4865:c10beb95aedb40984fb8b61c5fc40c6d7c69da5e	expected.txt
+programs	csp-solver	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/csp-solver	027a4865:b2fe8591d5dc05bfafc25afa2d906fe26f62c5d8	expected.txt
+programs	csv-report	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/csv-report	027a4865:07a5258e3a8c0af840c3e8b67b2d9fa59e6a398b	expected.txt
+programs	datalog-rules	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/datalog-rules	027a4865:ece1965d6473e299a134271b6b02f413ca60afc2	expected.txt
+programs	di-container	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/di-container	027a4865:91473ec15195356f49ed4aa0ce3357904d82b0ad	expected.txt
+programs	dictionary-pairs	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/dictionary-pairs	027a4865:0457f6bea542fab6a7341359f523543991bf6276	expected.txt
+programs	dispatch-heap	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/dispatch-heap	027a4865:60647c054833964e7a680a5332f336e5b053f749	expected.txt
+programs	doc-layout	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/doc-layout	027a4865:d8be91cfa089cc057d0ba3b2fb154f17a6def409	expected.txt
+programs	dynamic-programming	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/dynamic-programming	027a4865:9a0bb774afe0968cabae7a2b55b1f587028f7394	expected.txt
+programs	edition-ingest	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/edition-ingest	027a4865:ecf453e11c398fbbd9c7e3393c8d50dffa3f8402	expected.txt
+programs	ensemble-parts	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/ensemble-parts	027a4865:7acea56486195d0289b11c412208de1bd626437b	expected.txt
+programs	event-ledger	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/event-ledger	027a4865:b67fb1483aa5df535c7bff69d5b79091abf008af	expected.txt
+programs	event-system	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/event-system	027a4865:f280d9c256a73c3c14f33d7479997349f4bebcd2	expected.txt
+programs	exhibit-publisher	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/exhibit-publisher	027a4865:d9cf3dfa583b375958a48cd008cd64526a7817db	expected.txt
+programs	feed-aggregator	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/feed-aggregator	027a4865:91769aa21029458a380435c35cc21c7bdfa574ee	expected.txt
+programs	ferry-diversions	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/ferry-diversions	027a4865:585d3e87f2c2ac1a1ab0fd5172c6c78f16f3932b	expected.txt
+programs	field-kit	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/field-kit	027a4865:a4c648017e7510adeee6bbf2c5b0435b09ea984b	expected.txt
+programs	firing-cells	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/firing-cells	027a4865:5e80888ebf3c0ee9862b56b70d1f907dbbdb0be5	expected.txt
+programs	formula-workbook	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/formula-workbook	027a4865:ee125b646ce97d9381cd36de8a5babe789fa3825	expected.txt
+programs	fp-toolkit	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/fp-toolkit	027a4865:aaedf4f7434cbebb98a28d1617398bece871356a	expected.txt
+programs	fractions	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/fractions	027a4865:c6da61c660b31f6c5dbf14f53f750befd543fa28	expected.txt
+programs	fulfilment	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/fulfilment	027a4865:7566f235f8b38ac58598260f1693790795fcdca6	expected.txt
+programs	game-of-life	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/game-of-life	027a4865:04d9dd46c2a5fe6fb25b03784a4f39e497c7c59e	expected.txt
+programs	glossary-editor	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/glossary-editor	027a4865:4ed38f1d7e98da9748ea249c3f7d71f5ae174722	expected.txt
+programs	graph-search	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/graph-search	027a4865:ccd812e3f7cd8d316ae0c5668623d48c6b9ca769	expected.txt
+programs	grid-astar	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/grid-astar	027a4865:877316ba0201edc4bfe49def0923177a68d86d7e	expected.txt
+programs	hindley-milner	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/hindley-milner	027a4865:3f0db3312c9033aab2e9614224fea71b1de75ca9	expected.txt
+programs	interface-rows	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/interface-rows	027a4865:3029c0f306b27fe193d1828ec52eb5e01b1ce1d1	expected.txt
+programs	interlibrary-holds	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/interlibrary-holds	027a4865:eb5c61fd76df243498254db110faa58fe3b85486	expected.txt
+programs	interval-tree	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/interval-tree	027a4865:f1e6ce30fcd924470495008d976c4038d7f5c38d	expected.txt
+programs	inventory	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/inventory	027a4865:cdbb1a05b62009be5f9169ba2b8cdadf32ce15fd	expected.txt
+programs	invoice-aging	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/invoice-aging	027a4865:fe2128597e059c9a78cb6203343ac5a9ea983ae2	expected.txt
+programs	ir-optimizer	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/ir-optimizer	027a4865:8e27a4a83faf600e84f3e4d201a43f0e7c4552c0	expected.txt
+programs	island-survey	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/island-survey	027a4865:f57992da3a822cb7ec523cd50d6c901a74eaa061	expected.txt
+programs	job-runner	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/job-runner	027a4865:605835a1f18386d144a38dd6d1a70f7e3438d2f6	expected.txt
+programs	json-printer	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/json-printer	027a4865:37eeed505e3883b632ca870fe0b607a2dcf58793	expected.txt
+programs	kit-assembly	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/kit-assembly	027a4865:d3bc35331ef91c1be1ef523bca308da1d3c60ec2	expected.txt
+programs	layered-ini	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/layered-ini	027a4865:d58a4d3ea3037e26a9b32a570ba1e51543512a9f	expected.txt
+programs	lazy-seq	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/lazy-seq	027a4865:c2ab41fb1c9458883a0677e0206923494b5f7960	expected.txt
+programs	lfu-cache	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/lfu-cache	027a4865:abc8ef0a933e02b9abda08d834fc08bc7e7a3955	expected.txt
+programs	lift-dispatch	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/lift-dispatch	027a4865:6f9700b636ba4d12cf3ef1321fa459ebb1cae0cc	expected.txt
+programs	lift-sweep	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/lift-sweep	027a4865:985a9f6b17e73432cafa7f61af16210fe29ba930	expected.txt
+programs	line-diff	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/line-diff	027a4865:a2aa70329bb5227d843e3912a6752c8ecf1d7710	expected.txt
+programs	linked-list	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/linked-list	027a4865:4aeda316ef714c10323bd093bf566814b30548ef	expected.txt
+programs	lisp-eval	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/lisp-eval	027a4865:eedb465740ecfe75637fceebe52d37949babb03a	expected.txt
+programs	lru-cache	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/lru-cache	027a4865:b03e17294c113562d3db9638a6f800b4a41233c8	expected.txt
+programs	lsm-store	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/lsm-store	027a4865:d600f82862530a9a5e18ae6f8ca52d398fb741b9	expected.txt
+programs	lz-compress	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/lz-compress	027a4865:deea554f7d8aaa22dbeaf304a7c72807fd69a547	expected.txt
+programs	mail-template	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/mail-template	027a4865:ce15bc879e00ce087aea57b88dc14de896e203b6	expected.txt
+programs	map-set	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/map-set	027a4865:7ee0847b5ecffa2f472e6fb888516090cdec3948	expected.txt
+programs	markdown-lite	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/markdown-lite	027a4865:b3d4c485b5a751e2358ccb4fed32e9028c8c233f	expected.txt
+programs	matrix	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/matrix	027a4865:f5c1b3826cd3bf2506c16d6c3b2e933ad74d8eda	expected.txt
+programs	max-flow	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/max-flow	027a4865:1bdf7330c778fd660c88e4c62ae36d6b57e3431b	expected.txt
+programs	md-table-format	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/md-table-format	027a4865:49d1ea248d1485684c68e772cccf60cc25f6e959	expected.txt
+programs	meadow-ecosystem	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/meadow-ecosystem	027a4865:100d502b492df315dffa07c3a0cb7c0b7fc9f1e3	expected.txt
+programs	meter-contracts	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/meter-contracts	027a4865:687251cb696f33e800ab3bf4bcdc213d07100920	expected.txt
+programs	mini-interpreter	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/mini-interpreter	027a4865:0141bad22ab392fb9dba26440447f7a2c0810a49	expected.txt
+programs	mini-vcs	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/mini-vcs	027a4865:71b10c01bdd90bd462fcab881331b8cacd1aedc3	expected.txt
+programs	number-formatting	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/number-formatting	027a4865:6ff7d5b5bf8b1f0e3fd5b61eeb3f890297a835d6	expected.txt
+programs	order-book	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/order-book	027a4865:d7631cc5e72e31c345c58a3bbce5ce1621ea81b8	expected.txt
+programs	order-projections	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/order-projections	027a4865:8b0583fc1c37f9165dbe9b38341bfe9c0322aaab	expected.txt
+programs	parcel-rates	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/parcel-rates	027a4865:1589a86203b5301fc417dfdf7c08a7c27fe29426	expected.txt
+programs	parser-combinators	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/parser-combinators	027a4865:142ba975af5af5a5f3cd6f6f918f4300688a3fc8	expected.txt
+programs	payment-errors	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/payment-errors	027a4865:84760c12cedba1d37d6aabba5e24690d4a68f4ae	expected.txt
+programs	payroll-run	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/payroll-run	027a4865:bade4d97960cceccc05975519db252e2f3e3cc2f	expected.txt
+programs	persistent-map	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/persistent-map	027a4865:a0e5c61ba7847da4a8790ecdaa0d9c6625bfc9b9	expected.txt
+programs	pivot-tables	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/pivot-tables	027a4865:ced2c057a7451b100d32f78b938d1d3b0130784a	expected.txt
+programs	poker-hands	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/poker-hands	027a4865:8e0271ea276f1052f1705088a08840ac29a6c333	expected.txt
+programs	pratt-calc	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/pratt-calc	027a4865:c01684b174ec5f76f75f6b9a04fd0c38a2577e84	expected.txt
+programs	preference-count	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/preference-count	027a4865:e593502733da52df52fb813c810a683bc2da232f	expected.txt
+programs	press-deadlines	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/press-deadlines	027a4865:e0186d6fd909d9c6a5b6a13c26dee80fb1495b5a	expected.txt
+programs	priority-queue	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/priority-queue	027a4865:eac062648489f1cc01d9e1890bbbc8da93e0bdb2	expected.txt
+programs	protocol-handshake	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/protocol-handshake	027a4865:1985bb1403b99ec15448e76dce8cc4bfcf4b85a0	expected.txt
+programs	pump-calibration	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/pump-calibration	027a4865:9a3219208f452dd9d001d8abda53feae31c44720	expected.txt
+programs	queens-orbits	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/queens-orbits	027a4865:6e5d2945e958dd8accadc528994e1698dea2569e	expected.txt
+programs	query-engine	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/query-engine	027a4865:36e4f472696b5f5a177384002ba3717a98676147	expected.txt
+programs	query-tokens	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/query-tokens	027a4865:960f6858343ff47481c6a57c39ae9ca89947150d	expected.txt
+programs	radio-lineup	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/radio-lineup	027a4865:ad094649564e52ff0107512d3f982ebcc8b3c2b9	expected.txt
+programs	rational-mixing	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/rational-mixing	027a4865:db6a8eb3c00f57b6e57651f87b053612b8913642	expected.txt
+programs	reactive-cells	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/reactive-cells	027a4865:64598cc6cf222684cc74597701a660ec0e5664f0	expected.txt
+programs	reexport-chain	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/reexport-chain	027a4865:5839f550f5d0f59e7e885b018116683a2373ee28	expected.txt
+programs	reexport-live-alias	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/reexport-live-alias	027a4865:7609e2e89d584babe9763630d3f14d7d32672d43	expected.txt
+programs	reexport-type	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/reexport-type	027a4865:04889d4faa6482a2d161564f4a4aca1b00f048ac	expected.txt
+programs	regex-engine	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/regex-engine	027a4865:68604035dce3ed4aee1f3281704503f76cf383a8	expected.txt
+programs	report-plugins	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/report-plugins	027a4865:6b3862f2015e5907fd3c115e96b2e770fffe430b	expected.txt
+programs	result-option	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/result-option	027a4865:3ebc414b5adee3eef19ac914b1869c761f2ac183	expected.txt
+programs	retry-policies	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/retry-policies	027a4865:67927bf5d76430f468b83de6f4e5f539da9785b9	expected.txt
+programs	room-overlaps	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/room-overlaps	027a4865:c24301b40a09a244747b236d9b3dd4ce1e32daef	expected.txt
+programs	rope-text	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/rope-text	027a4865:6ddd9cfacb1c8fde176a74d11ce86efafe6f54c5	expected.txt
+programs	route-trie	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/route-trie	027a4865:1b080c65237cb35a52d21bf5dea7325c3d08ad52	expected.txt
+programs	saga-orchestrator	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/saga-orchestrator	027a4865:4525cc777acb4c8483d8584e7ac4edd45c80b6a4	expected.txt
+programs	sample-window	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/sample-window	027a4865:ff3af1a96409d5711a4833f73f4a2b16644d28aa	expected.txt
+programs	scanline-codec	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/scanline-codec	027a4865:4420fc32b5e7cbf2046d97ec5e4173b0c546c437	expected.txt
+programs	score-timing	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/score-timing	027a4865:2b278a18ea82c84e7cf1d8a24c936259f04909d3	expected.txt
+programs	search-index	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/search-index	027a4865:2d065f6d1dc768565e7f78eb741150f7e9763135	expected.txt
+programs	seat-allocation	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/seat-allocation	027a4865:302e726680d0d3c629cd2f1caf066b4e703f6f49	expected.txt
+programs	segment-monoids	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/segment-monoids	027a4865:05a67e573ddb6dc58966686473b5f5d2341e1df9	expected.txt
+programs	semver-resolver	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/semver-resolver	027a4865:2138693d6f079ffa1d01bc8aaea968dca6bbac0d	expected.txt
+programs	settings-patches	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/settings-patches	027a4865:73cb690f0c0d8135208dbe321aec1d8d6a3fad5c	expected.txt
+programs	settlement-batches	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/settlement-batches	027a4865:c3cbd995b46b76c06a19e4a8bfaf3e841cf18cef	expected.txt
+programs	shift-roster	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/shift-roster	027a4865:5f15a6f2e83263667d87ab5fd282032e3dcd5955	expected.txt
+programs	signal-codebook	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/signal-codebook	027a4865:4690bf5efcc13ffaa1f7f56bd28fbe79191df93b	expected.txt
+programs	site-link-audit	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/site-link-audit	027a4865:17930a5279528db05a1ddef2663b396e9f7ebcdd	expected.txt
+programs	skip-list	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/skip-list	027a4865:433fbc101c59d47150f6620338049f954bc23dda	expected.txt
+programs	snapshot-diff	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/snapshot-diff	027a4865:9f4a28e81f72f3bbfea9d62a2305b34aa5a7eab4	expected.txt
+programs	sorting	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/sorting	027a4865:be9db68a43f3245afce3b737ad91b7d0c61a6839	expected.txt
+programs	sparse-grid	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/sparse-grid	027a4865:0ced523b4a8778a2a7e6fb454452071c921b3f9f	expected.txt
+programs	spelling-edits	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/spelling-edits	027a4865:54fc681f7a707f229e2b77120d3a543f7d0b8618	expected.txt
+programs	stack-vm	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/stack-vm	027a4865:f99b575d166a3cfce2c6479701d0d000b4a74e1a	expected.txt
+programs	state-machine	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/state-machine	027a4865:fe56fe953f4b878abd733750fe2388cfb368425a	expected.txt
+programs	std-curve-fit	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-curve-fit	027a4865:bcd5e65288ac668ffbc281c2b88e4649a2c7cf44	expected.txt
+programs	std-geometry	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-geometry	027a4865:0848a7007098517c6c4cc2cbc955cd03847a24dd	expected.txt
+programs	std-harbour-survey	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-harbour-survey	027a4865:f94b499a6f00b40e42a1a51c5a15e3371403d25d	expected.txt
+programs	std-kmeans-clusters	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-kmeans-clusters	027a4865:6bcb0f1d40abd769162662b092c9bf5223700cc1	expected.txt
+programs	std-orbit-table	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-orbit-table	027a4865:87517ed21e11e52c2da6c372e733c428bd28c079	expected.txt
+programs	std-password-audit	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-password-audit	027a4865:4d754511a362d53be5037f4ac5371c4e8cc0c0c9	expected.txt
+programs	std-pendulum-lab	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-pendulum-lab	027a4865:304538e6d608686e8fff9bc680206bea6b62faf6	expected.txt
+programs	std-process-control	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-process-control	027a4865:ff86afda3441aefb35b0d6506d44775dec436ddf	expected.txt
+programs	std-sky-angles	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-sky-angles	027a4865:0c714f51954813f539f9e0cf70d7dd1cf81f24e1	expected.txt
+programs	std-statistics	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-statistics	027a4865:8562d9bee0b73c733968303bcf22c7cdccc4aab1	expected.txt
+programs	std-swatch-book	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-swatch-book	027a4865:a5e82c2c113410b7d0281b042fec0f75517785da	expected.txt
+programs	std-text	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-text	027a4865:30d9c1b7642866093d48ed81952fd9ffb33aaefc	expected.txt
+programs	std-text-metrics	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-text-metrics	027a4865:1a81e8b7a62769d550d07b852d27fb75799a9330	expected.txt
+programs	std-token-scan	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-token-scan	027a4865:fde8b8f450222f10ca5b318aa0190e5908481e23	expected.txt
+programs	std-tone-analysis	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/std-tone-analysis	027a4865:005c190217d3119639d78a0f85c755f0a1157102	expected.txt
+programs	stock-movements	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/stock-movements	027a4865:ddb2ac9da16c43c8e6cbfd82d17b400ad7b5c412	expected.txt
+programs	studio-reservations	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/studio-reservations	027a4865:2f09eae09cd462fd4485145e2a73a627974b2244	expected.txt
+programs	subscription-billing	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/subscription-billing	027a4865:33c3f22cb098eb0dcc2da567143123b6a6e508a1	expected.txt
+programs	sudoku	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/sudoku	027a4865:e057700650768e9bf910e0828b695afa2f2f4aac	expected.txt
+programs	symbolic-diff	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/symbolic-diff	027a4865:44552a6543409b7c5467ba253ff2e4ca2a8d6cf9	expected.txt
+programs	term-emulator	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/term-emulator	027a4865:2b51502823d8f6b067a68aa1b8fe32888d404a8b	expected.txt
+programs	text-table	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/text-table	027a4865:06e33bf2cf65b88782e819bd26b348686cd6cb43	expected.txt
+programs	toy-typecheck	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/toy-typecheck	027a4865:9c775ca05c096ba58dc930b43abf7dc16c058d47	expected.txt
+programs	traffic-junction	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/traffic-junction	027a4865:af196f00c51b4033eb647a4f24e22bf3e3d4a792	expected.txt
+programs	transit-fares	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/transit-fares	027a4865:234922bbde615ced70db348b4089ae5c29b85b20	expected.txt
+programs	trie	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/trie	027a4865:7ee968bff852800e15edfb247d856a4aee5b2291	expected.txt
+programs	two-pass-assembler	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/two-pass-assembler	027a4865:663417d762c99e6b406040834ebc6792dbebc755	expected.txt
+programs	typed-emitter	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/typed-emitter	027a4865:293d2a836dbeac629ea4cc5f9c4924b204fdc511	expected.txt
+programs	underwriting-rules	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/underwriting-rules	027a4865:7f44e4d5a088041ce828fa873acb6fc7c4febb8e	expected.txt
+programs	undo-buffer	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/undo-buffer	027a4865:fdc92cf5656dbb0f66556e6257d594b322dbc31e	expected.txt
+programs	unicode-wrap	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/unicode-wrap	027a4865:0fce61dd5ed52e8c95ede6abfa91cc5569b3c6bd	expected.txt
+programs	unit-measures	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/unit-measures	027a4865:8792c542f771b88190b84d796e2261290f42da9b	expected.txt
+programs	validation	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/validation	027a4865:b5a0dfe0816841cf3ba9ec573688090e88e41fd4	expected.txt
+programs	vfs-shell	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/vfs-shell	027a4865:69297e494188366a0479b14085f7b9f6c181ed79	expected.txt
+programs	wire-protocol	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/wire-protocol	027a4865:346b86c361a2b1a899748d36de0ceaf692013371	expected.txt
+programs	word-count	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/word-count	027a4865:bcf41be68b0b2f5f737541ba57d308f5c27186ec	expected.txt
+programs	workcell-schedule	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/workcell-schedule	027a4865:d5c07ff57b9c0a4249b7095aed15ba1c3d628e84	expected.txt
+programs	xml-outline	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Programs/xml-outline	027a4865:0ded9ae66713133ba752cf202640b043cc1c31cc	expected.txt
+upstream	conformance/es2021/intlDateTimeFormatRangeES2021.ts	TypeScript:tsc/testdata/tests/cases/conformance/es2021/intlDateTimeFormatRangeES2021.ts	502a9810:f32cb585f3e5a953ea8811ec54348e392880cd44	none: tsc accepts it; no expected output
+upstream	compiler/genericFunctions1.ts	TypeScript:tsc/testdata/tests/cases/compiler/genericFunctions1.ts	502a9810:997dc878eeb3168bd92e4844dbfe7e7b3e26a63d	none: tsc accepts it; no expected output
+upstream	conformance/es6/for-ofStatements/for-of18.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/for-ofStatements/for-of18.ts	502a9810:88f18cc88c3b63b7e7f9247bf137337d54b57a1d	none: tsc accepts it; no expected output
+upstream	compiler/largeDiscriminantUnionArrayPredicate.ts	TypeScript:tsc/testdata/tests/cases/compiler/largeDiscriminantUnionArrayPredicate.ts	502a9810:cbc0d6eaece2be36c2f7d7514ed735616af115bd	none: tsc accepts it; no expected output
+upstream	conformance/constEnums/constEnum1.ts	TypeScript:tsc/testdata/tests/cases/conformance/constEnums/constEnum1.ts	502a9810:2831d910b28c9aa7361b545f7bca5d1edea860a2	none: tsc accepts it; no expected output
+upstream	compiler/constraintPropagationThroughReturnTypes.ts	TypeScript:tsc/testdata/tests/cases/compiler/constraintPropagationThroughReturnTypes.ts	502a9810:5d814571f00a9b4d1def893184409d8f01ddd057	none: tsc accepts it; no expected output
+upstream	compiler/taggedTemplateStringsHexadecimalEscapesES6.ts	TypeScript:tsc/testdata/tests/cases/compiler/taggedTemplateStringsHexadecimalEscapesES6.ts	502a9810:38c8e09f6cc03262fc5c695b1b754a29e3620212	none: tsc accepts it; no expected output
+upstream	compiler/classExpressionWithStaticPropertiesES64.ts	TypeScript:tsc/testdata/tests/cases/compiler/classExpressionWithStaticPropertiesES64.ts	502a9810:0d1c118d21431e307cd3cd955b7200faa5dc7ef2	none: tsc accepts it; no expected output
+upstream	conformance/es6/templates/templateStringTermination3_ES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/templates/templateStringTermination3_ES6.ts	502a9810:55c4f689a6edd3e30a2e3105e5b1c7b3e246473d	none: tsc accepts it; no expected output
+upstream	conformance/controlFlow/controlFlowWithTemplateLiterals.ts	TypeScript:tsc/testdata/tests/cases/conformance/controlFlow/controlFlowWithTemplateLiterals.ts	502a9810:6d339292cfcfc2407e64db4975998586ebc63e36	none: tsc accepts it; no expected output
+upstream	compiler/forOfStringConstituents.ts	TypeScript:tsc/testdata/tests/cases/compiler/forOfStringConstituents.ts	502a9810:3f3e4d2600da85e52a885608743decb2775e98be	none: tsc accepts it; no expected output
+upstream	compiler/functionOverloads10.ts	TypeScript:tsc/testdata/tests/cases/compiler/functionOverloads10.ts	502a9810:c470a2f34bc5541ae2fbd5b9c705dc202bea1c8d	none: tsc accepts it; no expected output
+upstream	compiler/genericArray1.ts	TypeScript:tsc/testdata/tests/cases/compiler/genericArray1.ts	502a9810:c7e47042f30db5f2c0d69a53361c1fa98b8fe19b	none: tsc accepts it; no expected output
+upstream	compiler/genericClassPropertyInheritanceSpecialization.ts	TypeScript:tsc/testdata/tests/cases/compiler/genericClassPropertyInheritanceSpecialization.ts	502a9810:2f95b475cdce63a9b3c5f0469b52275c8001e9d0	none: tsc accepts it; no expected output
+upstream	compiler/subtypeRelationForNever.ts	TypeScript:tsc/testdata/tests/cases/compiler/subtypeRelationForNever.ts	502a9810:49d64108542280c14669694baeb33fc8171f5b97	none: tsc accepts it; no expected output
+upstream	conformance/es6/destructuring/emptyArrayBindingPatternParameter03.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/destructuring/emptyArrayBindingPatternParameter03.ts	502a9810:3e09ed6dbf4c72ee640c4e8b4254cb7be206b462	none: tsc accepts it; no expected output
+upstream	compiler/downlevelLetConst18.ts	TypeScript:tsc/testdata/tests/cases/compiler/downlevelLetConst18.ts	502a9810:0344afba5421f22a150783266dd0ef51aeae11d5	none: tsc accepts it; no expected output
+upstream	compiler/inferenceAndSelfReferentialConstraint.ts	TypeScript:tsc/testdata/tests/cases/compiler/inferenceAndSelfReferentialConstraint.ts	502a9810:572834cad33b80baf855310e96ee9d2752c863b6	none: tsc accepts it; no expected output
+upstream	compiler/controlFlowPropertyDeclarations.ts	TypeScript:tsc/testdata/tests/cases/compiler/controlFlowPropertyDeclarations.ts	502a9810:7898cacc05fc3c099c6a6b5f85e41ac2b11d4273	none: tsc accepts it; no expected output
+upstream	compiler/es5-commonjs5.ts	TypeScript:tsc/testdata/tests/cases/compiler/es5-commonjs5.ts	502a9810:9ced70d17f2e55b389f4d134151002f74ad27274	none: tsc accepts it; no expected output
+upstream	compiler/modularizeLibrary_Worker.asynciterable.ts	TypeScript:tsc/testdata/tests/cases/compiler/modularizeLibrary_Worker.asynciterable.ts	502a9810:5e875a9bc8ed22df1f1531ca75ba4c464e2b4585	none: tsc accepts it; no expected output
+upstream	conformance/es6/yieldExpressions/generatorTypeCheck13.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/yieldExpressions/generatorTypeCheck13.ts	502a9810:d9cce1a5eafc5eedf857b166859536d0c97f0840	none: tsc accepts it; no expected output
+upstream	compiler/sourceMapValidationDestructuringForOfArrayBindingPatternDefaultValues2.ts	TypeScript:tsc/testdata/tests/cases/compiler/sourceMapValidationDestructuringForOfArrayBindingPatternDefaultValues2.ts	502a9810:fa7d57c089dd6d61d585a57cf5b705fb0b1e29a8	none: tsc accepts it; no expected output
+upstream	compiler/objectFromEntries.ts	TypeScript:tsc/testdata/tests/cases/compiler/objectFromEntries.ts	502a9810:9993edbf344ecafd0868c74921b0102829d711a9	none: tsc accepts it; no expected output
+upstream	conformance/parser/ecmascript5/EnumDeclarations/parserEnum3.ts	TypeScript:tsc/testdata/tests/cases/conformance/parser/ecmascript5/EnumDeclarations/parserEnum3.ts	502a9810:8e90cc2ff811b9c7a8e9dc22ae18ddcd6fa62fec	none: tsc accepts it; no expected output
+upstream	compiler/internalAliasEnumInsideLocalModuleWithoutExport.ts	TypeScript:tsc/testdata/tests/cases/compiler/internalAliasEnumInsideLocalModuleWithoutExport.ts	502a9810:d1530b5ea7537bb465ea75ff9077ea0cacec63ff	none: tsc accepts it; no expected output
+upstream	compiler/mappedTypeGenericIndexedAccess.ts	TypeScript:tsc/testdata/tests/cases/compiler/mappedTypeGenericIndexedAccess.ts	502a9810:d00459d67dd272794f7ac4e1226342e996a74d66	none: tsc accepts it; no expected output
+upstream	compiler/capturedLetConstInLoop9.ts	TypeScript:tsc/testdata/tests/cases/compiler/capturedLetConstInLoop9.ts	502a9810:8c31ac00140de66ae8d8223139cd1c3843cc9dab	none: tsc accepts it; no expected output
+upstream	compiler/declarationEmitInferredUndefinedPropFromFunctionInArray.ts	TypeScript:tsc/testdata/tests/cases/compiler/declarationEmitInferredUndefinedPropFromFunctionInArray.ts	502a9810:bf2750e52cb17a4d9fa544d209d61e46011d5aca	none: tsc accepts it; no expected output
+upstream	compiler/fetchReplacementInputCompatibility.ts	TypeScript:tsc/testdata/tests/cases/compiler/fetchReplacementInputCompatibility.ts	502a9810:2a8eced90d7c0193c3039fa7fa1138eb6b952f50	none: tsc accepts it; no expected output
+upstream	conformance/es6/templates/templateStringTermination1_ES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/templates/templateStringTermination1_ES6.ts	502a9810:f6577ea804651da44b80602e7c3588e21d6fb5ff	none: tsc accepts it; no expected output
+upstream	compiler/collisionCodeGenModuleWithFunctionChildren.ts	TypeScript:tsc/testdata/tests/cases/compiler/collisionCodeGenModuleWithFunctionChildren.ts	502a9810:c7987ef6ab9eca09016794c370ca4cdb43a1f446	none: tsc accepts it; no expected output
+upstream	conformance/enums/enumExportMergingES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/enums/enumExportMergingES6.ts	502a9810:0a5185ecdd55fd04791d2a0f4ee3a0b1213318ed	none: tsc accepts it; no expected output
+upstream	conformance/es6/computedProperties/computedPropertyNames47_ES5.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/computedProperties/computedPropertyNames47_ES5.ts	502a9810:15a58b4da8d7f30256bf7765954eb6333821b2c9	none: tsc accepts it; no expected output
+upstream	compiler/contextualParamTypeVsNestedReturnTypeInference4.ts	TypeScript:tsc/testdata/tests/cases/compiler/contextualParamTypeVsNestedReturnTypeInference4.ts	502a9810:19a7f07f54bab8dcb6ac94b8ed0629936e62d1d3	none: tsc accepts it; no expected output
+upstream	compiler/declarationEmitProtectedMembers.ts	TypeScript:tsc/testdata/tests/cases/compiler/declarationEmitProtectedMembers.ts	502a9810:3bf8d365713dee7333485ae0c7b185efc29bd34d	none: tsc accepts it; no expected output
+upstream	compiler/overloadWithCallbacksWithDifferingOptionalityOnArgs.ts	TypeScript:tsc/testdata/tests/cases/compiler/overloadWithCallbacksWithDifferingOptionalityOnArgs.ts	502a9810:0a6e5a8a9981103b0c5677c6641551bc333e7fb4	none: tsc accepts it; no expected output
+upstream	compiler/commentsArgumentsOfCallExpression1.ts	TypeScript:tsc/testdata/tests/cases/compiler/commentsArgumentsOfCallExpression1.ts	502a9810:bdf24a49c660fc821d0779f2710241a47b800195	none: tsc accepts it; no expected output
+upstream	conformance/types/mapped/mappedTypesArraysTuples.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/mapped/mappedTypesArraysTuples.ts	502a9810:be684de763cf8446362923e1544c337a448c7614	none: tsc accepts it; no expected output
+upstream	compiler/capturedLetConstInLoop12.ts	TypeScript:tsc/testdata/tests/cases/compiler/capturedLetConstInLoop12.ts	502a9810:a2f17c866a451ed6bab644d1429665b942c43713	none: tsc accepts it; no expected output
+upstream	compiler/interfaceDeclaration2.ts	TypeScript:tsc/testdata/tests/cases/compiler/interfaceDeclaration2.ts	502a9810:379adb3937d40bbd6a6b379e4e3bc7448d99baba	none: tsc accepts it; no expected output
+upstream	conformance/statements/for-ofStatements/ES5For-of1.ts	TypeScript:tsc/testdata/tests/cases/conformance/statements/for-ofStatements/ES5For-of1.ts	502a9810:aa52c0dd4917782abda57f63ecbed6313190c103	none: tsc accepts it; no expected output
+upstream	conformance/parser/ecmascript5/MethodSignatures/parserMethodSignature4.ts	TypeScript:tsc/testdata/tests/cases/conformance/parser/ecmascript5/MethodSignatures/parserMethodSignature4.ts	502a9810:7da1adfd449a8a5bcb753c5b21fcde4cc0cf9510	none: tsc accepts it; no expected output
+upstream	compiler/numericCompoundAssignmentsAfterConjunction.ts	TypeScript:tsc/testdata/tests/cases/compiler/numericCompoundAssignmentsAfterConjunction.ts	502a9810:fbe588209cb853d9170da60399c5c8419087a17a	none: tsc accepts it; no expected output
+upstream	compiler/declarationEmitClassMemberWithComputedPropertyName.ts	TypeScript:tsc/testdata/tests/cases/compiler/declarationEmitClassMemberWithComputedPropertyName.ts	502a9810:6f7ff801879e5fd7f3f9c0df4e8c92c60a54efd7	none: tsc accepts it; no expected output
+upstream	compiler/superAccessInFatArrow1.ts	TypeScript:tsc/testdata/tests/cases/compiler/superAccessInFatArrow1.ts	502a9810:ba36b56aa94ccff550605d1b5e4b101a813c039a	none: tsc accepts it; no expected output
+upstream	conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInRegularExpressions09.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInRegularExpressions09.ts	502a9810:10366eac60da24944dd7fa9f3c4395f06a4178ac	none: tsc accepts it; no expected output
+upstream	compiler/emitAccessExpressionOfCastedObjectLiteralExpressionInArrowFunctionES6.ts	TypeScript:tsc/testdata/tests/cases/compiler/emitAccessExpressionOfCastedObjectLiteralExpressionInArrowFunctionES6.ts	502a9810:5d012bd26c5d03f4e9561b55b93411dee022ca65	none: tsc accepts it; no expected output
+upstream	compiler/defaultNamedExportWithType4.ts	TypeScript:tsc/testdata/tests/cases/compiler/defaultNamedExportWithType4.ts	502a9810:1bcb880888f7e76699843d98134889a5b40b7cda	none: tsc accepts it; no expected output
+upstream	compiler/contextuallyTypedParametersWithInitializers3.ts	TypeScript:tsc/testdata/tests/cases/compiler/contextuallyTypedParametersWithInitializers3.ts	502a9810:ef7bbec351ef0347d869ab7e88e754047460b5ae	none: tsc accepts it; no expected output
+upstream	compiler/genericFunctionInference2.ts	TypeScript:tsc/testdata/tests/cases/compiler/genericFunctionInference2.ts	502a9810:725778087f158102f6a68d6a856ae882fc8f5df1	none: tsc accepts it; no expected output
+upstream	compiler/ClassDeclarationWithInvalidConstOnPropertyDeclaration2.ts	TypeScript:tsc/testdata/tests/cases/compiler/ClassDeclarationWithInvalidConstOnPropertyDeclaration2.ts	502a9810:37dbc0230521ffc3ae89f074e82bb98442413264	none: tsc accepts it; no expected output
+upstream	compiler/exportEqualsCommonJs.ts	TypeScript:tsc/testdata/tests/cases/compiler/exportEqualsCommonJs.ts	502a9810:34f57f4f9c853187f081de8e233fdc7e3ab91a0d	none: tsc accepts it; no expected output
+upstream	compiler/es5ModuleWithModuleGenCommonjs.ts	TypeScript:tsc/testdata/tests/cases/compiler/es5ModuleWithModuleGenCommonjs.ts	502a9810:c787649f402b8c0c4a7e5c8a75326860930816fa	none: tsc accepts it; no expected output
+upstream	compiler/genericCallInferenceUsingThisTypeNoInvalidCacheReuseAfterMappedTypeApplication1.ts	TypeScript:tsc/testdata/tests/cases/compiler/genericCallInferenceUsingThisTypeNoInvalidCacheReuseAfterMappedTypeApplication1.ts	502a9810:e68e8d912902982b743529573d88a9b94ba880a1	none: tsc accepts it; no expected output
+upstream	conformance/types/typeRelationships/widenedTypes/strictNullChecksNoWidening.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/typeRelationships/widenedTypes/strictNullChecksNoWidening.ts	502a9810:78034482bf380e52a741db10be2a213b8dcd659f	none: tsc accepts it; no expected output
+upstream	compiler/staticMethodWithTypeParameterExtendsClauseDeclFile.ts	TypeScript:tsc/testdata/tests/cases/compiler/staticMethodWithTypeParameterExtendsClauseDeclFile.ts	502a9810:057699e70299d57f0b4efd0d79fcafcce1499c69	none: tsc accepts it; no expected output
+upstream	compiler/targetTypeArgs.ts	TypeScript:tsc/testdata/tests/cases/compiler/targetTypeArgs.ts	502a9810:d262776c71e05cd27beebfb83d6da17c1e4c9bd0	none: tsc accepts it; no expected output
+upstream	compiler/unusedLocalsAndParametersTypeAliases.ts	TypeScript:tsc/testdata/tests/cases/compiler/unusedLocalsAndParametersTypeAliases.ts	502a9810:437a98ea21a6a9b71fec1a74eb6e6ce921b9a743	none: tsc accepts it; no expected output
+upstream	compiler/targetTypeObjectLiteral.ts	TypeScript:tsc/testdata/tests/cases/compiler/targetTypeObjectLiteral.ts	502a9810:8214702a59b881c553535df9a2c4f8aaa3fa0982	none: tsc accepts it; no expected output
+upstream	compiler/augmentedTypesExternalModule1.ts	TypeScript:tsc/testdata/tests/cases/compiler/augmentedTypesExternalModule1.ts	502a9810:931bdfdb41eecdf281deaa8cdf9d271583f17344	none: tsc accepts it; no expected output
+upstream	compiler/recursiveConditionalTypes2.ts	TypeScript:tsc/testdata/tests/cases/compiler/recursiveConditionalTypes2.ts	502a9810:dc6550db8d81e036afa07f7987fc29baebda2451	none: tsc accepts it; no expected output
+upstream	conformance/expressions/thisKeyword/typeOfThisInConstructorParamList.ts	TypeScript:tsc/testdata/tests/cases/conformance/expressions/thisKeyword/typeOfThisInConstructorParamList.ts	502a9810:518a88b8691fe55b692a46a2f57cba51f078c589	none: tsc accepts it; no expected output
+upstream	conformance/es6/templates/templateStringMultiline3_ES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/templates/templateStringMultiline3_ES6.ts	502a9810:4d2613f9f9fe8bf0814c464d47e60a6cd5c398a5	none: tsc accepts it; no expected output
+upstream	compiler/noCircularitySelfReferentialGetter3.ts	TypeScript:tsc/testdata/tests/cases/compiler/noCircularitySelfReferentialGetter3.ts	502a9810:69f509948614bcbfd42bb484d4fc2e1127a6464a	none: tsc accepts it; no expected output
+upstream	compiler/funcdecl.ts	TypeScript:tsc/testdata/tests/cases/compiler/funcdecl.ts	502a9810:dcd52cd2ada9c8e497a9f3ef697f119869b047e8	none: tsc accepts it; no expected output
+upstream	compiler/objectLitPropertyScoping.ts	TypeScript:tsc/testdata/tests/cases/compiler/objectLitPropertyScoping.ts	502a9810:f5f1c262f2b690c22c4b6d67621e8c36c40653a0	none: tsc accepts it; no expected output
+upstream	compiler/varianceProblingAndZeroOrderIndexSignatureRelationsAlign.ts	TypeScript:tsc/testdata/tests/cases/compiler/varianceProblingAndZeroOrderIndexSignatureRelationsAlign.ts	502a9810:c050a56045972738904d18bb8354e24f64a05f69	none: tsc accepts it; no expected output
+upstream	compiler/sourceMapValidationDestructuringVariableStatementArrayBindingPatternDefaultValues2.ts	TypeScript:tsc/testdata/tests/cases/compiler/sourceMapValidationDestructuringVariableStatementArrayBindingPatternDefaultValues2.ts	502a9810:b51f101a1015dcba947d177481dfd79872326d08	none: tsc accepts it; no expected output
+upstream	compiler/overloadReturnTypes.ts	TypeScript:tsc/testdata/tests/cases/compiler/overloadReturnTypes.ts	502a9810:ffc8d5ac1da28d5f92fbec72997ae3eab8e0850b	none: tsc accepts it; no expected output
+upstream	compiler/typeGuardNarrowsIndexedAccessOfKnownProperty11.ts	TypeScript:tsc/testdata/tests/cases/compiler/typeGuardNarrowsIndexedAccessOfKnownProperty11.ts	502a9810:30b974f65939679b7338cf9667732ffacec1f1eb	none: tsc accepts it; no expected output
+upstream	conformance/types/conditional/variance.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/conditional/variance.ts	502a9810:7387ec8a84a38e697b5046ddcac51f158ed19b99	none: tsc accepts it; no expected output
+upstream	compiler/downlevelLetConst9.ts	TypeScript:tsc/testdata/tests/cases/compiler/downlevelLetConst9.ts	502a9810:1f78eaa18c7a2d98f1948b08c3b473112f794903	none: tsc accepts it; no expected output
+upstream	compiler/freshLiteralTypesInIntersections.ts	TypeScript:tsc/testdata/tests/cases/compiler/freshLiteralTypesInIntersections.ts	502a9810:4a8ea4d45af9124c967adab5b031849691210be2	none: tsc accepts it; no expected output
+upstream	conformance/types/spread/spreadUnion4.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/spread/spreadUnion4.ts	502a9810:3b62f1599403d0525d1b2c6c9014349b926f1fa7	none: tsc accepts it; no expected output
+upstream	compiler/commentsTypeParameters.ts	TypeScript:tsc/testdata/tests/cases/compiler/commentsTypeParameters.ts	502a9810:e2aca0c38b36a41983a6e2a8d03e8a410b1cda9d	none: tsc accepts it; no expected output
+upstream	compiler/moduleNoEmit.ts	TypeScript:tsc/testdata/tests/cases/compiler/moduleNoEmit.ts	502a9810:2cec32eb8e4fdfdc9003be29c53ef52520e8fbd9	none: tsc accepts it; no expected output
+upstream	conformance/controlFlow/controlFlowTruthiness.ts	TypeScript:tsc/testdata/tests/cases/conformance/controlFlow/controlFlowTruthiness.ts	502a9810:b643aa75b78b90eb4fd63b522dcfd0ea275fb33b	none: tsc accepts it; no expected output
+upstream	compiler/extendedUnicodeEscapeSequenceIdentifiers.ts	TypeScript:tsc/testdata/tests/cases/compiler/extendedUnicodeEscapeSequenceIdentifiers.ts	502a9810:7477a6707f6b58a40040213eb66ed6287ffe063a	none: tsc accepts it; no expected output
+upstream	compiler/contextuallyTypedParametersWithInitializers2.ts	TypeScript:tsc/testdata/tests/cases/compiler/contextuallyTypedParametersWithInitializers2.ts	502a9810:f07e3135059811f7822a2f982e3a6ec741e749bb	none: tsc accepts it; no expected output
+upstream	conformance/types/typeRelationships/typeAndMemberIdentity/objectTypesIdentityWithGenericCallSignaturesOptionalParams.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/typeRelationships/typeAndMemberIdentity/objectTypesIdentityWithGenericCallSignaturesOptionalParams.ts	502a9810:2b881dde218d821c67ffba87735a70db5d910ba7	none: tsc accepts it; no expected output
+upstream	conformance/es6/spread/iteratorSpreadInArray.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/spread/iteratorSpreadInArray.ts	502a9810:88a85a4b883e7bbfe193d10045a44ca109b4123a	none: tsc accepts it; no expected output
+upstream	compiler/functionOverloads22.ts	TypeScript:tsc/testdata/tests/cases/compiler/functionOverloads22.ts	502a9810:89911084f56be58694a5b3025c9ad35fb9797092	none: tsc accepts it; no expected output
+upstream	compiler/controlFlowDestructuringParameters.ts	TypeScript:tsc/testdata/tests/cases/compiler/controlFlowDestructuringParameters.ts	502a9810:5efc013f0b3cb5e18198c4995011fd42c5f93600	none: tsc accepts it; no expected output
+upstream	compiler/objectFromEntriesBrandedTemplateKeys.ts	TypeScript:tsc/testdata/tests/cases/compiler/objectFromEntriesBrandedTemplateKeys.ts	502a9810:b933e19b43053d52d5505b12520cc45de4158c59	none: tsc accepts it; no expected output
+upstream	compiler/fromAsIdentifier1.ts	TypeScript:tsc/testdata/tests/cases/compiler/fromAsIdentifier1.ts	502a9810:2d9864ea2d42a38edaaba293ef2aeb12356a9135	none: tsc accepts it; no expected output
+upstream	compiler/checkSuperCallBeforeThisAccessing7.ts	TypeScript:tsc/testdata/tests/cases/compiler/checkSuperCallBeforeThisAccessing7.ts	502a9810:f49d275d60e8834e6025843b31e77ea81b8ccc90	none: tsc accepts it; no expected output
+upstream	compiler/commentLeadingCloseBrace.ts	TypeScript:tsc/testdata/tests/cases/compiler/commentLeadingCloseBrace.ts	502a9810:130230a73ea1655e7332f72233045bc99b8295d1	none: tsc accepts it; no expected output
+upstream	compiler/noObjectKeysToKeyofT.ts	TypeScript:tsc/testdata/tests/cases/compiler/noObjectKeysToKeyofT.ts	502a9810:cece9d1762547e033ce492f9365f1af284b68b4e	none: tsc accepts it; no expected output
+upstream	conformance/types/typeRelationships/typeAndMemberIdentity/objectTypesIdentityWithGenericCallSignaturesOptionalParams2.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/typeRelationships/typeAndMemberIdentity/objectTypesIdentityWithGenericCallSignaturesOptionalParams2.ts	502a9810:3eab7526684fbd7ba4247e4e88b877619108f581	none: tsc accepts it; no expected output
+upstream	compiler/objectInstantiationFromUnionSpread.ts	TypeScript:tsc/testdata/tests/cases/compiler/objectInstantiationFromUnionSpread.ts	502a9810:c7395f77502aebdb2fd36500b9d518bd15edfdd1	none: tsc accepts it; no expected output
+upstream	compiler/expandoFunctionExpressionsWithDynamicNames2.ts	TypeScript:tsc/testdata/tests/cases/compiler/expandoFunctionExpressionsWithDynamicNames2.ts	502a9810:636b7520cd8e7588beec59040b9f28b24a36648e	none: tsc accepts it; no expected output
+upstream	compiler/typePredicateWithThisParameter.ts	TypeScript:tsc/testdata/tests/cases/compiler/typePredicateWithThisParameter.ts	502a9810:577daf30a525107a33c75fced7df567f85116cf0	none: tsc accepts it; no expected output
+upstream	compiler/contextualParamTypeVsNestedReturnTypeInference1.ts	TypeScript:tsc/testdata/tests/cases/compiler/contextualParamTypeVsNestedReturnTypeInference1.ts	502a9810:30b76dd33f986798685c2a72b368980d5d9fe67a	none: tsc accepts it; no expected output
+upstream	compiler/discriminantOrderIndependence.ts	TypeScript:tsc/testdata/tests/cases/compiler/discriminantOrderIndependence.ts	502a9810:073da9bad880c84cb99030c929d79110833abf89	none: tsc accepts it; no expected output
+upstream	compiler/discriminantPropertyCheck.ts	TypeScript:tsc/testdata/tests/cases/compiler/discriminantPropertyCheck.ts	502a9810:b9c73d3830e7c8df2dc29f13fdb7d519a82f0456	none: tsc accepts it; no expected output
+upstream	compiler/typedArrays-es6.ts	TypeScript:tsc/testdata/tests/cases/compiler/typedArrays-es6.ts	502a9810:fcf19659d7e1d536bc6b7718864bba9a1c210d0d	none: tsc accepts it; no expected output
+upstream	conformance/parser/ecmascript5/PropertySignatures/parserPropertySignature2.ts	TypeScript:tsc/testdata/tests/cases/conformance/parser/ecmascript5/PropertySignatures/parserPropertySignature2.ts	502a9810:d210113556c0b5e873f8fd05729906b4d6803d3a	none: tsc accepts it; no expected output
+upstream	conformance/es6/arrowFunction/emitArrowFunction.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/arrowFunction/emitArrowFunction.ts	502a9810:a00421abd97c98df407434f72495475095d45410	none: tsc accepts it; no expected output
+upstream	compiler/quotedAccessorName1.ts	TypeScript:tsc/testdata/tests/cases/compiler/quotedAccessorName1.ts	502a9810:a50997a529d7878cda5ed9ecb61eff185afcffd6	none: tsc accepts it; no expected output
+upstream	compiler/inferringAnyFunctionType1.ts	TypeScript:tsc/testdata/tests/cases/compiler/inferringAnyFunctionType1.ts	502a9810:b3057fec68bd610894fed9873d62c6d446ca5e7f	none: tsc accepts it; no expected output
+upstream	conformance/types/primitives/boolean/booleanPropertyAccess.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/primitives/boolean/booleanPropertyAccess.ts	502a9810:82b130a1884eaaddda7bd567ee1a50be7a60f5f0	none: tsc accepts it; no expected output
+upstream	conformance/es6/yieldExpressions/generatorTypeCheck1.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/yieldExpressions/generatorTypeCheck1.ts	502a9810:c01d7f5340f58afd4359789ca1249c7a23965061	none: tsc accepts it; no expected output
+upstream	conformance/es6/Symbols/symbolProperty13.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/Symbols/symbolProperty13.ts	502a9810:c4535f1eafb21f04d876e25434b019e43b080f2f	none: tsc accepts it; no expected output
+upstream	conformance/statements/continueStatements/forContinueStatements.ts	TypeScript:tsc/testdata/tests/cases/conformance/statements/continueStatements/forContinueStatements.ts	502a9810:c842773ebf364b8c31e48c784645379d9997db00	none: tsc accepts it; no expected output
+upstream	conformance/expressions/functions/contextuallyTypedIife.ts	TypeScript:tsc/testdata/tests/cases/conformance/expressions/functions/contextuallyTypedIife.ts	502a9810:8c36f8ee45769ea03ab69a2fd37457bf8dccb875	none: tsc accepts it; no expected output
+upstream	conformance/async/es5/asyncArrowFunction/asyncArrowFunction1_es5.ts	TypeScript:tsc/testdata/tests/cases/conformance/async/es5/asyncArrowFunction/asyncArrowFunction1_es5.ts	502a9810:19d0f3575eb07ab3010eae1c0a98ea3b4f37f5b7	none: tsc accepts it; no expected output
+upstream	compiler/enumMemberTypeCacheConsistency.ts	TypeScript:tsc/testdata/tests/cases/compiler/enumMemberTypeCacheConsistency.ts	502a9810:74c113fe04cde7a58bfdcfc657ff815ab394ffd6	none: tsc accepts it; no expected output
+upstream	compiler/forLoopWithDestructuringDoesNotElideFollowingStatement.ts	TypeScript:tsc/testdata/tests/cases/compiler/forLoopWithDestructuringDoesNotElideFollowingStatement.ts	502a9810:c7fc7945e04c47e2941ba5631c344f11e41be5ee	none: tsc accepts it; no expected output
+upstream	compiler/discriminantsAndPrimitives.ts	TypeScript:tsc/testdata/tests/cases/compiler/discriminantsAndPrimitives.ts	502a9810:ebe9b6684323e591f956779d1b9978400cdc315c	none: tsc accepts it; no expected output
+upstream	conformance/es6/templates/taggedTemplateStringsPlainCharactersThatArePartsOfEscapes01_ES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/templates/taggedTemplateStringsPlainCharactersThatArePartsOfEscapes01_ES6.ts	502a9810:2bb885e5979520d362103f60f88ee2c65d8089f2	none: tsc accepts it; no expected output
+upstream	conformance/types/intersection/intersectionTypeInference2.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/intersection/intersectionTypeInference2.ts	502a9810:f62262624781e650f72f8bae63e4102b1377dc76	none: tsc accepts it; no expected output
+upstream	compiler/requiredInitializedParameter4.ts	TypeScript:tsc/testdata/tests/cases/compiler/requiredInitializedParameter4.ts	502a9810:72a31b27c02c5b0812d0ce09e1c7c4616535e730	none: tsc accepts it; no expected output
+upstream	compiler/compositeContextualSignature.ts	TypeScript:tsc/testdata/tests/cases/compiler/compositeContextualSignature.ts	502a9810:4aca81421134dffb353426c52d8d9fe48ed7f2bd	none: tsc accepts it; no expected output
+upstream	compiler/undefinedPropertyDeclarationOrder.ts	TypeScript:tsc/testdata/tests/cases/compiler/undefinedPropertyDeclarationOrder.ts	502a9810:634c3f627be8f8a828b98fa386453462e4751479	none: tsc accepts it; no expected output
+upstream	compiler/contextualTypingReturnStatementWithReturnTypeAnnotation.ts	TypeScript:tsc/testdata/tests/cases/compiler/contextualTypingReturnStatementWithReturnTypeAnnotation.ts	502a9810:5ecf112238cd73a6a08ff1bcd87c02535751805a	none: tsc accepts it; no expected output
+upstream	conformance/controlFlow/typeGuardsNestedAssignments.ts	TypeScript:tsc/testdata/tests/cases/conformance/controlFlow/typeGuardsNestedAssignments.ts	502a9810:b8cc6d57bd146b23d380abc83e59781c2999a6f0	none: tsc accepts it; no expected output
+upstream	compiler/sourceMapValidationDestructuringVariableStatementObjectBindingPattern2.ts	TypeScript:tsc/testdata/tests/cases/compiler/sourceMapValidationDestructuringVariableStatementObjectBindingPattern2.ts	502a9810:3c54c3256e5bb6356b9434fbe3f3d6606ab8750c	none: tsc accepts it; no expected output
+upstream	compiler/collisionSuperAndLocalVarInAccessors.ts	TypeScript:tsc/testdata/tests/cases/compiler/collisionSuperAndLocalVarInAccessors.ts	502a9810:bea82696c6bf4843c01fe2d4b65979ac2cb4dcab	none: tsc accepts it; no expected output
+upstream	conformance/expressions/typeSatisfaction/typeSatisfaction_ensureInterfaceImpl.ts	TypeScript:tsc/testdata/tests/cases/conformance/expressions/typeSatisfaction/typeSatisfaction_ensureInterfaceImpl.ts	502a9810:19156993e6107a6e899aee796feb3e3a53fb7449	none: tsc accepts it; no expected output
+upstream	compiler/bom-utf8.ts	TypeScript:tsc/testdata/tests/cases/compiler/bom-utf8.ts	502a9810:19e7f49466358077ca4e739206e33820dce8185f	none: tsc accepts it; no expected output
+upstream	compiler/internalAliasInterfaceInsideTopLevelModuleWithExport.ts	TypeScript:tsc/testdata/tests/cases/compiler/internalAliasInterfaceInsideTopLevelModuleWithExport.ts	502a9810:81c2f73b229bf58653e0eff7816ede8d4deec271	none: tsc accepts it; no expected output
+upstream	conformance/es6/classDeclaration/superCallBeforeThisAccessing8.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/classDeclaration/superCallBeforeThisAccessing8.ts	502a9810:0dbcdd9df3ee587976e7e26f5afbb0adec9df5f3	none: tsc accepts it; no expected output
+upstream	compiler/inferenceContextualReturnTypeUnion4.ts	TypeScript:tsc/testdata/tests/cases/compiler/inferenceContextualReturnTypeUnion4.ts	502a9810:b850aa12c062a879b90ac650b814ca0298e3a1e4	none: tsc accepts it; no expected output
+upstream	conformance/es6/Symbols/symbolProperty45.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/Symbols/symbolProperty45.ts	502a9810:cfdcc317646083e8175c65dc047602370d8ffb1a	none: tsc accepts it; no expected output
+upstream	conformance/es2020/intlNumberFormatES2020.ts	TypeScript:tsc/testdata/tests/cases/conformance/es2020/intlNumberFormatES2020.ts	502a9810:ee616da7001673d32c3411afa7b94e2a2cec3a60	none: tsc accepts it; no expected output
+upstream	compiler/noUsedBeforeDefinedErrorInTypeContext.ts	TypeScript:tsc/testdata/tests/cases/compiler/noUsedBeforeDefinedErrorInTypeContext.ts	502a9810:7af0fa4e0b0e3c9372dfc210ca7173a7e49f8828	none: tsc accepts it; no expected output
+upstream	conformance/statements/throwStatements/throwStatements.ts	TypeScript:tsc/testdata/tests/cases/conformance/statements/throwStatements/throwStatements.ts	502a9810:abecb672e36c6d0385dd03ee4a45690291e26f07	none: tsc accepts it; no expected output
+upstream	conformance/types/stringLiteral/stringLiteralTypesAsTypeParameterConstraint02.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/stringLiteral/stringLiteralTypesAsTypeParameterConstraint02.ts	502a9810:3d8918e9c67b090f423a30024d5c0de24f4529ac	none: tsc accepts it; no expected output
+upstream	compiler/genericFunctionSpecializations1.ts	TypeScript:tsc/testdata/tests/cases/compiler/genericFunctionSpecializations1.ts	502a9810:35ecf0be1783eed36d6549eb2a10aae4a5896f3b	none: tsc accepts it; no expected output
+upstream	compiler/genericTypeWithCallableMembers.ts	TypeScript:tsc/testdata/tests/cases/compiler/genericTypeWithCallableMembers.ts	502a9810:6fbd8da9fbc4a873bc86958620ba2bbe01e7ea08	none: tsc accepts it; no expected output
+upstream	compiler/higherOrderMappedIndexLookupInference.ts	TypeScript:tsc/testdata/tests/cases/compiler/higherOrderMappedIndexLookupInference.ts	502a9810:b0f1c606a09bd443022b178be5e24dfc4f6d299a	none: tsc accepts it; no expected output
+upstream	conformance/es6/computedProperties/computedPropertyNames16_ES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/computedProperties/computedPropertyNames16_ES6.ts	502a9810:fab59d89ae6bdbc029777e5ae678306ac133dac2	none: tsc accepts it; no expected output
+upstream	conformance/es6/templates/templateStringWithEmbeddedUnaryPlusES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/templates/templateStringWithEmbeddedUnaryPlusES6.ts	502a9810:7b724dba57926d80ca06835f02cb6268a2591123	none: tsc accepts it; no expected output
+upstream	compiler/contextualTyping32.ts	TypeScript:tsc/testdata/tests/cases/compiler/contextualTyping32.ts	502a9810:bb48496753cd510276fcc8ce7600ca275f895167	none: tsc accepts it; no expected output
+upstream	conformance/declarationEmit/exportDefaultNamespace.ts	TypeScript:tsc/testdata/tests/cases/conformance/declarationEmit/exportDefaultNamespace.ts	502a9810:e336912321f8dceb0c002e3d15098fe5a86c6aac	none: tsc accepts it; no expected output
+upstream	conformance/types/thisType/thisTypeInTuples.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/thisType/thisTypeInTuples.ts	502a9810:dc3e6e09973d22b796a5d66eede34bb41021f638	none: tsc accepts it; no expected output
+upstream	compiler/inheritanceStaticFuncOverridingAccessorOfFuncType.ts	TypeScript:tsc/testdata/tests/cases/compiler/inheritanceStaticFuncOverridingAccessorOfFuncType.ts	502a9810:252455553953435ac89bef23ddc7b01730257945	none: tsc accepts it; no expected output
+upstream	compiler/nestedBlockScopedBindings15.ts	TypeScript:tsc/testdata/tests/cases/compiler/nestedBlockScopedBindings15.ts	502a9810:44f9c20e7d10bd7d28693ced2301521c51c9bc33	none: tsc accepts it; no expected output
+upstream	compiler/emptyFile.ts	TypeScript:tsc/testdata/tests/cases/compiler/emptyFile.ts	502a9810:f92123e3791d17ddde070e36641ab6d8f4524f10	none: tsc accepts it; no expected output
+upstream	compiler/expandoFunctionContextualTypesJSDocInTs.ts	TypeScript:tsc/testdata/tests/cases/compiler/expandoFunctionContextualTypesJSDocInTs.ts	502a9810:822c4d8f6cb1e3e007084f5c049c85c6148759e6	none: tsc accepts it; no expected output
+upstream	conformance/classes/classExpressions/classExpression1.ts	TypeScript:tsc/testdata/tests/cases/conformance/classes/classExpressions/classExpression1.ts	502a9810:773169ea45040035cde3c54a675d3314896c5c22	none: tsc accepts it; no expected output
+upstream	compiler/genericClassesInModule2.ts	TypeScript:tsc/testdata/tests/cases/compiler/genericClassesInModule2.ts	502a9810:3d4eeefc50d1c5b1c5ca59d690dc7ed38e6c96ee	none: tsc accepts it; no expected output
+upstream	compiler/lambdaExpression.ts	TypeScript:tsc/testdata/tests/cases/compiler/lambdaExpression.ts	502a9810:7bd5307f09e09f82299c108277359c6d6f5eb020	none: tsc accepts it; no expected output
+upstream	conformance/parser/ecmascript5/PropertyAssignments/parserFunctionPropertyAssignment1.ts	TypeScript:tsc/testdata/tests/cases/conformance/parser/ecmascript5/PropertyAssignments/parserFunctionPropertyAssignment1.ts	502a9810:acf436fb371d09a59096a56206abe3bb56c7a8e9	none: tsc accepts it; no expected output
+upstream	compiler/modularizeLibrary_UsingES5LibAndES6FeatureLibs.ts	TypeScript:tsc/testdata/tests/cases/compiler/modularizeLibrary_UsingES5LibAndES6FeatureLibs.ts	502a9810:327df2e679f2306229bd7c0a8e1a55e99b100e42	none: tsc accepts it; no expected output
+upstream	compiler/contextualSignature_objectLiteralMethodMayReturnNever.ts	TypeScript:tsc/testdata/tests/cases/compiler/contextualSignature_objectLiteralMethodMayReturnNever.ts	502a9810:96e2d97d26548f242ed0e6bdb45bf7f52cb55614	none: tsc accepts it; no expected output
+upstream	conformance/es7/exponentiationOperator/emitCompoundExponentiationAssignmentWithPropertyAccessingOnLHS1.ts	TypeScript:tsc/testdata/tests/cases/conformance/es7/exponentiationOperator/emitCompoundExponentiationAssignmentWithPropertyAccessingOnLHS1.ts	502a9810:06cd256ca47d8554144853c6b54de31bbb5210b7	none: tsc accepts it; no expected output
+upstream	compiler/uniqueSymbolAssignmentOnGlobalAugmentationSuceeds.ts	TypeScript:tsc/testdata/tests/cases/compiler/uniqueSymbolAssignmentOnGlobalAugmentationSuceeds.ts	502a9810:f79c2a36e86087e960c3a0f9d320b997f5b39b81	none: tsc accepts it; no expected output
+upstream	compiler/getParameterNameAtPosition.ts	TypeScript:tsc/testdata/tests/cases/compiler/getParameterNameAtPosition.ts	502a9810:329fed5beb7d63e53894f90a6c394798993b6c0f	none: tsc accepts it; no expected output
+upstream	conformance/parser/ecmascript5/ArrayLiteralExpressions/parserArrayLiteralExpression11.ts	TypeScript:tsc/testdata/tests/cases/conformance/parser/ecmascript5/ArrayLiteralExpressions/parserArrayLiteralExpression11.ts	502a9810:17a126838d45fc17666891f175d39c62e13c0764	none: tsc accepts it; no expected output
+upstream	compiler/detachedCommentAtStartOfConstructor1.ts	TypeScript:tsc/testdata/tests/cases/compiler/detachedCommentAtStartOfConstructor1.ts	502a9810:43dc731f2fe9f0748210bb80af2f52ceb3e161de	none: tsc accepts it; no expected output
+upstream	conformance/types/stringLiteral/stringLiteralTypesAsTags03.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/stringLiteral/stringLiteralTypesAsTags03.ts	502a9810:566590c72c374449fb0e46c2050056e882193009	none: tsc accepts it; no expected output
+upstream	compiler/recursiveMods.ts	TypeScript:tsc/testdata/tests/cases/compiler/recursiveMods.ts	502a9810:92d4575e60b884264dae54e06e8e6faa255ad9ae	none: tsc accepts it; no expected output
+upstream	compiler/enumPropertyExhaustiveNullableReceiver.ts	TypeScript:tsc/testdata/tests/cases/compiler/enumPropertyExhaustiveNullableReceiver.ts	502a9810:87ccc45e7af832241c605e5ac99ab96b299e6964	none: tsc accepts it; no expected output
+upstream	compiler/internalAliasInterfaceInsideLocalModuleWithExport.ts	TypeScript:tsc/testdata/tests/cases/compiler/internalAliasInterfaceInsideLocalModuleWithExport.ts	502a9810:a798ee969554e541d1ac18f303683f0b4300972f	none: tsc accepts it; no expected output
+upstream	conformance/parser/ecmascript5/PropertySignatures/parserPropertySignature4.ts	TypeScript:tsc/testdata/tests/cases/conformance/parser/ecmascript5/PropertySignatures/parserPropertySignature4.ts	502a9810:bfc7b132e9ddc3507ee42c2c31a796c357fab3ca	none: tsc accepts it; no expected output
+upstream	compiler/declarationEmitDefaultExport5.ts	TypeScript:tsc/testdata/tests/cases/compiler/declarationEmitDefaultExport5.ts	502a9810:3265753c514ac432149bbbd9b40b212f28dc666b	none: tsc accepts it; no expected output
+upstream	compiler/overload2.ts	TypeScript:tsc/testdata/tests/cases/compiler/overload2.ts	502a9810:a9c3923f3d05e7e0e73f822425e0fba7b588a03b	none: tsc accepts it; no expected output
+upstream	conformance/classes/members/privateNames/privateNameStaticFieldCallExpression.ts	TypeScript:tsc/testdata/tests/cases/conformance/classes/members/privateNames/privateNameStaticFieldCallExpression.ts	502a9810:8ed0021c21eda18afe6e6054579af4d2a4524470	none: tsc accepts it; no expected output
+upstream	conformance/jsdoc/thisPrototypeMethodCompoundAssignment.ts	TypeScript:tsc/testdata/tests/cases/conformance/jsdoc/thisPrototypeMethodCompoundAssignment.ts	502a9810:0feb81b20b2fd5593d2b3f9e247f54a245a91c8e	none: tsc accepts it; no expected output
+upstream	compiler/sharedMemberLayoutGenericBase1.ts	TypeScript:tsc/testdata/tests/cases/compiler/sharedMemberLayoutGenericBase1.ts	502a9810:4b9c322b7539b19aae1c70fcd9623e49f4fe8be1	none: tsc accepts it; no expected output
+upstream	compiler/homomorphicMappedTypeNesting.ts	TypeScript:tsc/testdata/tests/cases/compiler/homomorphicMappedTypeNesting.ts	502a9810:5577ca5ad9aef4d73f5b5ca50faf8312a3cde355	none: tsc accepts it; no expected output
+upstream	conformance/statements/VariableStatements/everyTypeWithInitializer.ts	TypeScript:tsc/testdata/tests/cases/conformance/statements/VariableStatements/everyTypeWithInitializer.ts	502a9810:984915171c8265e2c912cd5a5072476cd884b307	none: tsc accepts it; no expected output
+upstream	conformance/es6/templates/templateStringWithEmbeddedYieldKeywordES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/templates/templateStringWithEmbeddedYieldKeywordES6.ts	502a9810:8ed4c35d56008693ae16b61e56dd0359e6f6b0ba	none: tsc accepts it; no expected output
+upstream	compiler/iteratorResultNullishValueAssignment.ts	TypeScript:tsc/testdata/tests/cases/compiler/iteratorResultNullishValueAssignment.ts	502a9810:58f483f084149ad5e4579414e36a4be3327e28cc	none: tsc accepts it; no expected output
+upstream	conformance/expressions/optionalChaining/callChain/callChainInference.ts	TypeScript:tsc/testdata/tests/cases/conformance/expressions/optionalChaining/callChain/callChainInference.ts	502a9810:6a5cc601a7a7ee8fccea1008809d5b192f396be5	none: tsc accepts it; no expected output
+upstream	conformance/scanner/ecmascript3/scannerES3NumericLiteral5.ts	TypeScript:tsc/testdata/tests/cases/conformance/scanner/ecmascript3/scannerES3NumericLiteral5.ts	502a9810:eabe01c9d9d9cb8edf6f5aa986b032d6d64c588e	none: tsc accepts it; no expected output
+upstream	compiler/declFileForFunctionTypeAsTypeParameter.ts	TypeScript:tsc/testdata/tests/cases/compiler/declFileForFunctionTypeAsTypeParameter.ts	502a9810:e937a6563b507342b4072ace1b0161141a276aff	none: tsc accepts it; no expected output
+upstream	compiler/emptyOptionalBindingPatternInDeclarationSignature.ts	TypeScript:tsc/testdata/tests/cases/compiler/emptyOptionalBindingPatternInDeclarationSignature.ts	502a9810:a19c91aeb8da596c7548f10e2aeb6a1623615597	none: tsc accepts it; no expected output
+upstream	conformance/parser/ecmascript6/Symbols/parserSymbolProperty8.ts	TypeScript:tsc/testdata/tests/cases/conformance/parser/ecmascript6/Symbols/parserSymbolProperty8.ts	502a9810:dcc6d5b76158732a249d88b6fece4fe6aa03dc0c	none: tsc accepts it; no expected output
+upstream	conformance/es6/for-ofStatements/for-of58.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/for-ofStatements/for-of58.ts	502a9810:eaebbcebacf3a887f4dd012ac1af5437c6e0b44d	none: tsc accepts it; no expected output
+upstream	compiler/objectLiteralComputedNameNoDeclarationError.ts	TypeScript:tsc/testdata/tests/cases/compiler/objectLiteralComputedNameNoDeclarationError.ts	502a9810:865c1d265a5a8f50a93f44c6e7eac2d676ac4eb4	none: tsc accepts it; no expected output
+upstream	compiler/modularizeLibrary_NoErrorDuplicateLibOptions2.ts	TypeScript:tsc/testdata/tests/cases/compiler/modularizeLibrary_NoErrorDuplicateLibOptions2.ts	502a9810:9ddfac8122302a946da0c90b1c2a012fbb0a89a6	none: tsc accepts it; no expected output
+upstream	conformance/types/typeRelationships/typeInference/discriminatedUnionInference.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/typeRelationships/typeInference/discriminatedUnionInference.ts	502a9810:df7bb9c68057d21685f21c71ae0a458189bb830a	none: tsc accepts it; no expected output
+upstream	compiler/sourceMap-Comment1.ts	TypeScript:tsc/testdata/tests/cases/compiler/sourceMap-Comment1.ts	502a9810:8e52d8c986d4c18e36cde8bc16c513ca25229a7a	none: tsc accepts it; no expected output
+upstream	compiler/prespecializedGenericMembers1.ts	TypeScript:tsc/testdata/tests/cases/compiler/prespecializedGenericMembers1.ts	502a9810:2e1d7e1b8e2e3f187d98493b21d59ada41ce6396	none: tsc accepts it; no expected output
+upstream	compiler/inferTInParentheses.ts	TypeScript:tsc/testdata/tests/cases/compiler/inferTInParentheses.ts	502a9810:13b1a9f6539257441d5d59870f3ed8e22584d0f3	none: tsc accepts it; no expected output
+upstream	conformance/types/nonPrimitive/nonPrimitiveRhsSideOfInExpression.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/nonPrimitive/nonPrimitiveRhsSideOfInExpression.ts	502a9810:c78c215bff21e689bc976423bd54632b27e71d21	none: tsc accepts it; no expected output
+upstream	compiler/enumNegativeLiteral1.ts	TypeScript:tsc/testdata/tests/cases/compiler/enumNegativeLiteral1.ts	502a9810:d9082b8460aae9da13a9f6dcbbbcb0bcfed1f84d	none: tsc accepts it; no expected output
+upstream	compiler/arrayFilter.ts	TypeScript:tsc/testdata/tests/cases/compiler/arrayFilter.ts	502a9810:d131edc035b94191bb02e92bd8020da296b70a76	none: tsc accepts it; no expected output
+upstream	compiler/inferFromTupleRestAndVariadic.ts	TypeScript:tsc/testdata/tests/cases/compiler/inferFromTupleRestAndVariadic.ts	502a9810:b040b8c8e11c9d11c6d565aa8e1b0d3b8359e1b1	none: tsc accepts it; no expected output
+upstream	compiler/sourceMapValidationDestructuringForObjectBindingPattern2.ts	TypeScript:tsc/testdata/tests/cases/compiler/sourceMapValidationDestructuringForObjectBindingPattern2.ts	502a9810:d8b47e1278cf08b71800ac070396e5b1c9d9637c	none: tsc accepts it; no expected output
+upstream	conformance/expressions/identifiers/scopeResolutionIdentifiers.ts	TypeScript:tsc/testdata/tests/cases/conformance/expressions/identifiers/scopeResolutionIdentifiers.ts	502a9810:3eb6673fe0afadc11d7283ea6f5dd5c2c4f0d893	none: tsc accepts it; no expected output
+upstream	conformance/es2021/es2021LocalesObjectArgument.ts	TypeScript:tsc/testdata/tests/cases/conformance/es2021/es2021LocalesObjectArgument.ts	502a9810:00b4bc5ea0548912041a07874b92f926204f5fb4	none: tsc accepts it; no expected output
+upstream	compiler/varInFunctionInVarInitializer.ts	TypeScript:tsc/testdata/tests/cases/compiler/varInFunctionInVarInitializer.ts	502a9810:1dcf3fa8ba555abd10491cdbd804d47d8421ed49	none: tsc accepts it; no expected output
+upstream	compiler/arrowFunctionInExpressionStatement2.ts	TypeScript:tsc/testdata/tests/cases/compiler/arrowFunctionInExpressionStatement2.ts	502a9810:7e28efa3be1e06feece926a201edb6ea79ec9d98	none: tsc accepts it; no expected output
+upstream	conformance/types/tuple/named/partiallyNamedTuples2.ts	TypeScript:tsc/testdata/tests/cases/conformance/types/tuple/named/partiallyNamedTuples2.ts	502a9810:58231ef2e1874cd0c3b0d06532999def13b9f5df	none: tsc accepts it; no expected output
+upstream	compiler/expandoFunctionContextualTypes.ts	TypeScript:tsc/testdata/tests/cases/compiler/expandoFunctionContextualTypes.ts	502a9810:d34d5f035d70b94cc3d03572dbe98a98783329da	none: tsc accepts it; no expected output
+upstream	compiler/typeGuardConstructorNarrowAny.ts	TypeScript:tsc/testdata/tests/cases/compiler/typeGuardConstructorNarrowAny.ts	502a9810:4f0703dc638fbd0e5be3fa5d0174798f0a61ee11	none: tsc accepts it; no expected output
+upstream	compiler/exhaustiveSwitchStatementsGeneric1.ts	TypeScript:tsc/testdata/tests/cases/compiler/exhaustiveSwitchStatementsGeneric1.ts	502a9810:4259ed9421791a860cdf33938efb230a1eed565a	none: tsc accepts it; no expected output
+upstream	compiler/workerSubtypeHandlerThis.ts	TypeScript:tsc/testdata/tests/cases/compiler/workerSubtypeHandlerThis.ts	502a9810:0027eeb358b82b48265141451844f6228e5176e3	none: tsc accepts it; no expected output
+upstream	conformance/es6/classDeclaration/emitClassDeclarationWithLiteralPropertyNameInES6.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/classDeclaration/emitClassDeclarationWithLiteralPropertyNameInES6.ts	502a9810:87114db77392e739c1405a680de63bf6a01580c4	none: tsc accepts it; no expected output
+upstream	compiler/noCollisionThisExpressionInFunctionAndVarInGlobal.ts	TypeScript:tsc/testdata/tests/cases/compiler/noCollisionThisExpressionInFunctionAndVarInGlobal.ts	502a9810:0736d8dd391016ba033f436e695b4de2210bf6fc	none: tsc accepts it; no expected output
+upstream	compiler/capturedLetConstInLoop3.ts	TypeScript:tsc/testdata/tests/cases/compiler/capturedLetConstInLoop3.ts	502a9810:dfa92a4c370e74d765aef5a13b06f5e631594cbe	none: tsc accepts it; no expected output
+upstream	compiler/sourceMapValidationDestructuringForOfArrayBindingPattern.ts	TypeScript:tsc/testdata/tests/cases/compiler/sourceMapValidationDestructuringForOfArrayBindingPattern.ts	502a9810:6f49723610d3b8fb01fb3f2838715b12e44b9466	none: tsc accepts it; no expected output
+upstream	conformance/es6/Symbols/symbolDeclarationEmit4.ts	TypeScript:tsc/testdata/tests/cases/conformance/es6/Symbols/symbolDeclarationEmit4.ts	502a9810:01c75fd05bfad50d27a7bffd7ba7878e344ac29e	none: tsc accepts it; no expected output
+upstream	compiler/partiallyAmbientClodule.ts	TypeScript:tsc/testdata/tests/cases/compiler/partiallyAmbientClodule.ts	502a9810:d34ba93cf5ea4e27ba897e9e8e2975e54ad277fd	none: tsc accepts it; no expected output
+upstream	conformance/scanner/ecmascript3/scannerES3NumericLiteral7.ts	TypeScript:tsc/testdata/tests/cases/conformance/scanner/ecmascript3/scannerES3NumericLiteral7.ts	502a9810:a07bd0e91beea58f3ed1821ed5994d663e40a0e1	none: tsc accepts it; no expected output
+upstream	compiler/inheritanceStaticFunctionOverridingInstanceProperty.ts	TypeScript:tsc/testdata/tests/cases/compiler/inheritanceStaticFunctionOverridingInstanceProperty.ts	502a9810:47bd4df7c5cb4a0c9457608054f73bd71521c838	none: tsc accepts it; no expected output
+usage	bank-accounts	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Baseline/usage-tasks.txt#bank-accounts	027a4865	the task's output
+usage	expression-evaluator	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Baseline/usage-tasks.txt#expression-evaluator	027a4865	the task's output
+usage	generic-matrix	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Baseline/usage-tasks.txt#generic-matrix	027a4865	the task's output
+usage	json-orders	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Baseline/usage-tasks.txt#json-orders	027a4865	the task's output
+usage	task-graph	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Baseline/usage-tasks.txt#task-graph	027a4865	the task's output
+usage	text-template	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Baseline/usage-tasks.txt#text-template	027a4865	the task's output
+usage	two-file-geometry	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Baseline/usage-tasks.txt#two-file-geometry	027a4865	the task's output
+usage	word-frequency	caldril-compiler:tests/Caldril.TypeScript.Frontend.Tests/Baseline/usage-tasks.txt#word-frequency	027a4865	the task's output

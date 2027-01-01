@@ -1,0 +1,31 @@
+┌─────────┬───────┬───────────────┬───────────┐
+│  Blend  │  Ink  │ Nearest stock │ Distance² │
+├─────────┼───────┼───────────────┼───────────┤
+│ #ffffff │ black │ Chalk         │         0 │
+│ #d1e5f2 │ black │ Mist          │      1665 │
+│ #a3cae5 │ black │ Mist          │      2660 │
+│ #75b0d7 │ black │ Mist          │     17936 │
+│ #4795ca │ black │ Sea           │      7105 │
+│ #197bbd │ white │ Sea           │         0 │
+└─────────┴───────┴───────────────┴───────────┘
+┌─────────┬───────┬───────────────┬───────────┐
+│  Blend  │  Ink  │ Nearest stock │ Distance² │
+├─────────┼───────┼───────────────┼───────────┤
+│ #356b42 │ white │ Moss          │         0 │
+│ #4e7337 │ white │ Moss          │      1627 │
+│ #677a2c │ white │ Moss          │      6384 │
+│ #818221 │ white │ Clay          │     12551 │
+│ #9a8a16 │ black │ Ochre         │      6384 │
+│ #b3910b │ black │ Ochre         │      1627 │
+│ #cc9900 │ black │ Ochre         │         0 │
+└─────────┴───────┴───────────────┴───────────┘
+ccf: missing colour prefix
+#gg0: invalid hex digit g
+#de: expected three or six digits
+#AbC -> Mist
+mix Chalk once for 2 panels: #ffd, #ffe
+mix Ink once for 1 panels: #135
+mix Mist once for 1 panels: #bbb
+mix Sea once for 1 panels: #1ac
+mix Ochre once for 1 panels: #ed0
+mix Moss once for 1 panels: #173

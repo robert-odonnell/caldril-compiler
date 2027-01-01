@@ -1,0 +1,51 @@
+tokens: 51
+-- by kind
+keyword       8  let fn while if return true
+identifier   13  MAX_RETRIES checkSum packetBytes seed_value int total parseHTTPHeader2
+integer       2  65536 65521
+hex           2  0x1F 0xff00
+float         1  3.75
+string        2   x-len
+punctuation  21  = ( , ) -> { + >= -= } != && <=
+comment       2  # checksum of a packet # fold
+-- line 6
+  6:3  keyword     if
+  6:6  identifier  packetBytes
+  6:18 punctuation !=
+  6:21 string      
+  6:24 punctuation &&
+  6:27 identifier  total
+  6:33 punctuation <=
+  6:36 float       3.75
+  6:41 punctuation {
+  6:43 keyword     return
+  6:50 keyword     true
+  6:55 punctuation }
+-- literals
+0x1F = 31, 0xff00 = 65280
+decimal sum: 131060.75
+-- identifier styles
+MAX_RETRIES       SCREAMING_SNAKE max retries           max_retries           maxRetries
+checkSum          camelCase       check sum             check_sum             checkSum
+packetBytes       camelCase       packet bytes          packet_bytes          packetBytes
+seed_value        snake_case      seed value            seed_value            seedValue
+int               lowercase       int                   int                   int
+total             lowercase       total                 total                 total
+parseHTTPHeader2  camelCase       parse http header 2   parse_http_header_2   parseHttpHeader2
+XMLHttpRequest xmlHttpRequest  XmlHttpRequest  xml_http_request  XML_HTTP_REQUEST
+user_id2       userId2  UserId2  user_id_2  USER_ID_2
+__private__    private  Private  private  PRIVATE
+ISO8601Date    iso8601Date  Iso8601Date  iso_8601_date  ISO_8601_DATE
+a              a  A  a  A
+-- character classes
+upper 19, lower 143, digits 19, spaces 58, other 38, hex digits 78
+identifier starts in '_a9Z-é ': yynynnn
+identifier parts in  '_a9Z-é ': yyyynnn
+-- errors
+1:9: unterminated string (line 1)
+1:5: a hexadecimal literal needs digits (line 1)
+1:7: a number cannot be followed by 'a' (line 1)
+1:11: unexpected character U+20AC (line 1)
+3:9: a hexadecimal literal needs digits (line 3)
+1:5: unterminated string (line 1)
+empty source: 0 tokens; only spaces: 0

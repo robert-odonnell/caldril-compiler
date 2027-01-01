@@ -1,0 +1,38 @@
+ok CustomSet > empty: returns true if the set contains no elements > sets with no elements are empty
+ok CustomSet > empty: returns true if the set contains no elements > sets with elements are not empty
+ok CustomSet > contains: sets can report if they contain an element > nothing is contained in an empty set
+ok CustomSet > contains: sets can report if they contain an element > when the element is in the set
+ok CustomSet > contains: sets can report if they contain an element > when the element is not in the set
+ok CustomSet > subset: a set is a subset if all of its elements are contained in the other set > empty set is a subset of another empty set
+ok CustomSet > subset: a set is a subset if all of its elements are contained in the other set > empty set is a subset of non-empty set
+ok CustomSet > subset: a set is a subset if all of its elements are contained in the other set > non-empty set is not a subset of empty set
+ok CustomSet > subset: a set is a subset if all of its elements are contained in the other set > set is a subset of set with exact same elements
+ok CustomSet > subset: a set is a subset if all of its elements are contained in the other set > set is a subset of larger set with same elements
+ok CustomSet > subset: a set is a subset if all of its elements are contained in the other set > set is not a subset of set that does not contain its elements
+ok CustomSet > disjoint: sets are disjoint if they share no elements > the empty set is disjoint with itself
+ok CustomSet > disjoint: sets are disjoint if they share no elements > empty set is disjoint with non-empty set
+ok CustomSet > disjoint: sets are disjoint if they share no elements > non-empty set is disjoint with empty set
+ok CustomSet > disjoint: sets are disjoint if they share no elements > sets are not disjoint if they share an element
+ok CustomSet > disjoint: sets are disjoint if they share no elements > sets are disjoint if they share no elements
+ok CustomSet > eql: sets with the same elements are equal > empty sets are equal
+ok CustomSet > eql: sets with the same elements are equal > empty set is not equal to non-empty set
+ok CustomSet > eql: sets with the same elements are equal > non-empty set is not equal to empty set
+ok CustomSet > eql: sets with the same elements are equal > sets with the same elements are equal
+ok CustomSet > eql: sets with the same elements are equal > sets with different elements are not equal
+ok CustomSet > add: unique elements can be added to a set > add to empty set
+ok CustomSet > add: unique elements can be added to a set > add to non-empty set
+ok CustomSet > add: unique elements can be added to a set > adding an existing element does not change the set
+ok CustomSet > intersection: returns a set of all shared elements > intersection of two empty sets is an empty set
+ok CustomSet > intersection: returns a set of all shared elements > intersection of an empty set and non-empty set is an empty set
+ok CustomSet > intersection: returns a set of all shared elements > intersection of a non-empty set and an empty set is an empty set
+ok CustomSet > intersection: returns a set of all shared elements > intersection of two sets with no shared elements is an empty set
+ok CustomSet > intersection: returns a set of all shared elements > intersection of two sets with shared elements is a set of the shared elements
+ok CustomSet > difference of a set is a set of all elements that are only in the first set > difference of two empty sets is an empty set
+ok CustomSet > difference of a set is a set of all elements that are only in the first set > difference of empty set and non-empty set is an empty set
+ok CustomSet > difference of a set is a set of all elements that are only in the first set > difference of a non-empty set and an empty set is the non-empty set
+ok CustomSet > difference of a set is a set of all elements that are only in the first set > difference of two non-empty sets is a set of elements that are only in the first set
+ok CustomSet > union: returns a set of all elements in either set > union of empty sets is an empty set
+ok CustomSet > union: returns a set of all elements in either set > union of an empty set and non-empty set is the non-empty set
+ok CustomSet > union: returns a set of all elements in either set > union of a non-empty set and empty set is the non-empty set
+ok CustomSet > union: returns a set of all elements in either set > union of non-empty sets contains all unique elements
+37 passed, 0 failed

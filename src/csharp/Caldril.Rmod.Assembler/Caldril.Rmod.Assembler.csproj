@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Caldril.Backend" />
+    <InternalsVisibleTo Include="Caldril.Backend.Tests" />
+    <InternalsVisibleTo Include="Caldril.TypeScript.Frontend" />
+  </ItemGroup>
+
+</Project>

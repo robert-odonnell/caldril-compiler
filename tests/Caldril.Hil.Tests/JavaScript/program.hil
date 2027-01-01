@@ -1,0 +1,253 @@
+module common.js  (CommonJS)
+  ; TypeScript: Cannot find name 'require'.
+  ; TypeScript: Cannot find name 'require'.
+  ; TypeScript: Cannot find name 'require'.
+  ; TypeScript: Cannot find name 'require'.
+  ; TypeScript: Parameter 'x' implicitly has an 'any' type.
+  ; TypeScript: 'this' implicitly has type 'any' because it does not have a type annotation.
+  ; TypeScript: Cannot find name 'less'.
+  ; TypeScript: Cannot find name 'a'.
+  ; TypeScript: Cannot find name 'b'.
+  ; TypeScript: Cannot find name 'c'.
+  ; TypeScript: Cannot find name 'd'.
+  ; TypeScript: The value 'null' cannot be used here.
+  ; TypeScript: Identifier expected. 'await' is a reserved word at the top-level of a module.
+  ; TypeScript: Cannot find name 'undeclared'.
+  ; TypeScript: Cannot find name 'exports'.
+  ; TypeScript: Cannot find name 'module'.
+  ; TypeScript: Cannot find name 'exports'.
+  ; TypeScript: 'new' expression, whose target lacks a construct signature, implicitly has an 'any' type.
+  ; TypeScript: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+  ; TypeScript: Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+
+start @common  (not strict)  @1
+  and what a function it holds does
+  and anything: it calls what is not known
+  function @Point  @3
+  Point = @Point  @3
+  function @surrounding  @8
+  surrounding = @surrounding  @8
+  %1 = global require                                   ; not known; if the global is intact  @2
+  %2 = call %1("./part")                                ; not known; part.js  @2
+  var part: any = %2  @2
+  %3 = global require                                   ; not known; if the global is intact  @2
+  %4 = call %3("./part.js")                             ; not known; part.js  @2
+  var again: any = %4  @2
+  %5 = global require                                   ; not known; if the global is intact  @2
+  %6 = part  @2
+  %7 = read %6.name                                     ; not known  @2
+  %8 = call %5(%7)                                      ; not known  @2
+  var other: any = %8  @2
+  %9 = global require                                   ; not known; if the global is intact  @2
+  %10 = call %9("fs")                                   ; not known  @2
+  var fs: any = %10  @2
+  %11 = Point  @3
+  %12 = read %11.prototype                              ; if plain data  @3
+  function @common/inner  @3
+  write %12.move = @common/inner                        ; not known  @3
+  %13 = global less                                     ; not known; if the global is intact  @4
+  %14 = global a                                        ; not known; if the global is intact  @4
+  %15 = global b                                        ; not known; if the global is intact  @4
+  %16 = %14 < %15 as whatever they are                  ; not known  @4
+  %17 = global c                                        ; not known; if the global is intact  @4
+  %18 = global d                                        ; not known; if the global is intact  @4
+  %19 = %17 > %18 as whatever they are                  ; not known  @4
+  %20 = call %13(%16, %19)                              ; not known  @4
+  var i: number = 0  @4
+  loop L1  @4
+  test:
+    %21 = global i, binding  @4
+    %22 = i                                             ; through %21  @4
+    %23 = numeric %22  @4
+    %24 = %23 + 1 as count  @4
+    i = %24                                             ; through %21  @4
+    %25 = %23 < 9 as number  @4
+    give %25  @4
+  body:
+    %26 = i  @4
+    %27 = null < %26 as converted  @4
+    if %27  @4
+      %28 = i  @4
+      %29 = %28 << 1 as number  @4
+      %30 = i  @4
+      %31 = %29 < %30 as number  @4
+  var old: number = 8  @5
+  var nine: number = 9  @5
+  var text: string = "A\u00008"  @5
+  var await: number = 1  @5
+  %32 = global undeclared, binding  @5
+  %33 = global exports                                  ; not known; if the global is intact  @5
+  %34 = module.exports === %33  @5
+  write name undeclared = %34                           ; through %32; not known  @5
+  %35 = global module                                   ; not known; if the global is intact  @6
+  %36 = Point  @6
+  write %35.exports = %36                               ; not known  @6
+  %37 = global exports                                  ; not known; if the global is intact  @6
+  %38 = Point  @6
+  %39 = new %38(1)  @6
+  write %37.point = %39                                 ; not known  @6
+  %40 = global globalThis                               ; if the global is intact  @7
+  %41 = read %40.kept                                   ; if plain data  @7
+  %42 = absent %41  @7
+  %49 = if %42  @7
+  then:
+    %43 = global globalThis                             ; if the global is intact  @7
+    %44 = read %43.missing                              ; if plain data  @7
+    %45 = typeof %44  @7
+    %46 = global globalThis.Math  @7
+    %47 = read %46.PI                                   ; if plain data  @7
+    %48 = %45 + %47 as text  @7
+    write %40.kept = %48                                ; if plain data  @7
+    give %48  @7
+  else:
+    give %41  @7
+
+func @Point(x: any) -> void  (not strict, shares `arguments`)  @3
+  write this.x = x                                      ; not known  @3
+
+func @surrounding(let value: any) -> any[]  (direct eval)  (not strict, shares `arguments`)  @8
+  uses     code:run
+  and what a function it holds does
+  %1 = value  @9
+  let local: any = %1  @9
+  scope  @10
+    let inside: number = 2  @10
+    %2 = call eval("local += inside; var born = local") ; needs code:run; direct eval; if the global is intact  @10
+  %3 = local  @11
+  %4 = global born                                      ; not known; if the global is intact  @11
+  %5 = global eval                                      ; if the global is intact  @11
+  %6 = call %5("typeof local")  @11
+  %7 = array [%3, %4, %6]  @11
+  return %7  @11
+
+func @common/inner() -> boolean  (not strict)  @3
+  %1 = read this.x                                      ; not known  @3
+  %2 = numeric %1  @3
+  %3 = %2 + 1 as count                                  ; not known  @3
+  write this.x = %3                                     ; not known  @3
+  %4 = %2 < 3 as number  @3
+  return %4  @3
+module given.mjs
+  export given
+
+start @given  @1
+  let given: number = 1  @1
+  %1 = given  @1
+  %2 = %1 + 1 as number  @1
+  given = %2  @1
+module module.mjs
+  asks for react/jsx-runtime, which is not here
+  asks for ./part.js
+  asks for ./given.mjs
+  JSX is jsx of react/jsx-runtime
+  export more
+  export mixin
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: Parameter 'Base' implicitly has an 'any' type.
+  ; TypeScript: Parameter 'k' implicitly has an 'any' type.
+
+class unnamed 4 extends Base
+
+async start @module  @1
+  suspends
+  %1 = given  @2
+  %2 = %1 < 2 as number  @2
+  %7 = if %2  @2
+  then:
+    %3 = given  @2
+    %4 = await %3  @2
+    give %4  @2
+  else:
+    %5 = given  @2
+    %6 = element <b> { title: "x", %5 }  @2
+    give %6  @2
+  const more: any = %7  @2
+  function @mixin  @4
+  const mixin: (Base: any) => typeof (Anonymous class) = @mixin  @4
+
+func @mixin(Base: any) -> typeof (Anonymous class)  @4
+  %1 = class unnamed 4  @4
+  return %1  @4
+
+get @unnamed 4.get g() -> any  @4
+  %1 = read super.g                                     ; not known  @4
+  return %1  @4
+
+method @unnamed 4.m(k: any) -> void  @4
+  and anything: it calls what is not known
+  %1 = read super.m                                     ; not known  @4
+  %2 = call %1 of this(1)                               ; not known  @4
+  %3 = read super[k]                                    ; not known  @4
+  %4 = call %3 of this(2)                               ; not known  @4
+  %5 = read super.o                                     ; not known  @4
+  write super.n = %5                                    ; not known  @4
+  %6 = global super, base  @4
+  %7 = read super[k]                                    ; not known  @4
+  write super[k] = %7                                   ; through %6; not known  @4
+
+static method @unnamed 4.s() -> any  @4
+  and anything: it calls what is not known
+  %1 = read super.s                                     ; not known  @4
+  %2 = absent %1  @4
+  %4 = if %2  @4
+  then:
+    give undefined  @4
+  else:
+    %3 = call %1 of this()                              ; not known  @4
+    give %3  @4
+  return %4  @4
+module part.js  (CommonJS)
+  ; TypeScript: Cannot find name 'exports'.
+  ; TypeScript: Left side of comma operator is unused and has no side effects.
+  ; TypeScript: Cannot find name 'exports'.
+
+class Late
+
+start @part  (not strict)  @1
+  and anything: it calls what is not known
+  %1 = global exports                                   ; not known; if the global is intact  @1
+  write %1.name = "./part"                              ; not known  @1
+  let last: number = 1  @1
+  %2 = last  @1
+  %3 = last  @1
+  class Late  @1
+  %4 = there class Late  @1
+  %5 = last  @1
+  function @part/call  @1
+  %6 = global exports                                   ; not known; if the global is intact  @1
+  %7 = call @part/call(%6)  @1
+
+func @part/call(require: any) -> void  (not strict, shares `arguments`)  @1
+  and anything: it calls what is not known
+  %1 = call require("./part")                           ; not known  @1
+module phases.mjs
+  asks for defer ./given.mjs
+  asks for source ./part.js
+  asks for ./list.json with { type = json }, which is not here
+  export later is defer ./given.mjs
+  export read
+  export load
+  ; TypeScript: Cannot find module './list.json' or its corresponding type declarations.
+  ; TypeScript: Parameter 'name' implicitly has an 'any' type.
+
+start @phases  @1
+  function @read  @5
+  const read: () => any[] = @read  @5
+  function @load  @6
+  const load: (name: any) => Promise<any>[] = @load  @6
+
+func @read() -> any[]  @5
+  %1 = import * from defer ./given.mjs  @5
+  %2 = read %1.given                                    ; if plain data  @5
+  %3 = import default from source ./part.js  @5
+  %4 = import default from ./list.json with { type = json }  @5
+  %5 = array [%2, %3, %4]  @5
+  return %5  @5
+
+func @load(name: any) -> Promise<any>[]  @6
+  %1 = import.defer name  @6
+  %2 = import.source name  @6
+  %3 = array [%1, %2]  @6
+  return %3  @6

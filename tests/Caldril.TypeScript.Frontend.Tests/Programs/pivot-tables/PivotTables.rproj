@@ -1,0 +1,10 @@
+module: PivotTables
+language: typescript
+main: main.ts
+files:
+  main.ts
+  columns.ts
+  frame.ts
+  aggregate.ts
+  reader.ts
+  render.ts

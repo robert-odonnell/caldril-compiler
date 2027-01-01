@@ -1,0 +1,168 @@
+<Project DefaultTargets="Pack">
+  <!-- Check the actual manifests before publishing anything from staging. -->
+  <UsingTask TaskName="CheckCompilerFeed" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Packages ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.IO.Compression" />
+      <Using Namespace="System.Xml.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var available = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var dependencies = new List<XElement>();
+        foreach (var package in Packages)
+        {
+            using var archive = new ZipArchive(File.OpenRead(package.ItemSpec));
+            using var stream = archive.Entries.Single(e => e.FullName.EndsWith(".nuspec")).Open();
+            var root = XElement.Load(stream);
+            var ns = root.Name.Namespace;
+            var metadata = root.Element(ns + "metadata");
+            available.Add(metadata.Element(ns + "id").Value + " [" + metadata.Element(ns + "version").Value + "]");
+            dependencies.AddRange(metadata.Descendants(ns + "dependency"));
+        }
+        foreach (var dependency in dependencies)
+        {
+            var id = dependency.Attribute("id").Value;
+            var pin = id + " " + (string)dependency.Attribute("version");
+            if ((id.StartsWith("Caldril.", StringComparison.OrdinalIgnoreCase) ||
+                 id.StartsWith("Rdpg.", StringComparison.OrdinalIgnoreCase)) && !available.Contains(pin))
+                Log.LogError("Missing or inexact compiler package dependency: " + pin);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <UsingTask TaskName="FormatCommitTimestamp" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Revision ParameterType="System.String" Required="true" />
+      <Timestamp ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.Globalization" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var separator = Revision.IndexOf(' ');
+        if (separator < 0 || !long.TryParse(Revision.Substring(0, separator), NumberStyles.AllowLeadingSign,
+            CultureInfo.InvariantCulture, out var seconds))
+        {
+            Log.LogError("Expected a Unix timestamp and commit from git rev-list: " + Revision);
+            return false;
+        }
+        Timestamp = DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime
+            .ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <PropertyGroup>
+    <CompilerRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..'))</CompilerRoot>
+    <RdpgRoot>$([MSBuild]::NormalizeDirectory('$(CompilerRoot)', '..', 'caldril-rdpg'))</RdpgRoot>
+    <RdpgProject>$(RdpgRoot)Rdpg.Runtime/Rdpg.Runtime.csproj</RdpgProject>
+    <ShapesRoot>$([MSBuild]::NormalizeDirectory('$(CompilerRoot)', '..', 'caldril-shapes'))</ShapesRoot>
+    <ShapesProject>$(ShapesRoot)Caldril.Shapes/Caldril.Shapes.csproj</ShapesProject>
+    <PackageOutputPath Condition="'$(PackageOutputPath)' == ''">$([MSBuild]::NormalizePath('$(CompilerRoot)', '..', '..', 'bin', 'sdk', 'nuget'))</PackageOutputPath>
+    <PackageStagingPath>$([System.IO.Path]::Combine($([System.IO.Path]::GetTempPath()), 'caldril-pack-$([System.Guid]::NewGuid())'))</PackageStagingPath>
+    <PackOptions>--configuration Release -p:ContinuousIntegrationBuild=true</PackOptions>
+    <CommitTime>git rev-list --timestamp -1 HEAD</CommitTime>
+  </PropertyGroup>
+
+  <Target Name="Pack">
+    <Exec Command="dotnet --version" WorkingDirectory="$(CompilerRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="PackSdkVersion" />
+    </Exec>
+    <Error Condition="$([MSBuild]::VersionLessThan('$(PackSdkVersion)', '10.0.400'))"
+           Text="Deterministic NuGet packing requires .NET SDK 10.0.400 or later. Found $(PackSdkVersion)." />
+    <!-- rev-parse HEAD works with a detached HEAD and without tags or history. Use
+         a fixed prefix length so the version is independent of local Git objects. -->
+    <Exec Command="git rev-parse --show-prefix --verify HEAD" WorkingDirectory="$(CompilerRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="CompilerCommit" />
+    </Exec>
+    <Exec Command="git rev-parse --show-prefix --verify HEAD" WorkingDirectory="$(RdpgRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="RdpgCommit" />
+    </Exec>
+    <Exec Command="git rev-parse --show-prefix --verify HEAD" WorkingDirectory="$(ShapesRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="ShapesCommit" />
+    </Exec>
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(CompilerCommit)', '^[0-9a-f]{40}$'))
+                      Or !$([System.Text.RegularExpressions.Regex]::IsMatch('$(ShapesCommit)', '^[0-9a-f]{40}$'))
+                      Or !$([System.Text.RegularExpressions.Regex]::IsMatch('$(RdpgCommit)', '^[0-9a-f]{40}$'))"
+           Text="Initialize the caldril-compiler, caldril-shapes and caldril-rdpg submodules before packing." />
+    <!-- A package version names a commit, so it must hold exactly that commit's source:
+         refuse modified or untracked files in any tree (ignored build output is fine). -->
+    <Exec Command="git status --porcelain" WorkingDirectory="$(CompilerRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="CompilerChanges" />
+    </Exec>
+    <Exec Command="git status --porcelain" WorkingDirectory="$(RdpgRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="RdpgChanges" />
+    </Exec>
+    <Exec Command="git status --porcelain" WorkingDirectory="$(ShapesRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="ShapesChanges" />
+    </Exec>
+    <Error Condition="'$(CompilerChanges)' != ''"
+           Text="caldril-compiler has uncommitted changes; commit them before packing, because the package version names commit $(CompilerCommit): $(CompilerChanges)" />
+    <Error Condition="'$(RdpgChanges)' != ''"
+           Text="caldril-rdpg has uncommitted changes; commit them before packing, because the package version names commit $(RdpgCommit): $(RdpgChanges)" />
+    <Error Condition="'$(ShapesChanges)' != ''"
+           Text="caldril-shapes has uncommitted changes; commit them before packing, because the package version names commit $(ShapesCommit): $(ShapesChanges)" />
+    <Exec WorkingDirectory="$(CompilerRoot)" ConsoleToMSBuild="true"
+          Command="dotnet msbuild &quot;$(RdpgProject)&quot; -nologo -getProperty:VersionPrefix">
+      <Output TaskParameter="ConsoleOutput" PropertyName="RdpgVersionPrefix" />
+    </Exec>
+    <Exec WorkingDirectory="$(CompilerRoot)" ConsoleToMSBuild="true"
+          Command="dotnet msbuild &quot;$(ShapesProject)&quot; -nologo -getProperty:VersionPrefix">
+      <Output TaskParameter="ConsoleOutput" PropertyName="ShapesVersionPrefix" />
+    </Exec>
+    <!-- NuGet's deterministic mode needs an explicit timestamp to avoid the current time. Each package's
+         files carry its commit's time: the same commit packs the same bytes, and a later commit's files
+         are newer, so an incremental copy never keeps an older assembly of the same size. -->
+    <Exec Command="$(CommitTime)" WorkingDirectory="$(CompilerRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="CompilerRevision" />
+    </Exec>
+    <Exec Command="$(CommitTime)" WorkingDirectory="$(RdpgRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="RdpgRevision" />
+    </Exec>
+    <Exec Command="$(CommitTime)" WorkingDirectory="$(ShapesRoot)" ConsoleToMSBuild="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="ShapesRevision" />
+    </Exec>
+    <FormatCommitTimestamp Revision="$(CompilerRevision)">
+      <Output TaskParameter="Timestamp" PropertyName="CompilerCommitTime" />
+    </FormatCommitTimestamp>
+    <FormatCommitTimestamp Revision="$(RdpgRevision)">
+      <Output TaskParameter="Timestamp" PropertyName="RdpgCommitTime" />
+    </FormatCommitTimestamp>
+    <FormatCommitTimestamp Revision="$(ShapesRevision)">
+      <Output TaskParameter="Timestamp" PropertyName="ShapesCommitTime" />
+    </FormatCommitTimestamp>
+    <PropertyGroup>
+      <RdpgSuffix>g$(RdpgCommit.Substring(0, 12))</RdpgSuffix>
+      <ShapesSuffix>g$(ShapesCommit.Substring(0, 12))</ShapesSuffix>
+      <CompilerSuffix>g$(CompilerCommit.Substring(0, 12)).rdpg.$(RdpgSuffix).shapes.$(ShapesSuffix)</CompilerSuffix>
+    </PropertyGroup>
+
+    <!-- Keep the feed untouched if any pack fails. PackageVersion alone leaves
+         the sibling assemblies' metadata identical to a compiler source build. -->
+    <Exec WorkingDirectory="$(CompilerRoot)"
+          Command="dotnet pack &quot;$(RdpgProject)&quot; $(PackOptions) -p:DeterministicTimestamp=$(RdpgCommitTime) --output &quot;$(PackageStagingPath)&quot; -p:PackageVersion=$(RdpgVersionPrefix)-$(RdpgSuffix) -p:NuGetAudit=false" />
+    <Exec WorkingDirectory="$(CompilerRoot)"
+          Command="dotnet pack &quot;$(ShapesProject)&quot; $(PackOptions) -p:DeterministicTimestamp=$(ShapesCommitTime) --output &quot;$(PackageStagingPath)&quot; -p:PackageVersion=$(ShapesVersionPrefix)-$(ShapesSuffix) -p:NuGetAudit=false" />
+    <Exec WorkingDirectory="$(CompilerRoot)"
+          Command="dotnet pack eng/Caldril.Compiler.Pack.slnx $(PackOptions) -p:DeterministicTimestamp=$(CompilerCommitTime) --output &quot;$(PackageStagingPath)&quot; -p:ShouldUnsetParentConfigurationAndPlatform=false -p:RillCompilerVersionSuffix=$(CompilerSuffix) -p:ShapesVersionSuffix=$(ShapesSuffix) -p:RdpgVersionSuffix=$(RdpgSuffix)" />
+    <ItemGroup>
+      <CompilerPackage Include="$(PackageStagingPath)/*.nupkg" />
+    </ItemGroup>
+    <XmlPeek XmlInputPath="$(CompilerRoot)eng/Caldril.Compiler.Pack.slnx" Query="/Solution/Project/@Path">
+      <Output TaskParameter="Result" ItemName="CompilerPackProject" />
+    </XmlPeek>
+    <ItemGroup>
+      <CompilerPackProject Include="$(RdpgProject)" />
+      <CompilerPackProject Include="$(ShapesProject)" />
+    </ItemGroup>
+    <Error Condition="'@(CompilerPackage->Count())' != '@(CompilerPackProject->Count())'"
+           Text="Pack did not produce all compiler packages including Caldril.Shapes and Rdpg.Runtime." />
+    <CheckCompilerFeed Packages="@(CompilerPackage)" />
+    <Copy SourceFiles="@(CompilerPackage)" DestinationFolder="$(PackageOutputPath)" />
+    <CallTarget Targets="CleanPackageStaging" />
+    <OnError ExecuteTargets="CleanPackageStaging" />
+  </Target>
+
+  <Target Name="CleanPackageStaging">
+    <RemoveDir Directories="$(PackageStagingPath)" />
+  </Target>
+</Project>

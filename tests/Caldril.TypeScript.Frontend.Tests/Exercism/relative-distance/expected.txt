@@ -1,0 +1,8 @@
+ok RelativeDistance > Direct parent-child relation
+ok RelativeDistance > Sibling relationship
+ok RelativeDistance > Two degrees of separation, grandchild
+ok RelativeDistance > Unrelated individuals
+ok RelativeDistance > Complex graph, cousins
+ok RelativeDistance > Complex graph, no shortcut, far removed nephew
+ok RelativeDistance > Complex graph, some shortcuts, cross-down and cross-up, cousins several times removed
+7 passed, 0 failed

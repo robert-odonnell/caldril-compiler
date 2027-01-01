@@ -1,0 +1,40 @@
+-- programs
+factorial         (1 120 3628800 1307674368000)
+fibonacci         ((0 1 1 2 3 5 8 13 21) 1548008755920)
+map/filter/fold   ((1 4 9 16 25 36 49 64 81 100) (4 16 36 64 100) 385 (5 4 3 2 1))
+association list  ((pears 0) #f (apples pears plums) 19)
+counters          (1 2 10 3 20 #<lambda by-one>)
+lexical scope     (7 5 35 10)
+compose/curry     (4 6 8 10)
+derivative        (+ (+ (* x 1) (* 1 x)) (+ (* 3 1) (* 0 x)))
+quoted data       (a (quote b) "tab\there \"q\"" (1 2.5 -3) (1 . 2) 0 #<primitive car> yes #f #t #f)
+insertion sort    (4 5 7 8 9 9 15 26 31 35)
+gcd, strings      (21 "squares: 1 4 9 16 25")
+-- tail calls
+(count-down 10 0)                55        steps    160  host depth 3
+(count-down 2000 0)              2001000   steps  30010  host depth 3
+(sum-to 10)                      55        steps    149  host depth 13
+(sum-to 60)                      1830      steps    849  host depth 63
+(list (even? 60) (odd? 60))      (#t #f)   steps   1340  host depth 4
+count-down keeps a constant host stack: true; 50 more sum-to calls add 50 frames
+-- malformed text and failing programs
+(define (area r)\n  (* r r)\n(area 2 ReadError at line 3, column 1: '(' is never closed
+(string-append "plum" "cake)     ReadError at line 1, column 23: string is never closed
+(+ 1 2))                         ReadError at line 1, column 8: unexpected ')'
+(list 1 2abc 3)                  ReadError at line 1, column 9: malformed number '2abc'
+"a\qb"                           ReadError at line 1, column 4: unknown escape '\q'
+(list 'a ')                      ReadError at line 1, column 11: unexpected ')'
+(if #true 1 2)                   ReadError at line 1, column 5: malformed literal '#true'
+(+ 1 (* 2 radius))               UnboundSymbolError: 'radius' is not defined
+(+ 1 "two")                      TypeMismatchError: +: expected a number, got string "two"
+(car '())                        TypeMismatchError: car: expected a pair, got the empty list
+(length (cons 1 2))              TypeMismatchError: length: expected a list, got pair (1 . 2)
+((lambda (x y) x) 1)             ArityError: lambda takes 2 argument(s), got 1
+(cons 1)                         ArityError: cons takes 2 argument(s), got 1
+(5 3)                            TypeMismatchError: call: expected a procedure, got number 5
+(if)                             MalformedFormError: if: takes a test and one or two branches
+(let ((x 1 2)) x)                MalformedFormError: let: takes a list of (name value) bindings and a body
+(quotient 7 0)                   DivisionByZeroError: quotient: division by zero
+(set! nowhere 1)                 UnboundSymbolError: 'nowhere' is not defined
+(deriv '(- x 1) 'x)              UserError: unknown operator: -
+7 read errors, 12 evaluation errors; the session still answers (720 4)

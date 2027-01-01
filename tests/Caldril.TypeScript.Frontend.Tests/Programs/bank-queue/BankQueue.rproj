@@ -1,0 +1,7 @@
+module: BankQueue
+language: typescript
+main: main.ts
+files:
+  main.ts
+  random.ts
+  branch.ts

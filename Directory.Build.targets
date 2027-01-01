@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup Condition="'$(IsPackable)' == 'true'">
+    <PackageId>$(AssemblyName)</PackageId>
+    <Authors>Caldril</Authors>
+    <PackageDescription>$(AssemblyName), a component of the Caldril compiler.</PackageDescription>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+
+  <Target Name="PinCompilerPackageDependencies" AfterTargets="_GetProjectReferenceVersions"
+          Condition="'$(IsPackable)' == 'true'">
+    <Error Condition="'$(ContinuousIntegrationBuild)' != 'true' Or '$(RillCompilerVersionSuffix)' == '' Or '$(RdpgVersionSuffix)' == '' Or '$(ShapesVersionSuffix)' == ''"
+           Text="Pack the complete compiler set with rl run compiler.pack." />
+    <ItemGroup>
+      <!-- Sibling components report their base versions in a source build. -->
+      <_ProjectReferencesWithVersions Update="@(_ProjectReferencesWithVersions)">
+        <ProjectVersion Condition="'%(Filename)' == 'Rdpg.Runtime'">[%(ProjectVersion)-$(RdpgVersionSuffix)]</ProjectVersion>
+        <ProjectVersion Condition="'%(Filename)' == 'Caldril.Shapes'">[%(ProjectVersion)-$(ShapesVersionSuffix)]</ProjectVersion>
+        <ProjectVersion Condition="'%(Filename)' != 'Rdpg.Runtime' And '%(Filename)' != 'Caldril.Shapes'">[%(ProjectVersion)]</ProjectVersion>
+      </_ProjectReferencesWithVersions>
+    </ItemGroup>
+  </Target>
+</Project>

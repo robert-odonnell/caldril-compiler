@@ -1,0 +1,8 @@
+module: StdSwatchBook
+language: typescript
+main: main.ts
+files:
+  main.ts
+  colour.ts
+  table.ts
+  ascii.ts

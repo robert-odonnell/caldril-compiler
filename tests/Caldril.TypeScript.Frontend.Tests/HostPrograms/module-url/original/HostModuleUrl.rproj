@@ -1,0 +1,5 @@
+module: HostModuleUrl
+language: typescript
+main: main.ts
+files:
+  main.ts

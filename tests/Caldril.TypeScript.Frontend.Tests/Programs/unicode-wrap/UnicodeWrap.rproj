@@ -1,0 +1,7 @@
+module: UnicodeWrap
+language: typescript
+main: main.ts
+files:
+  main.ts
+  width.ts
+  wrap.ts

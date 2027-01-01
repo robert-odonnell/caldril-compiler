@@ -1,0 +1,6 @@
+module: ExercismIsogram
+language: typescript
+main: main.ts
+files:
+  main.ts
+  isogram.ts

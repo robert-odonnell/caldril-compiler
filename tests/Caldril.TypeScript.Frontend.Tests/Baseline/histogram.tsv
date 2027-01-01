@@ -1,0 +1,214 @@
+# The coverage baseline (CoverageBaseline.cs). One row per program; see the class for each column.
+group	severity	branch	template	findings	programs
+exercism	Error	TS2339 (language)	Property '{}' does not exist on type '{}'.	9	1
+exercism	Error	rule:unchecked-assertion	The new TypeScript compiler does not support '{}' from '{}' to '{}' yet.	6	1
+exercism	Error	TS2345 (language)	Argument of type '{}' is not assignable to parameter of type '{}'.	2	2
+exercism	Error	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because '{}' passes its argument {n} as a '{}', which the function takes as a '{}' only through a conversion. A function value is stored as another function type only as the same closure, with nothing converted; write an arrow function that calls it, as in '{}'.	2	1
+exercism	Error	rule:object-literal-accessor	An accessor in an object literal is not supported yet: its members are values, laid out as a fixed-shape object. Declare a class with the accessor, or write the value.	2	1
+exercism	Error	rule:stored-generic-function	Cannot store this generic function because its call uses optional, default or rest parameters, which a stored generic signature cannot yet describe.	2	1
+exercism	Error	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because it returns no value, and '{}' gives a '{}'. A function value is stored as another function type only as the same closure, with nothing converted; write an arrow function that calls it, as in '{}'.	1	1
+exercism	Error	rule:math-random	Math.random is outside the profile: the program has no deterministic entropy source.	1	1
+exercism	Error	rule:nominal-class	An object literal is not an instance of the class '{}': class types are nominal in this profile. Construct it with '{}', or declare an interface for the structure.	1	1
+exercism	Error	rule:profile-assignability	Argument of type '{}' is not assignable to parameter of type '{}'. Types of property '{}' are incompatible. Type '{}' is not assignable to type '{}'. Types of parameters '{}' and '{}' are incompatible. Type '{}' is not assignable to type '{}'. Type '{}' is not assignable to type '{}'. Profile rule: method parameters are not bivariant. TypeScript relates a method'{}'s parameters both ways; this profile checks them as a function type's, so a method that takes a narrower parameter type cannot stand in for one that takes a wider type.	1	1
+exercism-original	Error	TS2339 (language)	Property '{}' does not exist on type '{}'.	17	8
+exercism-original	Error	TS2348 (language)	Value of type '{}' is not callable. Did you mean to include '{}'?	10	6
+exercism-original	Error	TS2345 (language)	Argument of type '{}' is not assignable to parameter of type '{}'.	6	5
+exercism-original	Error	rule:dictionary-key	Dictionary keys are strings in this profile and are never coerced: use Map<K, V> for other keys.	5	3
+exercism-original	Error	rule:sort-without-comparator	'{}' without a comparator requires string elements, ordered by code point. Pass a comparator that orders the elements explicitly, such as '{}' for numbers.	5	2
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'x !== {n} && x === x'.	4	3
+exercism-original	Error	rule:absent-comparison	'{}' is never undefined: its type is '{}'. Remove the comparison, or add '{}' to the type where the value can be undefined.	3	1
+exercism-original	Error	rule:in-closed-keys	'{}' needs a closed set of property-name string literals. Name the member or use a Record.	3	3
+exercism-original	Error	rule:mapped-utility-keys	'{}' computes '{}' here, but a mapped object needs fixed identifier properties or the string index of Record<string, T>.	3	2
+exercism-original	Error	TS7006 (language)	Parameter '{}' implicitly has an '{}' type.	2	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'(params.minFactor !== undefined && params.minFactor !== {n} && params.minFactor === params.minFactor) ? params.minFactor : …'{}'params.minFactor ?? …'.	2	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'(x !== undefined && x !== {n} && x === x) ? x : …'{}'x ?? …'.	2	2
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'(x !== {n} && x === x) ? x : …'.	2	2
+exercism-original	Error	rule:function-member	A function'{}'name' is not in this profile: it has no reflection on functions. Write the name as a string where it is needed.	2	1
+exercism-original	Error	rule:math-random	Math.random is outside the profile: the program has no deterministic entropy source.	2	2
+exercism-original	Error	rule:readonly-to-writable	Value '{}': '{}' is readonly in '{}' and writable in '{}': the profile never converts a readonly member to a writable one.	2	1
+exercism-original	Error	rule:stateful-regex	RegExp.test requires a pattern without g or y. Use matchAll with g.	2	2
+exercism-original	Error	rule:type-without-representation	The new TypeScript compiler does not support this return type yet.	2	1
+exercism-original	Error	rule:writable-array-assertion	An assertion from '{}' to '{}' changes a writable array's element type. Writable arrays are invariant.	2	2
+exercism-original	Error	rule:ambiguous-union-literal	This object literal is assignable to several members of its union, '{}' and '{}', which are different object types: the profile does not choose which one it is. Give the members a discriminant, or declare the literal's type as one of them.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'(message !== "{}") ? message : …'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'(x !== "{}") ? … : x'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'converted !== "{}"'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'input !== "{}"'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'numberString !== "{}"'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'rnaStrand !== "{}"'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'word !== undefined && word !== "{}"'{}'word !== undefined'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'(maxFactor !== undefined && maxFactor !== {n} && maxFactor === maxFactor) ? maxFactor : …'{}'maxFactor ?? …'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'(minFactor !== undefined && minFactor !== {n} && minFactor === minFactor) ? minFactor : …'{}'minFactor ?? …'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'alreadyKnownMaxValue !== {n} && alreadyKnownMaxValue === alreadyKnownMaxValue'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'base !== {n} && base === base'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'left !== {n} && left === left'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'rows !== {n} && rows === rows'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'setItemsSize !== {n} && setItemsSize === setItemsSize'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'smallest.value !== null && smallest.value !== {n} && smallest.value === smallest.value'{}'smallest.value !== null'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'sum !== {n} && sum === sum'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'tmp !== {n} && tmp === tmp'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n}, which JavaScript treats like an absent value. For JavaScript'{}'array.length !== {n}'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n}, which JavaScript treats like an absent value. For JavaScript'{}'numberCombinations.length !== {n}'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n}, which JavaScript treats like an absent value. For JavaScript'{}'subject.observers.size !== {n}'.	1	1
+exercism-original	Error	rule:boolean-operands	A value of type '{}' is not a condition: it may hold a value such as "{}" or {n}, which JavaScript treats like an absent value. For JavaScript'{}'Boolean(subject.value)'{}'subject.value != null'.	1	1
+exercism-original	Error	rule:checked-assertion-cannot-pass	An assertion to '{}' is outside the profile because the source cannot have that run-time representation. Narrow the value with '{}', '{}' and '{}', checking elements and properties one at a time.	1	1
+exercism-original	Error	rule:dictionary-enumeration	Object.entries requires an open string-keyed dictionary. List the keys of a closed shape explicitly.	1	1
+exercism-original	Error	rule:dictionary-enumeration	Object.keys requires an open string-keyed dictionary. List the keys of a closed shape explicitly.	1	1
+exercism-original	Error	rule:dictionary-enumeration	Object.values requires an open string-keyed dictionary. List the keys of a closed shape explicitly.	1	1
+exercism-original	Error	rule:dictionary-spread	Spreading a dictionary ('{}') into an object is not in the profile: an object has a fixed layout. Name the entries the object needs, as in '{}'.	1	1
+exercism-original	Error	rule:for-in	'{}' is not in the profile: objects have fixed layouts; iterate over an array, a string, a '{}' or a '{}' with '{}'.	1	1
+exercism-original	Error	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because the fixed call signature supplies no type arguments to the generic function. A function value is stored as another function type only as the same closure, with nothing converted; write an arrow function that calls it, as in '{}'.	1	1
+exercism-original	Error	rule:locale-compare	String.localeCompare requires locale-specific collation data. The profile has no locale or collation data.	1	1
+exercism-original	Error	rule:loose-equality	'{}' is not supported: use '{}' (the profile has no coercing equality).	1	1
+exercism-original	Error	rule:module-let-without-initializer	A module-level variable that a function or another file uses needs an initializer in this profile, or a type that includes '{}': the function may run, or the file read it, before it is assigned.	1	1
+exercism-original	Error	rule:nested-empty-array	The nested empty array literal has no resolved element type. Annotate the containing array or property, as in '{}' or '{}'.	1	1
+exercism-original	Error	rule:regex-backreference	Regular expression backreferences are unsupported. Compare the captured group explicitly. Code-point position {n}.	1	1
+exercism-original	Error	rule:setter-without-getter	The accessor '{}' has a setter and no getter: in this profile an accessor declares a getter, since reading a setter alone would give the absent value, which its type does not say. Declare '{}' too.	1	1
+exercism-original	Error	rule:tuple-assertion	The new TypeScript compiler does not support a tuple assertion whose positions and length are not statically verified yet.	1	1
+exercism-original	Error	rule:type-without-representation	The new TypeScript compiler does not support a variable of type '{}' yet.	1	1
+exercism-original	Error	rule:type-without-representation	The new TypeScript compiler does not support the parameter '{}' of type '{}' yet.	1	1
+exercism-original	Error	rule:unchecked-assertion	The new TypeScript compiler does not support '{}' to the type '{}' yet.	1	1
+exercism-original	Error	rule:unwritten-array-slot	The slots of '{}' hold no value until they are written, and '{}' has no undefined to read from them. Write them where the array is made, as in '{}'.	1	1
+upstream	Error	rule:var	'{}' is not in the profile: a '{}' belongs to its whole function, is hoisted to its start and may be declared twice. Declare the variable with '{}' or '{}'.	178	61
+upstream	Error	rule:declare-on-value	The modifier '{}' is not in the profile here: a program'{}'s modules export, and nothing else provides one. Define the value in source or import it from a linked module.	92	42
+upstream	Error	TS7010 (language)	'{}', which lacks return-type annotation, implicitly has an '{}' return type.	90	10
+upstream	Error	TS7006 (language)	Parameter '{}' implicitly has an '{}' type.	54	17
+upstream	Error	TS2304 (language)	Cannot find name '{}'.	29	10
+upstream	Error	TS2454 (language)	Variable '{}' is used before being assigned.	21	4
+upstream	Error	TS2564 (language)	Property '{}' has no initializer and is not definitely assigned in the constructor.	20	7
+upstream	Error	TS2339 (language)	Property '{}' does not exist on type '{}'.	18	9
+upstream	Error	rule:type-without-representation	The new TypeScript compiler does not support storing a value of type '{}' yet.	17	9
+upstream	Error	rule:computed-member-key	A computed member key in a fixed layout requires a string or number literal, a constant enum member, or a const initialized with one.	16	6
+upstream	Error	rule:type-without-representation	The new TypeScript compiler does not support a variable of type '{}' yet.	15	8
+upstream	Error	rule:any	This value is '{}', which says nothing about what it is, and this use needs to know. Give it a type first: '{}' tests it there when the program runs. Or test it with '{}', '{}' or a guard before this use.	13	5
+upstream	Error	TS18048 (language)	'{}' is possibly '{}'.	12	3
+upstream	Error	TS7027 (language)	Unreachable code detected.	11	5
+upstream	Error	rule:function-property-bag	Functions as property bags are outside the profile. Store the function and its data in a fixed-shape object with a function-typed property.	10	5
+upstream	Error	rule:namespace-member-binding	A class, enum or import alias inside a namespace has no namespace member layout.	10	7
+upstream	Error	TS4114 (language)	This member must have an '{}' modifier because it overrides a member in the base class '{}'.	8	2
+upstream	Error	TS7008 (language)	Member '{}' implicitly has an '{}' type.	8	6
+upstream	Error	rule:profile-assignability	Profile rule: writable arrays are invariant in their element type. Build a fresh array at the destination element type.	8	4
+upstream	Error	rule:type-without-representation	The new TypeScript compiler does not support the parameter '{}' of type '{}' yet.	8	5
+upstream	Error	TS2322 (language)	Type '{}' is not assignable to type '{}'.	7	3
+upstream	Error	TS7032 (language)	Property '{}' implicitly has type '{}', because its set accessor lacks a parameter type annotation.	7	3
+upstream	Error	rule:symbol-outside-declaration	'{}' has no represented protocol hook.	7	4
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'x !== undefined && x !== "{}"'{}'x !== undefined'.	6	1
+upstream	Error	rule:accessor-types	The accessor '{}' reads a '{}' and is written a '{}': a property with two types is not supported yet. Give them the same type.	5	2
+upstream	Error	rule:evolving-let-flow-type	The evolving '{}' has no represented flow type for '{}' here.	5	1
+upstream	Error	rule:namespace-member-binding	A namespace binding needs a named, initialized module field.	5	2
+upstream	Error	TS7005 (language)	Variable '{}' implicitly has an '{}' type.	4	1
+upstream	Error	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because it returns a '{}', which '{}' gives as a '{}' only through a conversion. A function value is stored as another function type only as the same closure, with nothing converted; write an arrow function that calls it, as in '{}'.	4	2
+upstream	Error	rule:static-computed-access	The new TypeScript compiler does not support accessing a static class member through a computed key yet.	4	1
+upstream	Error	rule:stored-generic-function	This generic function type cannot be stored because its call uses optional, default or rest parameters, which a stored generic signature cannot yet describe.	4	2
+upstream	Error	rule:unknown-exact-test	No test when the program runs can tell whether this value of type '{}' is a '{}', so it cannot go where one is wanted. Give the value its type where it is made, or keep it as '{}' and test what it holds.	4	1
+upstream	Error	TS2351 (language)	This expression is not constructable.	3	2
+upstream	Error	TS7019 (language)	Rest parameter '{}' implicitly has an '{}' type.	3	3
+upstream	Error	TS7022 (language)	'{}' implicitly has type '{}' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.	3	1
+upstream	Error	rule:array-hole	An array literal cannot have a hole in this profile: arrays are dense, with no missing elements. Write the element, or '{}' in an array of a type that holds it.	3	2
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it may hold a value such as "{}" or {n}, which JavaScript treats like an absent value. For JavaScript'{}'Boolean(x)'{}'x != null'.	3	3
+upstream	Error	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because '{}' passes its argument {n} as a '{}', which the function takes as a '{}' only through a conversion. A function value is stored as another function type only as the same closure, with nothing converted; write an arrow function that calls it, as in '{}'.	3	2
+upstream	Error	rule:in-declared-member	'{}' on '{}' or '{}' needs a declared member layout. Narrow the receiver first.	3	2
+upstream	Error	rule:object-literal-accessor	An accessor in an object literal is not supported yet: its members are values, laid out as a fixed-shape object. Declare a class with the accessor, or write the value.	3	2
+upstream	Error	rule:optional-parameter-function-value	The new TypeScript compiler does not support a function with optional or default parameters used as a value yet.	3	1
+upstream	Error	rule:profile-assignability	Profile rule: writable arrays are invariant in their element type. Copy the elements into a new array of '{}', for example '{}'.	3	1
+upstream	Error	rule:stored-generic-function	This generic function type cannot be stored because the dependent mapped type '{}' needs an extra type argument at application.	3	1
+upstream	Error	rule:symbol-outside-declaration	'{}' is only allowed as the initializer of a top-level const symbol or token declaration.	3	3
+upstream	Error	rule:type-without-representation	The new TypeScript compiler does not support storing a value of type '{}' yet: its part '{}' has no value representation.	3	2
+upstream	Error	TS2304 (profile)	Cannot find name '{}'.	2	2
+upstream	Error	TS2554 (language)	Expected {n} arguments, but got {n}.	2	2
+upstream	Error	TS2683 (language)	'{}' implicitly has type '{}' because it does not have a type annotation.	2	2
+upstream	Error	TS7009 (language)	'{}' expression, whose target lacks a construct signature, implicitly has an '{}' type.	2	1
+upstream	Error	TS7034 (language)	Variable '{}' implicitly has type '{}' in some locations where its type cannot be determined.	2	1
+upstream	Error	rule:ambient-namespace-values	Ambient namespace and module declarations cannot supply or augment values in this profile: name an implementation or a contract.	2	2
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'(u.a ?? "{}") !== "{}"'{}'u.a !== undefined'.	2	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'(u.b ?? "{}") !== "{}"'{}'u.b !== undefined'.	2	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'x !== {n} && x === x'.	2	1
+upstream	Error	rule:boolean-operands	This function returns no value to test. Return a boolean.	2	1
+upstream	Error	rule:empty-array-element-type	The empty array literal has no resolved element type. Annotate the variable, as in '{}'.	2	2
+upstream	Error	rule:enum-redeclared	The enum '{}' is declared once in this profile: declarations of a value are not merged. Declare all its members in one enum.	2	1
+upstream	Error	rule:for-in	'{}' is not in the profile: objects have fixed layouts; iterate over an array, a string, a '{}' or a '{}' with '{}'.	2	1
+upstream	Error	rule:generic-base-override-types	The compiler cannot yet override '{}' of '{}' here: the result is '{}' in the override and '{}' in the overridden method, and they are stored differently. Declare the override with the overridden method's types.	2	1
+upstream	Error	rule:local-class	The new TypeScript compiler does not support a class declared inside a block or function where its constructor environment needs a closed layout yet.	2	1
+upstream	Error	rule:loose-equality	'{}' is not supported: use '{}' (the profile has no coercing equality).	2	2
+upstream	Error	rule:math-random	Math.random is outside the profile: the program has no deterministic entropy source.	2	1
+upstream	Error	rule:nested-empty-array	The nested empty array literal has no resolved element type. Annotate the containing array or property, as in '{}' or '{}'.	2	1
+upstream	Error	rule:object-domain-exact-test	A type predicate on '{}' or '{}' needs an exact runtime test.	2	1
+upstream	Error	rule:overloaded-function-value	An overloaded function used as a value is not supported yet. Call it directly or wrap the selected overload in an arrow.	2	2
+upstream	Error	rule:parameter-without-type	The new TypeScript compiler does not support the parameter '{}' without a type annotation or a function type from context yet.	2	1
+upstream	Error	rule:readonly-to-writable	Value '{}': '{}' is readonly in '{}' and writable in '{}': the profile never converts a readonly member to a writable one.	2	1
+upstream	Error	rule:shape-generic-method	The structural method '{}' requires one matching generic signature, including its binder constraints, parameters and result.	2	2
+upstream	Error	rule:static-field-without-initializer	Profile rule: the static field '{}' has no initializer, and its type '{}' does not include '{}', so a read could come before any assignment; give it an initializer, or a type that includes '{}'.	2	1
+upstream	Error	rule:static-receiver-rebinding	Forwarding the receiver through '{}' to an inherited static member is not supported yet. The static method '{}' uses '{}'. Write '{}' to use the declaring class.	2	1
+upstream	Error	rule:symbol-outside-declaration	Symbol.iterator requires a fixed method declaration or selection.	2	1
+upstream	Error	rule:type-without-representation	The new TypeScript compiler does not support a field of type '{}' yet.	2	2
+upstream	Error	rule:type-without-representation	The new TypeScript compiler does not support the object type '{}' with the member '{}' of type '{}' yet.	2	1
+upstream	Error	rule:type-without-representation	The new TypeScript compiler does not support this type annotation yet.	2	2
+upstream	Error	rule:value-conversion	The new TypeScript compiler does not support converting a value of type '{}' to type '{}' yet.	2	2
+upstream	Error	rule:writable-member-invariant	'{}' is writable in '{}', so its type must be exactly '{}' as in '{}', not '{}': writable members are invariant in this profile. Make '{}' readonly in '{}' to view it covariantly.	2	2
+upstream	Error	TS1203 (language)	Export assignment cannot be used when targeting ECMAScript modules. Consider using '{}' or another module format instead.	1	1
+upstream	Error	TS2345 (language)	Argument of type '{}' is not assignable to parameter of type '{}'.	1	1
+upstream	Error	TS2355 (language)	A function whose declared type is neither '{}', '{}', nor '{}' must return a value.	1	1
+upstream	Error	TS2394 (language)	This overload signature is not compatible with its implementation signature.	1	1
+upstream	Error	TS2503 (language)	Cannot find namespace '{}'.	1	1
+upstream	Error	TS2552 (language)	Cannot find name '{}'. Did you mean '{}'?	1	1
+upstream	Error	TS2612 (language)	Property '{}' will overwrite the base property in '{}'. If this is intentional, add an initializer. Otherwise, add a '{}' modifier or remove the redundant declaration.	1	1
+upstream	Error	TS2678 (language)	Type '{}' is not comparable to type '{}'.	1	1
+upstream	Error	TS2741 (language)	Property '{}' is missing in type '{}' but required in type '{}'.	1	1
+upstream	Error	TS7013 (language)	Construct signature, which lacks return-type annotation, implicitly has an '{}' return type.	1	1
+upstream	Error	TS7030 (language)	Not all code paths return a value.	1	1
+upstream	Error	TS7053 (language)	Element implicitly has an '{}' type because expression of type '{}' can'{}'Boolean'.	1	1
+upstream	Error	TS7057 (language)	'{}' expression implicitly results in an '{}' type because its containing generator lacks a return-type annotation.	1	1
+upstream	Error	caldril:TooManyErrors	Too many errors; suppressing further errors after {n}.	1	1
+upstream	Error	rule:arguments	'{}' is not in the profile: declare the parameters, or a rest parameter.	1	1
+upstream	Error	rule:arithmetic-operand	An arithmetic operand must be of type '{}'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'(x.name ?? "{}") !== "{}"'{}'x.name !== null'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'x !== null && x !== "{}"'{}'x !== null'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'n !== "{}" && n !== {n} && n === n'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'x !== null && x !== "{}" && x !== {n} && x === x'{}'x !== null'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'(E1.x !== {n} && E1.x === E1.x) ? E1.x : …'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'first !== {n} && first === first'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it may hold a value such as "{}" or {n}, which JavaScript treats like an absent value. For JavaScript'{}'Boolean(nameOrMap)'{}'nameOrMap != null'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it may hold a value such as "{}" or {n}, which JavaScript treats like an absent value. For JavaScript'{}'Boolean(node.parentNode) ? … : node.parentNode'{}'node.parentNode != null'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it may hold a value such as "{}" or {n}, which JavaScript treats like an absent value. For JavaScript'{}'Boolean(times)'{}'times != null'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it may hold a value such as "{}" or {n}, which JavaScript treats like an absent value. For JavaScript'{}'Boolean(x) ? x : …'{}'x ?? …'.	1	1
+upstream	Error	rule:boolean-operands	A value of type '{}' is not a condition: it may hold a value such as "{}" or {n}, which JavaScript treats like an absent value. For JavaScript'{}'Boolean(x)'.	1	1
+upstream	Error	rule:computed-base	A class'{}'extends Base'{}'extends m.Base'{}'s is, would make the class's layout depend on run time.	1	1
+upstream	Error	rule:computed-key-name	The computed member key '{}' cannot name a layout slot.	1	1
+upstream	Error	rule:dictionary-key	Dictionary keys are strings in this profile and are never coerced: use Map<K, V> for other keys.	1	1
+upstream	Error	rule:enum-computed-member	The enum member '{}' has no constant value: in this profile an enum's members are constants the compiler computes, from number and string literals, other members, and the operators + - * / % ** << >> >>> & | ^ ~ (and templates of them). A member computed at run time is not in the profile.	1	1
+upstream	Error	rule:fixed-global-redeclared	Redeclaring the built-in global '{}' is not in the profile: the compiler's runtime bindings are fixed.	1	1
+upstream	Error	rule:for-of-source	for await…of requires a represented iterator hook or built-in iterable.	1	1
+upstream	Error	rule:function-member	A function'{}'name' is not in this profile: it has no reflection on functions. Write the name as a string where it is needed.	1	1
+upstream	Error	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because it returns no value, and '{}' gives a '{}'. A function value is stored as another function type only as the same closure, with nothing converted; write an arrow function that calls it, as in '{}'.	1	1
+upstream	Error	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because the fixed call signature supplies no type arguments to the generic function. A function value is stored as another function type only as the same closure, with nothing converted; write an arrow function that calls it, as in '{}'.	1	1
+upstream	Error	rule:generator-types	A generator requires a matching synchronous or async library generator return type.	1	1
+upstream	Error	rule:import-equals	'{}' is not in the profile. Access the namespace member by its qualified name or use an ES module import.	1	1
+upstream	Error	rule:interface-class-merge	Merging an interface into a class supplies no fields or methods at runtime. Give the interface a distinct name and implement it on the class.	1	1
+upstream	Error	rule:iterator-value	An iterator is not supported as a value yet: '{}' of a Map is iterated with '{}' or spread where it is made. Spread it into an array to keep it, as in '{}'.	1	1
+upstream	Error	rule:library-function-value	'{}' is not supported as a value yet. Read a supported function member. Call the function or read the named member directly. To pass a function, write an arrow function that selects its arguments.	1	1
+upstream	Error	rule:library-object-value	'{}' is not a value in this profile: name a function directly or write '{}'.	1	1
+upstream	Error	rule:local-class	The new TypeScript compiler does not support extending a local class through a constructor value: the base evaluation and its environment cannot be forwarded yet.	1	1
+upstream	Error	rule:mapped-utility-keys	'{}' computes '{}' here, but a mapped object needs fixed identifier properties or the string index of Record<string, T>.	1	1
+upstream	Error	rule:namespace-member-binding	A namespace function field needs one fixed call signature.	1	1
+upstream	Error	rule:narrowing-without-representation	The new TypeScript compiler does not support a narrowed type yet: '{}' is declared '{}' and narrowed to '{}' here.	1	1
+upstream	Error	rule:optional-chain-representation	The new TypeScript compiler does not support an optional chain of type '{}' used as a value yet.	1	1
+upstream	Error	rule:profile-assignability	Argument of type '{}' is not assignable to parameter of type '{}'. An optional or rest tuple keeps its position types and layout through a writable alias. Profile rule: writable tuples are invariant in their element types. TypeScript lets them vary, but a write through the wider type could store an element the tuple cannot hold; copy the elements into a new tuple instead, for example '{}'.	1	1
+upstream	Error	rule:profile-assignability	Type '{}' does not satisfy the constraint '{}'. Property '{}' is incompatible with index signature. Type '{}' is not assignable to type '{}'. Profile rule: '{}' inside another type is not every type. TypeScript lets it stand for whatever is wanted, but nothing here would test it: give it its type where it is declared, or take the value out and test that.	1	1
+upstream	Error	rule:profile-assignability	Type '{}' is not assignable to type '{}'. Type '{}' is not assignable to type '{}'. Types of property '{}' are incompatible. Type '{}' is not assignable to type '{}'. Type '{}' is not assignable to type '{}'. Types of parameters '{}' and '{}' are incompatible. Type '{}' is not assignable to type '{}'. Profile rule: method parameters are not bivariant. TypeScript relates a method'{}'s parameters both ways; this profile checks them as a function type'{}'[...values]'{}'any' inside another type is not every type. TypeScript lets it stand for whatever is wanted, but nothing here would test it: give it its type where it is declared, or take the value out and test that.	1	1
+upstream	Error	rule:promise-executor	The new TypeScript compiler does not support new Promise(executor): resolve cannot distinguish all tasks and thenables from values of this result type yet.	1	1
+upstream	Error	rule:receiver-before-super	An argument of super(...) cannot use '{}': the object has not been constructed. Move this use into the constructor body after super(...) or after the fields have been initialized.	1	1
+upstream	Error	rule:receiver-in-parameter-default	A constructor parameter default cannot use the receiver. Move this use into the constructor body after super(...) or after the fields have been initialized.	1	1
+upstream	Error	rule:setter-without-getter	The accessor '{}' has a setter and no getter: in this profile an accessor declares a getter, since reading a setter alone would give the absent value, which its type does not say. Declare '{}' too.	1	1
+upstream	Error	rule:source-namespace-value	A source namespace is not a value in this profile: read its members by name. For a value, use a module namespace object, a class or an object.	1	1
+upstream	Error	rule:stateful-regex	RegExp.exec requires a pattern without g or y. Use matchAll with g.	1	1
+upstream	Error	rule:super-call-first	Constructors for derived classes must call '{}' as their first statement.	1	1
+upstream	Error	rule:symbol-keyed-member	A symbol-keyed member requires a represented unique symbol declaration.	1	1
+upstream	Error	rule:symbol-outside-declaration	'{}' is only available to declare a file-scope symbol or token.	1	1
+upstream	Error	rule:throw-non-class-object	Only an object of a class is thrown in this profile: an Error, an object of a class derived from it, or an object of another class of the program, not a '{}'. A catch receives the object thrown and tells what it is with '{}'. Throw '{}', or an object of a class that holds the value.	1	1
+upstream	Error	rule:unary-plus	Unary '{}' takes a number in this profile, not a '{}': it would convert its operand to a number. Parse a string with '{}' or '{}'.	1	1
+upstream	Error	rule:union-function-call	The new TypeScript compiler does not support calling a union of functions unless their fixed parameter types agree and their results are primitive values or absence yet.	1	1
+upstream	Error	rule:union-write	Writing member '{}' through the unnarrowed union '{}' needs a writable data member that the value fits in every member of the union: the value of type '{}' does not fit '{}', which declares '{}' as '{}'. Narrow the receiver before writing.	1	1
+upstream	Error	rule:unique-symbol-declaration	A unique symbol type requires a file-scope const initialized by Symbol.	1	1
+upstream	Error	rule:unknown-exact-test	A type predicate on '{}' needs an exact run-time test of its target. Use a primitive or non-generic class, or test the value directly.	1	1
+upstream	Error	rule:writable-field-views	The type argument '{}' stores '{}' as '{}'. Its writable constraint member requires exactly '{}'.	1	1
+upstream	Error	rule:writable-member-invariant	Value '{}': '{}' is writable in '{}', so its type must be exactly '{}' as in '{}', not '{}': writable members are invariant in this profile. Make '{}' readonly in '{}' to view it covariantly.	1	1

@@ -1,0 +1,307 @@
+# The coverage baseline (CoverageBaseline.cs). One row per program; see the class for each column.
+group	program	kind	class	attribution	hooks	location	node	language	view
+exercism	flatten-array	type	other	node	RefineInference	flatten-array.ts:2:10	CallExpression	(A & {})[]	A[]
+exercism	flatten-array	signature	instantiation	node	RefineInference	flatten-array.ts:2:10	CallExpression	(predicate: (value: A, index: number, array: A[]) => value is A & {}, thisArg?: unknown): (A & {})[]	(predicate: (value: A, index: number, array: A[]) => value is A, thisArg?: unknown): A[]
+exercism	flatten-array	contextual	other	function	RefineInference	flatten-array.ts:8:13	ArrowFunction	(value: A, index: number, array: A[]) => value is A & {}	(value: A, index: number, array: A[]) => value is A
+exercism	kindergarten-garden	type	other	node	RefineInference	kindergarten-garden.ts:41:10	CallExpression	Plant[][]	Plants[]
+exercism	kindergarten-garden	signature	instantiation	node	RefineInference	kindergarten-garden.ts:41:10	CallExpression	(callbackfn: (value: string, index: number, array: string[]) => Plant[], thisArg?: unknown): Plant[][]	(callbackfn: (value: string, index: number, array: string[]) => Plants, thisArg?: unknown): Plants[]
+exercism	kindergarten-garden	contextual	other	function	RefineInference	kindergarten-garden.ts:43:10	ArrowFunction	(value: string, index: number, array: string[]) => Plant[]	(value: string, index: number, array: string[]) => Plants
+exercism	kindergarten-garden	contextual	other	unattributed	-	kindergarten-garden.ts:44:7	CallExpression	Plant[]	Plants
+exercism	linked-list	type	wider	unattributed	-	linked-list.ts:54:23	PropertyAccessExpression	Node<T>	Node<T> | undefined
+exercism	linked-list	type	wider	unattributed	-	linked-list.ts:54:28	Identifier	Node<T>	Node<T> | undefined
+exercism	linked-list	type	wider	unattributed	-	linked-list.ts:82:23	PropertyAccessExpression	Node<T>	Node<T> | undefined
+exercism	linked-list	type	wider	unattributed	-	linked-list.ts:82:28	Identifier	Node<T>	Node<T> | undefined
+exercism	poker	type	other	unattributed	-	poker.ts:193:23	PropertyAccessExpression	5	number
+exercism	poker	type	other	unattributed	-	poker.ts:193:30	Identifier	5	number
+exercism	react	type	wider	unattributed	-	main.ts:106:9	Identifier	undefined	number | undefined
+exercism	react	type	wider	unattributed	-	main.ts:108:15	Identifier	undefined	number | undefined
+exercism	robot-simulator	type	other	node	RefineInference	robot-simulator.ts:21:12	CallExpression	("advance" | "turnLeft" | "turnRight")[]	Instruction[]
+exercism	robot-simulator	signature	instantiation	node	RefineInference	robot-simulator.ts:21:12	CallExpression	(callbackfn: (value: string, index: number, array: string[]) => "advance" | "turnLeft" | "turnRight", thisArg?: unknown): ("advance" | "turnLeft" | "turnRight")...	(callbackfn: (value: string, index: number, array: string[]) => Instruction, thisArg?: unknown): Instruction[]
+exercism	robot-simulator	contextual	other	function	RefineInference	robot-simulator.ts:21:23	ArrowFunction	(value: string, index: number, array: string[]) => "advance" | "turnLeft" | "turnRight"	(value: string, index: number, array: string[]) => Instruction
+exercism	robot-simulator	contextual	wider	unattributed	-	robot-simulator.ts:24:18	StringLiteral	"advance" | "turnLeft" | "turnRight"	Instruction
+exercism	robot-simulator	contextual	wider	unattributed	-	robot-simulator.ts:26:18	StringLiteral	"advance" | "turnLeft" | "turnRight"	Instruction
+exercism	robot-simulator	contextual	wider	unattributed	-	robot-simulator.ts:28:18	StringLiteral	"advance" | "turnLeft" | "turnRight"	Instruction
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:53:16	PropertyAccessExpression	"east" | "south" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:53:21	Identifier	"east" | "south" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:55:16	PropertyAccessExpression	"east" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:55:21	Identifier	"east" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:57:16	PropertyAccessExpression	"west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:57:21	Identifier	"west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:65:16	PropertyAccessExpression	"east" | "south" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:65:21	Identifier	"east" | "south" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:67:16	PropertyAccessExpression	"east" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:67:21	Identifier	"east" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:69:16	PropertyAccessExpression	"west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:69:21	Identifier	"west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:77:16	PropertyAccessExpression	"east" | "south" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:77:21	Identifier	"east" | "south" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:79:16	PropertyAccessExpression	"east" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:79:21	Identifier	"east" | "west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:81:16	PropertyAccessExpression	"west"	Bearing
+exercism	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:81:21	Identifier	"west"	Bearing
+exercism-original	kindergarten-garden	type	other	node	RefineInference	kindergarten-garden.ts:41:10	CallExpression	Plant[][]	Plants[]
+exercism-original	kindergarten-garden	signature	instantiation	node	RefineInference	kindergarten-garden.ts:41:10	CallExpression	(callbackfn: (value: string, index: number, array: string[]) => Plant[], thisArg?: unknown): Plant[][]	(callbackfn: (value: string, index: number, array: string[]) => Plants, thisArg?: unknown): Plants[]
+exercism-original	kindergarten-garden	contextual	other	function	RefineInference	kindergarten-garden.ts:43:10	ArrowFunction	(value: string, index: number, array: string[]) => Plant[]	(value: string, index: number, array: string[]) => Plants
+exercism-original	kindergarten-garden	contextual	other	unattributed	-	kindergarten-garden.ts:44:7	CallExpression	Plant[]	Plants
+exercism-original	linked-list	type	wider	unattributed	-	linked-list.ts:54:23	PropertyAccessExpression	Node<T>	Node<T> | undefined
+exercism-original	linked-list	type	wider	unattributed	-	linked-list.ts:54:28	Identifier	Node<T>	Node<T> | undefined
+exercism-original	linked-list	type	wider	unattributed	-	linked-list.ts:82:23	PropertyAccessExpression	Node<T>	Node<T> | undefined
+exercism-original	linked-list	type	wider	unattributed	-	linked-list.ts:82:28	Identifier	Node<T>	Node<T> | undefined
+exercism-original	poker	type	other	unattributed	-	poker.ts:193:23	PropertyAccessExpression	5	number
+exercism-original	poker	type	other	unattributed	-	poker.ts:193:30	Identifier	5	number
+exercism-original	react	type	wider	unattributed	-	main.ts:106:9	Identifier	undefined	number | undefined
+exercism-original	react	type	wider	unattributed	-	main.ts:108:15	Identifier	undefined	number | undefined
+exercism-original	robot-simulator	type	other	node	RefineInference	robot-simulator.ts:21:12	CallExpression	("advance" | "turnLeft" | "turnRight")[]	Instruction[]
+exercism-original	robot-simulator	signature	instantiation	node	RefineInference	robot-simulator.ts:21:12	CallExpression	(callbackfn: (value: string, index: number, array: string[]) => "advance" | "turnLeft" | "turnRight", thisArg?: unknown): ("advance" | "turnLeft" | "turnRight")...	(callbackfn: (value: string, index: number, array: string[]) => Instruction, thisArg?: unknown): Instruction[]
+exercism-original	robot-simulator	contextual	other	function	RefineInference	robot-simulator.ts:21:23	ArrowFunction	(value: string, index: number, array: string[]) => "advance" | "turnLeft" | "turnRight"	(value: string, index: number, array: string[]) => Instruction
+exercism-original	robot-simulator	contextual	wider	unattributed	-	robot-simulator.ts:24:18	StringLiteral	"advance" | "turnLeft" | "turnRight"	Instruction
+exercism-original	robot-simulator	contextual	wider	unattributed	-	robot-simulator.ts:26:18	StringLiteral	"advance" | "turnLeft" | "turnRight"	Instruction
+exercism-original	robot-simulator	contextual	wider	unattributed	-	robot-simulator.ts:28:18	StringLiteral	"advance" | "turnLeft" | "turnRight"	Instruction
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:53:16	PropertyAccessExpression	"east" | "south" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:53:21	Identifier	"east" | "south" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:55:16	PropertyAccessExpression	"east" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:55:21	Identifier	"east" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:57:16	PropertyAccessExpression	"west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:57:21	Identifier	"west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:65:16	PropertyAccessExpression	"east" | "south" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:65:21	Identifier	"east" | "south" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:67:16	PropertyAccessExpression	"east" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:67:21	Identifier	"east" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:69:16	PropertyAccessExpression	"west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:69:21	Identifier	"west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:77:16	PropertyAccessExpression	"east" | "south" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:77:21	Identifier	"east" | "south" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:79:16	PropertyAccessExpression	"east" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:79:21	Identifier	"east" | "west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:81:16	PropertyAccessExpression	"west"	Bearing
+exercism-original	robot-simulator	type	wider	unattributed	-	robot-simulator.ts:81:21	Identifier	"west"	Bearing
+exercism-original	word-search	type	other	node	RefineInference	word-search.ts:135:7	CallExpression	any[]	number[][][]
+exercism-original	word-search	signature	instantiation	node	RefineInference	word-search.ts:135:7	CallExpression	(callbackfn: (value: number[][], index: number, array: number[][][]) => any, thisArg?: unknown): any[]	(callbackfn: (value: number[][], index: number, array: number[][][]) => number[][], thisArg?: unknown): number[][][]
+exercism-original	word-search	contextual	other	function	RefineInference	word-search.ts:135:47	ArrowFunction	(value: number[][], index: number, array: number[][][]) => any	(value: number[][], index: number, array: number[][][]) => number[][]
+exercism-original	word-search	contextual	error	unattributed	-	word-search.ts:140:16	CallExpression	any	number[][]
+programs	access-policies	type	wider	unattributed	-	engine.ts:36:72	PropertyAccessExpression	string	string | null
+programs	access-policies	type	wider	unattributed	-	engine.ts:36:81	Identifier	string	string | null
+programs	aho-corasick	type	other	node	RefineInference	apps.ts:163:12	CallExpression	{ motif: Motif; forward: number; reverse: number; palindrome: boolean; }[]	MotifCount[]
+programs	aho-corasick	signature	instantiation	node	RefineInference	apps.ts:163:12	CallExpression	(callbackfn: (value: Motif, index: number, array: readonly Motif[]) => { motif: Motif; forward: number; reverse: number; palindrome: boolean; }, thisArg?: unkno...	(callbackfn: (value: Motif, index: number, array: readonly Motif[]) => MotifCount, thisArg?: unknown): MotifCount[]
+programs	aho-corasick	contextual	other	function	RefineInference	apps.ts:163:28	ArrowFunction	(value: Motif, index: number, array: readonly Motif[]) => { motif: Motif; forward: number; reverse: number; palindrome: boolean; }	(value: Motif, index: number, array: readonly Motif[]) => MotifCount
+programs	aho-corasick	contextual	other	unattributed	-	apps.ts:166:14	ObjectLiteralExpression	{ motif: Motif; forward: number; reverse: number; palindrome: boolean; }	MotifCount
+programs	approval-workflow	type	wider	unattributed	-	main.ts:73:92	PropertyAccessExpression	"approved" | "expired" | "in-review" | "rework" | "withdrawn"	DocState
+programs	approval-workflow	type	wider	unattributed	-	main.ts:73:101	Identifier	"approved" | "expired" | "in-review" | "rework" | "withdrawn"	DocState
+programs	arith-parser	type	wider	unattributed	-	parser.ts:119:13	PropertyAccessExpression	"comma" | "end" | "op" | "rparen"	TokenKind
+programs	arith-parser	type	wider	unattributed	-	parser.ts:119:19	Identifier	"comma" | "end" | "op" | "rparen"	TokenKind
+programs	async-crawler	type	wider	unattributed	-	crawler.ts:228:13	PropertyAccessExpression	string	string | undefined
+programs	async-crawler	type	wider	unattributed	-	crawler.ts:228:20	Identifier	string	string | undefined
+programs	async-crawler	type	other	node	RefineInference	crawler.ts:286:12	CallExpression	{ url: string; detail: string; referrers: string[]; }[]	Finding[]
+programs	async-crawler	signature	instantiation	node	RefineInference	crawler.ts:286:12	CallExpression	(callbackfn: (value: string, index: number, array: string[]) => { url: string; detail: string; referrers: string[]; }, thisArg?: unknown): { url: string; detail...	(callbackfn: (value: string, index: number, array: string[]) => Finding, thisArg?: unknown): Finding[]
+programs	async-crawler	contextual	other	function	RefineInference	crawler.ts:286:43	ArrowFunction	(value: string, index: number, array: string[]) => { url: string; detail: string; referrers: string[]; }	(value: string, index: number, array: string[]) => Finding
+programs	async-crawler	contextual	other	unattributed	-	crawler.ts:286:52	ParenthesizedExpression	{ url: string; detail: string; referrers: string[]; }	Finding
+programs	async-crawler	contextual	other	unattributed	-	crawler.ts:286:53	ObjectLiteralExpression	{ url: string; detail: string; referrers: string[]; }	Finding
+programs	async-crawler	contextual	other	unattributed	-	crawler.ts:289:18	CallExpression	string[]	readonly string[]
+programs	async-etl-batches	type	other	node	RefineInference	pipeline.ts:32:12	ArrayLiteralExpression	[{ line: number; text: string; }[], boolean]	[RawRecord[], boolean]
+programs	async-etl-batches	type	other	node	RefineInference	pipeline.ts:32:13	CallExpression	{ line: number; text: string; }[]	RawRecord[]
+programs	async-etl-batches	signature	instantiation	node	RefineInference	pipeline.ts:32:13	CallExpression	(callbackfn: (value: string, index: number, array: string[]) => { line: number; text: string; }, thisArg?: unknown): { line: number; text: string; }[]	(callbackfn: (value: string, index: number, array: string[]) => RawRecord, thisArg?: unknown): RawRecord[]
+programs	async-etl-batches	contextual	other	function	RefineInference	pipeline.ts:32:23	ArrowFunction	(value: string, index: number, array: string[]) => { line: number; text: string; }	(value: string, index: number, array: string[]) => RawRecord
+programs	async-etl-batches	contextual	other	unattributed	-	pipeline.ts:32:41	ParenthesizedExpression	{ line: number; text: string; }	RawRecord
+programs	async-etl-batches	contextual	other	unattributed	-	pipeline.ts:32:42	ObjectLiteralExpression	{ line: number; text: string; }	RawRecord
+programs	bank-queue	type	other	node	RefineInference	branch.ts:50:5	BinaryExpression	{ name: string; handles: readonly Errand[]; current: null; busyUntil: number; served: number; busyTicks: number; }[]	Teller[]
+programs	bank-queue	type	other	node	RefineInference	branch.ts:50:20	CallExpression	{ name: string; handles: readonly Errand[]; current: null; busyUntil: number; served: number; busyTicks: number; }[]	Teller[]
+programs	bank-queue	signature	instantiation	node	RefineInference	branch.ts:50:20	CallExpression	(callbackfn: (value: { name: string; handles: readonly Errand[]; }, index: number, array: readonly { name: string; handles: readonly Errand[]; }[]) => { name: s...	(callbackfn: (value: { name: string; handles: readonly Errand[]; }, index: number, array: readonly { name: string; handles: readonly Errand[]; }[]) => Teller, t...
+programs	bank-queue	contextual	other	function	RefineInference	branch.ts:50:32	ArrowFunction	(value: { name: string; handles: readonly Errand[]; }, index: number, array: readonly { name: string; handles: readonly Errand[]; }[]) => { name: string; handle...	(value: { name: string; handles: readonly Errand[]; }, index: number, array: readonly { name: string; handles: readonly Errand[]; }[]) => Teller
+programs	bank-queue	contextual	other	unattributed	-	branch.ts:50:39	ParenthesizedExpression	{ name: string; handles: readonly Errand[]; current: null; busyUntil: number; served: number; busyTicks: number; }	Teller
+programs	bank-queue	contextual	other	unattributed	-	branch.ts:50:40	ObjectLiteralExpression	{ name: string; handles: readonly Errand[]; current: null; busyUntil: number; served: number; busyTicks: number; }	Teller
+programs	bank-queue	contextual	wider	unattributed	-	branch.ts:53:16	NullKeyword	null	Customer | null
+programs	binary-search-tree	type	wider	unattributed	-	tree.ts:87:14	PropertyAccessExpression	TreeNode<T>	TreeNode<T> | null
+programs	binary-search-tree	type	wider	unattributed	-	tree.ts:87:19	Identifier	TreeNode<T>	TreeNode<T> | null
+programs	binary-search-tree	type	wider	unattributed	-	tree.ts:94:34	PropertyAccessExpression	TreeNode<T>	TreeNode<T> | null
+programs	binary-search-tree	type	wider	unattributed	-	tree.ts:94:39	Identifier	TreeNode<T>	TreeNode<T> | null
+programs	btree-index	type	other	node	RefineInference	main.ts:102:27	CallExpression	{ priority: number; label: string; }[]	Ticket[]
+programs	btree-index	signature	instantiation	node	RefineInference	main.ts:102:27	CallExpression	(callbackfn: (value: number, index: number, array: number[]) => { priority: number; label: string; }, thisArg?: unknown): { priority: number; label: string; }[]	(callbackfn: (value: number, index: number, array: number[]) => Ticket, thisArg?: unknown): Ticket[]
+programs	btree-index	contextual	other	function	RefineInference	main.ts:102:59	ArrowFunction	(value: number, index: number, array: number[]) => { priority: number; label: string; }	(value: number, index: number, array: number[]) => Ticket
+programs	btree-index	contextual	other	unattributed	-	main.ts:102:73	ParenthesizedExpression	{ priority: number; label: string; }	Ticket
+programs	btree-index	contextual	other	unattributed	-	main.ts:102:74	ObjectLiteralExpression	{ priority: number; label: string; }	Ticket
+programs	call-graph-scc	type	other	node	RefineInference	main.ts:144:29	CallExpression	never[][]	number[][]
+programs	call-graph-scc	signature	instantiation	node	RefineInference	main.ts:144:29	CallExpression	(callbackfn: (value: readonly number[], index: number, array: readonly (readonly number[])[]) => never[], thisArg?: unknown): never[][]	(callbackfn: (value: readonly number[], index: number, array: readonly (readonly number[])[]) => number[], thisArg?: unknown): number[][]
+programs	call-graph-scc	contextual	other	function	RefineInference	main.ts:144:52	ArrowFunction	(value: readonly number[], index: number, array: readonly (readonly number[])[]) => never[]	(value: readonly number[], index: number, array: readonly (readonly number[])[]) => number[]
+programs	call-graph-scc	contextual	other	unattributed	-	main.ts:144:58	ArrayLiteralExpression	never[]	number[]
+programs	chess-perft	type	wider	unattributed	-	board.ts:142:16	PropertyAccessExpression	"castle" | "double" | "normal"	MoveKind
+programs	chess-perft	type	wider	unattributed	-	board.ts:142:21	Identifier	"castle" | "double" | "normal"	MoveKind
+programs	chess-perft	type	other	unattributed	-	fen.ts:119:7	PropertyAccessExpression	4 | 6	number
+programs	chess-perft	type	other	unattributed	-	fen.ts:119:14	Identifier	4 | 6	number
+programs	connect-four	type	wider	unattributed	-	match.ts:41:16	PropertyAccessExpression	Player	Player | undefined
+programs	connect-four	type	wider	unattributed	-	match.ts:41:23	Identifier	Player	Player | undefined
+programs	connect-four	type	wider	unattributed	-	match.ts:42:13	PropertyAccessExpression	Player	Player | undefined
+programs	connect-four	type	wider	unattributed	-	match.ts:42:20	Identifier	Player	Player | undefined
+programs	connect-four	type	other	node	RefineInference	match.ts:52:10	CallExpression	{ label: string; result: SearchResult; }[]	Analysis[]
+programs	connect-four	signature	instantiation	node	RefineInference	match.ts:52:10	CallExpression	(callbackfn: (value: [string, Searcher], index: number, array: readonly [string, Searcher][]) => { label: string; result: SearchResult; }, thisArg?: unknown): ....	(callbackfn: (value: [string, Searcher], index: number, array: readonly [string, Searcher][]) => Analysis, thisArg?: unknown): Analysis[]
+programs	connect-four	contextual	other	function	RefineInference	match.ts:52:24	ArrowFunction	(value: [string, Searcher], index: number, array: readonly [string, Searcher][]) => { label: string; result: SearchResult; }	(value: [string, Searcher], index: number, array: readonly [string, Searcher][]) => Analysis
+programs	connect-four	contextual	other	unattributed	-	match.ts:52:47	ParenthesizedExpression	{ label: string; result: SearchResult; }	Analysis
+programs	connect-four	contextual	other	unattributed	-	match.ts:52:48	ObjectLiteralExpression	{ label: string; result: SearchResult; }	Analysis
+programs	event-ledger	type	wider	unattributed	-	account.ts:81:7	PropertyAccessExpression	"closed" | "frozen" | "open"	Status
+programs	event-ledger	type	wider	unattributed	-	account.ts:81:13	Identifier	"closed" | "frozen" | "open"	Status
+programs	event-ledger	type	wider	unattributed	-	account.ts:84:7	PropertyAccessExpression	"frozen" | "open"	Status
+programs	event-ledger	type	wider	unattributed	-	account.ts:84:13	Identifier	"frozen" | "open"	Status
+programs	feed-aggregator	type	other	node	RefineInference	feeds.ts:58:10	CallExpression	{ id: string; source: string; timestamp: number; title: string; tags: string[]; }[]	FeedItem[]
+programs	feed-aggregator	signature	instantiation	node	RefineInference	feeds.ts:58:10	CallExpression	(callbackfn: (value: Row, index: number, array: readonly Row[]) => { id: string; source: string; timestamp: number; title: string; tags: string[]; }, thisArg?: ...	(callbackfn: (value: Row, index: number, array: readonly Row[]) => FeedItem, thisArg?: unknown): FeedItem[]
+programs	feed-aggregator	contextual	other	function	RefineInference	feeds.ts:58:19	ArrowFunction	(value: Row, index: number, array: readonly Row[]) => { id: string; source: string; timestamp: number; title: string; tags: string[]; }	(value: Row, index: number, array: readonly Row[]) => FeedItem
+programs	feed-aggregator	contextual	other	unattributed	-	feeds.ts:58:53	ParenthesizedExpression	{ id: string; source: string; timestamp: number; title: string; tags: string[]; }	FeedItem
+programs	feed-aggregator	contextual	other	unattributed	-	feeds.ts:58:54	ObjectLiteralExpression	{ id: string; source: string; timestamp: number; title: string; tags: string[]; }	FeedItem
+programs	feed-aggregator	contextual	other	unattributed	-	feeds.ts:58:92	CallExpression	string[]	readonly string[]
+programs	formula-workbook	type	wider	unattributed	-	parser.ts:119:13	PropertyAccessExpression	"comma" | "end" | "op" | "rparen"	TokenKind
+programs	formula-workbook	type	wider	unattributed	-	parser.ts:119:19	Identifier	"comma" | "end" | "op" | "rparen"	TokenKind
+programs	hindley-milner	type	wider	unattributed	-	syntax.ts:172:14	PropertyAccessExpression	"int" | "name"	"end" | "int" | "name" | "symbol"
+programs	hindley-milner	type	wider	unattributed	-	syntax.ts:172:20	Identifier	"int" | "name"	"end" | "int" | "name" | "symbol"
+programs	interlibrary-holds	type	wider	unattributed	-	list.ts:108:9	BinaryExpression	ListNode<T>	ListNode<T> | null
+programs	interlibrary-holds	type	wider	unattributed	-	list.ts:108:16	PropertyAccessExpression	ListNode<T>	ListNode<T> | null
+programs	interlibrary-holds	type	wider	unattributed	-	list.ts:108:21	Identifier	ListNode<T>	ListNode<T> | null
+programs	interval-tree	type	wider	function	RefineInference	tree.ts:148:36	PropertyAccessExpression	TreeNode<T>	TreeNode<T> | undefined
+programs	interval-tree	type	wider	function	RefineInference	tree.ts:148:41	Identifier	TreeNode<T>	TreeNode<T> | undefined
+programs	lazy-seq	type	wider	unattributed	-	seq.ts:268:12	Identifier	undefined	T | undefined
+programs	linked-list	type	wider	unattributed	-	list.ts:104:9	BinaryExpression	ListNode<T>	ListNode<T> | null
+programs	linked-list	type	wider	unattributed	-	list.ts:104:16	PropertyAccessExpression	ListNode<T>	ListNode<T> | null
+programs	linked-list	type	wider	unattributed	-	list.ts:104:21	Identifier	ListNode<T>	ListNode<T> | null
+programs	order-book	type	other	node	RefineInference	book.ts:251:12	CallExpression	{ price: number; quantity: number; orders: number; }[]	Quote[]
+programs	order-book	signature	instantiation	node	RefineInference	book.ts:251:12	CallExpression	(callbackfn: (value: PriceLevel, index: number, array: PriceLevel[]) => { price: number; quantity: number; orders: number; }, thisArg?: unknown): { price: numbe...	(callbackfn: (value: PriceLevel, index: number, array: PriceLevel[]) => Quote, thisArg?: unknown): Quote[]
+programs	order-book	contextual	other	function	RefineInference	book.ts:251:23	ArrowFunction	(value: PriceLevel, index: number, array: PriceLevel[]) => { price: number; quantity: number; orders: number; }	(value: PriceLevel, index: number, array: PriceLevel[]) => Quote
+programs	order-book	contextual	other	unattributed	-	book.ts:251:34	ParenthesizedExpression	{ price: number; quantity: number; orders: number; }	Quote
+programs	order-book	contextual	other	unattributed	-	book.ts:251:35	ObjectLiteralExpression	{ price: number; quantity: number; orders: number; }	Quote
+programs	persistent-map	type	wider	unattributed	-	hamt.ts:201:21	PropertyAccessExpression	TrieNode<K, V>	TrieNode<K, V> | undefined
+programs	persistent-map	type	wider	unattributed	-	hamt.ts:201:26	Identifier	TrieNode<K, V>	TrieNode<K, V> | undefined
+programs	pivot-tables	type	wider	function	RefineInference	aggregate.ts:77:31	PropertyAccessExpression	NumericOp	"count" | "distinct" | NumericOp
+programs	pivot-tables	type	wider	function	RefineInference	aggregate.ts:77:36	Identifier	NumericOp	"count" | "distinct" | NumericOp
+programs	pivot-tables	type	other	node	RefineInference	render.ts:43:14	CallExpression	("no" | "yes")[]	string[]
+programs	pivot-tables	signature	instantiation	node	RefineInference	render.ts:43:14	CallExpression	(callbackfn: (value: boolean, index: number, array: readonly boolean[]) => "no" | "yes", thisArg?: unknown): ("no" | "yes")[]	(callbackfn: (value: boolean, index: number, array: readonly boolean[]) => string, thisArg?: unknown): string[]
+programs	pivot-tables	contextual	other	function	RefineInference	render.ts:43:32	ArrowFunction	(value: boolean, index: number, array: readonly boolean[]) => "no" | "yes"	(value: boolean, index: number, array: readonly boolean[]) => string
+programs	pivot-tables	contextual	other	unattributed	-	render.ts:43:43	ParenthesizedExpression	"no" | "yes"	string
+programs	pivot-tables	contextual	other	unattributed	-	render.ts:43:44	ConditionalExpression	"no" | "yes"	string
+programs	pivot-tables	contextual	other	unattributed	-	render.ts:43:52	StringLiteral	"no" | "yes"	string
+programs	pivot-tables	contextual	other	unattributed	-	render.ts:43:60	StringLiteral	"no" | "yes"	string
+programs	poker-hands	type	other	node	RefineInference	showdown.ts:45:10	CallExpression	{ seat: Seat; best: HandValue; won: number; }[]	Standing[]
+programs	poker-hands	signature	instantiation	node	RefineInference	showdown.ts:45:10	CallExpression	(callbackfn: (value: Seat, index: number, array: readonly Seat[]) => { seat: Seat; best: HandValue; won: number; }, thisArg?: unknown): { seat: Seat; best: Hand...	(callbackfn: (value: Seat, index: number, array: readonly Seat[]) => Standing, thisArg?: unknown): Standing[]
+programs	poker-hands	contextual	other	function	RefineInference	showdown.ts:45:20	ArrowFunction	(value: Seat, index: number, array: readonly Seat[]) => { seat: Seat; best: HandValue; won: number; }	(value: Seat, index: number, array: readonly Seat[]) => Standing
+programs	poker-hands	contextual	other	unattributed	-	showdown.ts:48:14	ObjectLiteralExpression	{ seat: Seat; best: HandValue; won: number; }	Standing
+programs	poker-hands	contextual	other	unattributed	-	showdown.ts:52:12	ObjectLiteralExpression	{ seat: Seat; best: HandValue; won: number; }	Standing
+programs	poker-hands	type	other	node	RefineInference	showdown.ts:88:29	CallExpression	never[][]	Card[][]
+programs	poker-hands	signature	instantiation	node	RefineInference	showdown.ts:88:29	CallExpression	(callbackfn: (value: string, index: number, array: readonly string[]) => never[], thisArg?: unknown): never[][]	(callbackfn: (value: string, index: number, array: readonly string[]) => Card[], thisArg?: unknown): Card[][]
+programs	poker-hands	contextual	other	function	RefineInference	showdown.ts:88:44	ArrowFunction	(value: string, index: number, array: readonly string[]) => never[]	(value: string, index: number, array: readonly string[]) => Card[]
+programs	poker-hands	contextual	other	unattributed	-	showdown.ts:88:50	ArrayLiteralExpression	never[]	Card[]
+programs	pratt-calc	type	other	unattributed	-	parser.ts:145:39	PropertyAccessExpression	"!" | "+" | "-"	string
+programs	pratt-calc	type	other	unattributed	-	parser.ts:145:45	Identifier	"!" | "+" | "-"	string
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:93:14	PropertyAccessExpression	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:93:19	Identifier	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:106:14	PropertyAccessExpression	"CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:106:19	Identifier	"CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:107:14	PropertyAccessExpression	"CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:107:19	Identifier	"CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:190:54	PropertyAccessExpression	"SYN_SENT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:190:59	Identifier	"SYN_SENT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:193:52	PropertyAccessExpression	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:193:57	Identifier	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:254:16	PropertyAccessExpression	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:254:21	Identifier	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "FIN_WAIT_1" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:255:16	PropertyAccessExpression	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	unattributed	-	endpoint.ts:255:21	Identifier	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	function	RefineInference	endpoint.ts:267:16	PropertyAccessExpression	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	function	RefineInference	endpoint.ts:267:21	Identifier	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_2" | "LAST_ACK" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	function	RefineInference	endpoint.ts:268:16	PropertyAccessExpression	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_2" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	protocol-handshake	type	wider	function	RefineInference	endpoint.ts:268:21	Identifier	"CLOSED" | "CLOSE_WAIT" | "CLOSING" | "ESTABLISHED" | "FIN_WAIT_2" | "LISTEN" | "SYN_RCVD" | "SYN_SENT" | "TIME_WAIT"	State
+programs	query-engine	type	wider	unattributed	-	parser.ts:110:9	PropertyAccessExpression	"end" | "string" | "symbol" | "word"	TokenType
+programs	query-engine	type	wider	unattributed	-	parser.ts:110:15	Identifier	"end" | "string" | "symbol" | "word"	TokenType
+programs	query-engine	type	wider	unattributed	-	parser.ts:113:9	PropertyAccessExpression	"end" | "symbol" | "word"	"end" | "number" | "symbol" | "word"
+programs	query-engine	type	wider	unattributed	-	parser.ts:113:15	Identifier	"end" | "symbol" | "word"	"end" | "number" | "symbol" | "word"
+programs	query-engine	type	wider	unattributed	-	executor.ts:120:28	PropertyAccessExpression	"avg" | "sum"	AggregateName
+programs	query-engine	type	wider	unattributed	-	executor.ts:120:38	Identifier	"avg" | "sum"	AggregateName
+programs	query-engine	type	wider	unattributed	-	executor.ts:124:10	PropertyAccessExpression	"avg" | "sum"	AggregateName
+programs	query-engine	type	wider	unattributed	-	executor.ts:124:20	Identifier	"avg" | "sum"	AggregateName
+programs	query-engine	type	wider	function	RefineInference	executor.ts:137:48	PropertyAccessExpression	string	string | null
+programs	query-engine	type	wider	function	RefineInference	executor.ts:137:58	Identifier	string	string | null
+programs	query-engine	type	other	node	RefineInference	data.ts:5:23	CallExpression	Map<string, Literal>[]	Row[]
+programs	query-engine	signature	instantiation	node	RefineInference	data.ts:5:23	CallExpression	(callbackfn: (value: readonly Literal[], index: number, array: readonly (readonly Literal[])[]) => Map<string, Literal>, thisArg?: unknown): Map<string, Literal...	(callbackfn: (value: readonly Literal[], index: number, array: readonly (readonly Literal[])[]) => Row, thisArg?: unknown): Row[]
+programs	query-engine	contextual	other	function	RefineInference	data.ts:5:35	ArrowFunction	(value: readonly Literal[], index: number, array: readonly (readonly Literal[])[]) => Map<string, Literal>	(value: readonly Literal[], index: number, array: readonly (readonly Literal[])[]) => Row
+programs	query-engine	contextual	other	unattributed	-	data.ts:10:12	Identifier	Map<string, Literal>	Row
+programs	radio-lineup	type	other	node	RefineInference	main.ts:116:10	CallExpression	{ artist: string; mandatory: boolean; cuts: Cut[]; }[]	Segment[]
+programs	radio-lineup	signature	instantiation	node	RefineInference	main.ts:116:10	CallExpression	(callbackfn: (value: Segment, index: number, array: Segment[]) => { artist: string; mandatory: boolean; cuts: Cut[]; }, thisArg?: unknown): { artist: string; ma...	(callbackfn: (value: Segment, index: number, array: Segment[]) => Segment, thisArg?: unknown): Segment[]
+programs	radio-lineup	contextual	other	function	RefineInference	main.ts:116:21	ArrowFunction	(value: Segment, index: number, array: Segment[]) => { artist: string; mandatory: boolean; cuts: Cut[]; }	(value: Segment, index: number, array: Segment[]) => Segment
+programs	radio-lineup	contextual	other	unattributed	-	main.ts:116:32	ParenthesizedExpression	{ artist: string; mandatory: boolean; cuts: Cut[]; }	Segment
+programs	radio-lineup	contextual	other	unattributed	-	main.ts:116:33	ObjectLiteralExpression	{ artist: string; mandatory: boolean; cuts: Cut[]; }	Segment
+programs	rational-mixing	type	other	node	RefineInference	main.ts:10:5	BinaryExpression	Fraction[][]	Row[]
+programs	rational-mixing	type	other	node	RefineInference	main.ts:10:17	CallExpression	Fraction[][]	Row[]
+programs	rational-mixing	signature	instantiation	node	RefineInference	main.ts:10:17	CallExpression	(callbackfn: (value: Row, index: number, array: Row[]) => Fraction[], thisArg?: unknown): Fraction[][]	(callbackfn: (value: Row, index: number, array: Row[]) => Row, thisArg?: unknown): Row[]
+programs	rational-mixing	contextual	other	function	RefineInference	main.ts:10:26	ArrowFunction	(value: Row, index: number, array: Row[]) => Fraction[]	(value: Row, index: number, array: Row[]) => Row
+programs	rational-mixing	contextual	other	unattributed	-	main.ts:10:33	ArrayLiteralExpression	Fraction[]	Row
+programs	rational-mixing	type	other	node	RefineInference	main.ts:14:7	CallExpression	Fraction[][]	Row[]
+programs	rational-mixing	signature	instantiation	node	RefineInference	main.ts:14:7	CallExpression	(callbackfn: (value: string, index: number, array: string[]) => Fraction[], thisArg?: unknown): Fraction[][]	(callbackfn: (value: string, index: number, array: string[]) => Row, thisArg?: unknown): Row[]
+programs	rational-mixing	contextual	other	function	RefineInference	main.ts:14:17	ArrowFunction	(value: string, index: number, array: string[]) => Fraction[]	(value: string, index: number, array: string[]) => Row
+programs	rational-mixing	contextual	other	unattributed	-	main.ts:14:27	CallExpression	Fraction[]	Row
+programs	rational-mixing	type	other	node	RefineInference	main.ts:59:29	CallExpression	Fraction[][]	Row[]
+programs	rational-mixing	signature	instantiation	node	RefineInference	main.ts:59:29	CallExpression	(callbackfn: (value: Fraction[], index: number, array: Fraction[][]) => Fraction[], thisArg?: unknown): Fraction[][]	(callbackfn: (value: Fraction[], index: number, array: Fraction[][]) => Row, thisArg?: unknown): Row[]
+programs	rational-mixing	contextual	other	function	RefineInference	main.ts:59:35	ArrowFunction	(value: Fraction[], index: number, array: Fraction[][]) => Fraction[]	(value: Fraction[], index: number, array: Fraction[][]) => Row
+programs	rational-mixing	contextual	other	unattributed	-	main.ts:59:44	CallExpression	Fraction[]	Row
+programs	search-index	type	wider	function	RefineInference	query.ts:163:36	PropertyAccessExpression	"phrase" | "word"	LexemeKind
+programs	search-index	type	wider	function	RefineInference	query.ts:163:43	Identifier	"phrase" | "word"	LexemeKind
+programs	search-index	type	other	node	RefineInference	search.ts:95:25	CallExpression	{ id: number; score: number; }[]	Hit[]
+programs	search-index	signature	instantiation	node	RefineInference	search.ts:95:25	CallExpression	(callbackfn: (value: number, index: number, array: number[]) => { id: number; score: number; }, thisArg?: unknown): { id: number; score: number; }[]	(callbackfn: (value: number, index: number, array: number[]) => Hit, thisArg?: unknown): Hit[]
+programs	search-index	contextual	other	function	RefineInference	search.ts:95:54	ArrowFunction	(value: number, index: number, array: number[]) => { id: number; score: number; }	(value: number, index: number, array: number[]) => Hit
+programs	search-index	contextual	other	unattributed	-	search.ts:95:62	ParenthesizedExpression	{ id: number; score: number; }	Hit
+programs	search-index	contextual	other	unattributed	-	search.ts:95:63	ObjectLiteralExpression	{ id: number; score: number; }	Hit
+programs	semver-resolver	type	other	node	RefineInference	version.ts:150:38	ConditionalExpression	(string | number)[]	Identifier[]
+programs	semver-resolver	type	other	node	RefineInference	version.ts:151:9	CallExpression	(string | number)[]	Identifier[]
+programs	semver-resolver	signature	instantiation	node	RefineInference	version.ts:151:9	CallExpression	(callbackfn: (value: string, index: number, array: string[]) => string | number, thisArg?: unknown): (string | number)[]	(callbackfn: (value: string, index: number, array: string[]) => Identifier, thisArg?: unknown): Identifier[]
+programs	semver-resolver	contextual	other	function	RefineInference	version.ts:151:48	ArrowFunction	(value: string, index: number, array: string[]) => string | number	(value: string, index: number, array: string[]) => Identifier
+programs	semver-resolver	contextual	wider	unattributed	-	version.ts:151:58	ParenthesizedExpression	string | number	Identifier
+programs	semver-resolver	contextual	wider	unattributed	-	version.ts:151:59	ConditionalExpression	string | number	Identifier
+programs	semver-resolver	contextual	wider	unattributed	-	version.ts:151:77	CallExpression	string | number	Identifier
+programs	semver-resolver	contextual	wider	unattributed	-	version.ts:151:98	Identifier	string | number	Identifier
+programs	semver-resolver	type	wider	unattributed	-	range.ts:183:78	PropertyAccessExpression	"<" | "<=" | ">" | ">="	Operator
+programs	semver-resolver	type	wider	unattributed	-	range.ts:183:80	Identifier	"<" | "<=" | ">" | ">="	Operator
+programs	semver-resolver	type	other	node	RefineInference	resolver.ts:103:36	CallExpression	{ name: string; range: Range; from: PackageVersion; parent: Requirement; }[]	Requirement[]
+programs	semver-resolver	signature	instantiation	node	RefineInference	resolver.ts:103:36	CallExpression	(callbackfn: (value: Dependency, index: number, array: readonly Dependency[]) => { name: string; range: Range; from: PackageVersion; parent: Requirement; }, thi...	(callbackfn: (value: Dependency, index: number, array: readonly Dependency[]) => Requirement, thisArg?: unknown): Requirement[]
+programs	semver-resolver	contextual	other	function	RefineInference	resolver.ts:103:60	ArrowFunction	(value: Dependency, index: number, array: readonly Dependency[]) => { name: string; range: Range; from: PackageVersion; parent: Requirement; }	(value: Dependency, index: number, array: readonly Dependency[]) => Requirement
+programs	semver-resolver	contextual	other	unattributed	-	resolver.ts:103:67	ParenthesizedExpression	{ name: string; range: Range; from: PackageVersion; parent: Requirement; }	Requirement
+programs	semver-resolver	contextual	other	unattributed	-	resolver.ts:103:68	ObjectLiteralExpression	{ name: string; range: Range; from: PackageVersion; parent: Requirement; }	Requirement
+programs	semver-resolver	contextual	wider	function	RefineInference	resolver.ts:103:106	Identifier	PackageVersion	PackageVersion | undefined
+programs	semver-resolver	contextual	wider	function	RefineInference	resolver.ts:103:122	Identifier	Requirement	Requirement | undefined
+programs	semver-resolver	type	other	node	RefineInference	resolver.ts:116:32	CallExpression	{ name: string; range: Range; from: undefined; parent: undefined; }[]	Requirement[]
+programs	semver-resolver	signature	instantiation	node	RefineInference	resolver.ts:116:32	CallExpression	(callbackfn: (value: readonly [string, string], index: number, array: readonly (readonly [string, string])[]) => { name: string; range: Range; from: undefined; ...	(callbackfn: (value: readonly [string, string], index: number, array: readonly (readonly [string, string])[]) => Requirement, thisArg?: unknown): Requirement[]
+programs	semver-resolver	contextual	other	function	RefineInference	resolver.ts:116:42	ArrowFunction	(value: readonly [string, string], index: number, array: readonly (readonly [string, string])[]) => { name: string; range: Range; from: undefined; parent: undef...	(value: readonly [string, string], index: number, array: readonly (readonly [string, string])[]) => Requirement
+programs	semver-resolver	contextual	other	unattributed	-	resolver.ts:116:61	ParenthesizedExpression	{ name: string; range: Range; from: undefined; parent: undefined; }	Requirement
+programs	semver-resolver	contextual	other	unattributed	-	resolver.ts:116:62	ObjectLiteralExpression	{ name: string; range: Range; from: undefined; parent: undefined; }	Requirement
+programs	semver-resolver	contextual	wider	unattributed	-	resolver.ts:116:103	Identifier	undefined	PackageVersion | undefined
+programs	semver-resolver	contextual	wider	unattributed	-	resolver.ts:116:122	Identifier	undefined	Requirement | undefined
+programs	settings-patches	type	wider	unattributed	-	main.ts:15:56	PropertyAccessExpression	{ kind: "bool"; value: boolean; } | { kind: "number"; value: number; } | { kind: "string"; value: string; } | { kind: "array"; items: Json[]; } | { kind: "objec...	Json
+programs	settings-patches	type	wider	unattributed	-	main.ts:15:62	Identifier	{ kind: "bool"; value: boolean; } | { kind: "number"; value: number; } | { kind: "string"; value: string; } | { kind: "array"; items: Json[]; } | { kind: "objec...	Json
+programs	stack-vm	type	wider	unattributed	-	machine.ts:133:13	PropertyAccessExpression	"div" | "mod"	Opcode
+programs	stack-vm	type	wider	unattributed	-	machine.ts:133:25	Identifier	"div" | "mod"	Opcode
+programs	std-sky-angles	type	wider	unattributed	-	main.ts:169:63	Identifier	true	boolean
+programs	std-text-metrics	type	wider	unattributed	-	words.ts:54:16	PropertyAccessExpression	"digits" | "other" | "punctuation" | "spaces"	RunKind
+programs	std-text-metrics	type	wider	unattributed	-	words.ts:54:20	Identifier	"digits" | "other" | "punctuation" | "spaces"	RunKind
+programs	std-text-metrics	type	wider	unattributed	-	words.ts:58:20	PropertyAccessExpression	"other" | "punctuation" | "spaces"	RunKind
+programs	std-text-metrics	type	wider	unattributed	-	words.ts:58:24	Identifier	"other" | "punctuation" | "spaces"	RunKind
+programs	studio-reservations	type	wider	unattributed	-	tree.ts:91:14	PropertyAccessExpression	TreeNode<T>	TreeNode<T> | null
+programs	studio-reservations	type	wider	unattributed	-	tree.ts:91:19	Identifier	TreeNode<T>	TreeNode<T> | null
+programs	studio-reservations	type	wider	unattributed	-	tree.ts:98:34	PropertyAccessExpression	TreeNode<T>	TreeNode<T> | null
+programs	studio-reservations	type	wider	unattributed	-	tree.ts:98:39	Identifier	TreeNode<T>	TreeNode<T> | null
+programs	traffic-junction	type	wider	unattributed	-	main.ts:88:33	PropertyAccessExpression	"ew-clear" | "ns-clear"	PhaseName
+programs	traffic-junction	type	wider	unattributed	-	main.ts:88:44	Identifier	"ew-clear" | "ns-clear"	PhaseName
+programs	two-pass-assembler	type	wider	unattributed	-	isa.ts:36:51	PropertyAccessExpression	"absolute" | "indexed"	Mode
+programs	two-pass-assembler	type	wider	unattributed	-	isa.ts:36:58	Identifier	"absolute" | "indexed"	Mode
+programs	two-pass-assembler	type	wider	unattributed	-	machine.ts:76:12	PrefixUnaryExpression	true	boolean
+programs	two-pass-assembler	type	wider	unattributed	-	machine.ts:76:13	PropertyAccessExpression	false	boolean
+programs	two-pass-assembler	type	wider	unattributed	-	machine.ts:76:18	Identifier	false	boolean
+programs	underwriting-rules	type	other	unattributed	-	parser.ts:183:14	PropertyAccessExpression	"false" | "true"	string
+programs	underwriting-rules	type	other	unattributed	-	parser.ts:183:20	Identifier	"false" | "true"	string
+programs	underwriting-rules	type	other	unattributed	-	parser.ts:199:13	PropertyAccessExpression	"discount" | "surcharge"	string
+programs	underwriting-rules	type	other	unattributed	-	parser.ts:199:18	Identifier	"discount" | "surcharge"	string
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:104:26	PropertyAccessExpression	DirNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:104:32	Identifier	DirNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:133:26	PropertyAccessExpression	FileNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:133:32	Identifier	FileNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:142:26	PropertyAccessExpression	FileNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:142:32	Identifier	FileNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:150:26	PropertyAccessExpression	DirNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:150:32	Identifier	DirNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:253:26	PropertyAccessExpression	DirNode	FsNode
+programs	vfs-shell	type	other	unattributed	-	vfs.ts:253:31	Identifier	DirNode	FsNode
+upstream	compiler/discriminantPropertyCheck.ts	type	error	unattributed	-	discriminantPropertyCheck.ts:94:17	PropertyAccessExpression	any	(digits: number) => string
+upstream	compiler/discriminantPropertyCheck.ts	type	error	unattributed	-	discriminantPropertyCheck.ts:94:28	Identifier	any	(digits: number) => string
+upstream	compiler/discriminantPropertyCheck.ts	type	error	unattributed	-	discriminantPropertyCheck.ts:94:28	CallExpression	any	string
+upstream	compiler/discriminantPropertyCheck.ts	signature	overload	unattributed	-	discriminantPropertyCheck.ts:94:28	CallExpression	(): any	(digits: number): string

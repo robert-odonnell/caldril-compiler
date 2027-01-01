@@ -1,0 +1,8 @@
+module: OrderAggregate
+language: typescript
+main: main.ts
+files:
+  main.ts
+  order.ts
+  events/store.ts
+  events/aggregate.ts

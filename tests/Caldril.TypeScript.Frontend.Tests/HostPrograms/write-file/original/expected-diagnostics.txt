@@ -1,0 +1,3 @@
+main.ts:1:45: RILL0600 none The project lists the files main.ts.
+main.ts:1:45: TS2591 none Cannot find name 'node:fs'.
+main.ts:4:1: TS2304 none Cannot find name 'process'.

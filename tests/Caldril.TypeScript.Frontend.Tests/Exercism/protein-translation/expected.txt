@@ -1,0 +1,30 @@
+ok Translate input RNA sequences into proteins > Methionine RNA sequence
+ok Translate input RNA sequences into proteins > Phenylalanine RNA sequence 1
+ok Translate input RNA sequences into proteins > Phenylalanine RNA sequence 2
+ok Translate input RNA sequences into proteins > Leucine RNA sequence 1
+ok Translate input RNA sequences into proteins > Leucine RNA sequence 2
+ok Translate input RNA sequences into proteins > Serine RNA sequence 1
+ok Translate input RNA sequences into proteins > Serine RNA sequence 2
+ok Translate input RNA sequences into proteins > Serine RNA sequence 3
+ok Translate input RNA sequences into proteins > Serine RNA sequence 4
+ok Translate input RNA sequences into proteins > Tyrosine RNA sequence 1
+ok Translate input RNA sequences into proteins > Tyrosine RNA sequence 2
+ok Translate input RNA sequences into proteins > Cysteine RNA sequence 1
+ok Translate input RNA sequences into proteins > Cysteine RNA sequence 2
+ok Translate input RNA sequences into proteins > Tryptophan RNA sequence
+ok Translate input RNA sequences into proteins > STOP codon RNA sequence 1
+ok Translate input RNA sequences into proteins > STOP codon RNA sequence 2
+ok Translate input RNA sequences into proteins > STOP codon RNA sequence 3
+ok Translate input RNA sequences into proteins > Sequence of two protein codons translates into proteins
+ok Translate input RNA sequences into proteins > Sequence of two different protein codons translates into proteins
+ok Translate input RNA sequences into proteins > Translate RNA strand into correct protein list
+ok Translate input RNA sequences into proteins > Translation stops if STOP codon at beginning of sequence
+ok Translate input RNA sequences into proteins > Translation stops if STOP codon at end of two-codon sequence
+ok Translate input RNA sequences into proteins > Translation stops if STOP codon at end of three-codon sequence
+ok Translate input RNA sequences into proteins > Translation stops if STOP codon in middle of three-codon sequence
+ok Translate input RNA sequences into proteins > Translation stops if STOP codon in middle of six-codon sequence
+ok Translate input RNA sequences into proteins > Sequence of two non-STOP codons does not translate to a STOP codon
+ok Translate input RNA sequences into proteins > Unknown amino acids, not part of a codon, can't translate
+ok Translate input RNA sequences into proteins > Incomplete RNA sequence can't translate
+ok Translate input RNA sequences into proteins > Incomplete RNA sequence can translate if valid until a STOP codon
+29 passed, 0 failed

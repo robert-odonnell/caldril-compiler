@@ -1,0 +1,10 @@
+module: FpToolkit
+language: typescript
+main: main.ts
+files:
+  main.ts
+  functions.ts
+  arrays.ts
+  ordering.ts
+  option.ts
+  staff.ts

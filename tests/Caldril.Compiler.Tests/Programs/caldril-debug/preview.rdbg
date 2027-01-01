@@ -1,0 +1,22 @@
+rdbg 3
+module preview
+bytes 62d72073fa975e9ad6f4c70a370195b1ac5b7ed4a3c4fdef2f1a1f64d3f71517
+type preview.Box
+  field 0 values
+type preview.Record
+  field 0 first
+  field 1 second
+type preview.Pair
+  field 0 first
+  field 1 second
+fn 0 constructor
+  arg 0 this
+  arg 1 values
+fn 1 main
+  let 0 values
+  let 1 box
+  let 2 pair
+  let 3 item
+  let 4 matrix
+  let 5 text
+  mut 6 Pair

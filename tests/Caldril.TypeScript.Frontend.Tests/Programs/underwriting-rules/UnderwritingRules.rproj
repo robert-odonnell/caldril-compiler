@@ -1,0 +1,9 @@
+module: UnderwritingRules
+language: typescript
+main: main.ts
+files:
+  main.ts
+  ast.ts
+  parser.ts
+  checker.ts
+  engine.ts

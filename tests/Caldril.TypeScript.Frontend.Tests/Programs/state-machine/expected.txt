@@ -1,0 +1,27 @@
+traffic light: red@0 green@30 yellow@55 red@60 green@90 yellow@115 red@120
+door open: now open, next close
+door lock: refused (cannot 'lock' while open)
+door close: now closed, next open/lock
+door lock: now locked, next unlock
+door unlock: now closed, next open/lock
+door open: now open, next close
+door path: closed > open > closed > locked > closed > open
+door changes: closed->open on open, open->closed on close, closed->locked on lock, locked->closed on unlock, closed->open on open
+can unlock: false, can open: false
+order A-1 (total 27) ended delivered
+  cart --place--> placed
+  rejected: payment of 20 does not match total 27
+  placed --pay--> paid
+  paid --ship--> shipped
+  rejected: order A-1: 'cancel' is not allowed when shipped
+  shipped --deliver--> delivered
+  shipped with PostNL as 3S12345
+order B-2 (total 40) ended refunded
+  cart --place--> placed
+  placed --pay--> paid
+  cancelled because out of stock
+  paid --cancel--> refunded
+  rejected: order B-2: 'refund' is not allowed when refunded
+order C-3 (total 0) ended cart
+  rejected: order C-3: 'place' is not allowed when cart
+  rejected: order C-3: 'deliver' is not allowed when cart

@@ -1,0 +1,5 @@
+module: Contract
+language: typescript
+files:
+  contract.ts
+  client.ts

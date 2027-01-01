@@ -1,0 +1,6 @@
+module: ExercismRelativeDistance
+language: typescript
+main: main.ts
+files:
+  main.ts
+  relative-distance.ts

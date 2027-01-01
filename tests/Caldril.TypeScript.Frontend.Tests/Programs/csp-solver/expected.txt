@@ -1,0 +1,39 @@
+australia in 3 colours: 7 variables, 9 constraints, 18 colourings
+  first: WA=red NT=green SA=blue Q=red NSW=green V=red T=red
+  nodes 51, dead ends 0, prunings 48, revisions 18
+australia in 2 colours: 0 colourings; nodes 4, dead ends 2, prunings 6, revisions 18
+x < y < z < x: 0 solutions, AC-3 emptied z; nodes 0, dead ends 0, prunings 7, revisions 5
+  by plain search: 0 solutions; nodes 44, dead ends 34, prunings 0, revisions 0
+TWO + TWO = FOUR: 9 variables, 19 constraints, solutions 7
+  nodes 115, dead ends 59, prunings 831, revisions 30
+  734+734=1468  836+836=1672  846+846=1692  928+928=1856
+  938+938=1876  765+765=1530  867+867=1734
+SEND + MORE = MONEY: 12 variables, 33 constraints, solutions 1
+  nodes 204, dead ends 134, prunings 1848, revisions 56
+  9567+1085=10652
+NO + NO + TOO = LATE: 9 variables, 19 constraints, solutions 1
+  nodes 1220, dead ends 1016, prunings 12404, revisions 30
+  74+74+944=1092
+ODD + ODD = EVEN: 8 variables, 14 constraints, solutions 2
+  nodes 30, dead ends 12, prunings 186, revisions 20
+  655+655=1310  855+855=1710
+race puzzle: 12 variables, 24 constraints, solutions 1; nodes 29, dead ends 4, prunings 67, revisions 82
+  1 Ada tea fish | 2 Cal milk dog | 3 Di juice cat | 4 Bo cola owl
+4 queens: solutions 2, first 2413; nodes 16, dead ends 4, prunings 40, revisions 12
+5 queens: solutions 10, first 13524; nodes 53, dead ends 4, prunings 124, revisions 20
+6 queens: solutions 4, first 246135; nodes 118, dead ends 36, prunings 406, revisions 30
+7 queens: solutions 40, first 1357246; nodes 393, dead ends 68, prunings 1260, revisions 42
+8 queens: solutions 92, first 15863724; nodes 1360, dead ends 292, prunings 4472, revisions 56
+3 queens: 0 solutions
+plain backtracking: 6 queens 4 in 894, race 1 in 580, 8 queens 1 in 876
+MRV: 6 queens 4 in 894, race 1 in 557, 8 queens 1 in 876
+forward checking: 6 queens 4 in 130, race 1 in 74, 8 queens 1 in 88
+forward checking + MRV: 6 queens 4 in 118, race 1 in 37, 8 queens 1 in 75
+AC-3 + forward checking + MRV: 6 queens 4 in 118, race 1 in 29, 8 queens 1 in 75
+solutions checked against their constraints: 33 hold, 0 broken
+constraint on a missing variable: CspError unknown-variable (ACT): unknown-variable ACT in WA~ACT
+variable declared twice: CspError duplicate-variable (row 2): duplicate-variable row 2 in 4 queens
+variable without values: CspError empty-domain (ACT): empty-domain ACT in australia in 3 colours
+restriction that leaves nothing: CspError empty-domain (tea): empty-domain tea in restrict
+variable twice in one constraint: CspError repeated-variable (x): repeated-variable x in triple
+addend longer than the total: CspError bad-word (LONGER): bad-word LONGER in LONGER = SUM

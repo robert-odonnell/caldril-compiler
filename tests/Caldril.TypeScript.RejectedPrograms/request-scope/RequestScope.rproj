@@ -1,0 +1,10 @@
+module: RequestScope
+language: typescript
+main: main.ts
+files:
+  main.ts
+  keys.ts
+  services.ts
+  context.ts
+references:
+  libraries/Injection/Injection.rhil

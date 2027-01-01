@@ -1,0 +1,17 @@
+ok Affine Cipher > encode > encode yes
+ok Affine Cipher > encode > encode no
+ok Affine Cipher > encode > encode OMG
+ok Affine Cipher > encode > encode O M G
+ok Affine Cipher > encode > encode mindblowingly
+ok Affine Cipher > encode > encode numbers
+ok Affine Cipher > encode > encode deep thought
+ok Affine Cipher > encode > encode all the letters
+ok Affine Cipher > encode > encode with a not coprime to m
+ok Affine Cipher > decode > decode exercism
+ok Affine Cipher > decode > decode a sentence
+ok Affine Cipher > decode > decode numbers
+ok Affine Cipher > decode > decode all the letters
+ok Affine Cipher > decode > decode with no spaces in input
+ok Affine Cipher > decode > decode with too many spaces
+ok Affine Cipher > decode > decode with a not coprime to m
+16 passed, 0 failed

@@ -1,0 +1,10 @@
+module: RepositoryLayer
+language: typescript
+main: main.ts
+files:
+  main.ts
+  model.ts
+  repository.ts
+  cache.ts
+references:
+  libraries/Storage/Storage.rhil

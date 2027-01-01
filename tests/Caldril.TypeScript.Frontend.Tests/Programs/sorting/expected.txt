@@ -1,0 +1,20 @@
+input: 300 values, first ten 504 772 865 100 511 591 690 285 380 856
+bubble     sorted=true matches=true comparisons=44574
+insertion  sorted=true matches=true comparisons=22701
+selection  sorted=true matches=true comparisons=44850
+merge      sorted=true matches=true comparisons=2115
+quick      sorted=true matches=true comparisons=3286
+heap       sorted=true matches=true comparisons=4017
+input unchanged: 504 772 865
+hand:      4d 4h 5s 4h 3c 4s 1c 4c 3d 2h 1c 1s
+merge:     1c 1c 1s 2h 3c 3d 4d 4h 4h 4s 4c 5s
+insertion: 1c 1c 1s 2h 3c 3d 4d 4h 4h 4s 4c 5s
+built-in:  1c 1c 1s 2h 3c 3d 4d 4h 4h 4s 4c 5s
+words: Apple, apple, banana, cherry, date, fig, pear
+by length then text: fig, date, pear, apple, Apple, banana, cherry
+search date: found at 4
+search fig: found at 5
+search grape: insert at 6
+search aardvark: insert at 0
+descending top five: 998 997 996 995 992
+empty: [] single: [42]

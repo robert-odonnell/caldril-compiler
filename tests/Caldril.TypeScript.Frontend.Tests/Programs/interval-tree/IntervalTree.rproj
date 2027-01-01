@@ -1,0 +1,9 @@
+module: IntervalTree
+language: typescript
+main: main.ts
+files:
+  main.ts
+  interval.ts
+  tree.ts
+  model.ts
+  booking.ts

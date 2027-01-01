@@ -1,0 +1,9 @@
+rectangles.ts:3:23: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+rectangles.ts:10:11: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+rectangles.ts:16:15: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+rectangles.ts:17:15: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+rectangles.ts:18:15: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+rectangles.ts:24:36: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+rectangles.ts:30:36: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+rectangles.ts:36:36: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+rectangles.ts:42:36: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.

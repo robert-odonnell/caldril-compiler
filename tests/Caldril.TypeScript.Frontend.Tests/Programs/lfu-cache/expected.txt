@@ -1,0 +1,27 @@
+-- basic eviction
+filled: ax1 bx1 cx1
+after reads: cx1 bx2 ax3
+after adding d: dx1 bx2 ax3 | evicted c=3 after 1 use(s)
+after adding e: ex1 bx2 ax3 | evicted c=3 after 1 use(s); d=4 after 1 use(s)
+get c: undefined, get b: 2, peek a: 1
+after peeking: ex1 ax3 bx3
+-- ties go to the oldest entry of the lowest count
+yx2 zx2 xx3
+wx1 zx2 xx3
+-- updates and deletes
+b updated: 20, state ex1 ax3 bx4
+delete e: true, delete e again: false
+size 2 of 3, state ax3 bx4
+state gx1 ax3 bx4 | evictions 3
+hits 4, misses 1
+-- memoised function
+26 requests, 22 computed, sum 719, hit rate 15.4%
+kept: 1x2 5x2 9x2 3x2
+-- ageing
+plain:  tx2 ux2 hotx12 | evictions 8
+ageing: sx1 tx2 ux2 | evictions 8, ageings 5
+-- capacity
+capacity one: nextx1
+0: capacity must be a positive integer
+-2: capacity must be a positive integer
+1.5: capacity must be a positive integer

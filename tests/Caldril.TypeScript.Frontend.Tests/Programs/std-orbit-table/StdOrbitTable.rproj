@@ -1,0 +1,8 @@
+module: StdOrbitTable
+language: typescript
+main: main.ts
+files:
+  main.ts
+  kepler.ts
+  angles.ts
+  list.ts

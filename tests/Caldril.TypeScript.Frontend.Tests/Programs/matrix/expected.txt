@@ -1,0 +1,34 @@
+A =
+[  2   1  -1 ]
+[ -3  -1   2 ]
+[ -2   1   2 ]
+det(A) = -1
+A x B =
+[ -2   5 ]
+[  5  -7 ]
+[  6  -3 ]
+B transposed =
+[ 1  0  4 ]
+[ 2  1  0 ]
+A + 2I =
+[  4   1  -1 ]
+[ -3   1   2 ]
+[ -2   1   4 ]
+inverse(A) =
+[  4   3  -1 ]
+[ -2  -2   1 ]
+[  5   4  -1 ]
+A x inverse(A) = I: true
+solve A x = [8, -11, -3]: x = [2, 3, -1]
+twelve 30-degree turns = identity: true
+rotation(90) =
+[  0  -1 ]
+[  1   0 ]
+det(rotation(37)) = 1
+det(hilbert 4) = 1.653439e-7
+hilbert x inverse = I: true
+dimension error: cannot multiply 3x3 by 2x3
+dimension error: matrix 3x2 is not square
+dimension error: shapes 3x3 and 3x2 differ
+dimension error: rows have different lengths
+error: matrix is singular

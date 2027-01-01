@@ -1,0 +1,13 @@
+d a c 3 false undefined
+[["a",10],["d",4],["c",3]] 1 1 1
+b=2 size; c=3 deleted nothing
+19 /news /about
+undefined nothing new 11 2
+false /K /K
+6 cm² 6 cm² 6 m² 2
+true false 6 cm² 3 2
+2880067194370816120n
+1 -1 1
+true user 2 2
+3 Error: bad id -1
+RangeError: max must be positive, and is 0

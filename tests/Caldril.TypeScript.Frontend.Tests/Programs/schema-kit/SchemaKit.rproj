@@ -1,0 +1,7 @@
+module: SchemaKit
+language: typescript
+main: main.ts
+files:
+  main.ts
+references:
+  libraries/Schema/Schema.rhil

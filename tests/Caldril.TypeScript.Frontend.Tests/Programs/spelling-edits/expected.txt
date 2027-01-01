@@ -1,0 +1,21 @@
+[kitten] -> [sitting]: 3
+  change k to s at source 1
+  change e to i at source 5
+  insert g after source 6
+[colour] -> [color]: 1
+  drop u at source 5
+[form] -> [from]: 2
+  change o to r at source 2
+  change r to o at source 3
+[] -> [in]: 2
+  insert i after source 0
+  insert n after source 0
+[at] -> []: 2
+  drop a at source 1
+  drop t at source 2
+[same] -> [same]: 0
+[bake] -> [brake]: 1
+  insert r after source 1
+[letter] -> [better]: 1
+  change l to b at source 1
+total edits 12

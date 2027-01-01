@@ -1,0 +1,1 @@
+fixtures/greeting.txt

@@ -1,0 +1,6 @@
+module: ExercismRationalNumbers
+language: typescript
+main: main.ts
+files:
+  main.ts
+  rational-numbers.ts

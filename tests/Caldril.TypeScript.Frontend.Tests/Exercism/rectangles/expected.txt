@@ -1,0 +1,15 @@
+ok Rectangles > no rows
+ok Rectangles > no columns
+ok Rectangles > no rectangles
+ok Rectangles > one rectangle
+ok Rectangles > two rectangles without shared parts
+ok Rectangles > five rectangles with shared parts
+ok Rectangles > rectangle of height 1 is counted
+ok Rectangles > rectangle of width 1 is counted
+ok Rectangles > 1x1 square is counted
+ok Rectangles > only complete rectangles are counted
+ok Rectangles > rectangles can be of different sizes
+ok Rectangles > corner is required for a rectangle to be complete
+ok Rectangles > large input with many rectangles
+ok Rectangles > rectangles must have four sides
+14 passed, 0 failed

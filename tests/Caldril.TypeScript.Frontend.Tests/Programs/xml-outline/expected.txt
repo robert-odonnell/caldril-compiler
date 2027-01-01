@@ -1,0 +1,58 @@
+-- documents
+library: depth 3, elements 20, attributes 10, comments 0, characters of text 134
+  library 1, book 3, title 3, author 4, year 3, tag 5, magazine 1
+  canonical form: 24 lines; re-parses to an equal tree: true; prints the same again: true
+page: depth 4, elements 10, attributes 4, comments 1, characters of text 82
+  html 1, head 1, title 1, body 1, h1 1, p 2, b 1, br 1, img 1
+  canonical form: 20 lines; re-parses to an equal tree: true; prints the same again: true
+  | <html>
+  |   <head>
+  |     <title>Tea &amp; Biscuits</title>
+  |   </head>
+  |   <body class="plain" id="top">
+  |     <!-- navigation comes later -->
+  |     <h1>Tea</h1>
+  |     <p>
+  |       Steep for
+  |       <b>3</b>
+  |       minutes at 95 &lt; 100 degrees.
+  |     </p>
+  |     <p>
+  |       Say "when".
+  |       <br/>
+  |       Then pour.
+  |     </p>
+  |     <img alt="a &quot;brown&quot; teapot" src="pot.png"/>
+  |   </body>
+  | </html>
+nested: depth 5, elements 10, attributes 4, comments 0, characters of text 18
+  doc 1, section 4, para 4, note 1
+  canonical form: 15 lines; re-parses to an equal tree: true; prints the same again: true
+-- queries
+library /library/book/title/text()      3: Dune | Le Petit Prince | Good Omens
+library //author/text()                 4: Frank Herbert | A. de Saint-Exupery | Terry Pratchett | Neil Gaiman
+library //book[@lang="fr"]/title/text() 1: Le Petit Prince
+library //book[@lang]/@id               2: b1 | b2
+library /library/*[@id][@lang="en"]     2: <book id="b1" lang="en"> | <magazine id="m1" issue="42" lang="en">
+library /library/book/tag[1]/text()     3: sf | fable | comedy
+library //book[3]/author[2]/text()      1: Neil Gaiman
+library /library/@name                  1: Riverside & Co
+library /library/pamphlet               nothing
+nested  //section//para/text()          4: one | two | three | four
+nested  //*[@id="s1.1"]//section/@id    1: s1.1.1
+nested  /doc/*/*                        4: <para> | <section id="s1.1"> | <para> | <note>
+page    //p[1]/text()                   1: Steep for 3 minutes at 95 < 100 degrees.
+page    //img/@alt                      1: a "brown" teapot
+page    html/body                       QueryError at column 1: expected '/' or '//'
+page    //p[0]                          QueryError at column 6: positions count from 1
+page    /html/@id/body                  QueryError at column 10: nothing can follow @name or text()
+-- malformed documents
+mismatched tag      line 3, column 12: </itm> does not match <item> opened at 3:3
+unclosed element    line 3, column  3: <group> is never closed
+duplicate attribute line 2, column 25: duplicate attribute 'id' in <item>
+unknown entity      line 1, column 20: unknown entity '&nbsp;'
+bare ampersand      line 1, column 13: '&' must be written as &amp;
+unquoted value      line 1, column  9: the value of 'href' must be quoted
+unclosed comment    line 2, column  3: comment is never closed
+second root         line 2, column  1: <b> is a second root element
+text outside root   line 2, column  1: text outside the root element

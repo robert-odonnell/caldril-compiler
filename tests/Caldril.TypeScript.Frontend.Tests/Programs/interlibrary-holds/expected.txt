@@ -1,0 +1,19 @@
+Mira: R2 via north, due day 8
+atlas queue: []
+Ada: R1 via south, due day 11
+atlas queue: []
+atlas queue: [Bo]
+Bo already waiting
+atlas queue: [Bo,Kim]
+Bo cancelled 1 hold
+Yan: S1 via north, due day 14
+songs queue: []
+overdue day 12
+R2 Tide Atlas: Mira, 4 days
+R1 Tide Atlas: Ada, 1 day
+returned R1 by Ada
+Kim: R1 via south, due day 22
+atlas queue: []
+overdue day 16
+R2 Tide Atlas: Mira, 8 days
+S1 Songs: Yan, 2 days

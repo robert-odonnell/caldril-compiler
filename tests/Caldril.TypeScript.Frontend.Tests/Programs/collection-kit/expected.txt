@@ -1,0 +1,43 @@
+-- BiMap: badge numbers and students
+7 badges; #104 is Dana, #110 is nobody; Farah has #106
+#102 renamed: Ben has no badge, Benoit has #102; size 7
+give #108 to Ada: DuplicateValueError: BiMap: cannot map #108 to Ada, which belongs to #101 [Ada stays with #101]
+forced: Ada has #108, #101 is now unassigned; size 7
+deleting #103 true, again false; Chidi has no badge; consistent true
+-- MultiMap: enrolments by course
+16 requests: 14 enrolments in 4 courses, repeats Ada/algebra, Chidi/biology
+  algebra   4: Ada, Benoit, Dana, Goro
+  biology   4: Ada, Chidi, Dana, Goro
+  drama     3: Chidi, Farah, Goro
+  chemistry 3: Dana, Emil, Goro
+by student: Goro takes algebra, biology, drama, chemistry; Emil takes chemistry; Hana takes (none)
+in that view Goro drops drama: true, again false, still listed false; Emil leaves, releasing chemistry
+  12 pairs for 6 students, consistent true; the course view still has 14, consistent true
+-- Counter: courses per student
+14 counted for 7 students; top 3: Goro 4, Dana 3, Ada 2; Hana 0
+with 5 evening classes: Goro 4, Emil 4, Ada 3, Dana 3, Chidi 2, Benoit 1, Farah 1, Hana 1 (total 19)
+Emil drops 3: 1 left; Hana drops 1: 0 left, so she is forgotten: 7 students, total 15
+Benoit drops 2: CountUnderflowError: Counter: cannot remove 2 of Benoit, only 1 counted
+add Ada 0 times: CollectionError: Counter: cannot add Ada 0 times
+-- DefaultMap of OrderedSet: rosters
+algebra Ada, Benoit, Dana, Goro | biology Ada, Chidi, Dana, Goro | drama Chidi, Farah, Goro
+algebra or biology: Ada, Benoit, Chidi, Dana, Goro
+both: Ada, Dana, Goro; algebra only: Benoit; biology only: Chidi
+drama within biology: false; drama within everyone (7): true; sorted true
+first Ada, last Goro, third Chidi; Emil is at 4, Hana would be at 7
+4 rosters made by 4 factory calls; peek zoology: nothing, size still 4; get zoology: 0 members, size 5
+7 marks, 5 distinct: 55 64 72 88 91; delete 64 true, delete 65 false, has 88 true, lowest 55
+fifth mark: IndexOutOfRangeError: OrderedSet: index 4 is outside 0..3 [index 4, size 4]
+largest of nothing: EmptyCollectionError: OrderedSet: max on an empty collection
+-- Deque: a waiting list in a ring of 4
+Ada, Ben, Chidi join                3/4 front Ada   back Chidi [>Ada Ben Chidi .]
+two are seated          -> Ada, Ben 1/4 front Chidi back Chidi [. . >Chidi .]
+Dana, Emil join (wraps)             3/4 front Chidi back Emil  [Emil . >Chidi Dana]
+Farah jumps the queue               4/4 front Farah back Emil  [Emil >Farah Chidi Dana]
+Goro joins (grows)                  5/8 front Farah back Goro  [>Farah Chidi Dana Emil Goro . . .]
+the last one leaves     -> Goro     4/8 front Farah back Emil  [>Farah Chidi Dana Emil . . . .]
+Hana jumps (wraps back)             5/8 front Hana  back Emil  [Farah Chidi Dana Emil . . . >Hana]
+in order: Hana, Farah, Chidi, Dana, Emil
+all seated: Hana, Farah, Chidi, Dana, Emil; 0/8 front -     back -     [. . . . . . . .]
+seat one more: EmptyCollectionError: Deque: popFront on an empty collection
+a deque of 0: CollectionError: Deque: cannot have a capacity of 0

@@ -1,0 +1,8 @@
+module: ApprovalWorkflow
+language: typescript
+main: main.ts
+files:
+  main.ts
+  machine.ts
+  org.ts
+  workflow.ts

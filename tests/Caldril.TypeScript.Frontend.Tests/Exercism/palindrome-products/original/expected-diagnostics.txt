@@ -1,0 +1,5 @@
+main.ts:27:99: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+main.ts:35:64: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+palindrome-products.ts:20:21: RILL0400 OutOfProfile Asserting an object type without a distinguishing tag is not in Caldril at level 4. Declare a discriminant and check it first.
+palindrome-products.ts:66:14: RILL0400 OutOfProfile Treating a readonly member as writable is not in Caldril at level 4. The source type is 'Palindrome' and the destination is 'PalindromeShape' at 'value'. Make a writable copy first.
+palindrome-products.ts:78:22: RILL0400 OutOfProfile Treating a readonly member as writable is not in Caldril at level 4. The source type is 'Palindrome' and the destination is 'PalindromeShape' at 'value'. Make a writable copy first.

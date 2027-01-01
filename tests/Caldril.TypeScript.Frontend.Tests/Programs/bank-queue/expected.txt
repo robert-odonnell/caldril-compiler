@@ -1,0 +1,47 @@
+== three generalists
+  arrived 63, served 59, abandoned 4, waiting 0
+  mean wait 2.08, longest wait 12, longest queue 10
+  deposit    started 12, median wait 0, worst 11
+  withdrawal started 28, median wait 0, worst 9
+  transfer   started  9, median wait 1, worst 12
+  mortgage   started 10, median wait 3, worst 7
+  Ada    served 20, utilisation 85.8%
+  Ben    served 23, utilisation 65.0%
+  Cy     served 16, utilisation 52.5%
+  first loss: t=67 customer 33 gave up on a withdrawal
+  last loss:  t=76 customer 42 gave up on a withdrawal
+== specialised desks
+  arrived 63, served 59, abandoned 4, waiting 0
+  mean wait 1.00, longest wait 16, longest queue 7
+  deposit    started 12, median wait 0, worst 2
+  withdrawal started 31, median wait 0, worst 3
+  transfer   started  9, median wait 0, worst 1
+  mortgage   started  7, median wait 8, worst 16
+  Ada    served 32, utilisation 60.8%
+  Ben    served 19, utilisation 51.7%
+  Cy     served  8, utilisation 70.8%
+  first loss: t=70 customer 29 gave up on a mortgage
+  last loss:  t=82 customer 34 gave up on a mortgage
+== one teller
+  arrived 63, served 29, abandoned 33, waiting 0
+  mean wait 9.37, longest wait 19, longest queue 13
+  deposit    started  7, median wait 8, worst 13
+  withdrawal started 16, median wait 8.5, worst 16
+  transfer   started  3, median wait 14, worst 15
+  mortgage   started  4, median wait 9, worst 19
+  Ada    served 29, utilisation 97.5%
+  first loss: t=19 customer 4 gave up on a deposit
+  last loss:  t=119 customer 62 gave up on a deposit
+== quiet day, no rush
+  arrived 52, served 40, abandoned 7, waiting 4
+  mean wait 3.44, longest wait 15, longest queue 7
+  deposit    started  7, median wait 7, worst 14
+  withdrawal started 21, median wait 0, worst 2
+  transfer   started  9, median wait 7, worst 15
+  mortgage   started  4, median wait 2, worst 5
+  Ada    served 22, utilisation 95.0%
+  Ben    served 18, utilisation 34.2%
+  first loss: t=20 customer 6 gave up on a transfer
+  last loss:  t=111 customer 43 gave up on a mortgage
+dice from seed 42: 1 4 6 6 3 6 4 3
+first raw values: 48271 96542 2147435376

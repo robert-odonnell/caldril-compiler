@@ -1,0 +1,32 @@
+ok: Alice pays rent
+ok: Alice buys a bike
+declined: Alice buys groceries: short by $79.75
+ok: Bob sends Alice 120
+declined: Bob sends Alice 500: short by $320.00
+failed: transfer to nobody: AccountNotFoundError: no account 'CHK-9999'
+failed: negative deposit: InvalidAmountError: invalid amount -$5.00
+ok: savings withdrawal 1
+ok: savings withdrawal 2
+declined: savings withdrawal 3: short by $100.00
+ok: Alice dips into overdraft
+ok: savings withdrawal after month end
+
+CHK-1001 checking (Alice): balance -$114.50
+  #001 deposit        $1250.50 -> $1250.50 (salary)
+  #004 withdrawal    -$1100.00 -> $150.50 (rent)
+  #005 withdrawal     -$250.00 -> -$99.50 (bike)
+  #007 transfer-in     $120.00 -> $20.50 (from CHK-1003)
+  #010 withdrawal     -$120.00 -> -$99.50 (concert)
+  #011 fee             -$15.00 -> -$114.50 (overdraft fee)
+SAV-1002 savings (Alice): balance $4712.00
+  #002 deposit        $5000.00 -> $5000.00
+  #008 withdrawal     -$100.00 -> $4900.00
+  #009 withdrawal     -$100.00 -> $4800.00
+  #012 interest         $12.00 -> $4812.00 (3% p.a.)
+  #013 withdrawal     -$100.00 -> $4712.00
+CHK-1003 checking (Bob): balance $180.00
+  #003 deposit         $300.00 -> $300.00
+  #006 transfer-out   -$120.00 -> $180.00 (to CHK-1001)
+
+First Caldril Bank holds $4777.50
+transactions by kind: deposit=3, withdrawal=6, transfer-in=1, fee=1, interest=1, transfer-out=1

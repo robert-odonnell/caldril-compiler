@@ -1,0 +1,10 @@
+module: CrdtReplicas
+language: typescript
+main: main.ts
+files:
+  main.ts
+  crdt.ts
+  clock.ts
+  sets.ts
+  replica.ts
+  network.ts

@@ -1,0 +1,4 @@
+say.ts:70:43: RILL0400 OutOfProfile The non-null assertion operator `!` is not in Caldril at level 4. Test for null and undefined first.
+say.ts:80:12: RILL0400 OutOfProfile The non-null assertion operator `!` is not in Caldril at level 4. Test for null and undefined first.
+say.ts:84:18: RILL0400 OutOfProfile The non-null assertion operator `!` is not in Caldril at level 4. Test for null and undefined first.
+say.ts:85:23: RILL0400 OutOfProfile The non-null assertion operator `!` is not in Caldril at level 4. Test for null and undefined first.

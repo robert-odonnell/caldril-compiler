@@ -1,0 +1,5 @@
+module: LiftSweep
+language: typescript
+main: main.ts
+files:
+  main.ts

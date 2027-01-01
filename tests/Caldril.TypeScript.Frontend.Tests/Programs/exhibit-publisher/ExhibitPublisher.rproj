@@ -1,0 +1,7 @@
+module: ExhibitPublisher
+language: typescript
+main: main.ts
+files:
+  main.ts
+  inline.ts
+  template.ts

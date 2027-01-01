@@ -1,0 +1,6 @@
+module: ExercismSplitSecondStopwatch
+language: typescript
+main: main.ts
+files:
+  main.ts
+  split-second-stopwatch.ts

@@ -1,0 +1,32 @@
+two stock solutions
+determinant 3/4
+inverse 1 -1/3
+inverse 0 4/3
+1:1 -> 2/3:4/3 (available)
+0:1 -> -1/3:4/3 (requires subtraction)
+3/4:1/4 -> 2/3:1/3 (available)
+pivot exchange
+determinant 1/4
+inverse 0 0 2
+inverse 1 -1 1
+inverse 0 2 -2
+1:2:1 -> 2:0:2 (available)
+1:0:1 -> 2:2:-2 (requires subtraction)
+2:1:1 -> 2:2:0 (available)
+three mineral blend
+determinant 1/48
+inverse 4 0 -4
+inverse 0 4 -4
+inverse -3 -3 9
+1:2:1 -> 0:4:0 (available)
+2:1:1 -> 4:0:0 (available)
+1:1:1 -> 0:0:3 (available)
+identical concentrates
+determinant 0
+dependent ingredients at column 2
+single concentrate
+determinant 2/3
+inverse 3/2
+1/3 -> 1/2 (available)
+0 -> 0 (available)
+2 -> 3 (available)

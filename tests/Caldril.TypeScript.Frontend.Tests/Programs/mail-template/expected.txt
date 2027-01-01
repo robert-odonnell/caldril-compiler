@@ -1,0 +1,14 @@
+template Dear {{name | customer}},
+[Dear customer,]
+[Dear Imani,]
+template Your {{item|parcel}} is at {{site | reception}}.
+[Your print is at desk 4.]
+[Your parcel is at .]
+template {{name}}{{suffix}}
+[]
+[Imani (team lead)]
+template No signature required.
+[No signature required.]
+[No signature required.]
+unclosed placeholder at 5
+empty field at 0

@@ -1,0 +1,14 @@
+"Hello, World 2024!": 10 letters (2 upper), 4 digits, 2 spaces, 2 other
+"  tabs\tand\nnewlines  ": 15 letters (0 upper), 0 digits, 6 spaces, 0 other
+"Ünïcödé is not ASCII": 13 letters (5 upper), 0 digits, 3 spaces, 4 other
+"R2-D2 & C-3PO": 5 letters (5 upper), 3 digits, 2 spaces, 3 other
+caesar +3: Wkh Txlfn Eurzq Ira, 1999.
+caesar -3: The Quick Brown Fox, 1999.
+rot13 twice: Caldril VM
+entropy of "aaaa": 0 bits
+entropy of "abab": 1 bits
+entropy of "abcd": 2 bits
+entropy of "hello world": 2.845 bits
+entropy of "the quick brown fox jumps over the lazy dog": 4.385 bits
+#ff8800=true #FF88zz=false ff8800=false #12345=false #a1B2c3=true
+hello-world | caldril-the-vm | typescript-5-9-caldril-3

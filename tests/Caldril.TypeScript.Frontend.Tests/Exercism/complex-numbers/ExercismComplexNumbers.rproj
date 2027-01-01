@@ -1,0 +1,6 @@
+module: ExercismComplexNumbers
+language: typescript
+main: main.ts
+files:
+  main.ts
+  complex-numbers.ts

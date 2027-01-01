@@ -1,0 +1,6 @@
+module: Queue
+language: typescript
+files:
+  job.ts
+  clock.ts
+  queue.ts

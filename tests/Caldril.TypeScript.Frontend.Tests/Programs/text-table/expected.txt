@@ -1,0 +1,42 @@
+┌───┬─────────┬──────┬───────┬─────────────────┬──────────────────────────┐
+│ # │ Planet  │  AU  │ Moons │ Radius (Earths) │          Notes           │
+├───┼─────────┼──────┼───────┼─────────────────┼──────────────────────────┤
+│ 1 │ Mercury │ 0.39 │   0   │           0.383 │ Smallest planet and      │
+│   │         │      │       │                 │ closest to the Sun       │
+│ 2 │ Venus   │ 0.72 │   0   │            0.95 │ Hottest surface          │
+│ 3 │ Earth   │    1 │   1   │               1 │ Home                     │
+│ 4 │ Mars    │ 1.52 │   2   │           0.532 │ Has the tallest volcano  │
+│   │         │      │       │                 │ in the solar system,     │
+│   │         │      │       │                 │ Olympus Mons             │
+│ 5 │ Jupiter │  5.2 │  95   │          10.973 │ Largest planet           │
+│ 6 │ Saturn  │ 9.54 │  146  │            9.14 │ Famous rings made mostly │
+│   │         │      │       │                 │ of ice                   │
+└───┴─────────┴──────┴───────┴─────────────────┴──────────────────────────┘
+┌────────────────────┬────────┐
+│     Statistic      │ Value  │
+├────────────────────┼────────┤
+│ planets            │      6 │
+│ moons              │    244 │
+│ mean distance (AU) │ 3.0617 │
+└────────────────────┴────────┘
+wrap at 10:
+|the quick |
+|brown fox |
+|jumps over|
+|the       |
+|extraordin|
+|arily lazy|
+|dog       |
+wrap at 6:
+|the   |
+|quick |
+|brown |
+|fox   |
+|jumps |
+|over  |
+|the   |
+|extrao|
+|rdinar|
+|ily   |
+|lazy  |
+|dog   |

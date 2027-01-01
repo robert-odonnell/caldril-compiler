@@ -1,0 +1,10 @@
+module: AsyncCircuitBreaker
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  time.ts
+  breaker.ts
+  service.ts
+  client.ts

@@ -1,0 +1,270 @@
+module main.ts
+  asks for ./service
+  asks for nowhere, which is not here
+  export All is class All
+  export Bare is class Bare
+  export make is @make
+  export expression
+  ; TypeScript: Cannot find module 'nowhere' or its corresponding type declarations.
+  ; TypeScript: A computed property name in a class property declaration must have a simple literal type or a 'unique symbol' type.
+  ; TypeScript: Decorators are not valid here.
+  ; TypeScript: A decorator can only decorate a method implementation, not an overload.
+  ; TypeScript: Property 'a' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'a' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Decorators are not valid here.
+  ; TypeScript: Decorators are not valid here.
+  ; TypeScript: Property 'a' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'b' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'c' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'd' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'e' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'f' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'g' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'h' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'j' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'k' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'l' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: Property 'm' has no initializer and is not definitely assigned in the constructor.
+
+class All  (experimental decorators)
+  static made: number
+  field: Service | null
+  [computed]: Lost
+  accessor auto: number  (after 6 of its functions)
+  #hidden: number
+
+class Bare
+  a: Service
+
+class OnParameter  (experimental decorators)
+
+class expression
+  a: number
+
+class Types  (experimental decorators)
+  a: 1
+  b: T
+  c: E
+  d: Pair
+  e: Callable
+  f: readonly string[]
+  g: "a"
+  h: bigint
+  i: undefined
+  j: Map<1, 2>
+  k: string
+  l: `a${string}`
+  m: symbol
+  n: boolean
+  o: Service
+  p: any
+  q: T extends 1 ? string : "a"
+  r: any
+  s: () => void
+  t: Later
+
+class Later
+
+class Inner  (experimental decorators)
+  a: Inner
+  static self: typeof Inner
+
+start @main  @1
+  and what a function it holds does
+  function @key  @6
+  const key: () => string = @key  @6
+  %1 = call @key()  @19
+  class All with keys %1                                ; runs @All.static  @10
+  %2 = global d                                         ; if the global is intact  @14
+  %3 = global named                                     ; if the global is intact  @14
+  %4 = call %3("field")  @14
+  decorate field All.field with %2, %4, design:type: Object  @14
+  %5 = global d                                         ; if the global is intact  @15
+  %6 = global d                                         ; if the global is intact  @15
+  %7 = array [Number, Object]  @15
+  decorate method All.method with %5, %6 on parameter 0, design:type: Function, design:paramtypes: %7, design:returntype: Promise  @15
+  %8 = global d                                         ; if the global is intact  @16
+  %9 = array [String, Object]  @16
+  decorate method All.later with %8, design:type: Function, design:paramtypes: %9, design:returntype: Promise  @16
+  %10 = global d                                        ; if the global is intact  @18
+  %11 = global d                                        ; if the global is intact  @18
+  %12 = array [Number]  @18
+  decorate setter All.size with %10, %11 on parameter 0, design:type: Number, design:paramtypes: %12  @18
+  %13 = global d                                        ; if the global is intact  @19
+  %14 = global nowhere#Lost, if there is one            ; not known  @19
+  %15 = typeof %14  @19
+  %16 = %15 === "function"  @19
+  %17 = if %16  @19
+  then:
+    give %14  @19
+  else:
+    give Object  @19
+  decorate field All[key 1 of class All] with %13, design:type: %17  @19
+  %18 = global d                                        ; if the global is intact  @20
+  decorate accessor All.auto with %18, design:type: Object  @20
+  %19 = global d                                        ; if the global is intact  @21
+  decorate field All.told with %19, design:type: Date  @21
+  %20 = global d                                        ; if the global is intact  @22
+  %21 = array [Object]  @22
+  decorate method All.is with %20, design:type: Function, design:paramtypes: %21, design:returntype: Boolean  @22
+  %22 = global d                                        ; if the global is intact  @24
+  %23 = array [Object]  @24
+  decorate method All.over with %22, design:type: Function, design:paramtypes: %23, design:returntype: undefined  @24
+  %24 = global d                                        ; if the global is intact  @13
+  %25 = array []  @13
+  decorate static method All.still with %24, design:type: Function, design:paramtypes: %25, design:returntype: undefined  @13
+  %26 = global named                                    ; if the global is intact  @10
+  %27 = call %26("first")  @10
+  %28 = global named                                    ; if the global is intact  @10
+  %29 = call %28("second")  @10
+  %30 = global d                                        ; if the global is intact  @12
+  %31 = global d                                        ; if the global is intact  @12
+  %32 = global named                                    ; if the global is intact  @12
+  %33 = call %32("two")  @12
+  %34 = array [class Service, String, Function]  @10
+  decorate class All with %27, %29, %30 on parameter 0, %31 on parameter 2, %33 on parameter 2, design:paramtypes: %34  @10
+  class Bare  @28
+  class OnParameter  @29
+  %35 = global d                                        ; if the global is intact  @29
+  %36 = array [Function]  @29
+  decorate class OnParameter with %35 on parameter 0, design:paramtypes: %36  @29
+  class expression  @35
+  const expression: typeof expression = class expression  @35
+  enum E { a = 0 }  @37
+  class Types  @38
+  %37 = global d                                        ; if the global is intact  @38
+  decorate field Types.a with %37, design:type: Number  @38
+  %38 = global d                                        ; if the global is intact  @38
+  decorate field Types.b with %38, design:type: Object  @38
+  %39 = global d                                        ; if the global is intact  @38
+  decorate field Types.c with %39, design:type: Number  @38
+  %40 = global d                                        ; if the global is intact  @38
+  decorate field Types.d with %40, design:type: Array  @38
+  %41 = global d                                        ; if the global is intact  @38
+  decorate field Types.e with %41, design:type: Function  @38
+  %42 = global d                                        ; if the global is intact  @38
+  decorate field Types.f with %42, design:type: Array  @38
+  %43 = global d                                        ; if the global is intact  @38
+  decorate field Types.g with %43, design:type: Object  @38
+  %44 = global d                                        ; if the global is intact  @38
+  decorate field Types.h with %44, design:type: BigInt  @38
+  %45 = global d                                        ; if the global is intact  @38
+  decorate field Types.i with %45, design:type: undefined  @38
+  %46 = global d                                        ; if the global is intact  @38
+  decorate field Types.j with %46, design:type: Map  @38
+  %47 = global d                                        ; if the global is intact  @38
+  decorate field Types.k with %47, design:type: String  @38
+  %48 = global d                                        ; if the global is intact  @38
+  decorate field Types.l with %48, design:type: String  @38
+  %49 = global d                                        ; if the global is intact  @38
+  decorate field Types.m with %49, design:type: Symbol  @38
+  %50 = global d                                        ; if the global is intact  @38
+  decorate field Types.n with %50, design:type: Boolean  @38
+  %51 = global d                                        ; if the global is intact  @38
+  decorate field Types.o with %51, design:type: class Service  @38
+  %52 = global d                                        ; if the global is intact  @38
+  decorate field Types.p with %52, design:type: Object  @38
+  %53 = global d                                        ; if the global is intact  @38
+  decorate field Types.q with %53, design:type: String  @38
+  %54 = global d                                        ; if the global is intact  @38
+  decorate field Types.r with %54, design:type: Object  @38
+  %55 = global d                                        ; if the global is intact  @38
+  decorate field Types.s with %55, design:type: Function  @38
+  %56 = global d                                        ; if the global is intact  @38
+  decorate field Types.t with %56, design:type: class Later  @38
+  class Later  @39
+
+func @key() -> string  @6
+  return "k"  @6
+
+constructor @All.new(service: Service, plain: string, only: Only | undefined) -> void  @12
+
+static method @All.still() -> void  @13
+
+method @All.method(a: number, ...rest: Shape[]) -> Promise<string>  @15
+  %1 = claim null : never                               ; was null; written `!`; if the claim holds  @15
+  return %1  @15
+
+async method @All.later(a: "a" | "b", b: "b" | 1) -> Promise<void>  @16
+
+get @All.get size() -> number  @17
+  return 1  @17
+
+set @All.set size(to: number) -> void  @18
+
+method @All.is(a: unknown) -> boolean  @22
+  return true  @22
+
+method @All.over(a: any) -> void  @24
+
+fields @All.fields  @10
+  define this.field = undefined  @14
+  define this[key 1 of class All] = undefined  @19
+  define behind this.auto = 1  @20
+  define this.#hidden = 1                               ; private to All  @23
+
+static @All.static  @10
+  define this.made = 1  @11
+
+fields @Bare.fields  @28
+  define this.a = undefined  @28
+
+constructor @OnParameter.new(a: Function) -> void  @29
+
+func @make() -> typeof Inner  @32
+  and what a function it holds does
+  %1 = class Inner  @32
+  const Inner: typeof Inner = %1  @32
+  call @Inner.static()  @32
+  %2 = global d                                         ; if the global is intact  @32
+  %3 = Inner  @32
+  decorate field %1.a with %2, design:type: %3  @32
+  %4 = global d                                         ; if the global is intact  @32
+  %5 = decorate class %1 with %4  @32
+  Inner = %5  @32
+  %6 = Inner  @32
+  return %6  @32
+
+fields @expression.fields  @35
+  define this.a = 1  @35
+
+fields @Types.fields  @38
+  define this.a = undefined  @38
+  define this.b = undefined  @38
+  define this.c = undefined  @38
+  define this.d = undefined  @38
+  define this.e = undefined  @38
+  define this.f = undefined  @38
+  define this.g = undefined  @38
+  define this.h = undefined  @38
+  define this.i = undefined  @38
+  define this.j = undefined  @38
+  define this.k = undefined  @38
+  define this.l = undefined  @38
+  define this.m = undefined  @38
+  define this.n = undefined  @38
+  define this.o = undefined  @38
+  define this.p = undefined  @38
+  define this.q = undefined  @38
+  define this.r = undefined  @38
+  define this.s = undefined  @38
+  define this.t = undefined  @38
+
+fields @Inner.fields  @32
+  define this.a = undefined  @32
+
+static @Inner.static  @32
+  captures let Inner
+  %1 = Inner  @32
+  define this.self = %1  @32
+module service.ts
+  export Service is class Service
+  export Only is class Only
+
+class Service
+
+class Only
+
+start @service  @1
+  class Service  @1
+  class Only  @2

@@ -1,0 +1,3 @@
+main.ts:1:16: RILL0600 none The project lists the files main.ts.
+main.ts:1:16: TS2591 none Cannot find name 'node:fs'.
+main.ts:4:47: TS7006 none Parameter 'word' implicitly has an 'any' type.

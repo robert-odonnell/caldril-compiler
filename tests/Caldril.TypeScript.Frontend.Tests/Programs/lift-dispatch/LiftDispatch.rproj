@@ -1,0 +1,8 @@
+module: LiftDispatch
+language: typescript
+main: main.ts
+files:
+  main.ts
+  heap.ts
+  journeys.ts
+  lift.ts

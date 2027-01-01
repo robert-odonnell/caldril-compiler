@@ -1,0 +1,15 @@
+transfer pump
+  demand 0: speed 0.000, flow 0.000, steps 0
+  demand 2: speed 0.907, flow 2.000, steps 5
+  demand 6: speed 2.000, flow 6.000, steps 6
+  demand 38: speed 4.839, flow 38.000, steps 6
+  demand 140: speed 7.919, flow 140.000, steps 8
+  demand 144: speed 8.000, flow 144.000, steps 0
+  demand 150: outside pump range
+circulator
+  demand -1: outside pump range
+  demand 1: speed 1.000, flow 1.000, steps 8
+  demand 8: speed 2.000, flow 8.000, steps 6
+  demand 27: speed 3.000, flow 27.000, steps 6
+  demand 64: speed 4.000, flow 64.000, steps 6
+  demand 125: speed 5.000, flow 125.000, steps 0

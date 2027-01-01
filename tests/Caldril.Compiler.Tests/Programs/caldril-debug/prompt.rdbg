@@ -1,0 +1,10 @@
+rdbg 3
+module prompt
+bytes 632003fafa61f2c85b52555642600e349f3082e3751bbb697dfa9bc1de41d6af
+fn 0 add
+  arg 0 a
+  arg 1 b
+  let 2 sum
+fn 1 main
+  mut 0 total
+  mut 1 index

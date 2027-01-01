@@ -1,0 +1,30 @@
+registered: accounts [singleton], clock [singleton], config [singleton], database [singleton], ids [transient], logger [singleton], payments [scoped], request [scoped]
+constructed before first use: 0
+-- lifetimes
+singleton shared: true, database shared: true
+transient serials: 1, 2, 3
+constructed so far: 7
+-- two request scopes
+same service within a scope: true, across scopes: false
+request ids: 1 and 2
+scopes share the singleton repository: true
+paid: true, false, true
+balances: alice 3800, bob 1000, carol 450
+disposed in request-1: 1, again: 0
+disposed in request-2: 1
+-- failures
+scoped from the root: payments is scoped and needs a scope [depth 0]
+after dispose: container request-1 is disposed (while resolving request) [depth 1]
+unregistered: nothing is registered for mailer [depth 0]
+register on a scope: register on the root container, not on scope request-2
+replace a resolved singleton: database was already resolved and cannot be replaced
+cycle: circular dependency on a (while resolving a > b > c) [depth 3]
+missing dependency: nothing is registered for b (while resolving a) [depth 1]
+resolve again after a failure: circular dependency on c (while resolving c > a > b) [depth 3]
+-- optional and replaced services
+mailer present: false, optional resolve: true
+mail queued for ops@example.org; optional now true
+override log: | database opened for staging | request 3 began at 1005 | request 3: dana paid eve 60 USD
+-- shutdown
+root disposed: 1 services, 8 constructed in all
+use after shutdown: container root is disposed (while resolving logger) [depth 1]

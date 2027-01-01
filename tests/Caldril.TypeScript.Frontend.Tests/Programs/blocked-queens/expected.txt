@@ -1,0 +1,24 @@
+four: 2 solutions
+.Q..
+...Q
+Q...
+..Q.
+corner closed: 8 solutions
+#Q...
+...Q.
+Q....
+..Q..
+....Q
+single opening: 1 solutions
+#Q##
+...Q
+Q...
+..Q.
+closed row: 0 solutions
+six: 4 solutions
+.Q....
+...Q..
+.....Q
+Q.....
+..Q...
+....Q.

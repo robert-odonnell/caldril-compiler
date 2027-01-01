@@ -1,0 +1,10 @@
+module: SearchIndex
+language: typescript
+main: main.ts
+files:
+  main.ts
+  corpus.ts
+  text.ts
+  inverted.ts
+  query.ts
+  search.ts

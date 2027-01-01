@@ -1,0 +1,14 @@
+ok Palindromes > smallest palindrome from single digit factors
+ok Palindromes > largest palindrome from single digit factors
+ok Palindromes > smallest palindrome from double digit factors
+ok Palindromes > largest palindrome from double digit factors
+ok Palindromes > smallest palindrome from triple digit factors
+ok Palindromes > largest palindrome from triple digit factors
+ok Palindromes > smallest palindrome from four digit factors
+ok Palindromes > largest palindrome from four digit factors
+ok Palindromes > empty result for smallest if no palindrome in range
+ok Palindromes > empty result for largest if no palindrome in range
+ok Palindromes > error for smallest if min is more than max
+ok Palindromes > error for largest if min is more than max
+ok Palindromes > smallest product does not use the smallest factor
+13 passed, 0 failed

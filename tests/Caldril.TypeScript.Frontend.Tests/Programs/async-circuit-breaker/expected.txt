@@ -1,0 +1,37 @@
+-- a token bucket of 3 that earns a token every 2 ticks
+0:ok 0:ok 0:ok 0:wait-to-2 2:ok 3:wait-to-4 3:wait-to-4 10:ok 10:ok 10:ok 10:wait-to-12
+-- one client, call after call: 3 failures open, 6 ticks cool down, 2 trials close
+t= 0 # 1 served 97 units, done at t=1
+t= 2 # 2 served 94 units, done at t=4
+t= 5 # 3 fallback 94 units: UpstreamError at t=6, stock: answered 503
+t= 7 # 4 fallback 94 units: TimeoutError at t=11, stock: no answer within 4 ticks
+t=12 # 5 fallback 94 units: UpstreamError at t=13, stock: answered 503
+       breaker closed -> open at t=13: 3 failures in a row
+t=14 # 6 fallback 94 units: CircuitOpenError at t=14, stock: circuit open until t=19
+t=16 # 7 fallback 94 units: CircuitOpenError at t=16, stock: circuit open until t=19
+t=20 # 8 served 82 units, done at t=21
+       breaker open -> half-open at t=20: the cool-down is over
+t=22 # 9 fallback 82 units: UpstreamError at t=24, stock: answered 500
+       breaker half-open -> open at t=24: a trial call failed
+t=27 #10 fallback 82 units: CircuitOpenError at t=27, stock: circuit open until t=30
+t=31 #11 served 76 units, done at t=32
+       breaker open -> half-open at t=31: the cool-down is over
+t=33 #12 served 73 units, done at t=34
+       breaker half-open -> closed at t=34: 2 trial calls succeeded
+t=34 #13 served 70 units, done at t=35
+t=35 #14 fallback 70 units: RateLimitError at t=35, stock: no token until t=37
+t=35 #15 fallback 70 units: RateLimitError at t=35, stock: no token until t=37
+t=35 #16 fallback 70 units: RateLimitError at t=35, stock: no token until t=37
+t=38 #17 served 67 units, done at t=39
+t=39 #18 fallback 67 units: RateLimitError at t=39, stock: no token until t=40
+the service was reached 11 times; 11 calls fell back; the breaker ends closed at t=39
+-- four clients at once, each with its own clock, breaker, bucket and script
+pricing  8 calls = 8 served + 0 fallbacks (open 0, limited 0, timeout 0, failed 0); reached 8; t=19; sum 360
+         breaker: closed
+search   12 calls = 5 served + 7 fallbacks (open 3, limited 0, timeout 1, failed 3); reached 9; t=35; sum 450
+         breaker: closed > open@10 > half-open@18 > open@21 > half-open@29 > closed@33
+reviews  12 calls = 2 served + 10 fallbacks (open 6, limited 0, timeout 4, failed 0); reached 6; t=33; sum 100
+         breaker: closed > open@6 > half-open@10 > open@13 > half-open@18 > open@21 > half-open@29 > closed@31
+geo      12 calls = 5 served + 7 fallbacks (open 0, limited 6, timeout 0, failed 1); reached 6; t=19; sum 360
+         breaker: closed
+in all 44 calls, 20 served, 24 fallbacks; run one after another, 4 of 4 summaries agree

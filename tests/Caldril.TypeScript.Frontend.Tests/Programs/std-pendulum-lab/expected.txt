@@ -1,0 +1,33 @@
+-- a seconds pendulum released at 2.5 rad: energy drift over 10 s at a step of 0.01 s
+method      order  force calls  drift at the end  largest drift  at half the step
+euler           1         1000           2.25e-1        2.31e-1           1.25e-1
+leapfrog        2         2000           3.97e-6        1.73e-4           4.32e-5
+rk4             4         4000          -5.98e-9        1.13e-8          5.24e-10
+-- periods in seconds: the small-angle formula gives 2.000000 at every amplitude
+amplitude   exact (AGM)  rk4 measured  leapfrog - exact (us)  exact / small-angle
+5 deg          2.000952      2.000952                  -20.5             1.000476
+30 deg         2.034818      2.034818                  -20.2             1.017409
+90 deg         2.360681      2.360681                  -16.6             1.180341
+150 deg        3.524407      3.524407                   -3.6             1.762204
+175 deg        5.755327      5.755327                   19.9             2.877664
+rk4 agrees with the exact period within 1e-7 s at every amplitude: true
+agm(1, sqrt 2) = 1.198140234736; small-angle period 2.000000 s
+-- a damped spring x'' = -4 x - 0.4 x', released at x = 1: the state at t = 5 against the closed form
+closed form: x(5) = -0.336852, v(5) = 0.370691, energy left 0.147822
+method      error, h = 0.05   error, h/2  observed order  energy left
+euler               1.99e-1      8.59e-2            1.21     0.243366
+leapfrog            6.95e-4      1.73e-4            2.01     0.147806
+rk4                 2.32e-6      1.50e-7            3.95     0.147822
+-- a two-body orbit of eccentricity 0.6: one period in 1000 steps, back to the start
+method      closure error  observed order  energy drift  angular momentum off
+euler             1.69e+0            0.68       1.40e-1               3.31e-2
+leapfrog          5.40e-3            2.00       7.09e-8                < 1e-9
+rk4               2.08e-7            4.07      -2.13e-9                < 1e-9
+after half a period the leapfrog orbit is at x = -1.60060 (apoapsis is -1.6)
+-- what the lab refuses
+a step of zero: StepError: 10 steps of 0.000: a run needs a positive step and a whole number of steps
+half a step count: StepError: 2.5 steps of 0.010: a run needs a positive step and a whole number of steps
+a pendulum released upright: DomainError: the amplitude must lie strictly between 0 and pi, got 3.1416
+a period from half a swing: NoPeriodError: a period needs two downward crossings of zero, the trajectory has 1
+an overdamped spring in closed form: DomainError: the damping must stay below 4.0000 to oscillate, got 5.0000
+an orbit that never closes: DomainError: the eccentricity must be at least 0 and below 1, got 1.2000

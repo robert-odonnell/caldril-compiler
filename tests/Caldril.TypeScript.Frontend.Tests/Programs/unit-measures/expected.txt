@@ -1,0 +1,50 @@
+-- conversions
+26.2 mi = 42.165 km
+5 ft 11 in = 180.3 cm
+100 km/h = 62.14 mph = 27.778 m/s
+154 lb = 69.85 kg
+2.5 ha = 25000 m2
+1 kWh = 3600 kJ
+90 min = 1.5 h
+-- temperatures have an offset
+ -40 C = -40.0 F = 233.15 K
+   0 C = 32.0 F = 273.15 K
+  37 C = 98.6 F = 310.15 K
+ 100 C = 212.0 F = 373.15 K
+98.6 F = 37.0 C
+-- a run
+distance 2202.2 m in 8.97 min
+average 14.74 km/h, 4.093 m/s
+  lap 1:   400.00 m at 15.65 km/h (above average)
+  lap 2:   402.34 m at 15.09 km/h (above average)
+  lap 3:    1.00 km at 14.12 km/h
+  lap 4:   399.90 m at 15.15 km/h (above average)
+longest lap 1000.0 m, 0.454 of the total
+a marathon at this pace: 2.86 h
+in ten more minutes: 2.456 km
+short of 5 km by 2797.8 m
+-- a car
+acceleration 3.268 m/s2, force 4575 N
+distance covered 118.1 m
+kinetic energy 540.1 kJ, work done 540.1 kJ
+mean power 63.5 kW
+footprint 7.92 m2
+-- best unit
+  0.004 m -> 0.40 cm
+   0.35 m -> 35.00 cm
+     12 m -> 12.00 m
+   1850 m -> 1.85 km
+  42195 m -> 42.20 km
+-- parsing
+'12.5 km' = 12500.000 m
+'  3   ft ' = 0.914 m
+'6 in' = 0.152 m
+'-2 m' = -2.000 m
+'12km': expected '<number> <unit>', got '12km'
+'abc m': 'abc' is not a number
+'5 kg': unknown unit 'kg', expected one of m, km, cm, mi, ft, in
+'1 2 3': expected '<number> <unit>', got '1 2 3'
+'1e3 m' = 1000.000 m
+refused: speed over no time
+refused: a quantity must be finite
+refused: ratio to a zero quantity

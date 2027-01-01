@@ -1,0 +1,7 @@
+ok Acronym are produced from > title cased phrases
+ok Acronym are produced from > other title cased phrases
+ok Acronym are produced from > inconsistently cased phrases
+ok Acronym are produced from > phrases with punctuation
+ok Acronym are produced from > other phrases with punctuation
+ok Acronym are produced from > phrases with punctuation and sentence casing
+6 passed, 0 failed

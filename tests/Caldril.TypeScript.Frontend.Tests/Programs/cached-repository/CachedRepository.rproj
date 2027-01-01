@@ -1,0 +1,8 @@
+module: CachedRepository
+language: typescript
+main: main.ts
+files:
+  main.ts
+  products.ts
+  data/repository.ts
+  data/cache.ts

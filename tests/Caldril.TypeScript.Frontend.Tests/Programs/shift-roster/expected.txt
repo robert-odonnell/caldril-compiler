@@ -1,0 +1,50 @@
+32 shifts need 256 hours; 9 people can work at most 296 hours
+              Mon   Tue   Wed   Thu   Fri   Sat   Sun
+early cook    Ana   Ana   Ana   Ana   Eli   Eli   Ana
+early server  Ivo   Dev   Dev   Dev   Dev   Dev   Eli
+late cook     Ben   Ben   Eli   Ben   Ben   Hana  Hana
+late server   Fay   Fay   Caro  Gus   Gus   Caro  Caro
+night bar                             Caro  Gus
+mid server                                  Fay   open
+      shifts hours contract max  days
+Ana        5    40    40    40  MTWT--S
+Ben        4    32    32    40  MT-TF--
+Caro       4    32    24    32  --W-FSS
+Dev        5    40    32    40  -TWTFS-
+Eli        4    32    32    40  --W-FSS
+Fay        3    24    16    32  MT---S-
+Gus        3    24    16    24  ---TFS-
+Hana       2    16    16    32  -----SS
+Ivo        1     8     8    16  M------
+filled 31 of 32 shifts, 248 of 256 hours; overtime from 0h to 8h, sum of squares 256
+unfilled Sun mid server: skill: Ana Ben Hana; availability: Caro Dev Fay Gus Ivo; double-booking: Eli
+placed first: Sun early server, Sun mid server, Tue early cook, Tue late cook, ...
+  search allowing 0 unfilled: no roster exists (nodes 2, dead ends 2)
+  search allowing 1 unfilled: solved (nodes 38, dead ends 6)
+rule violations in the roster: 0
+preferring people in list order: filled 31; overtime from -8h to 16h, sum of squares 512
+  search allowing 0 unfilled: no roster exists (nodes 2, dead ends 2)
+  search allowing 1 unfilled: solved (nodes 40, dead ends 8)
+with a budget of 25 nodes: fallback used true, filled 29 of 32
+  search allowing 0 unfilled: no roster exists (nodes 2, dead ends 2)
+  search allowing 1 unfilled: out of budget (nodes 25, dead ends 25)
+rule violations in the fallback roster: 0
+a hand-made roster breaks:
+  max-hours        Ana on Sat late cook: would work 48h, maximum 40h
+  consecutive-days Ana on Sat late cook: would work 6 days in a row
+  skill            Ben on Mon early server: is not trained as server
+  availability     Ben on Sun late cook: does not work on Sun
+  availability     Caro on Sat mid server: is available 14-27 only
+  double-booking   Caro on Sat night bar: is already on Sat mid server
+  availability     Dev on Tue late server: is available 6-16 only
+  rest             Eli on Thu early cook: has 8h rest by Wed late cook, needs 11h
+  max-hours        Gus on Sun late server: would work 32h, maximum 24h
+Ana swaps Thu early cook for Thu late cook with Ben: accepted, now Ana 40h, Ben 32h
+Ana swaps Mon early cook for Mon late cook with Ben: refused: Ana has 8h rest by Tue early cook, needs 11h
+Dev gives Fri early server to Hana: refused: Hana is not trained as server
+Caro gives Wed late server to Fay: accepted, now Caro 24h, Fay 32h
+Gus gives Thu late server to Fay: refused: Fay would work 40h, maximum 32h
+Ivo gives Mon early server to Dev: refused: Dev would work 48h, maximum 40h; Dev would work 6 days in a row
+Ben gives Wed late cook to Ana: refused: Ben is not on Wed late cook
+Zed gives Fri night bar to Gus: refused: the request names an unknown person or shift
+after the swaps: 31 filled, 0 violations; overtime from 0h to 16h, sum of squares 384

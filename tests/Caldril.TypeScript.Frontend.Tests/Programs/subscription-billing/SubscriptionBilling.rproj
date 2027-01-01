@@ -1,0 +1,10 @@
+module: SubscriptionBilling
+language: typescript
+main: main.ts
+files:
+  main.ts
+  money.ts
+  plans.ts
+  errors.ts
+  account.ts
+  billing.ts

@@ -1,0 +1,49 @@
+day 1: INV-0001 NORTH, net 1,245.00 + tax 249.00 = 1,494.00, due day 31
+day 3: INV-0002 KITE, net 2,673.45 + tax 510.00 = 3,183.45, due day 17
+day 10: INV-0003 OPAL, net 497.50 + tax 42.29 = 539.79, due day 40
+day 12: INV-0004 NORTH, net 1,199.96 + tax 239.99 = 1,439.95, due day 42
+day 20: INV-0005 KITE, net 600.00 + tax 120.00 = 720.00, due day 34
+day 25: PAY-0001 NORTH pays 500.00 -> INV-0001 500.00
+day 30: PAY-0002 OPAL pays 600.00 -> INV-0003 539.79; 60.21 kept as credit
+day 30: dunning INV-0002 13 days overdue, level 0 -> 1 (reminder), no fee
+  aging            current      1-30     31-60     61-90   over 90       open
+  KITE              720.00  3,183.45                                 3,903.45
+  NORTH           2,433.95                                           2,433.95
+  day 30 total    3,153.95  3,183.45                                 6,337.40
+day 35: CN-0001 KITE credit note 1,020.00 (one day not delivered) -> INV-0002 1,020.00
+day 40: PAY-0003 NORTH pays 2,000.00 -> INV-0001 994.00, INV-0004 1,006.00
+day 45: INV-0006 OPAL, net 199.00 + tax 16.92 = 215.92, due day 75
+day 45: OPAL credit balance used -> INV-0006 60.21; 0.00 left
+day 50: dunning INV-0002 33 days overdue, level 1 -> 2 (second notice), fee 32.45 as INV-0007
+day 50: dunning INV-0005 16 days overdue, level 0 -> 1 (reminder), no fee
+  day 60 total      155.71  1,186.40  2,163.45                       3,505.56
+day 70: PAY-0004 KITE pays 2,000.00 -> INV-0002 2,000.00
+day 80: dunning INV-0002 63 days overdue, level 2 -> 3 (final notice), fee 40.00 as INV-0008
+day 80: dunning INV-0004 38 days overdue, level 0 -> 2 (second notice), fee 10.00 as INV-0009
+day 80: dunning INV-0005 46 days overdue, level 1 -> 2 (second notice), fee 10.80 as INV-0010
+day 90: CN-0002 NORTH credit note 500.00 (one licence returned) -> INV-0004 433.95; 66.05 kept as credit
+day 95: NORTH credit balance used -> INV-0009 10.00; 56.05 left
+  KITE                         50.80     32.45    883.45               966.70
+  OPAL                        155.71                                   155.71
+  day 100 total               206.51     32.45    883.45             1,122.41
+  day 125 total                         206.51     32.45    883.45   1,122.41
+day 126 refused, UnknownInvoiceError: no invoice INV-0099 in the ledger [invoice INV-0099]
+day 126 refused, UnknownInvoiceError: no invoice INV-0003 on the account of KITE [invoice INV-0003]
+day 126 refused, SettledInvoiceError: invoice INV-0001 was settled on day 40 [invoice INV-0001]
+day 127 refused, AmountError: payment must be positive [amount -25.00]
+day 127 refused, CreditExceedsInvoiceError: credit note exceeds invoice INV-0005 [asked 800.00, limit 720.00]
+journal entries before and after the refusals: 18 and 18
+  Statement for Kite & Co, days 1 to 125                            charges   credits   balance
+  day   3 INV-0002 invoice, due day 17                             3,183.45            3,183.45
+  day  20 INV-0005 invoice, due day 34                               720.00            3,903.45
+  day  35 CN-0001  credit note on INV-0002: one day not delivered            1,020.00  2,883.45
+  day  50 INV-0007 late fee, second notice on INV-0002                32.45            2,915.90
+  day  70 PAY-0004 payment received                                          2,000.00    915.90
+  day  80 INV-0008 late fee, final notice on INV-0002                 40.00              955.90
+  day  80 INV-0010 late fee, second notice on INV-0005                10.80              966.70
+NORTH statement closes at -56.05; open 0.00 less credit 56.05: true
+KITE statement closes at 966.70; open 966.70 less credit 0.00: true
+OPAL statement closes at 155.71; open 155.71 less credit 0.00: true
+invoiced 7,686.36 - paid 5,100.00 - credited 1,520.00 = 1,066.36
+open 1,122.41 - unapplied credit 56.05 = 1,066.36; reconciles: true
+aging recomputed from dated entries: 4 of 4 reports match; buckets sum to open: true

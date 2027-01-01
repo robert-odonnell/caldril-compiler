@@ -1,0 +1,9 @@
+module: CartPromotions
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  catalogue.ts
+  promotions.ts
+  engine.ts

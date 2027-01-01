@@ -1,0 +1,6 @@
+module: ExercismTwoBucket
+language: typescript
+main: main.ts
+files:
+  main.ts
+  two-bucket.ts

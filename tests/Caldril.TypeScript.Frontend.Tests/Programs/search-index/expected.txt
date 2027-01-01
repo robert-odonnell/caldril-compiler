@@ -1,0 +1,54 @@
+-- analysis
+stems: ships>ship shipped>ship sailing>sail stories>story falling>fall tables>tabl quietly>quiet spring>spring
+#8 Night Sailing: sail@0 night@2 need@3 steady@5 hand@6 crew@8 steer@9 star@12 flash@16 light@17 headland@20
+12 documents, 106 terms, 149 postings, 154 occurrences, average length 12.83
+most widespread: ship 6/6, storm 5/6, boat 4/4, harbour 4/4, lamp 4/4, light 4/4, fish 3/3, lantern 3/3
+-- ranking: storm OR lantern OR light
+1. #11 Lantern Repairs    bm25 3.117 = lantern 1.265 + light 1.023 + storm 0.829; tf-idf 0.240, place 1
+2. #1 Harbour Lights      bm25 2.232 = lantern 1.348 + light 0.000 + storm 0.884; tf-idf 0.188, place 2
+3. #3 The Keeper's Log    bm25 2.032 = lantern 1.227 + light 0.000 + storm 0.805; tf-idf 0.151, place 5
+4. #10 Shipwreck Stories  bm25 1.911 = lantern 0.000 + light 1.055 + storm 0.856; tf-idf 0.152, place 4
+5. #2 Storm Warning       bm25 1.232 = lantern 0.000 + light 0.000 + storm 1.232; tf-idf 0.159, place 3
+6. #8 Night Sailing       bm25 1.127 = lantern 0.000 + light 1.127 + storm 0.000; tf-idf 0.100, place 6
+7. #6 Fog Signals         bm25 1.055 = lantern 0.000 + light 1.055 + storm 0.000; tf-idf 0.085, place 7
+-- queries
+lighthouse AND (storm OR fog)  =>  (AND lighthous (OR storm fog))
+  1 of 12: #1 4.796
+  #1: The harbour [lighthouse] guides ships through [fog] ...
+storm NOT harbour  =>  (AND storm (NOT harbour))
+  3 of 12: #10 0.856, #11 0.829, #3 0.805
+  #10: ... struck the rocks in a winter [storm], though the light was burning.
+"winter storm"  =>  "winter storm"
+  2 of 12: #10 2.496, #3 2.347
+  #10: ... ship struck the rocks in a [winter] [storm], though the light was burning.
+"wreck on the reef" OR "low tide"  =>  (OR "wreck _ _ reef" "low tid")
+  2 of 12: #10 4.296, #7 3.387
+  #10: ... sailors tell stories of the [wreck] on the [reef]. The ship struck ...
+light*  =>  light*
+  5 of 12: #1 2.218, #8 1.127, #6 1.055, #10 1.055, #11 1.023
+  #1: The harbour [lighthouse] guides ships through fog ...
+sail* OR fish*  =>  (OR sail* fish*)
+  6 of 12: #5 3.084, #8 1.751, #10 1.640, #2 1.394, #9 1.394, ...
+  #5: ... low water for every day. [Sailors] read the tables before [sailing] ...
+(lamp OR lantern) NOT ship*  =>  (AND (OR lamp lantern) (NOT ship*))
+  1 of 12: #12 1.023
+  #12: ... stalls. Fish, rope and [lamp] oil are sold, and children ...
+boats harbour  =>  (AND boat harbour)
+  2 of 12: #2 2.253, #12 2.046
+  #2: ... rising in the north. Fishing [boats] are returning to the [harbour], and the storm ...
+NOT (storm OR light* OR harbour OR boat*)  =>  (NOT (OR storm light* harbour boat*))
+  1 of 12: #7 0.000
+  #7: The tower was built of granite blocks, each one shipped from the quarry ...
+whale AND lantern  =>  (AND whal lantern)
+  0 of 12: no document matches
+-- query errors
+lighthouse AND  at 14: expected a term at the end of the query
+(storm OR fog   at  0: '(' is never closed
+storm) fog      at  5: ')' without a matching '('
+"winter storm   at  0: the phrase is never closed
+OR storm        at  0: OR needs an operand before it
+the AND storm   at  0: 'the' is a stop word
+fog & horn      at  4: unexpected character '&'
+storm NOT       at  9: expected a term at the end of the query
+"of the"        at  0: the phrase has no searchable words
+()              at  1: expected a term before ')'

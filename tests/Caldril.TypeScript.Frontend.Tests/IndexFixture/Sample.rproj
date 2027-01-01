@@ -1,0 +1,6 @@
+module: Sample
+language: typescript
+main: src/main.ts
+files:
+  src/main.ts
+  src/model.ts

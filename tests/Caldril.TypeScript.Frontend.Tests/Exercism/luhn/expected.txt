@@ -1,0 +1,23 @@
+ok Luhn > single digit strings can not be valid
+ok Luhn > a single zero is invalid
+ok Luhn > a simple valid SIN that remains valid if reversed
+ok Luhn > a simple valid SIN that becomes invalid if reversed
+ok Luhn > a valid Canadian SIN
+ok Luhn > invalid Canadian SIN
+ok Luhn > invalid credit card
+ok Luhn > invalid long number with an even remainder
+ok Luhn > invalid long number with a remainder divisible by 5
+ok Luhn > valid number with an even number of digits
+ok Luhn > valid number with an odd number of spaces
+ok Luhn > valid strings with a non-digit added at the end become invalid
+ok Luhn > valid strings with punctuation included become invalid
+ok Luhn > valid strings with symbols included become invalid
+ok Luhn > single zero with space is invalid
+ok Luhn > more than a single zero is valid
+ok Luhn > input digit 9 is correctly converted to output digit 9
+ok Luhn > very long input is valid
+ok Luhn > valid luhn with an odd number of digits and non zero first digit
+ok Luhn > using ascii value for non-doubled non-digit isn't allowed
+ok Luhn > using ascii value for doubled non-digit isn't allowed
+ok Luhn > non-numeric, non-space char in the middle with a sum that's divisible by 10 isn't allowed
+22 passed, 0 failed

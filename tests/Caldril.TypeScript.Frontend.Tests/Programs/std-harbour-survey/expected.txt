@@ -1,0 +1,28 @@
+inner harbour: 8 soundings at least 3 m
+area 60.5, boundary 29.199, centre (2.928, 2.477)
+bell-quay 4.243 m at 315 degrees
+quay-gate 6.325 m at 18.4 degrees
+gate-spit 4.123 m at 76 degrees
+spit-reef 5 m at 143.1 degrees
+reef-west 5.385 m at 201.8 degrees
+west-bell 4.123 m at 256 degrees
+triangle 1: 38.66/116.57/24.78 area 12
+triangle 2: 23.04/97.7/59.26 area 18.5
+triangle 3: 28.3/53.57/98.13 area 21
+triangle 4: 30.96/23.2/125.84 area 9
+inner harbour: 5 soundings at least 5 m
+area 31.5, boundary 23.704, centre (2.603, 1.54)
+west-quay 7.28 m at 285.9 degrees
+quay-gate 6.325 m at 18.4 degrees
+gate-beacon 5 m at 126.9 degrees
+beacon-west 5.099 m at 168.7 degrees
+triangle 1: 42.05/87.51/50.44 area 23
+triangle 2: 20.7/21.12/138.18 area 8.5
+inner harbour: 3 soundings at least 8 m
+insufficient survey area
+inner harbour: 1 soundings at least 9 m
+insufficient survey area
+bell: at 0%, offset 1, depth 4
+mid: at 43.3%, offset 0.316, depth 9
+beacon: at 60%, offset 1.265, depth 8
+spit: at 100%, offset 0, depth 3

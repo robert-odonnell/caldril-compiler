@@ -1,0 +1,54 @@
+module names.ts
+  export greet is @greet
+  export changed is @changed
+
+func @greet(user: { name: string; }, given: string | undefined, later: (run: () => string) => void) -> number
+  and what later does
+  let name: string | undefined = given
+  %1 = name
+  %2 = %1 === undefined
+  if %2
+    return 0
+  function @greet/later
+  %3 = call later(@greet/later)
+  function @greet/later~2
+  %4 = call later(@greet/later~2)
+  %5 = name : string                                    ; was string | undefined
+  %6 = read %5.length
+  const long: number = %6
+  name = ""
+  return long
+
+func @changed(given: string | undefined, later: (run: () => void) => void) -> number
+  and what later does
+  let name: string | undefined = given
+  %1 = name
+  %2 = %1 === undefined
+  if %2
+    return 0
+  function @changed/later
+  %3 = call later(@changed/later)
+  %4 = name : string                                    ; was string | undefined; if unchanged since the test
+  %5 = read %4.length
+  return %5
+
+func @greet/later() -> string
+  captures user
+  %1 = read user.name                                   ; if plain data
+  return %1
+
+func @greet/later~2() -> string
+  %1 = object { name: 1 }
+  %2 = call Object.keys(%1)                             ; if the global is intact
+  %3 = read %2[0]                                       ; undefined where there is none
+  %4 = absent %3
+  %5 = if %4
+  then:
+    give ""
+  else:
+    give %3
+  return %5
+
+func @changed/later() -> void
+  captures let name
+  name = undefined

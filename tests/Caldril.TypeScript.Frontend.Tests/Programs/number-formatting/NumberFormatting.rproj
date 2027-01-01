@@ -1,0 +1,8 @@
+module: NumberFormatting
+language: typescript
+main: main.ts
+files:
+  main.ts
+  roman.ts
+  words.ts
+  bases.ts

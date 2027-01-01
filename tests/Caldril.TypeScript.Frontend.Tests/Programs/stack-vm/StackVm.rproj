@@ -1,0 +1,8 @@
+module: StackVm
+language: typescript
+main: main.ts
+files:
+  main.ts
+  instructions.ts
+  assembler.ts
+  machine.ts

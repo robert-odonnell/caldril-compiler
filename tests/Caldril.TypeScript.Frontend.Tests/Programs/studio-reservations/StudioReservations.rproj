@@ -1,0 +1,7 @@
+module: StudioReservations
+language: typescript
+main: main.ts
+files:
+  main.ts
+  calendar.ts
+  tree.ts

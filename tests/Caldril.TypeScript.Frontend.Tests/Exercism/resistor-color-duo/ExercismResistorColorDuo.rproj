@@ -1,0 +1,6 @@
+module: ExercismResistorColorDuo
+language: typescript
+main: main.ts
+files:
+  main.ts
+  resistor-color-duo.ts

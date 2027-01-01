@@ -1,0 +1,19 @@
+orders, infrastructure, sessions
+request 1
+  opening the database
+  audit 1005 [req-1] ada: read 2 orders
+  resolved [orders], disposed 1
+  2 orders, 150.00
+request 2
+  audit 1010 [req-2] bob: read 1 orders
+  resolved [orders], disposed 1
+  1 orders, 75.50
+request 3
+  audit 1015 [req-3] eve: read 0 orders
+  audit 1020 [req-3] eve: nothing to show
+  resolved [orders, audit], disposed 1
+  0 orders, 0.00
+true true
+3 4
+ResolutionError: Circular dependency (a -> b -> a); depth 3
+ResolutionError: No service for Key(mailer) (mailer); depth 1

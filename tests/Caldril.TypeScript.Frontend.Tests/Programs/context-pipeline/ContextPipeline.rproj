@@ -1,0 +1,10 @@
+module: ContextPipeline
+language: typescript
+main: main.ts
+files:
+  main.ts
+  layers.ts
+  pipeline.ts
+  middleware.ts
+references:
+  libraries/Pipeline/Pipeline.rhil

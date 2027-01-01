@@ -1,0 +1,40 @@
+day 1 refused, InvalidEventError: DOC-1 Noor: 'approve' is not possible in state draft
+day 2 refused, UnauthorizedError: Leo may not approve DOC-2; only Noor may
+end of day 3, next to act: DOC-2 rework: Mia; DOC-4 in-review: Sam; DOC-5 rework: Leo
+day 4 refused, UnauthorizedError: Noor may not withdraw DOC-2; only Mia may
+day 4 refused, GuardRejectedError: DOC-2 Mia: no guard allows 'submit' in state rework
+end of day 7, next to act: DOC-4 in-review: Tess
+day 8 refused, UnauthorizedError: Sam may not approve DOC-4; only Tess may
+day 11 refused, UnauthorizedError: Priya may not approve DOC-3; only Tess may
+day 13 refused, UnauthorizedError: Tess may not approve DOC-6; nobody may
+end of day 13, next to act: DOC-6 in-review: nobody
+day 20 refused, InvalidEventError: DOC-1 Mia: 'submit' is not possible in state approved
+end of day 30, next to act: nothing is open
+DOC-1 Team offsite, 800.00 by Mia: draft > in-review > approved
+  day  1 Mia submit: draft -> in-review; revision 1, chain Noor
+  day  2 Noor approve: in-review -> approved; signature 1 of 1
+DOC-2 Laptop refresh, 9800.00 by Mia: draft > in-review > rework > in-review > approved
+  day  1 Mia submit: draft -> in-review; revision 1, chain Noor > Omar > Priya
+  day  2 Noor approve: in-review; signature 1 of 3
+  day  3 Omar reject: in-review -> rework; sent back: split the order by quarter
+  day  4 Mia submit: rework -> in-review; revision 2, chain Noor > Omar
+  day  5 Noor approve: in-review; signature 1 of 2
+  day  6 Omar approve: in-review -> approved; signature 2 of 2
+DOC-3 Data centre lease, 75000.00 by Omar: draft > in-review > approved
+  day  9 Omar submit: draft -> in-review; revision 1, chain Priya > Rhea
+  day 11 Tess approve: in-review; signature 1 of 2 for Priya
+  day 12 Rhea approve: in-review -> approved; signature 2 of 2
+DOC-4 Support tooling, 4000.00 by Uma: draft > in-review > approved
+  day  1 Uma submit: draft -> in-review; revision 1, chain Sam > Tess
+  day  7 clock timeout: in-review; escalated from Sam to Tess
+  day  8 Tess approve: in-review -> approved; signature 1 of 1
+DOC-5 Conference sponsorship, 60000.00 by Leo: draft > in-review > rework > withdrawn
+  day  1 Leo submit: draft -> in-review; revision 1, chain Noor > Omar > Priya > Rhea
+  day  2 Noor approve: in-review; signature 1 of 4
+  day  3 Omar reject: in-review -> rework; sent back: no budget this year
+  day  4 Leo withdraw: rework -> withdrawn
+DOC-6 Board retreat, 55000.00 by Tess: draft > in-review > expired
+  day 12 Tess submit: draft -> in-review; revision 1, chain Priya > Rhea
+  day 17 Priya approve: in-review; signature 1 of 2
+  day 23 clock timeout: in-review -> expired; nobody to escalate to above Rhea
+6 documents: approved 4, withdrawn 1, expired 1; 21 audited steps; approvers have 5 days

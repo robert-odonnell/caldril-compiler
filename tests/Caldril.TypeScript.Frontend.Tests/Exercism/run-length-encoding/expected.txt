@@ -1,0 +1,14 @@
+ok run-length encode a string > empty string
+ok run-length encode a string > single characters only are encoded without count
+ok run-length encode a string > string with no single characters
+ok run-length encode a string > single characters mixed with repeated characters
+ok run-length encode a string > multiple whitespace mixed in string
+ok run-length encode a string > lowercase characters
+ok run-length decode a string > empty string
+ok run-length decode a string > single characters only
+ok run-length decode a string > string with no single characters
+ok run-length decode a string > single characters with repeated characters
+ok run-length decode a string > multiple whitespace mixed in string
+ok run-length decode a string > lower case string
+ok encode and then decode > encode followed by decode gives original string
+13 passed, 0 failed

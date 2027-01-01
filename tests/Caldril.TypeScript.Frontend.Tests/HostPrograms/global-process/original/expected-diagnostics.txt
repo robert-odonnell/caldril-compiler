@@ -1,0 +1,1 @@
+main.ts:1:25: TS7017 none Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.

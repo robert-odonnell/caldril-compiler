@@ -1,0 +1,12 @@
+"1 + 2 * 3" 7
+" (1 + 2) * 3 - 4 / 2" 7
+"10 - 3 - 2" 5
+1:7: expected ")", found the end 6
+2:3: expected a number or "(", found "x" 6
+1:3: expected the end, found "7" 2
+{"name":"a\nb","list":[1,-2.5,[],{"x":null}],"yes":true}
+1:6: expected "]", found the end
+1:6: expected ":", found "1"
+1:1: expected "null" or "true" or "false" or a number or a string or "[" or "{", found "n"
+2024 02 no day 2025
+3 none

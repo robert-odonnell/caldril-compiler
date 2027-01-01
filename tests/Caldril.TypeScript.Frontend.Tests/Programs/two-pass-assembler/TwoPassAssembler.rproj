@@ -1,0 +1,10 @@
+module: TwoPassAssembler
+language: typescript
+main: main.ts
+files:
+  main.ts
+  isa.ts
+  lexer.ts
+  expr.ts
+  assembler.ts
+  machine.ts

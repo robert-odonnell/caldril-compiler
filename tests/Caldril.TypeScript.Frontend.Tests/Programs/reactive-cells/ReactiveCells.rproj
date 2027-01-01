@@ -1,0 +1,8 @@
+module: ReactiveCells
+language: typescript
+main: main.ts
+files:
+  main.ts
+  runtime.ts
+  cells.ts
+  form.ts

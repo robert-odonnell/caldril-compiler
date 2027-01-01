@@ -1,0 +1,18 @@
+ground with 0% fuel
+  250g zone 0: 205 cents
+  500g zone 1: 385 cents
+  501g zone 2: 460 cents
+express with 0% fuel
+  250g zone 0: 410 cents
+  500g zone 1: 525 cents
+  501g zone 2: 790 cents
+ground with 8% fuel
+  250g zone 0: 222 cents
+  500g zone 1: 404 cents
+  501g zone 2: 485 cents
+express with 8% fuel
+  250g zone 0: 443 cents
+  500g zone 1: 567 cents
+  501g zone 2: 842 cents
+rejected: fuel percent must be from 0 to 100, still 8%
+quotes issued: 12

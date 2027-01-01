@@ -1,0 +1,6 @@
+module: LruMemoize
+language: typescript
+main: main.ts
+files:
+  cache.ts
+  main.ts

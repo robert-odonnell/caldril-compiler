@@ -1,0 +1,9 @@
+module: StdCurveFit
+language: typescript
+main: main.ts
+files:
+  main.ts
+  linear.ts
+  models.ts
+  fit.ts
+  list.ts

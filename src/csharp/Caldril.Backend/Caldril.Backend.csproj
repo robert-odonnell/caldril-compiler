@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The compiler's backend: an executable program in, an RMOD module image out. It does
+       not know which frontend fed it. -->
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Caldril.Rmod.Assembler\Caldril.Rmod.Assembler.csproj" />
+  </ItemGroup>
+
+</Project>

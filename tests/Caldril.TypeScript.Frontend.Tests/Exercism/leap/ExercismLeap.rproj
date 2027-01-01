@@ -1,0 +1,6 @@
+module: ExercismLeap
+language: typescript
+main: main.ts
+files:
+  main.ts
+  leap.ts

@@ -1,0 +1,28 @@
+ok state-of-tic-tac-toe > Won games > Finished game where X won via left column victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via middle column victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via right column victory
+ok state-of-tic-tac-toe > Won games > Finished game where O won via left column victory
+ok state-of-tic-tac-toe > Won games > Finished game where O won via middle column victory
+ok state-of-tic-tac-toe > Won games > Finished game where O won via right column victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via top row victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via middle row victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via bottom row victory
+ok state-of-tic-tac-toe > Won games > Finished game where O won via top row victory
+ok state-of-tic-tac-toe > Won games > Finished game where O won via middle row victory
+ok state-of-tic-tac-toe > Won games > Finished game where O won via bottom row victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via falling diagonal victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via rising diagonal victory
+ok state-of-tic-tac-toe > Won games > Finished game where O won via falling diagonal victory
+ok state-of-tic-tac-toe > Won games > Finished game where O won via rising diagonal victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via a row and a column victory
+ok state-of-tic-tac-toe > Won games > Finished game where X won via two diagonal victories
+ok state-of-tic-tac-toe > Draw games > Draw
+ok state-of-tic-tac-toe > Draw games > Another draw
+ok state-of-tic-tac-toe > Ongoing games > Ongoing game: one move in
+ok state-of-tic-tac-toe > Ongoing games > Ongoing game: two moves in
+ok state-of-tic-tac-toe > Ongoing games > Ongoing game: five moves in
+ok state-of-tic-tac-toe > Invalid boards > Invalid board: X went twice
+ok state-of-tic-tac-toe > Invalid boards > Invalid board: O started
+ok state-of-tic-tac-toe > Invalid boards > Invalid board: X won and O kept playing
+ok state-of-tic-tac-toe > Invalid boards > Invalid board: players kept playing after a win
+27 passed, 0 failed

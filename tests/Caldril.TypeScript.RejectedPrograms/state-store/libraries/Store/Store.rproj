@@ -1,0 +1,6 @@
+module: Store
+language: typescript
+files:
+  slice.ts
+  store.ts
+  history.ts

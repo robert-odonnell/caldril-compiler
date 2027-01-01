@@ -1,0 +1,46 @@
+-- field
+A* manhattan: cost 29, 29 steps, expanded 65, peak frontier 4
+  E3 S2 W1 S2 E4 N2 E1 N2 E6 S6
+  S***+#+*******
+  +##*+#+*###++*
+  +#**+#**++#++*
+  +#*###*##+#+#*
+  +#*****#++#+#*
+  +#####+#+##+#*
+  +++++++#++++#G
+Dijkstra: cost 29, 29 steps, expanded 65, peak frontier 4
+  E3 S2 W1 S2 E4 N2 E1 N2 E6 S6
+A* diagonal: cost 26, 26 steps, expanded 57, peak frontier 8
+  E3 SE1 SW1 W1 S2 E4 N2 NE1 N1 E4 SE2 S4
+  S***+#+*****..
+  +##+*#+*###+*.
+  +#**+#*+++#++*
+  +#*###*##+#+#*
+  +#*****#++#+#*
+  +#####+#+##.#*
+  +++++++#....#G
+-- marsh: mud costs 3, water 6
+A* manhattan: cost 22, 18 steps, expanded 40, peak frontier 8
+  E2 S4 E4 N2 E2 S2 E2
+  S**::::++++
+  +#*:~~:+##+
+  +#*:~~***#.
+  +#*:::*#*#.
+  +#*****#**G
+Dijkstra: cost 22, 18 steps, expanded 45, peak frontier 7
+  E2 S4 E4 N2 E2 S2 E2
+-- special cases
+adjacent: cost 1, 1 steps, expanded 2, peak frontier 1
+  E1
+walled in: no route after expanding 4 cells
+corner cut refused: no route after expanding 1 cells
+diagonal gap: cost 1, 1 steps, expanded 2, peak frontier 3
+  SE1
+through water: cost 7, 2 steps, expanded 3, peak frontier 1
+  E2
+bad map: the map is empty
+bad map: the map needs both S and G
+bad map: row 2 has 1 cells, expected 2
+bad map: unknown map character '?' at 1,0
+-- heap
+a a2 b c c2 d e | empty pop: true

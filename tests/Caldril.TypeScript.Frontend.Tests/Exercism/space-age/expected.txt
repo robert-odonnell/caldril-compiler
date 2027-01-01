@@ -1,0 +1,9 @@
+ok Space Age > age on Earth
+ok Space Age > age on Mercury
+ok Space Age > age on Venus
+ok Space Age > age on Mars
+ok Space Age > age on Jupiter
+ok Space Age > age on Saturn
+ok Space Age > age on Uranus
+ok Space Age > age on Neptune
+8 passed, 0 failed

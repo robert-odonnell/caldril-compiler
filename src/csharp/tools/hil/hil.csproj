@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Caldril.TypeScript.Frontend\Caldril.TypeScript.Frontend.csproj" />
+    <ProjectReference Include="../../Caldril.Hil.Run/Caldril.Hil.Run.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Visualization.js;Visualization.Vm.js;Visualization.css" />
+    <InternalsVisibleTo Include="Caldril.Hil.Tests" />
+    <InternalsVisibleTo Include="Caldril.Hil.Run.Tests" />
+    <InternalsVisibleTo Include="productions" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Caldril.Tools.Hil</RootNamespace>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+ok ISBN Verifier > valid isbn
+ok ISBN Verifier > invalid isbn check digit
+ok ISBN Verifier > valid isbn with a check digit of 10
+ok ISBN Verifier > check digit is a character other than X
+ok ISBN Verifier > invalid check digit in isbn is not treated as zero
+ok ISBN Verifier > invalid character in isbn is not treated as zero
+ok ISBN Verifier > X is only valid as a check digit
+ok ISBN Verifier > only one check digit is allowed
+ok ISBN Verifier > X is not substituted by the value 10
+ok ISBN Verifier > valid isbn without separating dashes
+ok ISBN Verifier > isbn without separating dashes and X as check digit
+ok ISBN Verifier > isbn without check digit and dashes
+ok ISBN Verifier > too long isbn
+ok ISBN Verifier > too long isbn and no dashes
+ok ISBN Verifier > too short isbn
+ok ISBN Verifier > isbn without check digit
+ok ISBN Verifier > check digit of X should not be used for 0
+ok ISBN Verifier > empty isbn
+ok ISBN Verifier > input is 9 characters
+ok ISBN Verifier > invalid characters are not ignored after checking length
+ok ISBN Verifier > invalid characters are not ignored before checking length
+ok ISBN Verifier > input is too long but contains a valid isbn
+22 passed, 0 failed

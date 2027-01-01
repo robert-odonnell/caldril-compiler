@@ -1,0 +1,37 @@
+  + jig at 0 priority 1
+0: jig score 1, left 3
+  + bolt at 1 priority 3
+  + cap at 1 priority 3
+1: bolt score 3, left 1
+2: bolt score 3, left 0
+  done bolt at 3, waited 0
+  + pin at 3 priority 4
+3: cap score 4, left 1
+4: cap score 4, left 0
+  done cap at 5, waited 2
+5: pin score 5, left 2
+6: pin score 5, left 1
+7: pin score 5, left 0
+  done pin at 8, waited 2
+8: jig score 4, left 2
+9: jig score 4, left 1
+10: jig score 4, left 0
+  done jig at 11, waited 7
+idle 11..15
+  + nut at 15 priority 1
+15: nut score 1, left 0
+  done nut at 16, waited 0
+completion: bolt, cap, pin, jig, nut
+elapsed 16, idle 4, longest wait 7
+short shift
+idle 0..3
+  + blue at 3 priority 1
+  + red at 3 priority 1
+3: blue score 1, left 1
+4: blue score 1, left 0
+  done blue at 5, waited 0
+5: red score 2, left 0
+  done red at 6, waited 2
+completion: blue, red
+elapsed 6, idle 3, longest wait 2
+invalid timing for test

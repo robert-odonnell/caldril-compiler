@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="caldril-compile">
+    <resource name="caldril-compile.declarations" action="remove" />
+  </assembly>
+</linker>

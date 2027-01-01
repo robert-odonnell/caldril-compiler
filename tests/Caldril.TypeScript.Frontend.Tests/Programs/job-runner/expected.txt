@@ -1,0 +1,32 @@
+-- three at a time, keep going after failures
+thumb:harbour.jpg    256x192  checksum 22971 cost 5
+thumb:portrait.png   171x256  checksum 61434 cost 2
+thumb:banner.jpg     256x64   checksum 37263 cost 4
+thumb:icon.png        64x64   checksum 30548 cost 1
+thumb:corrupt.jpg   FAILED: cannot decode corrupt.jpg
+thumb:panorama.jpg   256x43   checksum 63660 cost 15
+thumb:square.png     256x256  checksum 20043 cost 3
+thumb:missing.gif   FAILED: no such file: missing.gif
+6 done, 2 failed, 0 skipped in 3 batches; 32 ticks sequentially, 23 in parallel
+order kept: true
+-- two at a time, stop at the first failing batch
+done done done done failed done skipped skipped
+5 done, 1 failed, 2 skipped in 3 batches; 28 ticks sequentially, 24 in parallel
+-- concurrency changes the time, not the results
+concurrency 1: 8 batches, 32 ticks, results digest 318711
+concurrency 2: 4 batches, 27 ticks, results digest 318711
+concurrency 4: 2 batches, 20 ticks, results digest 318711
+concurrency 8: 1 batches, 15 ticks, results digest 318711
+-- widest thumbnails
+square.png 256x256
+harbour.jpg 256x192
+portrait.png 171x256
+-- mapLimit keeps the input order
+words per line: 4, 0, 2, 3, 9, 1; total 19
+1:4 2:0 3:2 4:3 5:9 6:1
+-- a pipeline of async stages
+6 10 16 32
+-- shared state across awaited tasks
+counter 15 after 5 increments
+no jobs: 0 done, 0 failed, 0 skipped in 0 batches; 0 ticks sequentially, 0 in parallel
+refused: concurrency must be at least 1

@@ -1,0 +1,49 @@
+/index -> guide/start []
+/index -> reference/index []
+/index -> guide/start [intro]
+/guide/start -> ../reference/api [read]
+/guide/start -> tips []
+/guide/start -> start [intro]
+/guide/start [../../outside]: path leaves archive
+/guide/tips -> ../index []
+/guide/tips [../reference/api#old]: missing anchor old
+/reference/index -> api []
+/reference/index -> ../guide/tips [fast]
+/reference/index [history]: missing page /reference/history
+/reference/api -> ../index [top]
+/draft/migration -> ../reference/index []
+/guide/start cited from 2: /index, /guide/start
+/reference/index cited from 2: /index, /draft/migration
+/reference/api cited from 2: /guide/start, /reference/index
+/guide/tips cited from 2: /guide/start, /reference/index
+/index cited from 2: /reference/api, /guide/tips
+by distance: /index /guide/start /reference/index /reference/api /guide/tips
+depth first: /index /guide/start /reference/api /guide/tips /reference/index
+orphan pages: [/draft/migration]
+10 edges, 3 broken links
+after linking the migration guide
+/index -> guide/start []
+/index -> reference/index []
+/index -> guide/start [intro]
+/index -> draft/migration [new]
+/guide/start -> ../reference/api [read]
+/guide/start -> tips []
+/guide/start -> start [intro]
+/guide/start [../../outside]: path leaves archive
+/guide/tips -> ../index []
+/guide/tips [../reference/api#old]: missing anchor old
+/reference/index -> api []
+/reference/index -> ../guide/tips [fast]
+/reference/index [history]: missing page /reference/history
+/reference/api -> ../index [top]
+/draft/migration -> ../reference/index []
+/guide/start cited from 2: /index, /guide/start
+/reference/index cited from 2: /index, /draft/migration
+/reference/api cited from 2: /guide/start, /reference/index
+/guide/tips cited from 2: /guide/start, /reference/index
+/index cited from 2: /reference/api, /guide/tips
+/draft/migration cited from 1: /index
+by distance: /index /guide/start /reference/index /draft/migration /reference/api /guide/tips
+depth first: /index /guide/start /reference/api /guide/tips /reference/index /draft/migration
+orphan pages: []
+11 edges, 3 broken links

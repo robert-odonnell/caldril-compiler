@@ -1,0 +1,6 @@
+module: ExercismSpaceAge
+language: typescript
+main: main.ts
+files:
+  main.ts
+  space-age.ts

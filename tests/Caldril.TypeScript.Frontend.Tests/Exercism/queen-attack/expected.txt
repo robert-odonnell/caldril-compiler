@@ -1,0 +1,21 @@
+ok Queens > Test creation of Queens with valid and invalid positions > queen with a valid position
+ok Queens > Test creation of Queens with valid and invalid positions > queen must have positive row
+ok Queens > Test creation of Queens with valid and invalid positions > queen must have row on board
+ok Queens > Test creation of Queens with valid and invalid positions > queen must have positive column
+ok Queens > Test creation of Queens with valid and invalid positions > queen must have column on board
+ok Queens > Test creation of Queens with valid and invalid positions > two queens cannot occupy the same space
+ok Queens > Test the ability of one queen to attack another > queens cannot attack
+ok Queens > Test the ability of one queen to attack another > queens can attack when they are on the same row
+ok Queens > Test the ability of one queen to attack another > queens can attack when they are on the same column
+ok Queens > Test the ability of one queen to attack another > queens can attack diagonally
+ok Queens > Test the ability of one queen to attack another > queens can attack another diagonally
+ok Queens > Test the ability of one queen to attack another > queens can attack yet another diagonally
+ok Queens > Test the ability of one queen to attack another > queens can attack diagonally, really
+ok Queens > Test the ability of one queen to attack another > queens can attack on a north-east/south-west diagonal
+ok Queens > Test the ability of one queen to attack another > queens can attack on another ne/sw diagonal
+ok Queens > Test the ability of one queen to attack another > queens cannot attack if falling diagonals are only the same when reflected across the longest falling diagonal
+ok Queens > Test the board visualisation > board
+ok Queens > Test the board visualisation > board with queens at their starting positions
+ok Queens > Test the board visualisation > board with the black queen at her starting positions
+ok Queens > Test the board visualisation > board with queens at the edges
+20 passed, 0 failed

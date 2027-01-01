@@ -1,0 +1,8 @@
+module: BulletinEditions
+language: typescript
+main: main.ts
+files:
+  main.ts
+  blocks.ts
+  inline.ts
+  template.ts

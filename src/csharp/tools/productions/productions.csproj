@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Caldril.TypeScript.Frontend\Caldril.TypeScript.Frontend.csproj" />
+    <ProjectReference Include="..\hil\hil.csproj" />
+    <ProjectReference Include="$(RdpgRoot)\tools\RdpgParserInspector\RdpgParserInspector.csproj" />
+    <EmbeddedResource Include="..\..\..\..\grammar\TypeScript.ebnf" LogicalName="TypeScript.ebnf" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Caldril.Tools.Productions</RootNamespace>
+  </PropertyGroup>
+
+</Project>

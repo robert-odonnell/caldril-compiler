@@ -1,0 +1,7 @@
+module: ColonyCensus
+language: typescript
+main: main.ts
+files:
+  main.ts
+  groups.ts
+  life.ts

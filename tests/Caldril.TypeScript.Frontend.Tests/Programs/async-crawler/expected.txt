@@ -1,0 +1,38 @@
+-- links resolved against http://a.test/docs/guide/setup
+  ../intro              http://a.test/docs/intro
+  ./x/../y/             http://a.test/docs/guide/y/
+  /blog/1?page=2#c      http://a.test/blog/1
+  http://b.test         http://b.test/
+  /docs//guide/./setup  http://a.test/docs/guide/setup
+  #top                  (no page)
+  ftp://x/y             (no page)
+-- the crawl with four fetches in flight
+depth 0 (1): a.test/
+depth 1 (4): a.test/about a.test/blog a.test/docs/ b.test/
+depth 2 (7): a.test/blog/1 a.test/blog/2 a.test/docs/guide/ a.test/docs/intro a.test/team b.test/feed c.test/
+depth 3 (1): a.test/docs/guide/setup
+depth 4 (0): no page, only redirects
+broken a.test/jobs: HTTP 500 after 3 attempts; linked from a.test/team
+broken a.test/loop-a: redirect loop of 2 hops; linked from a.test/blog/2
+broken a.test/missing: HTTP 404; linked from a.test/
+broken b.test/gone: HTTP 404; linked from b.test/
+redirect a.test/blog/3 -> a.test/blog/2
+redirect a.test/loop-a -> a.test/loop-b -> a.test/loop-a
+redirect a.test/loop-b -> a.test/loop-a -> a.test/loop-b
+redirect a.test/moved -> a.test/moved-again -> a.test/docs/intro
+redirect a.test/moved-again -> a.test/docs/intro
+redirect a.test/old-home -> a.test/
+redirect b.test/archive -> a.test/blog
+excluded a.test/private/admin: rule /private/; linked from a.test/
+excluded a.test/private/keys: rule /private/; linked from a.test/docs/guide/
+excluded a.test/tmp/cache: rule /tmp; linked from a.test/docs/intro
+excluded b.test/internal/stats: rule /internal; linked from b.test/
+totals: 13 pages, 4 broken, 7 redirects, 4 excluded, 3 links ignored, 32 requests of which 6 retries
+  batches at each depth: 1 3 6 4 2; the clock when each depth was done: 3 13 30 42 46
+-- the same crawl at other concurrency limits, and with a larger budget per host
+  limit 1, budget 2: 58 ticks, 29 batches, 1 waits for budget, 32 requests, digest 56c7efac
+  limit 2, budget 2: 47 ticks, 19 batches, 1 waits for budget, 32 requests, digest 56c7efac
+  limit 4, budget 2: 46 ticks, 16 batches, 3 waits for budget, 32 requests, digest 56c7efac
+  limit 8, budget 2: 46 ticks, 16 batches, 3 waits for budget, 32 requests, digest 56c7efac
+  limit 8, budget 6: 30 ticks, 10 batches, 0 waits for budget, 32 requests, digest 56c7efac
+one digest for the sequential crawl and every concurrent one: true

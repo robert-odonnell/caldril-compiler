@@ -1,0 +1,31 @@
+ok Complex numbers > Real part of a purely real number
+ok Complex numbers > Real part of a purely imaginary number
+ok Complex numbers > Real part of a number with real and imaginary part
+ok Complex numbers > Imaginary part of a purely real number
+ok Complex numbers > Imaginary part of a purely imaginary number
+ok Complex numbers > Imaginary part of a number with real and imaginary part
+ok Complex numbers > Add purely real numbers
+ok Complex numbers > Add purely imaginary numbers
+ok Complex numbers > Add numbers with real and imaginary part
+ok Complex numbers > Subtract purely real numbers
+ok Complex numbers > Subtract purely imaginary numbers
+ok Complex numbers > Subtract numbers with real and imaginary part
+ok Complex numbers > Multiply purely real numbers
+ok Complex numbers > Multiply imaginary unit
+ok Complex numbers > Multiply purely imaginary numbers
+ok Complex numbers > Multiply numbers with real and imaginary part
+ok Complex numbers > Divide purely real numbers
+ok Complex numbers > Divide purely imaginary numbers
+ok Complex numbers > Divide numbers with real and imaginary part
+ok Complex numbers > Absolute value of a positive purely real number
+ok Complex numbers > Absolute value of a negative purely real number
+ok Complex numbers > Absolute value of a purely imaginary number with positive imaginary part
+ok Complex numbers > Absolute value of a purely imaginary number with negative imaginary part
+ok Complex numbers > Absolute value of a number with real and imaginary part
+ok Complex numbers > Conjugate a purely real number
+ok Complex numbers > Conjugate a purely imaginary number
+ok Complex numbers > Conjugate a number with real and imaginary part
+ok Complex numbers > Euler's identity/formula
+ok Complex numbers > Exponential of 0
+ok Complex numbers > Exponential of a purely real number
+30 passed, 0 failed

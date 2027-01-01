@@ -1,0 +1,6 @@
+rdbg 3
+module pipe-console
+bytes 65c8d8cbd61268a9e63739d195f5d8de6702d0e1fc8f62709ac7eddbf12a4684
+fn 0 main
+  let 0 line
+  let 1 bytes

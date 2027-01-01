@@ -1,0 +1,6 @@
+module: ExercismResistorColorTrio
+language: typescript
+main: main.ts
+files:
+  main.ts
+  resistor-color-trio.ts

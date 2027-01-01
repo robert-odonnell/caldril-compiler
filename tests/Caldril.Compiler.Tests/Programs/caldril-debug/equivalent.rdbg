@@ -1,0 +1,10 @@
+rdbg 3
+module equivalent
+bytes fd565a037c0f5e42368264faf47c182e3368ff04381d805ca95cf6e7e8a7cdc7
+fn 0 add
+  arg 0 a
+  arg 1 b
+  let 2 sum
+fn 1 main
+  mut 0 total
+  mut 1 index

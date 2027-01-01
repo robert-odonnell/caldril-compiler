@@ -1,0 +1,14 @@
+ok Flower Field annotate > handles no rows
+ok Flower Field annotate > handles no columns
+ok Flower Field annotate > handles no flowers
+ok Flower Field annotate > handles garden full of flowers
+ok Flower Field annotate > handles flower surrounded by spaces
+ok Flower Field annotate > handles space surrounded by flowers
+ok Flower Field annotate > handles horizontal line
+ok Flower Field annotate > handles horizontal line, flowers at edges
+ok Flower Field annotate > handles vertical line
+ok Flower Field annotate > handles vertical line, flowers at edges
+ok Flower Field annotate > handles cross
+ok Flower Field annotate > handles large gardem
+ok Flower Field annotate > multiple adjacent flowers
+13 passed, 0 failed

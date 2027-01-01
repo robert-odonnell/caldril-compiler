@@ -1,0 +1,8 @@
+module: TypedRouter
+language: typescript
+main: main.ts
+files:
+  main.ts
+  tasks.ts
+  routing/pattern.ts
+  routing/router.ts

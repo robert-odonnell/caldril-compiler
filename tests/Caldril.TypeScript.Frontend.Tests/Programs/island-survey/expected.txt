@@ -1,0 +1,47 @@
+water 0: 1 islands, 37 dry cells
+  37 cells, shore 50, 3 summits, box (0,0)-(8,6)
+water 1: 2 islands, 33 dry cells
+submerged 4 cells
+  23 cells, shore 32, 3 summits, box (1,0)-(7,6)
+  10 cells, shore 14, 4 summits, box (0,4)-(3,6)
+water 2: 2 islands, 26 dry cells
+submerged 7 cells
+  22 cells, shore 30, 3 summits, box (1,0)-(7,6)
+  4 cells, shore 10, 4 summits, box (1,4)-(3,5)
+water 3: 3 islands, 9 dry cells
+submerged 17 cells
+  4 cells, shore 10, 4 summits, box (1,4)-(3,5)
+  3 cells, shore 8, 3 summits, box (6,4)-(7,5)
+  2 cells, shore 6, 2 summits, box (2,1)-(3,1)
+water 6: 2 islands, 5 dry cells
+submerged 4 cells
+  3 cells, shore 8, 3 summits, box (6,4)-(7,5)
+  2 cells, shore 6, 2 summits, box (2,1)-(3,1)
+water 8: 0 islands, 0 dry cells
+submerged 5 cells
+water 0: 1 islands, 24 dry cells
+  24 cells, shore 24, 16 summits, box (0,0)-(4,4)
+water 1: 1 islands, 16 dry cells
+submerged 8 cells
+  16 cells, shore 32, 16 summits, box (0,0)-(4,4)
+water 4: 0 islands, 0 dry cells
+submerged 16 cells
+tide 0: 2 lakes, enclosed volume 0, change 0
+  lake 1 cells, volume 0
+  lake 1 cells, volume 0
+  coastal water: 0 cells
+tide 1: 2 lakes, enclosed volume 2, change 2
+  lake 2 cells, volume 1
+  lake 2 cells, volume 1
+  coastal water: 22 cells
+tide 2: 1 lakes, enclosed volume 6, change 4
+  lake 8 cells, volume 6
+  coastal water: 22 cells
+tide 3: 1 lakes, enclosed volume 14, change 8
+  lake 9 cells, volume 14
+  coastal water: 22 cells
+tide 4: 0 lakes, enclosed volume 0, change -14
+  coastal water: 33 cells
+breach at tide 2: 6 volume released
+breach at tide 3: 14 volume released
+breach at tide 4: 0 volume released

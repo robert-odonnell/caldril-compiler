@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Caldril.TypeScript.Frontend\Caldril.TypeScript.Frontend.csproj" />
+    <Compile Include="..\caldril-compile\Declarations.cs" Link="Declarations.cs" />
+  </ItemGroup>
+</Project>

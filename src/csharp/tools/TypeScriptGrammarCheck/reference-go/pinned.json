@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/microsoft/TypeScript",
+  "commit": "502a981024b79219b447ed5f376a529df50118e3",
+  "parser": "tsc/internal/parser",
+  "cases": "tsc/testdata/tests/cases",
+  "suites": ["conformance", "compiler"],
+  "go": "1.27"
+}

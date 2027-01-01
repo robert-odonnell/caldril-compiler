@@ -1,0 +1,10 @@
+module: StdKmeansClusters
+language: typescript
+main: main.ts
+files:
+  main.ts
+  points.ts
+  kmeans.ts
+  scores.ts
+  density.ts
+  list.ts

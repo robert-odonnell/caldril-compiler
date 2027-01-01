@@ -1,0 +1,41 @@
+kept 16, inserted 5, deleted 3, similarity 0.800
+--- recipe.md
++++ recipe.md (revised)
+@@ -2,6 +2,7 @@
+ 
+-Makes one loaf.
++Makes one large loaf.
+ 
+ ## Ingredients
+-- 500 g strong flour
++- 450 g strong flour
++- 50 g wholemeal flour
+ - 350 g water
+@@ -15,3 +16,4 @@
+ 4. Shape and prove overnight in the fridge.
+-5. Bake at 230 C for 40 minutes.
++5. Bake in a lidded pot at 230 C for 25 minutes.
++6. Remove the lid and bake 15 minutes more.
+ 
+hunks with 3 lines of context: 2
+hunks with 0 lines of context: 3
+patch applies: true
+reverse patch applies: true
+wrong file: patch does not apply at line 3
+-- side by side
+ 1 alpha        |  1 alpha
+ 2 beta         <
+ 3 gamma        |  2 gamma
+ 4 delta        |  3 delta
+                >  4 epsilon
+ 5 a rather lo~ |  5 a rather long closing line
+-- edge cases
+identical    [=a =b] hunks 0, similarity 1.00, round trip true
+both empty   [] hunks 0, similarity 1.00, round trip true
+from empty   [+a +b] hunks 1, similarity 0.00, round trip true
+to empty     [-a -b] hunks 1, similarity 0.00, round trip true
+all replaced [-a -b -c +x +y] hunks 1, similarity 0.00, round trip true
+swap         [-a =b +a] hunks 1, similarity 0.50, round trip true
+repeated     [=a -a =b +a =a] hunks 1, similarity 0.75, round trip true
+--- empty / +++ one-line / @@ -0,0 +1 @@ / +only
+--- two / +++ one / @@ -1 +0,0 @@ / -first

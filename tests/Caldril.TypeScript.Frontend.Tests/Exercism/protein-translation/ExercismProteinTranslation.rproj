@@ -1,0 +1,6 @@
+module: ExercismProteinTranslation
+language: typescript
+main: main.ts
+files:
+  main.ts
+  protein-translation.ts

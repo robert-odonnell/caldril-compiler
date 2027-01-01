@@ -1,0 +1,24 @@
+bolt used by [frame,axle,hitch]
+wheel used by [axle]
+cart used by []
+trailer: gross 2, stores 1, make/buy 1
+hitch: gross 1, stores 0, make/buy 1
+cart: gross 3, stores 0, make/buy 3
+axle: gross 7, stores 3, make/buy 4
+wheel: gross 8, stores 5, make/buy 3
+spoke: gross 36, stores 36, make/buy 0
+rim: gross 3, stores 1, make/buy 2
+frame: gross 4, stores 2, make/buy 2
+bolt: gross 27, stores 20, make/buy 7
+tube: gross 8, stores 2, make/buy 6
+trailer: gross 0, stores 0, make/buy 0
+hitch: gross 0, stores 0, make/buy 0
+cart: gross 1, stores 0, make/buy 1
+axle: gross 2, stores 2, make/buy 0
+wheel: gross 4, stores 4, make/buy 0
+spoke: gross 0, stores 0, make/buy 0
+rim: gross 0, stores 0, make/buy 0
+frame: gross 1, stores 1, make/buy 0
+bolt: gross 0, stores 0, make/buy 0
+tube: gross 0, stores 0, make/buy 0
+prototype rejected: invalid bill at prototype

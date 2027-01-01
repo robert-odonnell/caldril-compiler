@@ -1,0 +1,28 @@
+ok Wordy > just a number
+ok Wordy > just a zero
+ok Wordy > just a negative number
+ok Wordy > addition
+ok Wordy > addition with a left hand zero
+ok Wordy > addition with a right hand zero
+ok Wordy > more addition
+ok Wordy > addition with negative numbers
+ok Wordy > large addition
+ok Wordy > subtraction
+ok Wordy > multiplication
+ok Wordy > division
+ok Wordy > multiple additions
+ok Wordy > addition and subtraction
+ok Wordy > multiple subtraction
+ok Wordy > subtraction then addition
+ok Wordy > multiple multiplication
+ok Wordy > addition and multiplication
+ok Wordy > multiple division
+ok Wordy > unknown operation
+ok Wordy > Non math question
+ok Wordy > reject problem missing an operand
+ok Wordy > reject problem with no operands or operators
+ok Wordy > reject two operations in a row
+ok Wordy > reject two numbers in a row
+ok Wordy > reject postfix notation
+ok Wordy > reject prefix notation
+27 passed, 0 failed

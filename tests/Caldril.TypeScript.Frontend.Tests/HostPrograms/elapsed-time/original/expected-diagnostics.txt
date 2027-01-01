@@ -1,0 +1,2 @@
+main.ts:1:15: RILL0400 OutOfProfile Ambient performance access is not in Caldril at level 4. For performance.now use a granted monotonic timing service.
+main.ts:4:17: RILL0400 OutOfProfile Ambient performance access is not in Caldril at level 4. For performance.now use a granted monotonic timing service.

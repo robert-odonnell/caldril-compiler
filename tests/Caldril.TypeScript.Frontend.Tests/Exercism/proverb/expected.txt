@@ -1,0 +1,7 @@
+ok Proverb > a single consequence
+ok Proverb > a short chain of consequences
+ok Proverb > a longer chain of consequences
+ok Proverb > proverb function does not hard code the rhyme dictionary
+ok Proverb > the whole proverb
+ok Proverb > proverb is the same each time
+6 passed, 0 failed

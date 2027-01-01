@@ -1,0 +1,58 @@
+f = x^3 + 2*x^2 - 5*x + 7   f(x=2) = 13.00000
+  d/dx = 3*x^2 + 4*x - 5   [45 -> 15 characters, 2 passes]
+    at x=2: 15.00000, central difference 15.00000, agree
+f = (x + 1)*(x + 1)  =>  (x + 1)^2   f(x=1.5) = 6.25000
+  d/dx = 2*x + 2   [33 -> 7 characters, 2 passes]
+    at x=1.5: 5.00000, central difference 5.00000, agree
+f = x*x + 2*x*x - (3 - 3) + 0*x  =>  3*x^2   f(x=-2) = 12.00000
+  d/dx = 6*x   [55 -> 3 characters, 2 passes]
+    at x=-2: -12.00000, central difference -12.00000, agree
+f = sin(x)*cos(x)   f(x=0.5) = 0.42074
+  d/dx = cos(x)^2 - sin(x)^2   [36 -> 19 characters, 2 passes]
+    at x=0.5: 0.54030, central difference 0.54030, agree
+f = exp(2*x)/x   f(x=1.25) = 9.74600
+  d/dx = (2*exp(2*x)*x - exp(2*x))/x^2   [41 -> 29 characters, 2 passes]
+    at x=1.25: 11.69519, central difference 11.69519, agree
+f = ln(x^2 + 1)   f(x=3) = 2.30259
+  d/dx = 2*x/(x^2 + 1)   [23 -> 13 characters, 2 passes]
+    at x=3: 0.60000, central difference 0.60000, agree
+f = sin(x^2)^3   f(x=0.75) = 0.15168
+  d/dx = 6*sin(x^2)^2*cos(x^2)*x   [29 -> 23 characters, 2 passes]
+    at x=0.75: 1.08266, central difference 1.08266, agree
+f = exp(-x^2/2)   f(x=1) = 0.60653
+  d/dx = -exp(-x^2/2)*x   [41 -> 14 characters, 2 passes]
+    at x=1: -0.60653, central difference -0.60653, agree
+f = (x^2 - 1)/(x + 1)   f(x=2) = 1.00000
+  d/dx = (2*x*(x + 1) - (x^2 - 1))/(x + 1)^2   [53 -> 35 characters, 2 passes]
+    at x=2: 1.00000, central difference 1.00000, agree
+f = (2*x)^3/(4*x)  =>  2*x^2   f(x=3) = 18.00000
+  d/dx = 4*x   [57 -> 3 characters, 3 passes]
+    at x=3: 12.00000, central difference 12.00000, agree
+f = x^2*y + y^3 - 4*x*y   f(x=3, y=-2) = -2.00000
+  d/dx = 2*x*y - 4*y   [53 -> 11 characters, 2 passes]
+    at x=3, y=-2: -4.00000, central difference -4.00000, agree
+  d/dy = x^2 + 3*y^2 - 4*x   [53 -> 17 characters, 2 passes]
+    at x=3, y=-2: 9.00000, central difference 9.00000, agree
+higher derivatives of x^4 - 3*x^2 and of sin(x):
+  order 1: 4*x^3 - 6*x and cos(x)
+  order 2: 12*x^2 - 6 and -sin(x)
+  order 3: 24*x and -cos(x)
+  order 4: 24 and sin(x)
+  order 5: 0 and cos(x)
+checks: 12 of 12 derivatives agree with the central difference, 12 print and re-read unchanged
+syntax errors:
+  "2*(x + 1": offset 8: missing ')' for the '(' at 2
+  "x^y": offset 2: an exponent is a non-negative whole number
+  "x^-2": offset 2: an exponent is a non-negative whole number
+  "tan(x)": offset 0: unknown function 'tan'
+  "3 + * 4": offset 4: unexpected '*'
+  "x $ 2": offset 2: unexpected '$'
+  "2x": offset 1: unexpected 'x'
+  "1.5*x": offset 1: unexpected '.'
+  "": offset 0: unexpected end of input
+evaluation errors:
+  1/(x - 2) at x=2: division by zero (the divisor is 0)
+  ln(x - 3) at x=1: logarithm of a non-positive number (ln(-2))
+  x*y at x=1: unbound variable (y)
+  x/(x - x) at x=5: division by zero (the divisor is 0)
+  ln(exp(x)) at x=5: 5.00000

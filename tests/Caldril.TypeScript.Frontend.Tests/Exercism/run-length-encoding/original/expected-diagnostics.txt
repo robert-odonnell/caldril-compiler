@@ -1,0 +1,4 @@
+run-length-encoding.ts:2:28: RILL0400 OutOfProfile This regular expression is not in Caldril at level 4. Compare the captures after the match instead of using a backreference.
+run-length-encoding.ts:3:57: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+run-length-encoding.ts:9:12: RILL0400 OutOfProfile An array operation that can leave a hole is not in Caldril at level 4. Initialize every item. Use push to append or write an existing index.
+run-length-encoding.ts:9:48: RILL0400 OutOfProfile Asserting a primitive type without a check is not in Caldril at level 4. Check the primitive with typeof first.

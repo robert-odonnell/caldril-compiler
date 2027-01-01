@@ -1,0 +1,6 @@
+module: ExercismFlowerField
+language: typescript
+main: main.ts
+files:
+  main.ts
+  flower-field.ts

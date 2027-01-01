@@ -1,0 +1,58 @@
+03 root$ mkdir /srv/data  !!  NotFoundError ENOENT: no such file or directory: /srv
+08 ann$ cd /home/ann  =>  /home/ann
+11 ann$ cat notes.txt  =>  buy milk, eggs
+17 ann$ cat plan  =>  # plan: ship it
+18 ann$ ls -l
+     drwxr-xr-x ann  staff  46 docs/
+     -rw-r--r-- ann  staff  14 notes.txt
+     lrwxrwxrwx ann  staff   0 plan -> docs/plan.md
+19 ann$ cat docs  !!  IsADirectoryError EISDIR: is a directory: /home/ann/docs
+20 ann$ cat docs/missing.txt  !!  NotFoundError ENOENT: no such file or directory: /home/ann/docs/missing.txt
+21 ann$ cat notes.txt/x  !!  NotADirectoryError ENOTDIR: not a directory: /home/ann/notes.txt
+22 ann$ mkdir docs  !!  ExistsError EEXIST: already exists: /home/ann/docs
+23 ann$ rmdir docs  !!  UsageError USAGE: rmdir: unknown command
+24 ann$ cd docs/drafts/../../docs/./drafts  =>  /home/ann/docs/drafts
+25 ann$ cat ../../plan  =>  # plan: ship it
+26 ann$ cd ../..  =>  /home/ann
+29 ann$ cat loop-a  !!  TooManyLinksError ELOOP: more than 8 symbolic links while resolving loop-a
+33 bob$ cat notes.txt  =>  buy milk, eggs
+34 bob$ write intruder.txt hi  !!  PermissionDeniedError EACCES: bob may not write /home/ann
+35 bob$ chmod 644 notes.txt  !!  PermissionDeniedError EACCES: bob may not chmod /home/ann/notes.txt
+39 bob$ rm /home/bob/data  !!  IsADirectoryError EISDIR: is a directory: /home/bob/data
+41 bob$ cp -r docs /home/bob/docs  !!  PermissionDeniedError EACCES: bob may not read /home/ann/docs
+43 eve$ cat notes.txt  !!  PermissionDeniedError EACCES: eve may not read /home/ann/notes.txt
+44 eve$ find /home -name *.txt
+     /home/ann/notes.txt
+     /home/bob/motd.txt
+47 ann$ mv docs docs/drafts/inside  !!  FsError EINVAL: cannot move /home/ann/docs into itself
+48 ann$ cp -r docs backup  !!  QuotaExceededError EDQUOT: /home/ann/backup needs 46 bytes, 36 are free
+51 ann$ ls -l backup
+     -rw-r--r-- ann  staff  20 final.txt
+     -rw-r--r-- ann  staff  15 plan.md
+52 ann$ du /home/ann  =>  84 /home/ann
+53 ann$ find / -name f*
+     /home/ann/backup/final.txt
+     /home/ann/docs/final.txt
+-- the tree: name, owner, mode, bytes stored below
+/                              root 755 128
+  home/                        root 777 106
+    ann/                       ann  755  84
+      backup/                  ann  700  35
+        final.txt              ann  644  20
+        plan.md                ann  644  15
+      docs/                    ann  700  35
+        final.txt              ann  644  20
+        plan.md                ann  644  15
+      loop-a -> loop-b         ann  777   0
+      loop-b -> loop-a         ann  777   0
+      notes.txt                ann  640  14
+      plan -> docs/plan.md     ann  777   0
+    bob/                       bob  755  22
+      motd.txt                 bob  644  22
+  srv/                         root 755  22
+    data/                      root 755  22
+      motd                     root 644  22
+53 commands: 27 silent, 12 with output, 14 refused
+refused: EACCES 4, EDQUOT 1, EEXIST 1, EINVAL 1, EISDIR 2, ELOOP 1, ENOENT 2, ENOTDIR 1, USAGE 1
+nodes: 8 directories, 7 files, 3 links
+bytes: ann 84 + bob 22 + root 22 = 128; counter 128, root holds 128, free 12 of 140

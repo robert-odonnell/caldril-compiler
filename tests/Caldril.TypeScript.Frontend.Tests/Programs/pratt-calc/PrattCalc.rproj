@@ -1,0 +1,8 @@
+module: PrattCalc
+language: typescript
+main: main.ts
+files:
+  main.ts
+  lexer.ts
+  parser.ts
+  evaluate.ts

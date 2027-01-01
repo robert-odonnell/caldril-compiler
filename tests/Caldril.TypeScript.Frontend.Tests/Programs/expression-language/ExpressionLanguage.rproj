@@ -1,0 +1,8 @@
+module: ExpressionLanguage
+language: typescript
+main: main.ts
+files:
+  main.ts
+  evaluator.ts
+references:
+  libraries/Syntax/Syntax.rhil

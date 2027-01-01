@@ -1,0 +1,8 @@
+module: ToyTypecheck
+language: typescript
+main: main.ts
+files:
+  main.ts
+  types.ts
+  syntax.ts
+  checker.ts

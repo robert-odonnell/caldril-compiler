@@ -1,0 +1,12 @@
+module: NotificationService
+language: typescript
+main: main.ts
+files:
+  main.ts
+  channels.ts
+  service.ts
+  bus.ts
+  retry.ts
+  template.ts
+references:
+  libraries/Notify/Notify.rhil

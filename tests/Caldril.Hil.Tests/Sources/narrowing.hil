@@ -1,0 +1,86 @@
+module narrowing.ts
+  export area is @area
+  export kinds is @kinds
+  export later is @later
+  export holder
+
+class Holder
+  held: string | undefined
+  other: number
+
+start @narrowing
+  class Holder
+  %1 = new Holder()
+  const holder: Holder = %1
+
+func @area(s: Shape) -> number
+  %1 = read s.kind                                      ; if plain data
+  %2 = %1 === "circle"
+  if %2
+    %3 = global Math.PI                                 ; if the global is intact
+    %4 = narrow s : Circle                              ; was Shape
+    %5 = read %4.radius                                 ; if plain data
+    %6 = %5 ** 2 as number
+    %7 = %3 * %6 as number
+    return %7
+  %8 = narrow s : Square                                ; was Shape
+  %9 = read %8.side                                     ; if plain data
+  %10 = read %8.side                                    ; if plain data
+  %11 = %9 * %10 as number
+  return %11
+
+func @kinds(x: string | number | boolean) -> number
+  %1 = typeof x
+  switch %1 L1
+  case "string":
+    %2 = narrow x : string                              ; was string | number | boolean
+    %3 = read %2.length
+    return %3
+  case "number":
+    %4 = narrow x : number                              ; was string | number | boolean
+    return %4
+  default:
+    return 0
+
+method @Holder.drop() -> void
+  write this.held = undefined                           ; if plain data
+
+method @Holder.count() -> void
+  %1 = read this.other                                  ; if plain data
+  %2 = %1 + 1 as count
+  write this.other = %2                                 ; if plain data
+
+method @Holder.kept() -> number
+  %1 = read this.held                                   ; if plain data
+  %2 = %1 !== undefined
+  if %2
+    %3 = call this.count()                              ; @Holder.count; if it is the declared one
+    %4 = read this.held : string                        ; was string | undefined; if plain data
+    %5 = read %4.length
+    return %5
+  return 0
+
+method @Holder.lost() -> number
+  %1 = read this.held                                   ; if plain data
+  %2 = %1 !== undefined
+  if %2
+    %3 = call this.drop()                               ; @Holder.drop; if it is the declared one
+    %4 = read this.held : string                        ; was string | undefined; if plain data; if unchanged since the test
+    %5 = read %4.length
+    return %5
+  return 0
+
+fields @Holder.fields
+  define this.held = "a"
+  define this.other = 0
+
+func @later(list: string[]) -> string
+  let last: string | undefined = "x"
+  function @later/forEach
+  %1 = call list.forEach(@later/forEach)                ; Array.forEach; if it is the declared one
+  %2 = last : string                                    ; was string | undefined; if unchanged since the test
+  return %2
+
+func @later/forEach() -> void
+  captures let last
+  last = undefined

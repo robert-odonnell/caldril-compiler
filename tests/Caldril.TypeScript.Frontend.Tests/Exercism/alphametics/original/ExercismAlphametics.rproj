@@ -1,0 +1,6 @@
+module: ExercismAlphametics
+language: typescript
+main: main.ts
+files:
+  main.ts
+  alphametics.ts

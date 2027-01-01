@@ -1,0 +1,4 @@
+ok Make diamond function > test letter A
+ok Make diamond function > test letter C
+ok Make diamond function > test letter E
+3 passed, 0 failed

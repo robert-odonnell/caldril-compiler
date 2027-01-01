@@ -1,0 +1,21 @@
+stock value: $2630.25
+sold 5 x HW-001 for $74.95
+sold 120 x GD-002 for $270.00
+order rejected: TY-001: only 3 in stock, 5 requested
+sold 2 x KT-001 for $99.90
+order rejected: XX-404: unknown product
+sold 4 x HW-002 for $98.00
+revenue: $542.85
+receive refused for TY-001: TY-001: is discontinued
+updated GD-001: Garden hose (25m) now $29.99
+stocktake adjustment for KT-002: -2
+StockError: HW-001: already exists
+low stock:
+  KT-001 Chef knife: 4 left (reorder at 6)
+by category:
+  Hardware   2 products   63 units  $  1210.65
+  Garden     2 products  188 units  $   644.92
+  Kitchen    2 products   27 units  $   631.05
+  Toys       1 products    3 units  $    37.20
+6 movements moving 153 units; HW-002: sold -4, received 20
+catalog untouched: 40 hammers listed, 35 in stock

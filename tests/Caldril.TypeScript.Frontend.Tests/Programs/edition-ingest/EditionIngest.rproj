@@ -1,0 +1,8 @@
+module: EditionIngest
+language: typescript
+main: main.ts
+files:
+  main.ts
+  csv.ts
+  model.ts
+  pipeline.ts

@@ -1,0 +1,166 @@
+module made.ts
+  export Timed is @Timed
+  export both
+  export counter is @counter
+  export A
+  export B
+  export a
+  export differ
+  export make is @make
+  export pick
+  export built
+  export walk
+  export Marked is class Marked
+
+class Point
+  x: number
+
+class Both extends Timed(Point, 2)
+
+class Marked  (standard decorators)
+  field: number
+
+class Timed~2 extends Base
+  at: number
+
+class Counter
+  static made: number
+  n: number
+
+start @made
+  and what A, a function it holds, what Both extends does
+  class Point
+  %1 = call @Timed(class Point, 2)
+  class Both
+  %2 = new Both()                                       ; then what Both extends
+  %3 = call %2.tick()                                   ; @Both.tick; if it is the declared one
+  const both: number = %3
+  %4 = call @counter(1)
+  const A: typeof Counter = %4
+  %5 = call @counter(5)
+  const B: typeof Counter = %5
+  %6 = new A()
+  const a: Counter = %6
+  %7 = A !== B
+  %10 = if %7
+  then:
+    %8 = a instanceof B
+    %9 = ! %8
+    give %9
+  else:
+    give %7
+  const differ: boolean = %10
+  function @pick
+  const pick: (flag: boolean) => Point = @pick
+  %11 = array [1]
+  %12 = call Reflect.construct(class Point, %11)        ; if the global is intact
+  const built: Point = %12
+  function @walk
+  const walk: (list: Iterable<number>) => IteratorResult<number, any> = @walk
+  %13 = call @named("class")
+  %14 = call @named("method")
+  %15 = call @named("first")
+  %16 = call @named("second")
+  class Marked
+  decorate method Marked.go with %14
+  decorate field Marked.field with %15, %16
+  decorate class Marked with %13
+
+func @Timed(Base: B, step: number) -> { new (...args: any[]): Timed; prototype: Timed.Timed; } & B
+  %1 = class Timed~2
+  const Timed: { new (...args: any[]): Timed; prototype: Timed.Timed; } & B = %1
+  return %1
+
+constructor @Point.new(x: number) -> void
+  define this.x = x
+
+static method @Point.zero() -> Point
+  and what this does
+  %1 = new this(0)
+  return %1
+
+fields @Point.fields
+  define this.x = undefined
+
+constructor @Both.new() -> void
+  and what a function it holds does
+  %1 = call super(1)
+
+method @Both.tick() -> number
+  %1 = call super.tick()                                ; @Timed~2.tick; if it is the declared one
+  %2 = read this.x                                      ; if plain data
+  %3 = %1 + %2 as number
+  return %3
+
+func @counter(from: number) -> typeof Counter
+  %1 = class Counter
+  const Counter: typeof Counter = %1
+  call @Counter.static()
+  return Counter
+
+func @make(kind: new (x: number) => T, x: number) -> T
+  and what kind does
+  %1 = new kind(x)
+  return %1
+
+func @pick(flag: boolean) -> Point
+  and what a function it holds does
+  %1 = if flag
+  then:
+    give class Point
+  else:
+    give class Both
+  %2 = new %1(1)
+  return %2
+
+func @walk(list: Iterable<number>) -> IteratorResult<number, any>
+  %1 = call list.[Symbol.iterator]()                    ; Iterable.[iterator]; if it is the declared one
+  %2 = call %1.next()                                   ; Iterator.next; if it is the declared one
+  return %2
+
+func @named(name: string) -> (value: unknown, context: { name: string | symbol | undefined; }) => void
+  function @named/returned
+  return @named/returned
+
+method @Marked.go() -> void
+
+fields @Marked.fields
+  define this.field = 1
+
+method @Timed~2.tick() -> number
+  captures step
+  %1 = read this.at                                     ; if plain data
+  %2 = %1 + step as number
+  write this.at = %2                                    ; if plain data
+  return %2
+
+fields @Timed~2.fields
+  captures step
+  define this.at = step
+
+constructor @Counter.new() -> void
+  captures Counter
+  %1 = read Counter.made                                ; if plain data
+  %2 = %1 + 1 as count
+  write Counter.made = %2                               ; if plain data
+
+method @Counter.next() -> number
+  %1 = read this.n                                      ; if plain data
+  %2 = numeric %1
+  %3 = %2 + 1 as count
+  write this.n = %3                                     ; if plain data
+  return %2
+
+fields @Counter.fields
+  captures from
+  define this.n = from
+
+static @Counter.static
+  define this.made = 0
+
+func @named/returned(value: unknown, context: { name: string | symbol | undefined; }) -> void
+  uses     console:write
+  captures name
+  %1 = global console.log                               ; if the global is intact
+  %2 = read context.name                                ; if plain data
+  %3 = call %1 of console(name, %2)                     ; needs console:write; if the global is intact

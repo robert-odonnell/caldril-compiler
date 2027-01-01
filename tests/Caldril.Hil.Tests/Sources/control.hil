@@ -1,0 +1,89 @@
+module control.ts
+  export count is @count
+  export ids is @ids
+  export safely is @safely
+  export fall is @fall
+
+func @count(list: (string | null)[]) -> number
+  let n: number = 0
+  for each %1 of list outer                             ; if it is the declared one
+    const item: string | null = %1
+    %2 = item === null
+    if %2
+      continue outer
+    %3 = narrow item : string                           ; was string | null
+    for each %4 of %3 L1                                ; if it is the declared one
+      const c: string = %4
+      %5 = c === " "
+      if %5
+        continue outer
+    %6 = n
+    %7 = %6 + 1 as count
+    n = %7
+  %8 = n
+  return %8
+
+func* @ids(limit: number) -> Generator<number, string, unknown>
+  suspends
+  let i: number = 0
+  loop L1
+  test:
+    %1 = i
+    %2 = %1 < limit as number
+    give %2
+  body:
+    %3 = i
+    %4 = numeric %3
+    %5 = %4 + 1 as count
+    i = %5
+    %6 = yield %4
+  loop L2
+  body:
+    %7 = i
+    %8 = %7 - 1 as count
+    i = %8
+  test:
+    %9 = i
+    %10 = %9 > 0 as number
+    give %10
+  return "done"
+
+func @safely(text: string) -> number
+  try
+  body:
+    %1 = text === ""
+    if %1
+      %2 = new RangeError("empty")                      ; if the global is intact
+      throw %2
+    %3 = call Number(text)                              ; if the global is intact
+    return %3
+  catch:
+    %4 = global what was thrown
+    catch error: unknown = %4
+    %5 = error instanceof RangeError                    ; if the global is intact
+    %6 = if %5
+    then:
+      give -1
+    else:
+      give -2
+    return %6
+  finally:
+    %7 = call text.trim()                               ; String.trim; if it is the declared one
+
+func @fall(n: number) -> string
+  let out: string = ""
+  switch n L1
+  case 1:
+    %1 = out
+    %2 = %1 + "one" as text
+    out = %2
+  case 2:
+    %3 = out
+    %4 = %3 + "two" as text
+    out = %4
+    break L1
+  default:
+    %5 = text n, "!"
+    out = %5
+  %6 = out
+  return %6

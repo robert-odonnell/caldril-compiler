@@ -1,0 +1,41 @@
+held A latch+hinge
+held B hinge+hinge
+C needs 9 clip, available 7
+┌───────┬───────┬──────┬──────┐
+│ Part  │ Stock │ Held │ Free │
+├───────┼───────┼──────┼──────┤
+│ plate │ 10    │ 6    │ 4    │
+│ clip  │ 10    │ 3    │ 7    │
+│ pin   │ 10    │ 5    │ 5    │
+│ case  │ 10    │ 1    │ 9    │
+└───────┴───────┴──────┴──────┘
+release B
+ship A
+held C latch+latch
+┌───────┬───────┬──────┬──────┐
+│ Part  │ Stock │ Held │ Free │
+├───────┼───────┼──────┼──────┤
+│ plate │ 8     │ 0    │ 8    │
+│ clip  │ 7     │ 6    │ 1    │
+│ pin   │ 7     │ 4    │ 3    │
+│ case  │ 9     │ 2    │ 7    │
+└───────┴───────┴──────┴──────┘
+D01: receive 10 plate
+D01: receive 10 clip
+D01: receive 10 pin
+D01: receive 10 case
+A: reserve 3 clip
+A: reserve 3 pin
+A: reserve 1 case
+A: reserve 2 plate
+B: reserve 4 plate
+B: reserve 2 pin
+B: release 4 plate
+B: release 2 pin
+A: ship 3 clip
+A: ship 3 pin
+A: ship 1 case
+A: ship 2 plate
+C: reserve 6 clip
+C: reserve 4 pin
+C: reserve 2 case

@@ -1,0 +1,11 @@
+event 1: wren -> placed | placed=wren collected 0
+event 2: tern -> placed | placed=wren,tern collected 0
+rejected 3 payment of 905 does not match total 950
+event 4: wren -> paid | placed=tern paid=wren collected 600
+event 3: tern -> paid | paid=wren,tern collected 1550
+replay 4
+event 5: wren -> shipped | paid=tern shipped=wren collected 1550
+event 6: tern -> refunded | shipped=wren refunded=tern collected 600
+event 7: wren -> delivered | refunded=tern delivered=wren collected 600
+event 8: wren -> refunded | refunded=tern,wren collected 0
+refunded=tern,wren collected 0

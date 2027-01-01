@@ -1,0 +1,6 @@
+module: ExercismNucleotideCount
+language: typescript
+main: main.ts
+files:
+  main.ts
+  nucleotide-count.ts

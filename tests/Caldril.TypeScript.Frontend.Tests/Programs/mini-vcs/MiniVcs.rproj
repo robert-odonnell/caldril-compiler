@@ -1,0 +1,9 @@
+module: MiniVcs
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  objects.ts
+  tree.ts
+  repo.ts

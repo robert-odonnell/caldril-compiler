@@ -1,0 +1,44 @@
+grants: 8 allow, 2 deny; first is for group staff
+-- decisions
+ana         edit budget         yes, as editor via finance
+ana         delete budget       no: no grant applies
+ana         administer salaries yes, as owner via salaries
+bo          read budget         no: denied on finance
+bo          read handbook       yes, as editor via handbook
+bo          edit handbook       yes, as editor via handbook
+dee         edit handbook       no: locked by bo
+dee         comment handbook    yes, as editor via handbook
+dee         read budget         no: no grant applies
+cleo        read budget         no: the account is suspended
+svc:indexer read budget         yes, as editor via root
+svc:indexer read salaries       no: confidential documents need a direct grant
+svc:indexer edit budget         no: the token is limited to read
+svc:backup  delete budget       yes, as owner via root
+svc:backup  delete salaries     no: denied on salaries
+svc:backup  read salaries       no: confidential documents need a direct grant
+anonymous   read handbook       yes, as viewer via public
+anonymous   read budget         no: no grant applies
+anonymous   comment handbook    no: no grant applies
+ana         read archive        no: there is no archive
+-- effective permissions
+ana         budget=rces  salaries=rcesda  handbook=r
+bo          budget=-  salaries=-  handbook=rces
+dee         budget=-  salaries=-  handbook=rcs
+svc:backup  budget=rd  salaries=-  handbook=r
+-- who can
+read handbook: ana, bo, dee, svc:indexer, svc:backup, anonymous
+edit budget: ana
+read salaries: ana
+delete handbook: (nobody)
+-- changes
+revoked from bo on finance: 1
+bo          read budget         yes, as viewer via root
+revoked from finance group: 1
+ana         edit budget         no: no grant applies
+ana         edit salaries       yes, as owner via salaries
+revoked from nobody: 0
+refused: resource root already exists
+refused: memo refers to the missing folder drafts
+refused: cannot grant on the missing resource memo
+audit: 23 checks, 10 allowed
+denials: ana 3, bo 1, dee 2, cleo 1, indexer 2, backup 2, anonymous 2

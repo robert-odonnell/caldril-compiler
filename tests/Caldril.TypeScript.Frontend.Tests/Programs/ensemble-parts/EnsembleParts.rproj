@@ -1,0 +1,7 @@
+module: EnsembleParts
+language: typescript
+main: main.ts
+files:
+  main.ts
+  fraction.ts
+  notation.ts

@@ -1,0 +1,3 @@
+main.ts:23:99: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+change.ts:10:28: RILL0400 OutOfProfile The non-null assertion operator `!` is not in Caldril at level 4. Test for null and undefined first.
+change.ts:17:29: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.

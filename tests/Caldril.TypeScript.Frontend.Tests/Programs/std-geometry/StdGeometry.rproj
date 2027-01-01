@@ -1,0 +1,7 @@
+module: StdGeometry
+language: typescript
+main: main.ts
+files:
+  main.ts
+  vector.ts
+  shapes.ts

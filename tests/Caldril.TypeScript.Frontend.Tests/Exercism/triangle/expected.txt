@@ -1,0 +1,22 @@
+ok Triangle > equilateral triangle > all sides are equal
+ok Triangle > equilateral triangle > any side is unequal
+ok Triangle > equilateral triangle > no sides are equal
+ok Triangle > equilateral triangle > all zero sides is not a triangle
+ok Triangle > equilateral triangle > sides may be floats
+ok Triangle > isosceles triangle > last two sides are equal
+ok Triangle > isosceles triangle > first two sides are equal
+ok Triangle > isosceles triangle > first and last sides are equal
+ok Triangle > isosceles triangle > equilateral triangles are also isosceles
+ok Triangle > isosceles triangle > no sides are equal
+ok Triangle > isosceles triangle > first triangle inequality violation
+ok Triangle > isosceles triangle > second triangle inequality violation
+ok Triangle > isosceles triangle > third triangle inequality violation
+ok Triangle > isosceles triangle > sides may be floats
+ok Triangle > scalene triangle > no sides are equal
+ok Triangle > scalene triangle > all sides are equal
+ok Triangle > scalene triangle > first and second sides are equal
+ok Triangle > scalene triangle > first and third sides are equal
+ok Triangle > scalene triangle > second and third sides are equal
+ok Triangle > scalene triangle > may not violate triangle inequality
+ok Triangle > scalene triangle > sides may be floats
+21 passed, 0 failed

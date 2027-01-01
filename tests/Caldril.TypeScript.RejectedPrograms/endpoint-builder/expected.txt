@@ -1,0 +1,12 @@
+GET /books: query > timing
+POST /books: headers > authenticate > requireRole
+GET /books -> 200 {"items":[{"id":2,"title":"Dracula","year":1897},{"id":1,"title":"Emma","year":1815}],"total":4,"startedAt":100}
+GET /books -> 200 {"items":[{"id":2,"title":"Dracula","year":1897}],"total":3,"startedAt":100}
+GET /books -> 400 {"kind":"problem","status":400,"title":"Bad query","detail":"page is not an integer: x; sort must be one of title, year"}
+POST /books -> 200 {"id":5,"title":"Persuasion","by":"Ada","as":"editor","client":"cli"}
+POST /books -> 422 {"kind":"problem","status":422,"title":"No title"}
+POST /books -> 500 {"kind":"problem","status":500,"title":"Unexpected error","detail":"disk full"}
+POST /books -> 403 {"kind":"problem","status":403,"title":"Forbidden","detail":"Bob is not editor"}
+POST /books -> 401 {"kind":"problem","status":401,"title":"Not signed in"}
+POST /books -> 400 {"kind":"problem","status":400,"title":"Bad headers","detail":"x-client is required"}
+DELETE /books -> 404

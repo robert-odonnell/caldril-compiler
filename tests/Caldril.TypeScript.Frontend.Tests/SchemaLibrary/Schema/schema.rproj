@@ -1,0 +1,4 @@
+module: Schema
+language: typescript
+files:
+  schema.ts

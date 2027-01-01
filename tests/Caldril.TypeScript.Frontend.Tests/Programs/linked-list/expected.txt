@@ -1,0 +1,19 @@
+numbers: 5 -> 3 -> 8 -> 1 -> 9 -> 2 (size 6)
+after prepend/append: 0 -> 5 -> 3 -> 8 -> 1 -> 9 -> 2 -> 10
+index of 8: 3, index of 42: -1
+element 3: 8, element 99: undefined
+first above 6: 8
+squares: 0 -> 25 -> 9 -> 64 -> 1 -> 81 -> 4 -> 100
+sum of squares: 284
+evens: 0 -> 8 -> 2 -> 10
+reversed: 10 -> 2 -> 9 -> 1 -> 8 -> 3 -> 5 -> 0
+removed 3 below 3: 10 -> 9 -> 8 -> 3 -> 5 (size 5)
+append after remove: 10 -> 9 -> 8 -> 3 -> 5 -> 11
+dequeued alpha, 2 left
+dequeued beta, 1 left
+dequeued gamma, 0 left
+queue now: (empty), empty: true
+adults: Ann (31) -> Cid (45)
+  0: Ann
+  1: Bob
+  2: Cid

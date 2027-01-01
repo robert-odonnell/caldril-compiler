@@ -1,0 +1,19 @@
+requestId -> locale
+requestId -> locale -> session -> rateLimit
+(empty)
+home "r1 / Bonjour"
+home "r2 /about Hello"
+account 401 No session
+   +requestId -requestId:ok +locale -locale:ok +session -session:halt
+account {"id":"r4","text":"Bonjour ann","plan":"pro","remaining":1}
+   +requestId -requestId:ok +locale -locale:ok +session -session:ok +rateLimit -rateLimit:ok
+account {"id":"r5","text":"Hello dan","plan":"free","remaining":0}
+   +requestId -requestId:ok +locale -locale:ok +session -session:ok +rateLimit -rateLimit:ok
+account 429 dan used 2 of 1
+   +requestId -requestId:ok +locale -locale:ok +session -session:ok +rateLimit -rateLimit:halt
+broken 500 database offline
+   +requestId -requestId:ok +locale -locale:ok +session -session:ok +rateLimit -rateLimit:ok +load -load:error
+#0 429 ann used 3 of 2
+   +requestId +requestId +requestId -requestId:ok -requestId:ok -requestId:ok +locale +locale +locale -locale:ok -locale:ok -locale:ok +session +session +session -session:ok +rateLimit -rateLimit:halt -session:ok +rateLimit -rateLimit:halt -session:halt
+#1 429 ann used 4 of 2
+#2 401 No session

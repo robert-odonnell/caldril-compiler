@@ -1,0 +1,11 @@
+# The corpus's programs that do not yet compile, run or print their expected.txt, each with
+# its first cause (engineering/typescript-evolution/phase-3/31-program-corpus.html):
+#   <program>: compile: <file>:<line>:<column>: <the first error diagnostic>
+#   <program>: crash: <the compiler's exception>
+#   <program>: run: exit <status>: <the VM's first line on stderr>
+#   <program>: output: line <n>: expected "...", got "..."   (or a count of missing lines)
+#   <program>: budget: instruction budget <limit> exhausted
+#   <program>: timeout: ... (wall-clock hang backstop)
+# ProgramCorpusTests holds every program to its line, and a program not listed to its
+# expected output. Re-record with RILL_TEST_TIER=all RILL_TS_PROGRAMS_RECORD=1 and review
+# the diff: a line that goes is a program that now passes.

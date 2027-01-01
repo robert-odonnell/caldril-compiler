@@ -1,0 +1,5 @@
+module: WordCount
+language: typescript
+main: main.ts
+files:
+  main.ts

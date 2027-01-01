@@ -1,0 +1,11 @@
+ok CircularBuffer > reading an empty buffer throws a BufferEmptyError
+ok CircularBuffer > write and read back one item
+ok CircularBuffer > write and read back multiple items
+ok CircularBuffer > clearing a buffer
+ok CircularBuffer > alternate write and read
+ok CircularBuffer > reads back oldest item
+ok CircularBuffer > writing to a full buffer throws a BufferFullError
+ok CircularBuffer > forced writes over write oldest item in a full buffer
+ok CircularBuffer > forced writes act like write in a non-full buffer
+ok CircularBuffer > alternate force write and read into full buffer
+10 passed, 0 failed

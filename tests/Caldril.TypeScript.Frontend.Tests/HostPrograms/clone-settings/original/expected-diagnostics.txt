@@ -1,0 +1,1 @@
+main.ts:2:17: RILL0400 OutOfProfile Ambient structuredClone access is not in Caldril at level 4. Explicitly copy the values that must be independent.

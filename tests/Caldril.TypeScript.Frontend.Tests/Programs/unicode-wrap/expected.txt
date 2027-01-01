@@ -1,0 +1,60 @@
+-- widths
+'naïve' code points 5, clusters 5, columns 5
+'naïve' code points 6, clusters 5, columns 5
+'東京' code points 2, clusters 2, columns 4
+'ｆｕｌｌ' code points 4, clusters 4, columns 8
+'한국어' code points 3, clusters 3, columns 6
+'ą́b' code points 4, clusters 2, columns 2
+tab 0, space 1, ー 2
+-- decomposed accents at 24
++------------------------+
+|Café society: résumés,  |
+|piñatas and ärger, all  |
+|typed with combining    |
+|marks.                  |
++------------------------+
+-- cjk at 20
++--------------------+
+|東京タワーは高さ333 |
+|メートルの電波塔で  |
+|す。「展望台」からは|
+|富士山が見えます。  |
++--------------------+
+-- mixed at 22, hanging indent
++----------------------+
+|* Release 2.4 (リリー |
+|  ス) adds 全角 text  |
+|  support and fixes   |
+|  the wrapping of 한국|
+|  어 words.           |
++----------------------+
+-- long words at 10
++----------+
+|an        |
+|extraordin|
+|arily     |
+|incomprehe|
+|nsible 配 |
+|送センター|
+|受付 x    |
++----------+
++----------+
+|an        |
+|extraordinarily| overflow
+|incomprehensible| overflow
+|配送センタ|
+|ー受付 x  |
++----------+
+-- paragraphs and justification at 30
++------------------------------+
+|Pack  my  box  with five dozen|
+|liquor jugs, then weigh it.   |
+|                              |
+|Second paragraph, short.      |
++------------------------------+
+-- truncation
+[東京タワー: Tokyo Tower                 ] 40
+[東京タワー: Tok…] 16
+[東京タワ…] 9
+[東… ] 4
+[ré...]

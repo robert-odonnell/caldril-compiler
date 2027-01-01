@@ -1,0 +1,6 @@
+module: LazyQuery
+language: typescript
+main: main.ts
+files:
+  main.ts
+  query.ts

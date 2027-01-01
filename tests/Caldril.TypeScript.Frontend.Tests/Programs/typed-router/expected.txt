@@ -1,0 +1,21 @@
+/lists/:list/tasks/:id [GET PUT DELETE]
+/lists/inbox/tasks [DELETE]
+/lists/:list/tasks [GET POST]
+/files/* [GET]
+/health [GET]
+200 GET /health {"ok":true}
+200 POST /lists/home/tasks {"id":"t1","list":"home","status":"open","title":"Water the plants","tags":["green","7"]}
+200 POST /lists/home/tasks {"id":"t2","list":"home","status":"open","title":"Fix the door"}
+200 POST /lists/inbox/tasks {"id":"t3","list":"inbox","status":"open","title":"Read mail"}
+422 ! POST /lists/home/tasks {"type":"https://example.com/problems/422","title":"Invalid task","status":422,"errors":[{"field":"title","message":"is empty"}]}
+400 ! POST /lists/home/tasks {"type":"https://example.com/problems/400","title":"A body is needed","status":400}
+200 GET /lists/home/tasks [{"id":"t1","list":"home","status":"open","title":"Water the plants","tags":["green","7"]},{"id":"t2","list":"home","status":"open","title":"Fix the door"}]
+200 PUT /lists/home/tasks/t2 {"id":"t2","list":"home","status":"done","title":"Fix the door"}
+204 DELETE /lists/home/tasks/t1 null
+404 ! GET /lists/home/tasks/t1 {"type":"https://example.com/problems/404","title":"No such task","status":404,"list":"home","id":"t1"}
+404 ! GET /lists/inbox/tasks/t2 {"type":"https://example.com/problems/404","title":"No such task","status":404,"list":"inbox","id":"t2"}
+500 ! DELETE /lists/inbox/tasks {"type":"https://example.com/problems/500","title":"Server error","status":500,"detail":"inbox is locked"}
+405 ! DELETE /lists/home/tasks (allow: GET, POST) {"type":"https://example.com/problems/405","title":"Method not allowed","status":405,"allowed":["GET","POST"]}
+200 GET /files/a/b%20c/d.txt ["a","b%20c","d.txt"]
+404 ! GET /nowhere {"type":"https://example.com/problems/404","title":"Not found","status":404,"path":"/nowhere"}
+a/b null /lists/a%2Fb/tasks/%C3%A9

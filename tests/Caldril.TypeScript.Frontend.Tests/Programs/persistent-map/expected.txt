@@ -1,0 +1,51 @@
+-- hashes
+fnv1a: "" 811c9dc5, "a" e40c292c, "foobar" bf9cf968
+mix32: 0 00000000, 1 514e28b7, -1 81f16f39; 2.5 is hashed as its text: true
+popCount: 0 has 0, ff00ff00 has 16, ffffffff has 32, 80000000 has 1
+-- versions that stay valid
+25 versions of sizes 0 to 24; 25 still hold exactly the keys they were made with
+latest: 24 entries, 6 bitmaps, 24 leaves, 0 collision nodes (0 keys), depth 3
+  of its 30 nodes, 28 are the same objects as in version 23
+  of its 30 nodes, 19 are the same objects as in version 16
+  of its 30 nodes, 8 are the same objects as in version 8
+  of its 30 nodes, 0 are the same objects as in version 0
+set oslo=999: size 24, oslo 999 (before: 20); 28 of 30 nodes shared
+delete oslo, riga: size 22, oslo absent; the earlier version has oslo 999
+deleting an absent key answers the same map: true
+first keys in order now: bari bergen brest cadiz calais cork dover gdansk genoa kiel
+-- generated operations against Map, with snapshots checked at the end
+number keys: 459 sets, 131 deletes, 210 absent, 0 wrong; 8 snapshots, 0 changed
+  ends with 165 entries, 44 bitmaps, 165 leaves, 0 collision nodes (0 keys), depth 5
+string keys: 474 sets, 117 deletes, 209 absent, 0 wrong; 8 snapshots, 0 changed
+  ends with 175 entries, 40 bitmaps, 175 leaves, 0 collision nodes (0 keys), depth 4
+string keys, 6-bit hash: 467 sets, 122 deletes, 211 absent, 0 wrong; 8 snapshots, 0 changed
+  ends with 167 entries, 32 bitmaps, 12 leaves, 51 collision nodes (155 keys), depth 3
+-- one shape for one set of keys
+0..399 ascending: 400 entries, 94 bitmaps, 400 leaves, 0 collision nodes (0 keys), depth 5
+fingerprints (ascending, descending, 600 keys cut to 400, without key 0): 7d1b68b7 7d1b68b7 7d1b68b7 c1ce559a
+odd keys deleted: 200 entries, 47 bitmaps, 200 leaves, 0 collision nodes (0 keys), depth 4; keys sum to 39800
+all deleted: 0 entries, 0 bitmaps, 0 leaves, 0 collision nodes (0 keys), depth 0; the first still has 400
+-- forced collisions
+3-bit hash: 24 entries, 1 bitmaps, 0 leaves, 8 collision nodes (24 keys), depth 2; all found: true
+update inside a collision node: size 24, kiel -1 (before: 9)
+18 deleted: 6 entries, 1 bitmaps, 1 leaves, 2 collision nodes (5 keys), depth 2
+  left: calais dover leith malmo ostend vigo
+one hash: 24 entries, 0 bitmaps, 0 leaves, 1 collision nodes (24 keys), depth 1; calais 23, atlantis absent
+down to one key: 1 entries, 0 bitmaps, 1 leaves, 0 collision nodes (0 keys), depth 1; lisbon 0
+-- an undo history of map versions on persistent stacks
+set theme=dark  {theme=dark}, 1 to undo, 0 to redo
+set font=mono   {font=mono, theme=dark}, 2 to undo, 0 to redo
+set theme=light {font=mono, theme=light}, 3 to undo, 0 to redo
+delete font     {theme=light}, 4 to undo, 0 to redo
+undo            {font=mono, theme=light}, 3 to undo, 1 to redo
+undo            {font=mono, theme=dark}, 2 to undo, 2 to redo
+redo            {font=mono, theme=light}, 3 to undo, 1 to redo
+set tabs=4      {font=mono, tabs=4, theme=light}, 4 to undo, 0 to redo
+redo            EmptyError: nothing to redo; still {font=mono, tabs=4, theme=light}
+undo            {font=mono, theme=light}, 3 to undo, 1 to redo
+undo            {font=mono, theme=dark}, 2 to undo, 2 to redo
+undo            {theme=dark}, 1 to undo, 3 to redo
+undo            {}, 0 to undo, 4 to redo
+undo            EmptyError: nothing to undo; still {}
+stacks: base [3 2 1], pushed [4 3 2 1], popped [2 1], top 2
+empty stack: EmptyError on pop; is empty: true

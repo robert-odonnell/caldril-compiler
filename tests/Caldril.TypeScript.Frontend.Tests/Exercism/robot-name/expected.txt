@@ -1,0 +1,11 @@
+ok Robot > has a name
+ok Robot > name is the same each time
+ok Robot > different robots have different names
+ok Robot > is able to reset the name
+ok Robot > should set a unique name after reset
+ok Robot > new names should not be sequential
+ok Robot > names from reset should not be sequential
+ok Robot > uses all letters
+ok Robot > uses all numbers
+ok Robot > all the names can be generated
+10 passed, 0 failed

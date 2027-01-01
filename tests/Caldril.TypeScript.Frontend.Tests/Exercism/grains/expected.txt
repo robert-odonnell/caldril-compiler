@@ -1,0 +1,12 @@
+ok returns the number of grains on the square > 1
+ok returns the number of grains on the square > 2
+ok returns the number of grains on the square > 3
+ok returns the number of grains on the square > 4
+ok returns the number of grains on the square > 16
+ok returns the number of grains on the square > 32
+ok returns the number of grains on the square > 64
+ok returns the number of grains on the square > square 0 raises an exception
+ok returns the number of grains on the square > negative square raises an exception
+ok returns the number of grains on the square > square greater than 64 raises an exception
+ok returns the total number of grains on the board > total
+11 passed, 0 failed

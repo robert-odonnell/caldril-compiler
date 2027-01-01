@@ -1,0 +1,11 @@
+ok School > a new school has an empty roster
+ok School > adding a student adds them to the roster for the given grade
+ok School > adding more students to the same grade adds them to the roster
+ok School > adding students to different grades adds them to the roster
+ok School > grade returns the students in that grade in alphabetical order
+ok School > grade returns an empty array if there are no students in that grade
+ok School > the students names in each grade in the roster are sorted
+ok School > roster cannot be modified outside of module
+ok School > roster cannot be modified outside of module using grade()
+ok School > a student can't be in two different grades
+10 passed, 0 failed

@@ -1,0 +1,6 @@
+module: ExercismReverseString
+language: typescript
+main: main.ts
+files:
+  main.ts
+  reverse-string.ts

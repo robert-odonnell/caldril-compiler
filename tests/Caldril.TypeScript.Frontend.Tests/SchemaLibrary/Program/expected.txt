@@ -1,0 +1,24 @@
+bob - [] user false nowhere
+ann 30 [a,b] admin true Oslo true
+ann - [a,b] admin true Oslo
+name | must not be empty
+age | expected a number
+tags.1 | expected a string
+role | no member of the union accepts this value
+address.city | expected a string
+address.zip | expected a string
+expected an object 1
+["a", 1]
+needs one
+true
+light 2
+theme: no member of the union accepts this value; size: must be positive
+true false true
+ann,bob 2
+: must have a name; bob: expected a number
+3 groups,extra
+1 a true false
+{ id: 1, name: "ann" }
+a 2 ["b"] false
+[1, "a", true] false [2, "a", true]
+{ n: 4 } false

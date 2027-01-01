@@ -1,0 +1,32 @@
+ok Bowling > Check game can be scored correctly. > should be able to score a game with all zeros
+ok Bowling > Check game can be scored correctly. > should be able to score a game with no strikes or spares
+ok Bowling > Check game can be scored correctly. > a spare followed by zeros is worth ten points
+ok Bowling > Check game can be scored correctly. > points scored in the roll after a spare are counted twice
+ok Bowling > Check game can be scored correctly. > consecutive spares each get a one roll bonus
+ok Bowling > Check game can be scored correctly. > a spare in the last frame gets a one roll bonus that is counted once
+ok Bowling > Check game can be scored correctly. > a strike earns ten points in a frame with a single roll
+ok Bowling > Check game can be scored correctly. > points scored in the two rolls after a strike are counted twice as a bonus
+ok Bowling > Check game can be scored correctly. > consecutive strikes each get the two roll bonus
+ok Bowling > Check game can be scored correctly. > a strike in the last frame gets a two roll bonues that is counted once
+ok Bowling > Check game can be scored correctly. > rolling a spare with the two roll bonus does not get a bonus roll
+ok Bowling > Check game can be scored correctly. > strikes with the two roll bonus do not get bonus rolls
+ok Bowling > Check game can be scored correctly. > last two strikes followed by only last bonus with non strike points
+ok Bowling > Check game can be scored correctly. > a strike with the one roll bonus after a spare in the last frame does not get a bonus
+ok Bowling > Check game can be scored correctly. > all strikes is a perfect game
+ok Bowling > Check game rules. > rolls cannot score negative points
+ok Bowling > Check game rules. > a roll cannot score more than 10 points
+ok Bowling > Check game rules. > two rolls in a frame cannot score more than 10 points
+ok Bowling > Check game rules. > bonus roll after a strike in the last frame cannot score more than 10 points
+ok Bowling > Check game rules. > two bonus rolls after a strike in the last frame cannot score more than 10 points
+ok Bowling > Check game rules. > two bonus rolls after a strike in the last frame can score more than 10 points if one is a strike
+ok Bowling > Check game rules. > the second bonus rolls after a strike in the last frame cannot be a strike if the first one is not a strike
+ok Bowling > Check game rules. > second bonus roll after a strike in the last frame cannot score more than 10 points
+ok Bowling > Check game rules. > an unstarted game cannot be scored
+ok Bowling > Check game rules. > an incomplete game cannot be scored
+ok Bowling > Check game rules. > cannot roll if game already has ten frames
+ok Bowling > Check game rules. > bonus rolls for a strike in the last frame must be rolled before score can be calculated
+ok Bowling > Check game rules. > both bonus rolls for a strike in the last frame must be rolled before score can be calculated
+ok Bowling > Check game rules. > bonus roll for a spare in the last frame must be rolled before score can be calculated
+ok Bowling > Check game rules. > cannot roll after bonus roll for spare
+ok Bowling > Check game rules. > cannot roll after bonus rolls for strike
+31 passed, 0 failed

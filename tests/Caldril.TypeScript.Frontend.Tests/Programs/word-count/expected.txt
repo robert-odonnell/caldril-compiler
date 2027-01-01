@@ -1,0 +1,29 @@
+lines: 8
+words: 119
+distinct words: 58
+characters: 613
+longest word: foolishness (11)
+average word length: 3.99
+
+top words (without stop words):
+  age           2 **
+  before        2 **
+  direct        2 **
+  epoch         2 **
+  going         2 **
+  had           2 **
+  period        2 **
+  season        2 **
+
+distinct words by length:
+  2: 9
+  3: 9
+  4: 9
+  5: 8
+  6: 10
+  7: 3
+  8: 4
+  10: 2
+  11: 4
+
+letters starting five or more words: a b d i o s t w

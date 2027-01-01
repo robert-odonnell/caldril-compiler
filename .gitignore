@@ -1,0 +1,42 @@
+# .NET build and test output
+**/bin/
+**/obj/
+**/TestResults/
+.dotnet/
+.nuget/
+
+# Native and packaged output
+**/out/
+artifacts/
+
+# Node
+node_modules/
+
+# Scratch space
+.scratch/
+**/.scratch*/
+**/.tmp*/
+*.tmp
+
+# Compiled modules and their debug-name sidecars; the security fixtures are checked in.
+*.rmod
+!tests/Caldril.Compiler.Tests/Fixtures/Security/*.rmod
+*.rdbg
+
+# Editor and operating-system files
+.vs/
+*.user
+*.suo
+*.bak
+*~
+.DS_Store
+Thumbs.db
+
+# The VM tests' saved programs (tests/Caldril.Compiler.Tests/Vm/VmProgram.cs).
+!tests/Caldril.Compiler.Tests/Programs/**/*.rmod
+!tests/Caldril.Hil.Tests/Contracts/**/*.rmod
+!tests/Caldril.Compiler.Tests/Programs/**/*.rdbg
+!tests/Caldril.Backend.Tests/Fixtures/Libraries/*.rmod
+!tests/Caldril.TypeScript.Frontend.Tests/Fixtures/Caldril/*.rmod
+!tests/Caldril.ModuleGuard.Tests/Fixtures/*.rmod
+!tests/Caldril.Rmod.FragmentTests/TestData/*.rmod

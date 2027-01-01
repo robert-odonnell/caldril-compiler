@@ -1,0 +1,8 @@
+# Shell scripts run under bash on Linux, where a carriage return breaks them.
+*.sh text eol=lf
+
+# Saved compiled modules.
+*.rmod binary
+
+# The compiler pins the standard declaration texts in reference order.
+src/csharp/tools/caldril-compile/typescript/*.d.ts text eol=lf

@@ -1,0 +1,8 @@
+module: StdToneAnalysis
+language: typescript
+main: main.ts
+files:
+  main.ts
+  signal.ts
+  spectrum.ts
+  list.ts

@@ -1,0 +1,14 @@
+keys (newest first): c b a
+get a: 1
+after d: d a c, evicted b=2
+get b: undefined
+after c=30, e: e c d, evicted b=2, a=1
+delete d: true, delete z: false
+size 2, has c true, has a false
+stats: 1 hits, 1 misses, 2 evictions
+squares: 1 4 9 1 4 16 25 1 36 4 9 9
+underlying calls: 8 for 12 lookups
+cache keys: 3 2 6 1
+hit rate: 33% (4 evictions)
+fib(80) = 23416728348467684 with 79 cached values
+refused: capacity must be at least 1, got 0

@@ -1,0 +1,10 @@
+module: FeedAggregator
+language: typescript
+main: main.ts
+files:
+  main.ts
+  types.ts
+  budget.ts
+  sources.ts
+  feeds.ts
+  merge.ts

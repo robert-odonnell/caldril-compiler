@@ -1,0 +1,7 @@
+module: ReexportType
+language: typescript
+main: main.ts
+files:
+  model.ts
+  public.ts
+  main.ts

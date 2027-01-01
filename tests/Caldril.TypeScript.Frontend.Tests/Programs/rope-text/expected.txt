@@ -1,0 +1,50 @@
+-- a rope over fixed text, leaves of at most 12 characters
+length 147, lines 5, depth 4, leaves 13 of 3..12, minimal depth true
+first chunks "The harbour " "wakes before" " the town.\nR"; all chunks hold 147 characters
+charAt 4 "h", charAt 34 "\n", last "."
+slice 4..11 "harbour", slice 30..41 "own.\nRopes "
+147 characters read one by one, 0 differ; 0 differences from the string
+-- line index
+line 0 starts at   0: "The harbour wakes before the town."
+line 1 starts at  35: "Ropes creak, gulls argue, engines cough."
+line 2 starts at  76: ""
+line 3 starts at  77: "A ferry leaves at six; another at nine."
+line 4 starts at 117: "Nobody counts the small boats."
+offset 34 is on line 0, 35 on line 1, 76 on line 2, 77 on line 3
+-- an edit script, checked against a plain string after every step
+1 insert "old " at 4: length 151, lines 5, depth 5, leaves 14 of 3..12 (12 kept), 0 differences
+2 replace 39..44 by "Hawsers": length 153, lines 5, depth 5, leaves 15 of 3..12 (12 kept), 0 differences
+3 delete 60..75: length 138, lines 5, depth 6, leaves 15 of 3..12 (13 kept), 0 differences
+4 append "\nThe tide does.": length 153, lines 6, depth 7, leaves 17 of 3..12 (15 kept), 0 differences
+5 move 0..39 to 28: length 153, lines 6, depth 5, leaves 17 of 3..12 (15 kept), 0 differences
+6 insert "Log\n===\n" at 0: length 161, lines 8, depth 6, leaves 18 of 3..12 (17 kept), 0 differences
+7 rebalance: length 161, lines 8, depth 5, leaves 18 of 3..12 (18 kept), 0 differences
+8 delete 0..8: length 153, lines 6, depth 5, leaves 17 of 3..12 (17 kept), 0 differences
+  | Hawsers creak, gulls cough.
+  | The old harbour wakes before the town.
+  | 
+  | A ferry leaves at six; another at nine.
+  | Nobody counts the small boats.
+  | The tide does.
+-- edits outside the text are refused and leave the rope as it was
+insert "?" at 154: RopeRangeError in insert: 154 is outside 0..153; the string model refuses it too
+delete 10..500: RopeRangeError in delete end: 500 is outside 0..153; the string model refuses it too
+delete 30..20: RopeRangeError in delete start: 30 is outside 0..20; the string model refuses it too
+move 0..5 to 153: RopeRangeError in slice end: 153 is outside 0..148; the string model refuses it too
+replace -1..3 by "?": RopeRangeError in delete start: -1 is outside 0..3; the string model refuses it too
+charAt -1: RopeRangeError at -1, limit 152
+charAt 153: RopeRangeError at 153, limit 152
+lineStart 9: RopeRangeError at 9, limit 5
+slice 2.5..4: RopeRangeError at 2.5, limit 4
+still length 153, lines 6, depth 5, leaves 17 of 3..12; 0 differences
+-- typing at the end makes a deep tree; rebalancing flattens it
+typed:      length 345, lines 7, depth 28, leaves 29 of 9..12, minimal depth false; 0 differences
+rebalanced: length 345, lines 7, depth 5, leaves 29 of 9..12, minimal depth true; 0 differences
+the two share 29 leaves; line 3 is "item 19, item 20, item 21, item 22, item 23, item 24" in both: true
+-- generated edits
+seed    5: 189 applied, 11 refused, 0 disagreements with the model, 0 differences; deepest 18
+  ends as length 848, lines 34, depth 11, leaves 91 of 1..12; rebalanced: depth 7, leaves 91, 0 differences
+seed   77: 188 applied, 12 refused, 0 disagreements with the model, 0 differences; deepest 10
+  ends as length 224, lines 6, depth 9, leaves 27 of 3..12; rebalanced: depth 5, leaves 26, 0 differences
+seed 2024: 185 applied, 15 refused, 0 disagreements with the model, 0 differences; deepest 15
+  ends as length 470, lines 12, depth 10, leaves 54 of 1..12; rebalanced: depth 6, leaves 50, 0 differences

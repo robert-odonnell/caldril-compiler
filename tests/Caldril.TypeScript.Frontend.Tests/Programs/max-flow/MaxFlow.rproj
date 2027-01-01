@@ -1,0 +1,9 @@
+module: MaxFlow
+language: typescript
+main: main.ts
+files:
+  main.ts
+  network.ts
+  mincost.ts
+  matching.ts
+  closure.ts

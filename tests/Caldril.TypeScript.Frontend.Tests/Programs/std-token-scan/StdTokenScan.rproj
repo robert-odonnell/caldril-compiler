@@ -1,0 +1,9 @@
+module: StdTokenScan
+language: typescript
+main: main.ts
+files:
+  main.ts
+  scanner.ts
+  identifiers.ts
+  list.ts
+  ascii.ts

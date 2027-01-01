@@ -1,0 +1,8 @@
+module: DocLayout
+language: typescript
+main: main.ts
+files:
+  main.ts
+  value.ts
+  reader.ts
+  layout.ts

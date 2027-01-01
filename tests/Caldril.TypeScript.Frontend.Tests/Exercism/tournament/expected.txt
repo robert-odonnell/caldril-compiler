@@ -1,0 +1,13 @@
+ok Tournament > just the header if no input
+ok Tournament > a win is three points, a loss is zero points
+ok Tournament > a win can also be expressed as a loss
+ok Tournament > a different team can win
+ok Tournament > a draw is one point each
+ok Tournament > There can be more than one match
+ok Tournament > There can be more than one winner
+ok Tournament > There can be more than two teams
+ok Tournament > typical input
+ok Tournament > incomplete competition (not all pairs have played)
+ok Tournament > ties broken alphabetically
+ok Tournament > ensure points sorted numerically
+12 passed, 0 failed

@@ -1,0 +1,7 @@
+module: Sudoku
+language: typescript
+main: main.ts
+files:
+  main.ts
+  board.ts
+  solver.ts

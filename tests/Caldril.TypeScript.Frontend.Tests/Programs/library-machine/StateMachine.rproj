@@ -1,0 +1,6 @@
+module: StateMachine
+language: typescript
+main: main.ts
+files:
+  machine.ts
+  main.ts

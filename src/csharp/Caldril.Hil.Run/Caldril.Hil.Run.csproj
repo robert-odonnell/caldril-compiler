@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <InternalsVisibleTo Include="Caldril.Hil.Run.Tests" />
+    <EmbeddedResource Include="Patterns/Unicode.txt" LogicalName="Unicode.txt" />
+    <ProjectReference Include="../Caldril.Hil/Caldril.Hil.csproj" />
+    <ProjectReference Include="$(RillShapesRoot)/Caldril.Storage/Caldril.Storage.csproj" />
+  </ItemGroup>
+</Project>

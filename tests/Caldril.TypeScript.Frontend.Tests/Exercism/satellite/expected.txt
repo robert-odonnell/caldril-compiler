@@ -1,0 +1,10 @@
+ok Satellite > Empty tree
+ok Satellite > Tree with one item
+ok Satellite > Tree with many items
+ok Satellite > Reject traversals of different length
+ok Satellite > Reject inconsistent traversals of same length
+ok Satellite > Reject traversals with repeated items
+ok Satellite > A degenerate binary tree
+ok Satellite > Another degenerate binary tree
+ok Satellite > Tree with many more items
+9 passed, 0 failed

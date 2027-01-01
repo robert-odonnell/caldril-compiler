@@ -1,0 +1,6 @@
+module: Syntax
+language: typescript
+files:
+  tokens.ts
+  ast.ts
+  parser.ts

@@ -1,0 +1,5 @@
+ok EliudsEggs > 0 eggs
+ok EliudsEggs > 1 egg
+ok EliudsEggs > 4 eggs
+ok EliudsEggs > 13 eggs
+4 passed, 0 failed

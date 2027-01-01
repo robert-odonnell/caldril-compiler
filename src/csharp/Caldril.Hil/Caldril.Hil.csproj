@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(RillShapesRoot)/Caldril.Shapes/Caldril.Shapes.csproj" />
+    <EmbeddedResource Include="Bans.txt" LogicalName="Bans.txt" />
+  </ItemGroup>
+
+</Project>

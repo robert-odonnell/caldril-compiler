@@ -1,0 +1,5 @@
+module: HostStdinLines
+language: typescript
+main: main.ts
+files:
+  main.ts

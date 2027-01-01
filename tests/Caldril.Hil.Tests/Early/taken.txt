@@ -1,0 +1,28 @@
+var a; var a; function a() { } function a() { }
+{ function f() { } function f() { } }
+function f(a, a) { return a; }
+try { } catch (e) { var e; for (var e of []) ; }
+let a; { let a; { var b; } } function g() { var a; }
+if (1) function f() { } else function g() { }
+a: function f() { }
+class C { constructor() { super.a; } static constructor() { } "x"() { } static { arguments: ; (() => { var await; }); } }
+class C extends Object { constructor() { (() => super())(); } x = super.y; #a; has(o) { return #a in o; } }
+({ m() { super.a; }, get g() { return super.b; }, class: 1, await: 2 }).class;
+[a.b, , [c[0]] = 1, ...d.e] = f; ({ a, b: c = 1, ...d.f } = g); [...[a]] = b;
+f() ? 1 : 2; for (a.b in c) ; for ([a] of b) ; for (var i = 0 in {}) ;
+010; 09; "\1"; with (a) b; public = 1; var yield, await, let; arguments = 1; eval = 2;
+function* g() { () => { var yield; }; } async function h() { () => { var await; }; }
+function f() { new.target; () => new.target; }
+if (1) let
+{ }
+module: import { a as b } from "./b.js"; let a; export { a, a as c, b }; export default 1; await b;
+module: export * from "./b.js"; export * as d from "./b.js"; import e from "./b.cjs"; import { any } from "./b.cjs";
+/\1(?<a>.)|[^]/; /\k/; a = b / c / d;
+async function await() {} const ok = await instanceof Function;
+class await {} new await instanceof await;
+var yield = "m"; ({ *[yield]() {} });
+function* build() { return class { get [yield]() { return 7; } }; }
+function* scan(items) { for (yield (3 in items); false;) {} }
+function* probe(k, map) { for (yield k ? k in map : false; false;) {} }
+label: var limit = 10;
+for (using f = null; false;) {}

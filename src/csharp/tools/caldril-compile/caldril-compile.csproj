@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Caldril.Compiler.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Caldril.TypeScript.Frontend\Caldril.TypeScript.Frontend.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="typescript/*.d.ts" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Keep editor inputs separate from the compiler's pinned declarations.
+         Both the dev sync and single-file publishes take this directory. -->
+    <Content Include="../../Caldril.TypeScript.Frontend/Library/lib.profile.d.ts" Link="typescript/caldril/lib.profile.d.ts"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <Content Include="../../Caldril.TypeScript.Runtime/Library/*.ts" Link="typescript/caldril/Caldril.TypeScript.Runtime/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Use this build's parser. The installed declaration files are
+       checked on every invocation, including their reference order. -->
+  <PropertyGroup>
+    <DeclarationImage>$(BaseIntermediateOutputPath)$(Configuration)/$(TargetFramework)/caldril-compile.declarations</DeclarationImage>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The writer runs under dotnet on the build machine. -->
+    <ProjectReference Include="..\Caldril.DeclarationWriter\Caldril.DeclarationWriter.csproj"
+                      GlobalPropertiesToRemove="SelfContained;PublishSingleFile;PublishReadyToRun;RuntimeIdentifier"
+                      ReferenceOutputAssembly="false" PrivateAssets="all" OutputItemType="DeclarationWriter" />
+    <EmbeddedResource Include="$(DeclarationImage)" LogicalName="caldril-compile.declarations" />
+  </ItemGroup>
+  <Target Name="PrepareDeclarations" BeforeTargets="PrepareResources" DependsOnTargets="ResolveProjectReferences"
+          Inputs="@(DeclarationWriter);@(Content);@(ReferencePath);@(ReferenceCopyLocalPaths);$(MSBuildProjectFullPath)"
+          Outputs="$(DeclarationImage)">
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(DeclarationImage)'))" />
+    <Exec Command="dotnet &quot;@(DeclarationWriter)&quot; typescript &quot;$(DeclarationImage)&quot;" Timeout="60000" />
+  </Target>
+</Project>

@@ -1,0 +1,16 @@
+ok React module > input cells have a value
+ok React module > an input cell's value can be set
+ok React module > compute cells calculate initial value
+ok React module > compute cell takes inputs in correct order
+ok React module > compute cells update value when inputs are changed
+ok React module > compute cells can depend on other compute cells
+ok React module > compute cells fire callbacks
+ok React module > callbacks fire only when output values change
+ok React module > callbacks do not report already reported values
+ok React module > callbacks can fire from multiple cells
+ok React module > static callbacks fire even if their own value has not changed
+ok React module > callbacks can be added and removed
+ok React module > removing a callback multiple times doesn't interfere with other callbacks
+ok React module > callbacks should only be called once, even if multiple dependencies change
+ok React module > callbacks should not be called if dependencies change but output value doesn't change
+15 passed, 0 failed

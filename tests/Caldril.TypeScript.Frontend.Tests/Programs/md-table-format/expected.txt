@@ -1,0 +1,45 @@
+== default options
+# Release checklist
+
+| Step                      | Owner |     Status |
+| ------------------------- | :---: | ---------: |
+| Freeze the branch         | Ines  |       done |
+| Run `make test | tee log` | Oskar | 2 failures |
+| Tag                       |       |    pending |
+
+Prose with a | pipe is left alone.
+
+| Item           | Qty   | Unit price | Share |
+| -------------- | ----- | ---------- | ----- |
+| Bolt M6        | 1,200 | 0.04       | 12%   |
+| Washer         | 800   | 0.015      | 3.5%  |
+| Bracket \| left | 16    | 2.5        | n/a   |
+| Çelik somun    | 40    | 0.2        |       |
+
+```
+| not | a table |
+|-----|---------|
+```
+
+| Key | Value |
+| :-- | ----: |
+| a   |     1 |
+| b   |       |
+
+tables: 3
+warning: line 16: 1 missing cell(s) filled
+warning: line 23: delimiter row has 3 columns, header has 2
+warning: line 25: 2 extra cell(s) dropped
+warning: line 26: 1 missing cell(s) filled
+idempotent: true
+warnings on second pass: 0
+== numeric columns to the right, minimum width 5
+| Item    |   Qty | Unit price | Share |
+| ------- | ----: | ---------: | ----: |
+| Bolt M6 | 1,200 |       0.04 |   12% |
+| Washer  |   800 |      0.015 |  3.5% |
+tables: 1
+== cells
+a ; b \| c ; `d | e`
+no outer ; pipes
+left right center none invalid invalid invalid

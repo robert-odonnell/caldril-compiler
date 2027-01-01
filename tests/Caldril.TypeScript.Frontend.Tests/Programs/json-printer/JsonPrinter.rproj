@@ -1,0 +1,8 @@
+module: JsonPrinter
+language: typescript
+main: main.ts
+files:
+  main.ts
+  value.ts
+  printer.ts
+  parser.ts

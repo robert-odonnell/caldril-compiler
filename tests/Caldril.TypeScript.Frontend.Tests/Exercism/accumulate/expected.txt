@@ -1,0 +1,6 @@
+ok accumulate() > accumulation empty
+ok accumulate() > accumulate squares
+ok accumulate() > accumulate upcases
+ok accumulate() > accumulate reversed strings
+ok accumulate() > accumulate recursively
+5 passed, 0 failed

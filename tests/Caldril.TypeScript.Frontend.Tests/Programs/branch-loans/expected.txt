@@ -1,0 +1,18 @@
+S1: Bell, Trio
+S2: Lake, Night music
+S3: Lake, Five songs
+due day 7
+due day 9
+already with Jo
+unknown item
+renew as Sam: false
+renew as Jo: true
+day 9, overdue 0
+day 10, overdue 1
+  S1 Trio: Sam, 1 day
+day 12, overdue 2
+  S2 Night music: Jo, 2 days
+  S1 Trio: Sam, 3 days
+returned S1: true
+returned again: false
+due day 20

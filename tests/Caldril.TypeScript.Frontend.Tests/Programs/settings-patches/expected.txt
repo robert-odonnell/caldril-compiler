@@ -1,0 +1,19 @@
+v0 {"theme":"linen","alerts":{"sound":true,"hour":8},"pins":["home"]}
+patch {"alerts":{"hour":9,"weekdays":true}}
+v1 {"theme":"linen","alerts":{"sound":true,"hour":9,"weekdays":true},"pins":["home"]}
+patch {"theme":null,"pins":["café","port"]}
+v2 {"alerts":{"sound":true,"hour":9,"weekdays":true},"pins":["café","port"]}
+patch {"theme":null}
+unchanged
+patch {"alerts":{"sound":null}}
+v3 {"alerts":{"hour":9,"weekdays":true},"pins":["café","port"]}
+patch {"alerts":false}
+v4 {"alerts":false,"pins":["café","port"]}
+patch {"alerts":{"hour":10}}
+v5 {"alerts":{"hour":10},"pins":["café","port"]}
+patch null
+v6 null
+patch {"restored":true}
+v7 {"restored":true}
+v6 null
+v5 {"alerts":{"hour":10},"pins":["café","port"]}

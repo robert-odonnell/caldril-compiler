@@ -1,0 +1,9 @@
+module: OrderBook
+language: typescript
+main: main.ts
+files:
+  main.ts
+  orders.ts
+  book.ts
+  stats.ts
+  script.ts

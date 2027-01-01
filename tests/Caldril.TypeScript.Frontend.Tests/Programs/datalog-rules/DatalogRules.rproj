@@ -1,0 +1,9 @@
+module: DatalogRules
+language: typescript
+main: main.ts
+files:
+  main.ts
+  terms.ts
+  parser.ts
+  stratify.ts
+  engine.ts

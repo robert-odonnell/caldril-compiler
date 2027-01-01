@@ -1,0 +1,6 @@
+module: ExercismRobotSimulator
+language: typescript
+main: main.ts
+files:
+  main.ts
+  robot-simulator.ts

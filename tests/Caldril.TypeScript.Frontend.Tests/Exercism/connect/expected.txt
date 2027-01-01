@@ -1,0 +1,11 @@
+ok Judging a game of connect > an empty board has no winner
+ok Judging a game of connect > X can win on a 1x1 board
+ok Judging a game of connect > O can win on a 1x1 board
+ok Judging a game of connect > only edges does not make a winner
+ok Judging a game of connect > illegal diagonal does not make a winner
+ok Judging a game of connect > nobody wins crossing adjacent angles
+ok Judging a game of connect > X wins crossing from left to right
+ok Judging a game of connect > O wins crossing from top to bottom
+ok Judging a game of connect > X wins using a convoluted path
+ok Judging a game of connect > X wins using a spiral path
+10 passed, 0 failed

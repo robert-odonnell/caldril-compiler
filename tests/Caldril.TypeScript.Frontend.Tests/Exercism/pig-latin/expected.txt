@@ -1,0 +1,21 @@
+ok ay is added to words that start with vowels > word beginning with a
+ok ay is added to words that start with vowels > word beginning with e
+ok ay is added to words that start with vowels > word beginning with i
+ok ay is added to words that start with vowels > word beginning with o
+ok ay is added to words that start with vowels > word beginning with u
+ok ay is added to words that start with vowels > word beginning with a vowel and followed by a qu
+ok first letter and ay are moved to the end of words that start with consonants > word beginning with p
+ok first letter and ay are moved to the end of words that start with consonants > word beginning with k
+ok first letter and ay are moved to the end of words that start with consonants > word beginning with x
+ok first letter and ay are moved to the end of words that start with consonants > word beginning with q without a following u
+ok first letter and ay are moved to the end of words that start with consonants > word beginning with consonant and vowel containing qu
+ok some letter clusters are treated like a single consonant > word beginning with ch
+ok some letter clusters are treated like a single consonant > word beginning with qu
+ok some letter clusters are treated like a single consonant > word beginning with qu and a preceding consonant
+ok some letter clusters are treated like a single consonant > word beginning with th
+ok some letter clusters are treated like a single consonant > word beginning with thr
+ok some letter clusters are treated like a single consonant > word beginning with sch
+ok position of y in a word determines if it is a consonant or a vowel > y is treated like a consonant at the beginning of a word
+ok position of y in a word determines if it is a consonant or a vowel > y as second letter in two letter word
+ok phrases are translated > a whole phrase
+20 passed, 0 failed

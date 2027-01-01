@@ -1,0 +1,8 @@
+module: CspSolver
+language: typescript
+main: main.ts
+files:
+  main.ts
+  csp.ts
+  solver.ts
+  problems.ts

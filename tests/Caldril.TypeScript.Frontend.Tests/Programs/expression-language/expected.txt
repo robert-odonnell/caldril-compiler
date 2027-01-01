@@ -1,0 +1,48 @@
+1 + 2 * 3 - 4  =>  ((1 + (2 * 3)) - 4) @0-13
+2 ^ 3 ^ 2  =>  (2 ^ (3 ^ 2)) @0-9
+-a ^ 2 < b == c  =>  (((-(a ^ 2)) < b) == c) @0-15
+f(x, 1 + 2) ? (a) : "b"  =>  (f(x, (1 + 2)) ? a : "b") @0-23
+> x = 4; y = x * pi; y; x > y ? "big" : "small"
+  14
+  "small"
+> area(w, h) = w * h; area(3, 4) + max(1, 9, 5); area(2)
+  21
+  area(w, h) = w * h; area(3, 4) + max(1, 9, 5); area(2)
+                                                 ^^^^^^^ 'area' takes 2 arguments, not 1
+> fact(n) = n < 2 ? 1 : n * fact(n - 1); fact(10); fact("a")
+  3628800
+  fact(n) = n < 2 ? 1 : n * fact(n - 1); fact(10); fact("a")
+            ^ expected a number, got string
+> greeting + ", " + upper("you"); len(greeting) == 2; greeting * 2
+  "hi, YOU"
+  true
+  greeting + ", " + upper("you"); len(greeting) == 2; greeting * 2
+                                                      ^^^^^^^^ expected a number, got string
+> 1 + ; 2 $ + 3; (4; 5 5; 1.2.3; "open
+  1 + ; 2 $ + 3; (4; 5 5; 1.2.3; "open
+      ^ expected an expression but found ';'
+  1 + ; 2 $ + 3; (4; 5 5; 1.2.3; "open
+          ^ unexpected character '$'
+  1 + ; 2 $ + 3; (4; 5 5; 1.2.3; "open
+                   ^ expected ')' but found ';'
+  1 + ; 2 $ + 3; (4; 5 5; 1.2.3; "open
+                       ^ expected ';' but found number 5
+  1 + ; 2 $ + 3; (4; 5 5; 1.2.3; "open
+                          ^^^^^ '1.2.3' is not a number
+  1 + ; 2 $ + 3; (4; 5 5; 1.2.3; "open
+                                 ^^^^^ the string has no end
+  5
+  5
+  0
+  "open"
+> nope; nope(1); g(1, z) = z; g(8, 9)
+  nope; nope(1); g(1, z) = z; g(8, 9)
+                   ^ a parameter must be a name
+  nope; nope(1); g(1, z) = z; g(8, 9)
+  ^^^^ 'nope' is not defined
+  nope; nope(1); g(1, z) = z; g(8, 9)
+        ^^^^^^^ 'nope' is not a function
+  9
+> total = 1
+> total = total + 41; total
+  42

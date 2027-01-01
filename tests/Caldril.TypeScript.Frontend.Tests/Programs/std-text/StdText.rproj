@@ -1,0 +1,6 @@
+module: StdText
+language: typescript
+main: main.ts
+files:
+  main.ts
+  ascii.ts

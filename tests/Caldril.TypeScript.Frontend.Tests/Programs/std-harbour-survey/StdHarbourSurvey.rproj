@@ -1,0 +1,7 @@
+module: StdHarbourSurvey
+language: typescript
+main: main.ts
+files:
+  main.ts
+  polygon.ts
+  vector.ts

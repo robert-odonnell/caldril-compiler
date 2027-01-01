@@ -1,0 +1,51 @@
+-- primitives and combinators
+[int]: [0,-42,7,900719925474099]   string: "say \"hi\"\n\tand\\or bye"
+decoded: 12 0 -5; the string comes back unchanged: true
+[(string, bool?)]: [("beta",!T),("dark",~),("sync",!F)] -> beta=on dark=unset sync=off
+{string: [int]}: {"top":[3,1],"middle":[],"floor":[8]} -> top:2 middle:0 floor:1
+-- schemas
+sku = string; terms = {days: int, reference: string?}
+line = {sku: sku, qty: int, price: int}
+payment = cash:int | card:(string, int) | invoice:terms
+order = {id: int, customer: string, lines: [line], note: string?, payment: payment, tags: {string: int}, gift: bool}
+customer_v1 = {name: string, phone: string}; customer_v2 = {name: string, phones: [string], vip: bool}
+customer: v2:customer_v2 | v1:customer_v1
+-- an order, there and back
+{id:1042,customer:"Ada \"Countess\" Lovelace",lines:[{sku:"PEN-014",qty:3,price:250},{sku:"INK-002",
+qty:1,price:1280},{sku:"PAD-120",qty:4,price:925}],note:!"Leave at the\tside door",payment:card:("vi
+sa",4242),tags:{"rush":1,"repeat":7},gift:T}
+244 characters; order 1042 for Ada "Countess" Lovelace: 3 x PEN-014, 1 x INK-002, 4 x PAD-120; total 5730 cents
+paid by visa card ending 4242; note has a tab: true; tags rush=1 repeat=7; gift true
+encoding the decoded order again gives the same text: true
+fields in another order: {gift:F,tags:{},payment:cash:5000,note:~,lines:[],customer:"walk-in",id:7}
+  are written back as:   {id:7,customer:"walk-in",lines:[],note:~,payment:cash:5000,tags:{},gift:F}
+an invoice: invoice:{days:30,reference:!"PO-7"}
+-- two versions of a customer
+v1:{name:"Grace Hopper",phone:"555-0100"} has 1 phone(s)
+  written as v2:{name:"Grace Hopper",phones:["555-0100"],vip:F}
+v1:{phone:"",name:"Alan Kay"} has 0 phone(s)
+  written as v2:{name:"Alan Kay",phones:[],vip:F}
+v2:{name:"Barbara Liskov",phones:["555-0199","555-0142"],vip:T} has 2 phone(s)
+  written as the same text
+-- decode errors: path, offset, reason, and the text at that offset
+price as text   $.lines[2].price at offset 145: expected an integer but found '"'  ["9.25"}]]
+bad escape      $.note at offset 170: unknown escape '\q'  [\qside d]
+unknown payment $.payment at offset 191: 'cheque' is not one of cash, card, invoice  [cheque:7]
+card as text    $.payment<card>.1 at offset 204: expected an integer but found '"'  ["4242"),]
+tag not a count $.tags["repeat"] at offset 234: expected an integer but found 'T'  [T},gift:]
+tag twice       $.tags at offset 225: the key "rush" appears twice  ["rush":7]
+no payment      $ at offset 216: missing field payment  [}]
+unknown field   $.lines[0] at offset 68: unknown field 'colour'  [colour:"]
+field twice     $.lines[1] at offset 106: the field 'qty' appears twice  [qty:2},{]
+leading zero    $.id at offset 4: an integer has no leading zeros  [007,cust]
+semicolon       $.lines at offset 84: expected ',' or ']' but found ';'  [;{sku:"I]
+bad stock code  $.lines[1].sku at offset 90: 'ink-2' is not a stock code like PEN-014  ["ink-2",]
+zero quantity   $.lines[2].qty at offset 137: a quantity is at least 1, not 0  [0,price:]
+gift: yes       $.gift at offset 242: expected T or F but found 'y'  [yes}]
+cut short       $.customer at offset 18: the string is never closed  ["Ada \"C]
+trailing text   $ at offset 244: unexpected ' ' after the value  [ ok]
+invoice terms   $<invoice> at offset 16: missing field reference  [}]
+version 3       $ at offset 0: 'v3' is not one of v2, v1  [v3:{name]
+-- values a codec will not write
+2.5 as int: ValueError: 2.5 is not a whole number of at most 15 digits
+a line of 0 units: ValueError: a quantity is at least 1, not 0

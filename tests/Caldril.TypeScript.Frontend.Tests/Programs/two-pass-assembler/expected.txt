@@ -1,0 +1,41 @@
+-- listing of sum-array
+ 1  0000                  ; sum the bytes of a table, last to first
+ 2  0000                          .equ COUNT 6
+ 3  0010                          .org $0010
+ 4  0010  14 06           start:  LDX #COUNT
+ 5  0012  10 00                   LDA #0
+ 6  0014  22 1E 00        loop:   ADD table-1,X        ; X runs from COUNT down to 1
+ 7  0017  04                      DEX
+ 8  0018  32 14 00                JNZ loop
+ 9  001B  19 25 00                STA total
+10  001E  01                      HLT
+11  001F  0C 07 1E 05 +2  table:  .byte 12, 7, 30, 5, 41, 9
+12  0025  00              total:  .byte 0
+sum-array: 22 bytes at $0010, 5 symbols; 13 disassembled lines reassemble to the same bytes: true
+  A=68 X=00 SP=0400 PC=001F flags=Z-- cycles=56  total=104
+multiply: 22 bytes at $0000, 6 symbols; 12 disassembled lines reassemble to the same bytes: true
+  A=DD X=00 SP=0400 PC=0013 flags=Z-- cycles=131  product=221
+string-length: 36 bytes at $0100, 5 symbols; 27 disassembled lines reassemble to the same bytes: true
+  A=00 X=12 SP=0400 PC=0110 flags=Z-- cycles=211  length=18
+subroutine: 30 bytes at $0040, 5 symbols; 18 disassembled lines reassemble to the same bytes: true
+  A=3F X=00 SP=0400 PC=004C flags=--- cycles=40  result=63
+  disassembly: .org $0040; LDA #$07; CALL $004C; CALL $004C; STA $005D; HLT; STA $005C; ADD $005C; ADD $005C
+-- errors
+line  2: operand 300 is out of range for a byte
+line  3: undefined symbol nowhere
+line  4: duplicate label begin (it is already $0010)
+line  5: unknown mnemonic FROB
+line  6: STA has no immediate form
+line  7: operand 256 is out of range for a byte
+line  8: only X can index an address
+line  9: division by zero in an expression
+line 10: malformed number '$12G4'
+line 11: unknown directive .ascii
+line 12: unterminated string
+line 13: operand 65536 is out of range for a word
+12 errors in 13 lines; begin=$0010
+-- run-time faults
+jump out of memory: program counter $8000 is outside memory (pc=$8000 after 5 cycles)
+return without a call: read outside memory at $0400 (pc=$0001 after 3 cycles)
+endless loop: cycle limit of 300 reached (pc=$0000 after 300 cycles)
+data executed: illegal opcode at $0001 (pc=$0002 after 1 cycles)

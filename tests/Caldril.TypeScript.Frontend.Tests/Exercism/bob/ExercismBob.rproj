@@ -1,0 +1,6 @@
+module: ExercismBob
+language: typescript
+main: main.ts
+files:
+  main.ts
+  bob.ts

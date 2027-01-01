@@ -1,0 +1,7 @@
+module: AsyncPipeline
+language: typescript
+main: main.ts
+files:
+  main.ts
+  stages.ts
+  pipeline.ts

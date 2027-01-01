@@ -1,0 +1,41 @@
+-- words
+00000000 pop  0 ctz 32 clz 32 rev 00000000 rol8 00000000
+00000001 pop  1 ctz  0 clz 31 rev 80000000 rol8 00000100
+80000000 pop  1 ctz 31 clz  0 rev 00000001 rol8 00000080
+ffffffff pop 32 ctz  0 clz  0 rev ffffffff rol8 ffffffff
+12345678 pop 13 ctz  3 clz  3 rev 1e6a2c48 rol8 34567812
+deadbeef pop 24 ctz  0 clz  0 rev f77db57b rol8 adbeefde
+powers of two: false true false true false true true
+rounded up: 1 1 4 32 64 1024 131072
+-- signed and unsigned views
+1 << 31 = -2147483648, >>> 0 = 2147483648, >> 31 = -1, >>> 31 = 1
+~0 = -1, ~0 >>> 0 = 4294967295, -1 >>> 28 = 15, -16 >> 2 = -4
+5 & 3 = 1, 5 | 3 = 7, 5 ^ 3 = 6, 1 << 35 = 8
+0xff00ff00 | 0 = -16711936, 4294967296 | 0 = 0, 2.9 | 0 = 2
+-- packed colours and flags
+teal = 0x008080ff = 8421631
+channels: 0, 128, 128, 255
+half alpha = 0x00808080
+permissions 1101: read true, write false, execute true
+-- bit sets
+evens: 35 members, hex 00000015_55555555_55555555
+primes: 19 members, hex 00000008_28208a20_a08a28ac
+even primes: 2
+odd primes below 40: 3 5 7 11 13 17 19 23 29 31 37
+neither, from 60: 63 65 69
+in exactly one: 52
+{2} subset of primes: true, evens subset of primes: false
+next prime from 32: 37, from 62: 67, from 68: -1
+after edits: has 2 false, has 68 true, count 18
+rejected: bit 70 is outside 0..69
+rejected: bit -1 is outside 0..69
+rejected: bit 2.5 is outside 0..69
+-- sieve in a bit set
+primes below 200: 46, largest 199
+-- checksums
+crc32 00000000 fnv1a 811c9dc5 adler32 00000001 bytes  0 ''
+crc32 e8b7be43 fnv1a e40c292c adler32 00620062 bytes  1 'a'
+crc32 352441c2 fnv1a 1a47e90b adler32 024d0127 bytes  3 'abc'
+crc32 414fa339 fnv1a 048fff90 adler32 5bdc0fda bytes 43 'The quick brown fox jumps over the lazy dog'
+crc32 69f00c9c fnv1a 185898f8 adler32 41620802 bytes 16 'naïve café ☕'
+utf-8 of 'é☕': 11000011 10101001 11100010 10011000 10010101

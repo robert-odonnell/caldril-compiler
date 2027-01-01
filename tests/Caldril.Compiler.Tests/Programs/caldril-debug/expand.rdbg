@@ -1,0 +1,22 @@
+rdbg 3
+module expand
+bytes 36017a5b6f016b1db792ffe7a4b9ba6894c551f521bd406a5f1baf32cb29f934
+type expand.Box
+  field 0 values
+type expand.Record
+  field 0 first
+  field 1 second
+type expand.Pair
+  field 0 first
+  field 1 second
+fn 0 constructor
+  arg 0 this
+  arg 1 values
+fn 1 main
+  let 0 values
+  let 1 box
+  let 2 pair
+  let 3 item
+  let 4 matrix
+  let 5 text
+  mut 6 Pair

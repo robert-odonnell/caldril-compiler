@@ -1,0 +1,7 @@
+module: ClockCache
+language: typescript
+main: main.ts
+files:
+  main.ts
+  policies.ts
+  workload.ts

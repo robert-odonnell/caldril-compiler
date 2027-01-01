@@ -1,0 +1,154 @@
+{
+ "reference": {
+  "repository": "https://github.com/microsoft/TypeScript",
+  "commit": "502a981024b79219b447ed5f376a529df50118e3",
+  "parser": "tsc/internal/parser"
+ },
+ "grammarSha256": "8681073981366e34d361633006335f39e9d14be6af249712c30dd128ecc24a45",
+ "corpus": {
+  "units": 18175,
+  "inScope": 15451,
+  "manifestSha256": "ef2231bbb52cfa318e31f379cc11939757323ac25c984405364ea8dd2e838ac9"
+ },
+ "acceptance": {
+  "units": 15451,
+  "ts": {
+   "units": 14142,
+   "valid-accepted": 13401,
+   "invalid-rejected": 684,
+   "invalid-rejected:rdpg-later": 83,
+   "invalid-rejected:same-first-position": 465,
+   "invalid-rejected:rdpg-earlier": 136,
+   "invalid-accepted": 43,
+   "invalid-accepted:undisposed": 43,
+   "valid-rejected": 14,
+   "valid-rejected:undisposed": 14
+  },
+  "dts": {
+   "units": 1309,
+   "valid-accepted": 1304,
+   "invalid-rejected": 5,
+   "invalid-rejected:rdpg-later": 3,
+   "invalid-rejected:same-first-position": 2
+  }
+ },
+ "validRejected": [
+  "conformance/async/es2017/asyncArrowFunction/asyncArrowFunction3_es2017.ts/asyncArrowFunction3_es2017.ts",
+  "conformance/async/es2017/functionDeclarations/asyncFunctionDeclaration3_es2017.ts/asyncFunctionDeclaration3_es2017.ts",
+  "conformance/async/es2017/functionDeclarations/asyncFunctionDeclaration8_es2017.ts/asyncFunctionDeclaration8_es2017.ts",
+  "conformance/async/es5/asyncArrowFunction/asyncArrowFunction3_es5.ts/asyncArrowFunction3_es5.ts",
+  "conformance/async/es5/functionDeclarations/asyncFunctionDeclaration3_es5.ts/asyncFunctionDeclaration3_es5.ts",
+  "conformance/async/es5/functionDeclarations/asyncFunctionDeclaration8_es5.ts/asyncFunctionDeclaration8_es5.ts",
+  "conformance/async/es6/asyncArrowFunction/asyncArrowFunction3_es6.ts/asyncArrowFunction3_es6.ts",
+  "conformance/async/es6/functionDeclarations/asyncFunctionDeclaration3_es6.ts/asyncFunctionDeclaration3_es6.ts",
+  "conformance/async/es6/functionDeclarations/asyncFunctionDeclaration8_es6.ts/asyncFunctionDeclaration8_es6.ts",
+  "conformance/classes/classStaticBlock/classStaticBlock22.ts/classStaticBlock22.ts",
+  "conformance/parser/ecmascript5/Fuzz/parser768531.ts/parser768531.ts",
+  "conformance/parser/ecmascript5/RegularExpressions/parserRegularExpression4.ts/parserRegularExpression4.ts",
+  "conformance/parser/ecmascript5/RegularExpressions/parserRegularExpression5.ts/parserRegularExpression5.ts",
+  "conformance/parser/ecmascript5/RegularExpressions/parserRegularExpressionDivideAmbiguity3.ts/parserRegularExpressionDivideAmbiguity3.ts"
+ ],
+ "invalidAccepted": [
+  "compiler/invalidReferenceSyntax1.ts/invalidReferenceSyntax1.ts",
+  "compiler/multipleClassPropertyModifiersErrors.ts/multipleClassPropertyModifiersErrors.ts",
+  "compiler/staticAsIdentifier.ts/staticAsIdentifier.ts",
+  "compiler/staticModifierAlreadySeen.ts/staticModifierAlreadySeen.ts",
+  "conformance/async/es2017/await_unaryExpression_es2017_3.ts/await_unaryExpression_es2017_3.ts",
+  "conformance/async/es6/await_unaryExpression_es6_3.ts/await_unaryExpression_es6_3.ts",
+  "conformance/decorators/class/method/parameter/decoratorOnClassMethodThisParameter.ts/decoratorOnClassMethodThisParameter.ts",
+  "conformance/decorators/invalid/decoratorOnFunctionParameter.ts/decoratorOnFunctionParameter.ts",
+  "conformance/es2018/invalidTaggedTemplateEscapeSequences.ts/invalidTaggedTemplateEscapeSequences.ts",
+  "conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates07.ts/unicodeExtendedEscapesInTemplates07.ts",
+  "conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates12.ts/unicodeExtendedEscapesInTemplates12.ts",
+  "conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates14.ts/unicodeExtendedEscapesInTemplates14.ts",
+  "conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates17.ts/unicodeExtendedEscapesInTemplates17.ts",
+  "conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates19.ts/unicodeExtendedEscapesInTemplates19.ts",
+  "conformance/es7/exponentiationOperator/exponentiationOperatorInTemplateStringWithSyntaxError1.ts/exponentiationOperatorInTemplateStringWithSyntaxError1.ts",
+  "conformance/es7/exponentiationOperator/exponentiationOperatorInTemplateStringWithSyntaxError2.ts/exponentiationOperatorInTemplateStringWithSyntaxError2.ts",
+  "conformance/es7/exponentiationOperator/exponentiationOperatorInTemplateStringWithSyntaxError3.ts/exponentiationOperatorInTemplateStringWithSyntaxError3.ts",
+  "conformance/es7/exponentiationOperator/exponentiationOperatorSyntaxError1.ts/exponentiationOperatorSyntaxError1.ts",
+  "conformance/es7/exponentiationOperator/exponentiationOperatorSyntaxError2.ts/exponentiationOperatorSyntaxError2.ts",
+  "conformance/esDecorators/classDeclaration/esDecorators-classDeclaration-exportModifier.2.ts/file13.ts",
+  "conformance/esDecorators/classDeclaration/esDecorators-classDeclaration-exportModifier.2.ts/file14.ts",
+  "conformance/expressions/unaryOperators/decrementOperator/decrementOperatorWithAnyOtherTypeInvalidOperations.ts/decrementOperatorWithAnyOtherTypeInvalidOperations.ts",
+  "conformance/expressions/unaryOperators/incrementOperator/incrementOperatorWithAnyOtherTypeInvalidOperations.ts/incrementOperatorWithAnyOtherTypeInvalidOperations.ts",
+  "conformance/node/nodeModulesTripleSlashReferenceModeOverrideModeError.ts/index.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/11.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/15.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/19.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/23.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/27.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/3.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/39.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/43.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/47.ts",
+  "conformance/parser/ecmascript2021/numericSeparators/parser.numericSeparators.unicodeEscape.ts/7.ts",
+  "conformance/parser/ecmascript5/Expressions/parserPostfixPostfixExpression1.ts/parserPostfixPostfixExpression1.ts",
+  "conformance/parser/ecmascript5/Expressions/parserPostfixUnaryExpression1.ts/parserPostfixUnaryExpression1.ts",
+  "conformance/parser/ecmascript5/Expressions/parserUnaryExpression5.ts/parserUnaryExpression5.ts",
+  "conformance/parser/ecmascript5/IndexMemberDeclarations/parserIndexMemberDeclaration10.ts/parserIndexMemberDeclaration10.ts",
+  "conformance/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration8.ts/parserMemberAccessorDeclaration8.ts",
+  "conformance/parser/ecmascript5/MemberFunctionDeclarations/parserMemberFunctionDeclaration2.ts/parserMemberFunctionDeclaration2.ts",
+  "conformance/parser/ecmascript5/MemberVariableDeclarations/parserMemberVariableDeclaration2.ts/parserMemberVariableDeclaration2.ts",
+  "conformance/parser/ecmascript5/parserS7.9_A5.7_T1.ts/parserS7.9_A5.7_T1.ts",
+  "conformance/scanner/ecmascript5/scannerUnicodeEscapeInKeyword2.ts/g.ts"
+ ],
+ "stoppedByALimit": [],
+ "structure": {
+  "unitsBothAccept": 14705,
+  "referenceFacts": 169728,
+  "referenceFactsAgreed": 169721,
+  "referenceFactsNotAgreed": 7,
+  "rdpgFactsWithNoReferenceFact": 2,
+  "unitsWithADifference": 6,
+  "differing": [
+   {
+    "path": "compiler/awaitCallExpressionInSyncFunction.ts/awaitCallExpressionInSyncFunction.ts",
+    "onlyReference": [
+     "S call 33-38 58"
+    ],
+    "onlyRdpg": [
+     "P 33 await 38-58"
+    ]
+   },
+   {
+    "path": "compiler/exportDefaultAsyncFunction2.ts/a.ts",
+    "onlyReference": [
+     "S call 72-77 97"
+    ],
+    "onlyRdpg": [
+     "P 72 await 77-97"
+    ]
+   },
+   {
+    "path": "conformance/es6/yieldExpressions/YieldExpression18_es6.ts/YieldExpression18_es6.ts",
+    "onlyReference": [
+     "S call 14-19 24"
+    ],
+    "onlyRdpg": []
+   },
+   {
+    "path": "conformance/es6/yieldExpressions/YieldExpression8_es6.ts/YieldExpression8_es6.ts",
+    "onlyReference": [
+     "S call 0-5 10"
+    ],
+    "onlyRdpg": []
+   },
+   {
+    "path": "conformance/es6/yieldExpressions/YieldStarExpression1_es6.ts/YieldStarExpression1_es6.ts",
+    "onlyReference": [
+     "B 6 * 0-5 8-10"
+    ],
+    "onlyRdpg": []
+   },
+   {
+    "path": "conformance/types/import/importWithTypeArguments.ts/importWithTypeArguments.ts",
+    "onlyReference": [
+     "S inst 0-6 9",
+     "S inst 20-26 42"
+    ],
+    "onlyRdpg": []
+   }
+  ]
+ }
+}

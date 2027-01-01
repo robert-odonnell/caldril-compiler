@@ -1,0 +1,23 @@
+ok   Ann: 4xpen 1xbook* = 23.00 (standard) to 1 Main St, 12345 Springfield
+ok   Bob: 2xink = 23.50 (express) to 1 Main St, 12345 Springfield, bill 2 Side St, 12345 Springfield
+fail 7
+     customer: expected a string
+     ship.street: is empty
+     ship.zip: must have five digits
+     lines[0].quantity: must be a positive whole number
+     lines[1]: expected an object
+     lines[2].sku: expected a string
+     speed: expected "standard" | "express"
+fail 1
+     lines: needs at least one line
+fail 1
+     value: expected an object
+fail 1
+     value: expected an object
+ok   q=- page=1 tags=[] archived=false by newest
+ok   q=red pen page=3 tags=[a|b|c] archived=false by newest
+ok   q=- page=1 tags=[] archived=true by price
+fail 3
+     page: expected a number
+     archived: expected true or false
+     sort: expected "name" | "price" | "newest"

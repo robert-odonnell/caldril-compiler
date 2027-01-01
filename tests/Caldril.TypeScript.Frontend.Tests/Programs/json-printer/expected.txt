@@ -1,0 +1,76 @@
+{"name":"caldril","version":3.1,"stable":false,"tags":["vm","compiler","typescript"],"owner":{"handle":"robert","since":2024},"notes":"line one\nline \"two\"\ttabbed\\end","empty":[],"nothing":null,"matrix":[[1,0],[0,1]],"limits":{"max":1e+21,"min":-0.000001,"nan":null}}
+{
+  "name": "caldril",
+  "version": 3.1,
+  "stable": false,
+  "tags": [
+    "vm",
+    "compiler",
+    "typescript"
+  ],
+  "owner": {
+    "handle": "robert",
+    "since": 2024
+  },
+  "notes": "line one\nline \"two\"\ttabbed\\end",
+  "empty": [],
+  "nothing": null,
+  "matrix": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "limits": {
+    "max": 1e+21,
+    "min": -0.000001,
+    "nan": null
+  }
+}
+{
+    "handle": "robert",
+    "since": 2024
+}
+{
+  "name": "caldril",
+  "version": 3.1,
+  "stable": false,
+  "tags": ["vm", "compiler", "typescript"],
+  "owner": {"handle": "robert", "since": 2024},
+  "notes": "line one\nline \"two\"\ttabbed\\end",
+  "empty": [],
+  "nothing": null,
+  "matrix": [[1, 0], [0, 1]],
+  "limits": {
+    "max": 1e+21,
+    "min": -0.000001,
+    "nan": null
+  }
+}
+tags.1 -> "compiler"
+owner.handle -> "robert"
+matrix.1.1 -> 1
+tags.9 -> (missing)
+name.x -> (missing)
+round trip equal: false (nan prints as null: null)
+{
+  "users": [
+    {"id": 1, "name": "Ada", "admin": true, "langs": ["en", "fr"]},
+    {"id": 2, "name": "Björn", "admin": false, "langs": []}
+  ],
+  "count": 2,
+  "ratio": 6.02e+23,
+  "path": "C:\\temp/x"
+}
+user names: Ada, Björn
+top level: object with users/count/ratio/path
+rejected {"a": 1,}: expected '"' at offset 8
+rejected [1 2]: expected ']' at offset 3
+rejected "open: unterminated string at offset 5
+rejected tru: expected 'true' at offset 0
+rejected {"x": -}: bad number at offset 6
+rejected [1] x: unexpected trailing text at offset 4

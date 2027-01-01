@@ -1,0 +1,4 @@
+# The golden rows include UTF-16 offsets and are compared byte for byte.
+*.ts text eol=lf
+*.rproj text eol=lf
+*.jsonl text eol=lf

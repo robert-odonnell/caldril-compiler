@@ -1,0 +1,8 @@
+module: AsyncTaskGraph
+language: typescript
+main: main.ts
+files:
+  main.ts
+  graph.ts
+  executor.ts
+  project.ts

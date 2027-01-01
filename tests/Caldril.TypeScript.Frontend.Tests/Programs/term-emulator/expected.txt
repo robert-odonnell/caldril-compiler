@@ -1,0 +1,46 @@
+text, wrap, tabs, backspace, scrolling: cursor at row 3, column 10
+  |Tab     X  Y|
+  |aZc         |
+  |last line th|
+  |at scrolls  |
+cursor movement and erase in line: cursor at row 2, column 5
+  |abcdef*hijkl|
+  |abcd        |
+  |    #fghijkl|
+  |            |
+erase in display, modes 0, 1, 2: [abcdef*hijkl|ab||] [    ef*hijkl|ab||] [|||]
+carriage return: with erase [Done], without [Doneing 100%]
+graphic rendition: cursor at row 0, column 33
+  |bold under redRED inv g/b bg BU c |
+  |****._____.rrrRRR.!!!.ggg.~~.##.c.|
+  problems: unsupported SGR 99
+save and restore cursor: cursor at row 0, column 6
+  |  here          |
+  |..YYYY..........|
+  |         far    |
+restore without a save goes home: [X|    abc] marks [....]
+six lines: [line 1|line 2|line 3|line 4|line 5|line 6]
+region 2-5, line feed at its bottom: [line 1|line 3|line 4|line 5|new|line 6]
+reverse index at its top: [line 1|top|line 3|line 4|line 5|line 6]
+insert 2 lines at row 3: [line 1|top|||line 3|line 6]
+delete 1 line at row 2: [line 1|||line 3||line 6]
+line feeds on row 6, below the region: [line 1|||line 3||Xine 6]
+insert on row 1, above the region: [line 1|||line 3||Xine 6]
+bad region 5;2, then full screen and a line feed: [||line 3||Xine 6|]
+  problems: invalid scroll region 5;2
+78 code points: 77 of 77 two-way splits agree; one at a time: true
+  [wrap aroun|z   xy||        rU|] marks of row 3 [........._], 3 problems
+malformed sequences are skipped: cursor at row 1, column 11
+  |abcdefG     |
+  |......*.....|
+  |       hijk |
+  |.......****.|
+  offset 2: ESC[1;:5H (unexpected ":")
+  offset 11: ESC Z (unknown escape sequence)
+  offset 15: ESC[3 (interrupted by ESC)
+  offset 23: ESC[5 (interrupted by 0x0a)
+  offset 28: 0x01 (unsupported control character)
+  offset 30: ESC[1;2;3;4;5;6;7;8;9m (more than 8 parameters)
+  unsupported private sequence CSI ? l
+  unsupported sequence CSI z
+  offset 62: ESC[4 (the input ends inside the sequence)

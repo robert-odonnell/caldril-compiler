@@ -1,0 +1,16 @@
+1 + 2 * 3                (1 + (2 * 3)) = 7 [5 nodes]
+(1 + 2) * 3              ((1 + 2) * 3) = 9 [5 nodes]
+2 ^ 3 ^ 2                (2 ^ (3 ^ 2)) = 512 [5 nodes]
+-x + y * 2               ((-x) + (y * 2)) = 5 [6 nodes]
+max(x, y, 10) / 4        (max(x, y, 10) / 4) = 2.5 [6 nodes]
+sqrt(x * x + y * y)      sqrt(((x * x) + (y * y))) = 5 [8 nodes]
+10 % 4 - 7 / 2           ((10 % 4) - (7 / 2)) = -1.5 [7 nodes]
+rate * (100 - abs(-20))  (rate * (100 - abs((-20)))) = 20 [7 nodes]
+min(2, 1.5) * 1.1        (min(2, 1.5) * 1.1) = 1.6500000000000001 [5 nodes]
+1 / 0                    error: division by zero
+2 * (3 + )               parse error at 9: unexpected ')'
+z + 1                    error: unknown variable 'z'
+3 $ 4                    parse error at 2: unexpected character '$'
+1.2.3 + 1                parse error at 0: bad number '1.2.3'
+max(1, 2                 parse error at 8: expected rparen but found end of input
+9 evaluated, 6 failed

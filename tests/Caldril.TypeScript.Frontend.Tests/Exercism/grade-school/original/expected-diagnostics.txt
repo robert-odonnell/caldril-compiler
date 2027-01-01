@@ -1,0 +1,3 @@
+main.ts:23:99: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+main.ts:103:5: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.
+grade-school.ts:9:21: RILL0400 OutOfProfile Constructing an object with an inferred `any` type is not in Caldril at level 4. The source type is 'Map<any, any>' and the destination is 'StudentGrades'. Supply explicit type arguments to the constructor.

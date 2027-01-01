@@ -1,0 +1,46 @@
+69 lines of four on a 7 by 6 board; through the bottom row's cells 3 4 5 7 5 4 3, up column 4 7 10 13 13 10 7
+expert: depth 3, open lines; novice: depth 1, centre control; both with alpha-beta and a table
+X expert, O novice, empty board: 3343532: X (expert) wins with disc 7
+  positions searched: X 392, O 24; largest search 119
+X novice, O expert, empty board: 4444433333455655556666322722: O (expert) wins with disc 28
+  positions searched: X 97, O 1257; largest search 167
+X expert, O novice, after 34: 34444453333565555416661631122: X (expert) wins with disc 29
+  positions searched: X 1361, O 91; largest search 153
+X novice, O expert, after 34: 34444433334555553756: O (expert) wins with disc 20
+  positions searched: X 67, O 788; largest search 125
+game 1: X        game 2: O        game 3: X        game 4: O
+. . . . . . .    . . X X O . .    . . X O X . .    . . X X X . .
+. . . . . . .    . . O X X O .    . . X O O O .    . . O O O . .
+. . O . . . .    . O X O O X .    X . O X X O .    . . X X X . .
+. . O . . . .    . X O X X O .    O . X O O X .    . . O O O . .
+. . O . . . .    . X X O X X .    X X O X O O .    . . X X X . .
+. X X X X . .    . O O X O O O    X O X O X X .    . . X O O O O
+1 2 3 4 5 6 7    1 2 3 4 5 6 7    1 2 3 4 5 6 7    1 2 3 4 5 6 7
+the running open-lines count equals a recount on every final board: true
+win in one, X to move    forced block, X to move    double threat, X to move    win in three, X to move
+. . . . . . .            . . . . . . .              . . . . . . .               . O . . . O .
+. . . . . . .            . . . . . . .              . . . . . . .               . X . . . X .
+. . . . . . .            . . . . . . .              . . . . . . .               . X . . . O .
+. . . . . . .            . . O . . . .              . . . . . . .               . X O . . X O
+O O O . . . .            . . O X . . .              . . . O O . .               X O O O X X X
+X X X . . . .            . . O X X . .              . . . X X . .               O O X O X O X
+1 2 3 4 5 6 7            1 2 3 4 5 6 7              1 2 3 4 5 6 7               1 2 3 4 5 6 7
+win in one at depth 2: column 4 wins at once; every search agrees: true
+  positions: plain 50, alpha-beta 29, centre first 14, with table 14 (0 table hits)
+forced block at depth 3: column 3 scores 4; every search agrees: true
+  positions: plain 358, alpha-beta 145, centre first 89, with table 89 (0 table hits)
+double threat at depth 3: column 3 wins in 3 plies; every search agrees: true
+  positions: plain 400, alpha-beta 133, centre first 116, with table 116 (0 table hits)
+win in three at depth 5: column 3 wins in 5 plies; every search agrees: true
+  positions: plain 2967, alpha-beta 674, centre first 149, with table 137 (12 table hits)
+positions searched in all: 9557
+4354 and 5344 reach one position: keys 545275904 and 545275904; 4345 has another: 281034752
+four more discs dropped and 4 taken back: position restored: true
+undo on an empty board: false; its key is 0
+a seventh disc in column 4: ColumnFullError: column 4 already holds 6 discs
+column 8: ColumnRangeError: there is no column 8: columns run from 1 to 7
+column 0 of a move list: ColumnRangeError: there is no column 0: columns run from 1 to 7
+column 2.5: ColumnRangeError: there is no column 2.5: columns run from 1 to 7
+a move after 1122334: GameOverError: X has already won
+a search of that position: GameOverError: X has already won
+a sixth disc in column 4: allowed

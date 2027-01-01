@@ -1,0 +1,6 @@
+module: ExercismPhoneNumber
+language: typescript
+main: main.ts
+files:
+  main.ts
+  phone-number.ts

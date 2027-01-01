@@ -1,0 +1,1 @@
+run: exit 1: trap BudgetExhausted: live allocation count budget exhausted

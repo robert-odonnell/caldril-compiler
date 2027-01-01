@@ -1,0 +1,49 @@
+nearest
+0 call Léa 0->4 by A
+0 call Bo 5->2 by B
+0 A 0: off [] on [Léa] next 1 | B 6: off [] on [] next 5
+1 call Ivo 2->6 by A
+1 A 1: off [] on [] next 2 | B 5: off [] on [Bo] next 4
+2 call Mio 4->0 by B
+2 A 2: off [] on [Ivo] next 3 | B 4: off [] on [Mio] next 3
+3 call Ada 2->0 by A
+3 A 3: off [] on [] next 4 | B 3: off [] on [] next 2
+4 A 4: off [Léa] on [] next 5 | B 2: off [Bo] on [] next 1
+5 call Paz 3->5 by B
+5 A 5: off [] on [] next 6 | B 1: off [] on [] next 0
+6 A 6: off [Ivo] on [] next 5 | B 0: off [Mio] on [] next 1
+7 A 5: off [] on [] next 4 | B 1: off [] on [] next 2
+8 A 4: off [] on [] next 3 | B 2: off [] on [] next 3
+9 A 3: off [] on [] next 2 | B 3: off [] on [Paz] next 4
+10 A 2: off [] on [Ada] next 1 | B 4: off [] on [] next 5
+11 A 1: off [] on [] next 0 | B 5: off [Paz] on [] next 5
+12 A 0: off [Ada] on [] next 0
+total wait 13, riding 19, longest wait Ada (7)
+car A peak load 2, final load 0
+car B peak load 2, final load 0
+A: 12 floors, 3 calls
+B: 11 floors, 3 calls
+directional
+0 call Léa 0->4 by A
+0 call Bo 5->2 by B
+0 A 0: off [] on [Léa] next 1 | B 6: off [] on [] next 5
+1 call Ivo 2->6 by A
+1 A 1: off [] on [] next 2 | B 5: off [] on [Bo] next 4
+2 call Mio 4->0 by B
+2 A 2: off [] on [Ivo] next 3 | B 4: off [] on [Mio] next 3
+3 call Ada 2->0 by B
+3 A 3: off [] on [] next 4 | B 3: off [] on [] next 2
+4 A 4: off [Léa] on [] next 5 | B 2: off [Bo] on [Ada] next 1
+5 call Paz 3->5 by A
+5 A 5: off [] on [] next 6 | B 1: off [] on [] next 0
+6 A 6: off [Ivo] on [] next 5 | B 0: off [Mio,Ada] on [] next 0
+7 A 5: off [] on [] next 4
+8 A 4: off [] on [] next 3
+9 A 3: off [] on [Paz] next 4
+10 A 4: off [] on [] next 5
+11 A 5: off [Paz] on [] next 5
+total wait 7, riding 19, longest wait Paz (4)
+car A peak load 2, final load 0
+car B peak load 2, final load 0
+A: 11 floors, 3 calls
+B: 6 floors, 3 calls

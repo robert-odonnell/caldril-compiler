@@ -1,0 +1,26 @@
+rejected shed day 7: reading precedes last bill
+rejected school day 7: reading precedes last bill
+rejected hall day 7: reading precedes last bill
+rejected shed day 9: reading precedes last bill
+rejected school day 9: reading precedes last bill
+rejected hall day 9: reading precedes last bill
+┌────────┬───────────┬─────┬───────────────────────────────────────────────────────┬───────┐
+│ Meter  │   Plan    │ Day │                        Charges                        │ Cents │
+├────────┼───────────┼─────┼───────────────────────────────────────────────────────┼───────┤
+│ shed   │ metered   │ 3   │ standing 12, units 32                                 │    44 │
+│ school │ allowance │ 3   │ standing 12, units 28, daily allowance -28            │    12 │
+│ hall   │ capped    │ 3   │ standing 12, units 36, daily allowance -36            │    12 │
+│ shed   │ metered   │ 7   │ standing 16, units 224                                │   240 │
+│ school │ allowance │ 7   │ standing 16, units 196, daily allowance -56           │   156 │
+│ hall   │ capped    │ 7   │ standing 16, units 252, daily allowance -72, cap -116 │    80 │
+│ shed   │ metered   │ 10  │ standing 12, units 0                                  │    12 │
+│ school │ allowance │ 10  │ standing 12, units 0, daily allowance 0               │    12 │
+│ hall   │ capped    │ 10  │ standing 12, units 0, daily allowance 0               │    12 │
+│ shed   │ metered   │ 12  │ standing 8, units 56                                  │    64 │
+│ school │ allowance │ 12  │ standing 8, units 49, daily allowance -28             │    29 │
+│ hall   │ capped    │ 12  │ standing 8, units 63, daily allowance -36             │    35 │
+└────────┴───────────┴─────┴───────────────────────────────────────────────────────┴───────┘
+meter 1, 5 accepted readings
+meter 2, 5 accepted readings
+meter 3, 5 accepted readings
+issued: 3

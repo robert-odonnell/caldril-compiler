@@ -1,0 +1,20 @@
+theme util ui db api app docs 7
+theme+util+docs ui+db api app
+ui,app,api,db true true,false
+* added cache
+* linked api -> cache
+* linked cache -> util
+* linked util -> app
+CycleError Circular dependency: app -> ui -> util -> app 4 true
+* unlinked util -> app
+true false
+* unlinked ui -> theme
+* unlinked ui -> util
+* unlinked app -> ui
+* removed ui
+util,db,cache,api,app,theme true
+MissingNodeError: No node nowhere
+net=200 rate=0.25 tax=50 total=250
+{"net":200,"rate":0.5,"tax":100,"total":300} 200
+shop > cook > eat > wash 1,2,3
+0,3,2,1,0

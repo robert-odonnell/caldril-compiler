@@ -1,0 +1,5 @@
+ok color code > Black
+ok color code > White
+ok color code > Orange
+ok Colors > returns all colors
+4 passed, 0 failed

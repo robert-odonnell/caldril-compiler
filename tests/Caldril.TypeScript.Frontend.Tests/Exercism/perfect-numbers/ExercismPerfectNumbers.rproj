@@ -1,0 +1,6 @@
+module: ExercismPerfectNumbers
+language: typescript
+main: main.ts
+files:
+  main.ts
+  perfect-numbers.ts

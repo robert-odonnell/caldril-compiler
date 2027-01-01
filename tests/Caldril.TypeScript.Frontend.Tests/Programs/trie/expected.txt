@@ -1,0 +1,21 @@
+inserted "car" again: false
+size: 16
+has "car": true
+has "ca": false
+has "careless": false
+has "café": true
+has "zebra": true
+has "z": false
+"car" (7): car, card, care, careful, carefully
+"care" (3): care, careful, carefully
+"do" (4): dodge, dog, door, dorm
+"ca" (10): café, car, card, care, careful
+"x" (0): 
+"" (16): café, car, card, care, careful
+remove "care": true
+remove "care" again: false
+remove "zebra": true
+after removals: size 14, "care*": careful, carefully
+has "careful": true, has "zebra": false
+common prefix: "inter"
+common prefix with "in": "in"

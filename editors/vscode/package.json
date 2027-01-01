@@ -1,0 +1,298 @@
+{
+  "name": "caldril",
+  "displayName": "Caldril",
+  "description": "Compile TypeScript programs for the Caldril VM and debug them at their source.",
+  "version": "0.2.0",
+  "workspaces": ["packages/caldril-typescript-plugin"],
+  "publisher": "RobertODonnell",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers"
+  ],
+  "keywords": [
+    "caldril",
+    "typescript",
+    "compiler",
+    "debugger",
+    "debug"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onDebugResolve:caldril",
+    "onLanguage:typescript",
+    "onLanguage:caldril-project"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "The compiler and the debugger may come from the workspace's own bin directory, and the extension runs them."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "typescriptServerPlugins": [
+      {
+        "name": "caldril-typescript-plugin",
+        "enableForWorkspaceTypeScriptVersions": true
+      }
+    ],
+    "languages": [
+      {
+        "id": "caldril-project",
+        "aliases": [
+          "TypeScript Project for Caldril"
+        ],
+        "extensions": [
+          ".rproj"
+        ],
+        "configuration": "./project-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "caldril-project",
+        "scopeName": "source.caldril-project",
+        "path": "./syntaxes/caldril-project.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "caldril.compileFile",
+        "title": "Compile TypeScript File",
+        "category": "Caldril"
+      },
+      {
+        "command": "caldril.compileProject",
+        "title": "Compile Project",
+        "category": "Caldril"
+      },
+      {
+        "command": "caldril.compileWorkspace",
+        "title": "Compile Every Project in the Workspace",
+        "category": "Caldril"
+      },
+      {
+        "command": "caldril.showOutput",
+        "title": "Show Compiler Output",
+        "category": "Caldril"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "caldril.compileFile",
+          "when": "resourceLangId == typescript",
+          "group": "caldril@1"
+        },
+        {
+          "command": "caldril.compileProject",
+          "when": "resourceLangId == caldril-project",
+          "group": "caldril@1"
+        }
+      ]
+    },
+    "breakpoints": [
+      {
+        "language": "typescript"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "caldril",
+        "label": "Caldril",
+        "languages": [
+          "typescript"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "The program to debug: a .ts source file, a .rproj project, or an already-compiled .rmod module. A source or project is compiled first, and the module it produces is debugged.",
+                "default": "${file}"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Arguments passed to the program, after the argument separator.",
+                "default": []
+              },
+              "allow": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Authority the program is granted, one --allow value per entry: all, a service named alone such as console, or a service narrowed to rights such as fs:read,write. Nothing is granted unless named here. A service carries only its own rights — console and fs carry read, write and delegate; clock, args and spawn carry invoke and delegate — and naming a right a service does not carry is refused.",
+                "default": [
+                  "console"
+                ]
+              },
+              "entry": {
+                "type": "string",
+                "description": "The qualified export to run instead of the module's own main."
+              },
+              "modulePaths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Extra directories searched for referenced modules, beyond the directory beside the module and the toolchain's own std directory.",
+                "default": []
+              },
+              "sourcePaths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Directories searched for sources that have moved since the program was compiled.",
+                "default": []
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Stop at the first line of the program's entry function.",
+                "default": false
+              },
+              "console": {
+                "type": "string",
+                "enum": [
+                  "integratedTerminal",
+                  "debugConsole"
+                ],
+                "enumDescriptions": [
+                  "Run the program in a terminal, where it can read console input and write console output. The protocol takes a pipe of its own.",
+                  "Run the program with its output in the debug console. The protocol owns standard input, so the program cannot read the console: a read reports end of input."
+                ],
+                "description": "Where the debugged program's console lives.",
+                "default": "integratedTerminal"
+              },
+              "cwd": {
+                "type": "string",
+                "description": "The working directory the debugged program runs in.",
+                "default": "${workspaceFolder}"
+              },
+              "maxIsolates": {
+                "type": "number",
+                "description": "The isolate budget, passed as --max-isolates."
+              },
+              "maxFibers": {
+                "type": "number",
+                "description": "The fiber budget, passed as --max-fibers."
+              },
+              "maxQueue": {
+                "type": "number",
+                "description": "The queue budget, passed as --max-queue."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "caldril",
+            "request": "launch",
+            "name": "Debug TypeScript file on Caldril",
+            "program": "${file}",
+            "allow": [
+              "console"
+            ]
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Caldril: debug the active file",
+            "description": "Compile the active .ts file and debug the module it produces.",
+            "body": {
+              "type": "caldril",
+              "request": "launch",
+              "name": "Debug TypeScript file on Caldril",
+              "program": "^\"\\${file}\"",
+              "allow": [
+                "console"
+              ]
+            }
+          },
+          {
+            "label": "Caldril: debug a project",
+            "description": "Compile a .rproj project and debug the module it produces.",
+            "body": {
+              "type": "caldril",
+              "request": "launch",
+              "name": "Debug TypeScript project on Caldril",
+              "program": "^\"\\${workspaceFolder}/project.rproj\"",
+              "allow": [
+                "console"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Caldril",
+      "properties": {
+        "caldril.toolchainPath": {
+          "type": "string",
+          "default": "",
+          "description": "Directory holding the Caldril toolchain executables caldril-compile, caldril-index and caldril-debug. When empty, the extension looks for a bin directory in each workspace folder, then falls back to the system PATH and, on Windows, to the version that toolchain.install made current."
+        },
+        "caldril.checkProjects": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check a .rproj project when it or one of its files is opened or saved, showing its errors in the editor with caldril-compile's repairs as quick fixes. A check writes no module."
+        },
+        "caldril.compileOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Compile on each save: the project that lists the saved file, or the .ts file itself when none does."
+        },
+        "caldril.outputDirectory": {
+          "type": "string",
+          "default": "",
+          "description": "Directory for executable .rmod files and library .rhil objects. A relative path resolves against the workspace folder. When empty, the output goes beside its source."
+        },
+        "caldril.modulePaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra directories searched for referenced modules when debugging."
+        },
+        "caldril.errorLimit": {
+          "type": "number",
+          "default": 0,
+          "description": "Stop after this many errors, passed to the compiler as --error-limit. Zero uses the compiler's own default."
+        },
+        "caldril.trace": {
+          "type": "boolean",
+          "default": false,
+          "description": "Log every compiler and debugger invocation to the Caldril output channel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p ./ && node --test \"out/test/*.test.js\"",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --allow-missing-repository",
+    "release": "vsce publish --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.3",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.3.2"
+  }
+}

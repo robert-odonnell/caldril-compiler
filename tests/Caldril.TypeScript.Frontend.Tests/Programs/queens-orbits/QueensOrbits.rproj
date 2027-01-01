@@ -1,0 +1,7 @@
+module: QueensOrbits
+language: typescript
+main: main.ts
+files:
+  main.ts
+  clues.ts
+  symmetry.ts

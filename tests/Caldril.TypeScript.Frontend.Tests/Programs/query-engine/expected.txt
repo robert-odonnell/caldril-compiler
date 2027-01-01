@@ -1,0 +1,54 @@
+> SELECT name, city FROM employees WHERE dept = 'design' ORDER BY name
+  name      | city
+  ----------+-------
+  Chen Wei  | Taipei
+  Hana Sato | Osaka
+  (2 of 10 rows)
+> select name, salary from employees where salary >= 77000 and not remote = true order by salary desc
+  name       | salary
+  -----------+-------
+  Jana Novak |  99000
+  Björn Lind |  91000
+  (2 of 10 rows)
+> SELECT dept, count(*) AS people, avg(salary) AS mean, max(salary) AS top FROM employees GROUP BY dept ORDER BY mean DESC
+  dept        | people |  mean |   top
+  ------------+--------+-------+------
+  engineering |      4 | 87250 | 99000
+  design      |      2 | 69500 | 72000
+  sales       |      2 | 59500 | 61000
+  support     |      2 | 46250 | 47500
+  (4 of 10 rows)
+> SELECT city, count(*) AS n FROM employees WHERE name LIKE '%a_' OR city IN ('Brno', 'Split') GROUP BY city ORDER BY n DESC, city LIMIT 3
+  city  | n
+  ------+--
+  Brno  | 2
+  Split | 2
+  Amman | 1
+  (3 of 10 rows)
+> SELECT count(*), sum(salary), min(name), max(name) FROM employees WHERE (dept = 'sales' OR dept = 'support') AND salary <> 45000
+  count(*) | sum(salary) | min(name)    | max(name)
+  ---------+-------------+--------------+----------
+         3 |      166500 | Dalia Haddad | Ivo Marin
+  (1 of 10 rows)
+> SELECT * FROM empty
+  id | label
+  ---+------
+  (0 of 0 rows)
+> SELECT count(*), sum(id) FROM empty
+  count(*) | sum(id)
+  ---------+--------
+         0 |       0
+  (1 of 0 rows)
+-- errors
+> SELECT name FROM staff
+  error: unknown table staff
+> SELECT name, count(*) FROM employees
+  error: name must appear in GROUP BY or in an aggregate
+> SELECT name FROM employees WHERE salary > 'high'
+  error: cannot compare number with string
+> SELECT name FROM employees ORDER BY salary
+  error: cannot order by salary: it is not selected
+> SELECT FROM employees
+  error: expected FROM at 12
+> SELECT name FROM employees WHERE city = 'Split
+  error: unterminated string at 40

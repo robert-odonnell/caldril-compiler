@@ -1,0 +1,22 @@
+rdbg 3
+module copy-array
+bytes 5f0a45d0232a08bff7f7b68579e34a3ab81ef2f29e19ddb6b09e65e54fad7de7
+type copy-array.Box
+  field 0 values
+type copy-array.Record
+  field 0 first
+  field 1 second
+type copy-array.Pair
+  field 0 first
+  field 1 second
+fn 0 constructor
+  arg 0 this
+  arg 1 values
+fn 1 main
+  let 0 values
+  let 1 box
+  let 2 pair
+  let 3 item
+  let 4 matrix
+  let 5 text
+  mut 6 Pair

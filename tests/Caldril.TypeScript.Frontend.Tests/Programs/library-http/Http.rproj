@@ -1,0 +1,6 @@
+module: Http
+language: typescript
+main: main.ts
+files:
+  client.ts
+  main.ts

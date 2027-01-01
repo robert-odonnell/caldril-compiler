@@ -1,0 +1,59 @@
+-- the catalog in version order
+1 create-users        a63bb9ed  requires -   down
+2 create-orders       e07dbc5f  requires 1   down
+3 orders-status       2502f844  requires 2   down
+4 users-display-name  b8cae3ac  requires 1   down
+5 users-email-key     44c3d31f  requires 1   down
+6 orders-total-text   e7e67dcc  requires 2,3 no down
+-- catalogs that are checked before anything runs
+versions 3 1 2: accepted in the order 1 2 3
+versions 1 2 4: VersionGap: version 3 is missing: 4 follows 2
+versions 1 2 2: MigrationError: version 2 is declared twice
+1 requires 2: DependencyError: migration 1 requires 2, which does not come before it
+-- a dry run to 2 on an empty database
+plan: up 1, up 2; tables afterwards: 0
+-- migrate to 2
+log: up 1 create-users; up 2 create-orders
+version 2, applied [1 2], lock free
+  users(email:text, name:text) 0 rows
+  orders(customer:text, total_cents:integer) 0 rows
+-- the lock
+migrate to 6: RunnerLocked: the runner is locked by deploy-41
+a dry run needs no lock: up 3, up 4, up 5, up 6
+-- migrate to 6 while two users differ only by case
+  up 3 orders-status
+  up 4 users-display-name
+  up 5 users-email-key: failed, its changes are put back
+  down 4 users-display-name
+  down 3 orders-status
+MigrationFailed: migration 5 users-email-key failed: users: two users share the email key 'ann@example.org'
+failed at 5 with a SchemaError; undone: 4 3
+version 2, applied [1 2], lock free
+  users(email:text, name:text) 3 rows
+  orders(customer:text, total_cents:integer) 3 rows
+tables and rows as before the run: true
+-- rename one user, migrate to 5
+users changed: 1
+log: up 3 orders-status; up 4 users-display-name; up 5 users-email-key
+-- roll back to 3
+log: down 5 users-email-key; down 4 users-display-name
+version 3, applied [1 2 3], lock free
+  users(email:text, name:text) 3 rows
+  orders(customer:text, total_cents:integer, status:text) 3 rows
+-- migrate to 6
+log: up 4 users-display-name; up 5 users-email-key; up 6 orders-total-text
+version 6, applied [1 2 3 4 5 6], lock free
+  users(email:text, display_name:text, email_key:text) 3 rows
+  orders(customer:text, status:text, total:text) 3 rows
+  users: Ann@Example.org | Ann | ann@example.org
+  users: bob@example.org | Bob | bob@example.org
+  users: ann.b@example.org | Ann B. | ann.b@example.org
+  orders: Ann@Example.org | open | 12.50
+  orders: bob@example.org | void | 0.00
+  orders: ann@example.org | open | 100.05
+-- what the history refuses
+roll back to 5: MissingDown: migration 6 orders-total-text has no down
+migrate to 9: MigrationError: no version 9: the catalog ends at 6
+description of 3 edited: ChecksumMismatch: migration 3 was applied as 2502f844 but the catalog has f5b99a58
+catalog cut after 4: MigrationError: applied version 5 is not in the catalog
+the catalog as applied: at version 6

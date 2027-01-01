@@ -1,0 +1,6 @@
+module: ClearingLedger
+language: typescript
+main: main.ts
+files:
+  main.ts
+  ledger.ts

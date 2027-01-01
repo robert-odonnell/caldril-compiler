@@ -1,0 +1,22 @@
+rdbg 3
+module stale
+bytes 177c48fbe77879ae1db0f063df5cf6caeeea68b9ed4d002a1c54305fceb455a7
+type stale.Box
+  field 0 values
+type stale.Record
+  field 0 first
+  field 1 second
+type stale.Pair
+  field 0 first
+  field 1 second
+fn 0 constructor
+  arg 0 this
+  arg 1 values
+fn 1 main
+  let 0 values
+  let 1 box
+  let 2 pair
+  let 3 item
+  let 4 matrix
+  let 5 text
+  mut 6 Pair

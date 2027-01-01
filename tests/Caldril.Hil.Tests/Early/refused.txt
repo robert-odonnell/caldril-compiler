@@ -1,0 +1,56 @@
+let a; let a;
+let a; var a;
+{ function f() {} let f; }
+switch (1) { case 1: let a; default: let a; }
+function f(a) { let a; }
+(a, a) => a;
+function f(a, a) { "use strict"; }
+try { } catch (e) { let e; }
+try { } catch ([e]) { var e; }
+for (let a of []) { var a; }
+if (1) let a;
+if (1) class C { }
+while (0) function f() { }
+if (1) async function f() { }
+class C { constructor() { super(); } }
+function f() { super.a; }
+({ f: function () { super.a; } });
+class C { m() { this.#a; } }
+class C { #a; #a; }
+class C { m() { delete this.#a; } #a; }
+class C { static prototype() { } }
+class C { get constructor() { } }
+class C { x = arguments; }
+class C { static { await; } }
+new.target;
+[...a, b] = c;
+[...a = 1] = c;
+({ a: 1 } = c);
+({ m() { } } = c);
+[(a = 1)] = c;
+({ ...{ a } } = c);
+"use strict"; eval = 1;
+"use strict"; 010;
+"use strict"; "\1";
+"use strict"; with (a) b;
+"use strict"; let public;
+function* g() { function yield() { } }
+async function f() { (await) => 1; }
+var class;
+3in [];
+break;
+a: a: ;
+for (let a = 1 of []) ;
+for (let a = 1 in {}) ;
+const a;
+function f(a = 1) { "use strict"; }
+module: export { a };
+module: export let a; export { a };
+module: let a; var a;
+module: function f() { } function f() { }
+module: await: 1;
+module: import { a, a } from "./b.js";
+module: var public;
+function* scan(items) { for (yield 3 in items; false;) {} }
+label: const limit = 10;
+"use strict"; for (let in table) break;

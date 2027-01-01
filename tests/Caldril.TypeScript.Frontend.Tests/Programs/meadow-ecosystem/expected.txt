@@ -1,0 +1,56 @@
+== meadow with foxes
+start: grass 98 of 128
+t=04 grass  61 rabbits  42 foxes  5 | born  9 eaten  1 starved  0 aged  0 ###########
+t=08 grass  51 rabbits  49 foxes  6 | born  5 eaten  2 starved  1 aged  0 ############
+t=12 grass  43 rabbits  56 foxes  6 | born  4 eaten  0 starved  0 aged  0 ##############
+t=16 grass  33 rabbits  59 foxes  1 | born  4 eaten  0 starved  1 aged  0 ###############
+t=20 grass  36 rabbits  53 foxes  1 | born  0 eaten  0 starved  2 aged  1 #############
+t=24 grass  41 rabbits  56 foxes  0 | born  3 eaten  0 starved  0 aged  2 ##############
+t=28 grass  35 rabbits  56 foxes  0 | born  4 eaten  0 starved  1 aged  5 ##############
+t=32 grass  45 rabbits  49 foxes  0 | born  1 eaten  0 starved  6 aged  3 ############
+t=36 grass  45 rabbits  52 foxes  0 | born  6 eaten  0 starved  1 aged  3 #############
+t=40 grass  47 rabbits  44 foxes  0 | born  3 eaten  0 starved  2 aged  2 ###########
+peaks: 60 rabbits, 7 foxes; 186 births, 20 rabbits eaten
+oldest rabbit 14, oldest fox 0
+  r"R.""""r"r.""..
+  """."r.r...r"""R
+  r"""..r."""."...
+  ."...R.R...R"r."
+  ""r.."."."R.".R"
+  .r"r.".r...r"R.r
+  R.r..""...""".".
+  .".r.r"r.R"r""."
+== rabbits alone
+start: grass 98 of 128
+t=04 grass  61 rabbits  43 foxes  0 | born  6 eaten  0 starved  0 aged  0 ###########
+t=08 grass  45 rabbits  58 foxes  0 | born  5 eaten  0 starved  2 aged  0 ###############
+t=12 grass  26 rabbits  71 foxes  0 | born  7 eaten  0 starved  1 aged  0 ##################
+t=16 grass  35 rabbits  62 foxes  0 | born  4 eaten  0 starved  3 aged  0 ################
+t=20 grass  43 rabbits  55 foxes  0 | born  7 eaten  0 starved  3 aged  2 ##############
+t=24 grass  42 rabbits  53 foxes  0 | born  4 eaten  0 starved  3 aged  2 #############
+peaks: 78 rabbits, 0 foxes; 113 births, 0 rabbits eaten
+oldest rabbit 14, oldest fox 0
+  R"R".rr..r".".""
+  ."r""r.Rr..".R.r
+  "r..r.""r.R.R.R.
+  "r.r.."""r.".r""
+  R.".r"""""""r.Rr
+  .R"r.R.R""""....
+  ..""".r.r.R"".r"
+  "r...".".R...R..
+== foxes alone
+start: grass 86 of 128
+t=03 grass 117 rabbits   0 foxes  6 | born  0 eaten  0 starved  0 aged  0 
+t=06 grass 128 rabbits   0 foxes  0 | born  0 eaten  0 starved  0 aged  0 
+peaks: 0 rabbits, 6 foxes; 0 births, 0 rabbits eaten
+oldest rabbit 0, oldest fox 0, empty since t=5
+  """"""""""""""""
+  """"""""""""""""
+  """"""""""""""""
+  """"""""""""""""
+  """"""""""""""""
+  """"""""""""""""
+  """"""""""""""""
+  """"""""""""""""
+generator: 1015568748 1586005467 2165703038
+shuffle: 8 6 3 1 5 4 7 2

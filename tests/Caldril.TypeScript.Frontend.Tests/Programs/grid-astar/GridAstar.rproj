@@ -1,0 +1,8 @@
+module: GridAstar
+language: typescript
+main: main.ts
+files:
+  main.ts
+  heap.ts
+  grid.ts
+  search.ts

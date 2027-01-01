@@ -1,0 +1,13 @@
+ok calculatePrimeFactors > returns an empty array for 1
+ok calculatePrimeFactors > factors 2
+ok calculatePrimeFactors > factors 3
+ok calculatePrimeFactors > factors 4
+ok calculatePrimeFactors > factors 6
+ok calculatePrimeFactors > factors 8
+ok calculatePrimeFactors > factors 9
+ok calculatePrimeFactors > factors 12
+ok calculatePrimeFactors > factors 27
+ok calculatePrimeFactors > factors 625
+ok calculatePrimeFactors > factors 901255
+ok calculatePrimeFactors > factors 93819012551
+12 passed, 0 failed

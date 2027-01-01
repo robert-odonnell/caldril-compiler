@@ -1,0 +1,7 @@
+module: RadioLineup
+language: typescript
+main: main.ts
+files:
+  main.ts
+  catalog.ts
+  cues.ts

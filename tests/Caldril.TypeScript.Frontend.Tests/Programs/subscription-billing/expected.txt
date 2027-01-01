@@ -1,0 +1,47 @@
+day 10, Birch redeems WELCOME20: coupon WELCOME20 set for the next 3 renewals
+day 20, Cedar redeems LAUNCH50: coupon LAUNCH50 set for the next 2 renewals
+day 40, Cedar adds priority support: add-on, INV-007 for 3.27 paid
+day 80, Glade cancels: trial cancelled, never billed
+day 100, Acme goes from 4 to 7 seats: upgrade, INV-021 for 31.50 paid
+day 100, Fjord redeems WELCOME20: refused, CouponExpiredError: coupon WELCOME20 expired on day 90
+day 130, Fjord goes from 10 to 4 seats: refused, SeatsInUseError: the change leaves 4 seats but 6 are in use
+day 130, Fjord goes from 10 to 6 seats: downgrade, 10.00 credited for the 5 days left
+day 140, Cedar moves to Starter: refused, SeatsInUseError: the change leaves 3 seats but 22 are in use
+day 150, Cedar goes from 25 to 60 seats: upgrade, INV-033 for 146.00 paid
+day 170, Heath moves to Scale, 8 seats: upgrade, INV-041 for 41.50 paid
+day 180, Heath adds 3 storage packs: add-on, INV-042 for 2.50 paid
+day 200, Birch moves to Team, 5 seats: upgrade, INV-049 for 44.47 paid
+day 250, Fjord cancels: cancellation takes effect on day 255
+day 300, Heath cancels: cancellation takes effect on day 305
+day 320, Heath adds priority support: refused, AccountClosedError: the account was cancelled on day 305
+INV-003 day 19 Birch: 23.20, paid after 1 attempt
+    Starter, flat for up to 3 seats                                   29.00
+    coupon WELCOME20, 1 of 3                                          -5.80
+INV-021 day 100 Acme: 31.50, paid after 1 attempt
+    unused 21 of 30 days: Team, 4 seats at 15.00                     -42.00
+    remaining 21 of 30 days: Team, 7 seats at 15.00                   73.50
+INV-008 day 42 Cedar: 304.00, paid after 1 attempt
+    Scale, 25 seats (10 at 14.00 + 15 at 11.00)                      305.00
+    Priority support x1                                               49.00
+    coupon LAUNCH50, 1 of 2                                          -50.00
+INV-030 day 135 Fjord: 80.00, paid after 1 attempt
+    Team, 6 seats at 15.00                                            90.00
+    credit from the downgrade                                        -10.00
+INV-025 Dune: charged on days 110, 113, 118, 125, paid
+INV-036 Elm: charged on days 160, 163, 168, 175, written-off
+month    paying       MRR    billed collected  ended
+    1         4    439.00    433.20    433.20
+    2         6    667.00    614.47    614.47
+    3         6    667.00    611.20    611.20  Glade cancelled
+    4         7    741.00    727.50    682.50
+    5         7   1046.00    817.00    862.00
+    6         6   1115.00   1090.00   1061.00  Elm suspended
+    7         6   1161.00   1159.47   1159.47
+    8         6   1161.00   1161.00   1161.00
+    9         5   1071.00   1071.00   1071.00  Fjord cancelled
+   10         5   1071.00   1071.00   1071.00
+   11         4    944.00    944.00    944.00  Heath cancelled
+   12         4    944.00    944.00    944.00
+billed by plan: team 2870.97, scale 7355.27, starter 417.60; sums to the total: true
+73 invoices, 10643.84 billed = 10614.84 paid + 29.00 written off: true; the months sum to it: true
+churn: 3 of 7 paying accounts ended, 1 trial never converted; unused credit 0.00

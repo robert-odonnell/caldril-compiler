@@ -1,0 +1,7 @@
+ok Square Root > root of 1
+ok Square Root > root of 4
+ok Square Root > root of 25
+ok Square Root > root of 81
+ok Square Root > root of 196
+ok Square Root > root of 65025
+6 passed, 0 failed

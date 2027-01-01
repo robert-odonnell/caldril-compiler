@@ -1,0 +1,9 @@
+ok Transcriptor > transcribes cytosine to guanine
+ok Transcriptor > transcribes guanine to cytosine
+ok Transcriptor > transcribes adenine to uracil
+ok Transcriptor > transcribes thymine to adenine
+ok Transcriptor > transcribes all dna nucleotides to their rna complements
+ok Transcriptor > correctly handles invalid input
+ok Transcriptor > correctly handles completely invalid input
+ok Transcriptor > correctly handles partially invalid input
+8 passed, 0 failed

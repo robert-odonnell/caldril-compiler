@@ -1,0 +1,2892 @@
+module chains.ts
+  export chain1
+  export chain2
+  export chain3
+  export chain4
+  export chain5
+  ; TypeScript: This kind of expression is always truthy.
+
+start @chains  @1
+  function @chain1  @1
+  const chain1: (a: boolean, b: boolean) => 1 | 2 | 3 = @chain1  @1
+  function @chain2  @1
+  const chain2: (a: boolean, b: boolean) => 1 | 2 | false = @chain2  @1
+  function @chain3  @1
+  const chain3: (a: number | undefined, b: boolean) => number = @chain3  @1
+  function @chain4  @2
+  const chain4: (a: boolean, b: boolean) => 1 | 2 | 3 | 4 | true = @chain4  @2
+  function @chain5  @2
+  const chain5: (a?: number) => number = @chain5  @2
+
+func @chain1(a: boolean, b: boolean) -> 1 | 2 | 3  @1
+  %2 = if a  @1
+  then:
+    give 1  @1
+  else:
+    %1 = if b  @1
+    then:
+      give 2  @1
+    else:
+      give 3  @1
+    give %1  @1
+  return %2  @1
+
+func @chain2(a: boolean, b: boolean) -> 1 | 2 | false  @1
+  %2 = if a  @1
+  then:
+    %1 = if b  @1
+    then:
+      give 1  @1
+    else:
+      give 2  @1
+    give %1  @1
+  else:
+    give a  @1
+  return %2  @1
+
+func @chain3(a: number | undefined, b: boolean) -> number  @1
+  %1 = absent a  @1
+  %3 = if %1  @1
+  then:
+    %2 = if b  @1
+    then:
+      give 1  @1
+    else:
+      give 2  @1
+    give %2  @1
+  else:
+    give a  @1
+  return %3  @1
+
+func @chain4(a: boolean, b: boolean) -> 1 | 2 | 3 | 4 | true  @2
+  %2 = if b  @2
+  then:
+    give a  @2
+  else:
+    %1 = ! a  @2
+    give %1  @2
+  %6 = if %2  @2
+  then:
+    %3 = if b  @2
+    then:
+      give 1  @2
+    else:
+      give 2  @2
+    give %3  @2
+  else:
+    %5 = if a  @2
+    then:
+      give a  @2
+    else:
+      %4 = if b  @2
+      then:
+        give 3  @2
+      else:
+        give 4  @2
+      give %4  @2
+    give %5  @2
+  return %6  @2
+
+func @chain5(a: number) -> number  @2
+  %1 = missing a  @2
+  %6 = if %1  @2
+  then:
+    %2 = truth 0                                        ; was 0  @2
+    %5 = if %2  @2
+    then:
+      give 1  @2
+    else:
+      %3 = truth 2                                      ; was 2  @2
+      %4 = if %3  @2
+      then:
+        give 3  @2
+      else:
+        give 4  @2
+      give %4  @2
+    give %5  @2
+  else:
+    give a  @2
+  a = %6  @2
+  return a  @2
+module classic.tsx
+  asks for ./parts
+  JSX is React.createElement
+  export elements
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+
+start @classic  @1
+  %1 = object { b: 1 }  @3
+  const a: { b: number; } = %1  @3
+  %2 = array [1]  @3
+  const list: number[] = %2  @3
+  %3 = read React.createElement                         ; not known  @4
+  %4 = element <x-y> { ...all a } by %3 of React  @4
+  %5 = read React.createElement                         ; not known  @4
+  %6 = element <x-y> { ...all list as children } by %5 of React  @4
+  %7 = read React.createElement                         ; not known  @4
+  %8 = element <x-y> { c: "d", ...all a, "text", 1, ...all list as children } by %7 of React  @4
+  %9 = read React.createElement                         ; not known  @4
+  %10 = element <Whole> {  } by %9 of React  @4
+  %11 = read React.createElement                        ; not known  @4
+  %12 = element <Whole> { a:b: "1" } by %11 of React  @4
+  %13 = array [%4, %6, %8, %10, %12]  @4
+  const elements: any[] = %13  @4
+module d1.ts
+  export default is @d1/inner
+
+func @d1/inner() -> void  @1
+module d2.ts
+  export default is @f
+
+async func @f() -> Promise<void>  @1
+module d3.ts
+  export default is class unnamed 1
+
+class unnamed 1
+
+start @d3  @1
+  class unnamed 1  @1
+module d4.ts
+module d5.ts
+  export default is class unnamed 2
+
+class unnamed 2  (standard decorators)
+
+start @d5  @1
+  class unnamed 2  @2
+  decorate class unnamed 2 with @d  @2
+
+func @d(...a: any[]) -> void  @1
+module d6.ts
+  export default is @f~2
+
+func @f~2(a: any) -> void  @3
+module d7.ts
+  export default
+
+start @d7  @1
+  %1 = 1 + 1 as number  @1
+  const default: number = %1  @1
+module d8.ts
+  export default
+
+start @d8  @1
+  %1 = global f                                         ; if the global is intact  @1
+  const default: number = %1  @1
+module doubts.ts
+  export w2
+  export w4
+  export w5
+  export w7
+  export w8
+  export w9
+  export w10
+  export w11
+  export w12
+  export w13 is @w13
+  export c1
+  export c2
+  export c3
+  export c4
+  export c5
+  export c6
+  export c7
+  export c8
+  export c9
+  export r1
+  export r2
+  export r3
+  export r4
+  export r5
+  export r6
+  export stale is @stale
+  export stale1 is @stale1
+  export copy
+  export name
+  export others
+  export made
+  export d1
+  export d2
+  export d3 is @d3~2
+  export d4 is @d4~2
+  export d5
+  export d6
+  export d8
+  export d9
+  export d7
+  export takenFrom
+  export words
+  export hidden
+  export needy
+  export skipped is @skipped
+  export lacks
+  ; TypeScript: Cannot find name 'process'.
+  ; TypeScript: No overload matches this call.
+  The last overload gave the following error.
+    Type 'number' is not assignable to type 'Promise<string>'.
+
+class P
+  x: number
+
+class Q extends P
+  y: number
+
+class R
+
+class Early
+  level: number
+
+class Lacking
+  readonly a: 1
+
+class unnamed 14
+
+class unnamed 17 extends Map
+
+start @doubts  @1
+  uses     clock:read, clock:wait, console:write, network:connect, page:use, process:use, random:read, storage:use
+  and what Go.go does
+  starts   fibers
+  leaves   code to run later
+  class P  @1
+  class Q  @1
+  %1 = global named                                     ; if the global is intact  @4
+  %2 = view %1 : Loose                                  ; was Named; name: is written as another type; if the view holds  @4
+  const w1: Loose = %2  @4
+  write w1.name = 1                                     ; if plain data  @4
+  %3 = global titled                                    ; if the global is intact  @4
+  %4 = view %3 : L2                                     ; was { title: string; }; title: can be written as another type here; if the view holds  @4
+  const w2: L2 = %4  @4
+  %5 = global named                                     ; if the global is intact  @5
+  %6 = view %5 : Opt                                    ; was Named; name: is taken away; if the view holds  @5
+  const w3: Opt = %6  @5
+  %7 = delete w3.name  @5
+  %8 = global sized                                     ; if the global is intact  @5
+  %9 = view %8 : O2                                     ; was { size: number; }; size: can be taken away here; if the view holds  @5
+  const w4: O2 = %9  @5
+  %10 = global frozen                                   ; if the global is intact  @6
+  %11 = view %10 : Named                                ; was Readonly<Named>; name: is readonly where it comes from, and can be written here; if the view holds  @6
+  const w5: Named = %11  @6
+  %12 = global p                                        ; if the global is intact  @6
+  %13 = view %12 : Go                                   ; was P; go: is given what it does not take; if the view holds  @6
+  const w6: Go = %13  @6
+  %14 = read w6.go                                      ; if plain data  @6
+  %15 = call %14 of w6("a")                             ; whatever Go.go is  @6
+  %16 = global g2                                       ; if the global is intact  @6
+  %17 = view %16 : G2                                   ; was { stop(a: number): void; }; stop: takes less than its place gives; if the view holds  @6
+  const w7: G2 = %17  @6
+  %18 = global p                                        ; if the global is intact  @6
+  %19 = view %18 : Readonly<Size>                       ; was P; size: runs code where the type shows data; if the view holds  @6
+  const w8: Readonly<Size> = %19  @6
+  %20 = object { x: 1, go(): @go, size: 1 }  @7
+  %21 = view %20 : P                                    ; was { x: number; go(): void; size: number; }; was not made by the class its place names; if the view holds  @7
+  const w9: P = %21  @7
+  %22 = global plain                                    ; if the global is intact  @7
+  %23 = view %22 : Wide                                 ; was { a: number; }; b: can change through another name; if the view holds  @7
+  const w10: Wide = %23  @7
+  %24 = global any1                                     ; if the global is intact  @7
+  %25 = claim %24 : any[]                               ; was any; written `as`; if the claim holds  @7
+  %26 = view %25 : string[]                             ; was any[]; []: is an `any` where its place says what it is; if the view holds  @7
+  const w11: string[] = %26  @7
+  %27 = global flag                                     ; if the global is intact  @7
+  %28 = view %27 : { readonly ok: true; } | { readonly ok: false; }  ; was { ok: boolean; }; ok: can change through another name; if the view holds  @7
+  const w12: { readonly ok: true; } | { readonly ok: false; } = %28  @7
+  %29 = global un                                       ; if the global is intact  @9
+  %30 = claim %29 : P                                   ; was unknown; written `as`, which its class tells; if the claim holds  @9
+  const c1: P = %30  @9
+  %31 = global un                                       ; if the global is intact  @9
+  %32 = claim %31 : Named                               ; was unknown; written `as`; if the claim holds  @9
+  const c2: Named = %32  @9
+  %33 = global any1                                     ; if the global is intact  @9
+  %34 = claim %33 : string                              ; was any; written `as`; if the claim holds  @9
+  const c3: string = %34  @9
+  %35 = global any1                                     ; if the global is intact  @9
+  %36 = claim %35 : () => void                          ; was any; written `as`; if the claim holds  @9
+  const c4: () => void = %36  @9
+  %37 = global p                                        ; if the global is intact  @9
+  %38 = claim %37 : Q                                   ; was P; written `as`, which its class tells; if the claim holds  @9
+  const c5: Q = %38  @9
+  %39 = global either                                   ; if the global is intact  @9
+  %40 = claim %39 : { kind: "a"; x: 1; }                ; was { kind: "a"; x: 1; } | { kind: "b"; y: 1; }; written `as`, which a tag tells; if the claim holds  @9
+  const c6: { kind: "a"; x: 1; } = %40  @9
+  %41 = global base                                     ; if the global is intact  @9
+  %42 = claim %41 : { kind: "a"; }                      ; was { kind: string; }; written `as`, with a tag that others may have; if the claim holds  @9
+  const c7: { kind: "a"; } = %42  @9
+  %43 = global named                                    ; if the global is intact  @9
+  %44 = claim %43 : Named & { b: 1; }                   ; was Named; written `as`; if the claim holds  @9
+  const c8: Named & { b: 1; } = %44  @9
+  %45 = global un                                       ; if the global is intact  @9
+  %46 = claim %45 : string | P                          ; was unknown; written `as`, which its class tells; if the claim holds  @9
+  const c9: string | P = %46  @9
+  %47 = global any1                                     ; if the global is intact  @9
+  %48 = claim %47 : string                              ; was any; nothing is known of an `any`; if the claim holds  @9
+  const c10: string = %48  @9
+  %49 = global any1                                     ; if the global is intact  @9
+  %50 = claim %49 : Named                               ; was any; nothing is known of an `any`; if the claim holds  @9
+  const c11: Named = %50  @9
+  %51 = global any1                                     ; if the global is intact  @9
+  %52 = claim %51 : () => void                          ; was any; nothing is known of an `any`; if the claim holds  @9
+  const c12: () => void = %52  @9
+  %53 = global list                                     ; if the global is intact  @10
+  %54 = read %53[0]                                     ; if in range  @10
+  const r1: string = %54  @10
+  %55 = global list                                     ; if the global is intact  @10
+  %56 = read %55[1]                                     ; if in range  @10
+  const r2: string = %56  @10
+  %57 = global map                                      ; if the global is intact  @10
+  %58 = read %57["a"]                                   ; if plain data; if the key is there  @10
+  const r3: number = %58  @10
+  %59 = global map                                      ; if the global is intact  @10
+  %60 = read %59["a"]                                   ; undefined where there is none; if plain data  @10
+  %61 = absent %60  @10
+  %62 = if %61  @10
+  then:
+    give 1  @10
+  else:
+    give %60  @10
+  const r4: number = %62  @10
+  %63 = global list                                     ; if the global is intact  @10
+  %64 = read %63[0]                                     ; undefined where there is none  @10
+  %65 = absent %64  @10
+  %66 = if %65  @10
+  then:
+    give "b"  @10
+  else:
+    give %64  @10
+  const r5: string = %66  @10
+  %67 = global list                                     ; if the global is intact  @10
+  %68 = read %67[0]                                     ; undefined where there is none  @10
+  %69 = truth %68                                       ; was string  @10
+  %70 = if %69  @10
+  then:
+    give %68  @10
+  else:
+    give "b"  @10
+  const r6: string = %70  @10
+  let kept: string | undefined = "a"  @11
+  function @lose  @11
+  const lose: () => void = @lose  @11
+  let mixed: string | number = "a"  @11
+  function @mix  @11
+  const mix: () => void = @mix  @11
+  %71 = start @save()  @12
+  %72 = start @save()  @12
+  %73 = start @save()  @12
+  function @doubts/catch  @12
+  %74 = call %73.catch(@doubts/catch)                   ; Promise.catch; runs it later; if it is the declared one  @12
+  %75 = start @save()  @12
+  function @doubts/then  @12
+  function @doubts/then~2  @12
+  %76 = call %75.then(@doubts/then, @doubts/then~2)     ; Promise.then; runs it later; if it is the declared one  @12
+  function @doubts/setTimeout  @12
+  %77 = call setTimeout(@doubts/setTimeout, 1)          ; runs it later; needs clock:wait; if the global is intact  @12
+  %78 = read class P.prototype                          ; if plain data  @13
+  function @doubts/inner  @13
+  write %78.go = @doubts/inner                          ; if plain data  @13
+  %79 = global p                                        ; if the global is intact  @13
+  function @doubts/inner~2  @13
+  write %79.go = @doubts/inner~2                        ; if plain data  @13
+  function @doubts/inner~3  @13
+  write Math.max = @doubts/inner~3  @13
+  %80 = global p                                        ; if the global is intact  @13
+  %81 = object { value: 1 }  @13
+  %82 = call Object.defineProperty(%80, "x", %81)       ; if the global is intact  @13
+  %83 = global p                                        ; if the global is intact  @13
+  %84 = text %83                                        ; if it converts as meant  @13
+  %85 = global p                                        ; if the global is intact  @13
+  %86 = %85 + "" as text                                ; if it converts as meant  @13
+  %87 = global named                                    ; if the global is intact  @13
+  %88 = text %87                                        ; if it converts as meant  @13
+  %89 = global list                                     ; if the global is intact  @13
+  %90 = absent %89  @13
+  %91 = global any1                                     ; if the global is intact  @13
+  %92 = global un                                       ; if the global is intact  @13
+  %93 = %91 == %92  @13
+  %94 = array [...all "a"]  @13
+  %95 = global any1                                     ; if the global is intact  @13
+  %96 = "a" < %95 as whatever they are                  ; not known  @13
+  %97 = global named                                    ; if the global is intact  @14
+  %98 = object { ...all %97 }                           ; if all is shown  @14
+  const copy: { name: string; } = %98  @14
+  %99 = global named                                    ; if the global is intact  @14
+  %100 = read %99.name                                  ; if plain data  @14
+  const name: string = %100  @14
+  %101 = rest %99 without "name"                        ; if all is shown  @14
+  const others: {} = %101  @14
+  function @made  @14
+  const made: () => typeof (Anonymous class) = @made  @14
+  %102 = global p                                       ; if the global is intact  @14
+  %103 = object {  }  @14
+  %104 = new Proxy(%102, %103)                          ; if the global is intact  @14
+  %105 = global p                                       ; if the global is intact  @14
+  %106 = call Reflect.get(%105, "x")                    ; if the global is intact  @14
+  %107 = call JSON.parse("1")                           ; if the global is intact  @14
+  %108 = read %107.a                                    ; not known  @14
+  %109 = call fetch("a")                                ; needs network:connect; if the global is intact  @14
+  %110 = call Date.now()                                ; needs clock:read; if the global is intact  @14
+  %111 = call Math.random()                             ; needs random:read; if the global is intact  @14
+  %112 = call console.log(1)                            ; needs console:write; if the global is intact  @14
+  %113 = global process                                 ; not known; needs process:use; if the global is intact  @14
+  %114 = read %113.exit                                 ; not known  @14
+  %115 = array [1, 2]  @14
+  %116 = array [%115]  @14
+  %117 = new Map(%116)                                  ; if the global is intact  @14
+  %118 = call %117.get(1)                               ; Map.get; if it is the declared one  @14
+  %119 = global document.title                          ; needs page:use; if the global is intact  @14
+  %120 = global localStorage.a                          ; needs storage:use; if the global is intact  @14
+  %121 = global p                                       ; if the global is intact  @15
+  %122 = run get %121.size                              ; @P.get size; if it is the declared one  @15
+  class R  @15
+  %123 = global r                                       ; if the global is intact  @15
+  %124 = run get %123.r                                 ; @R.get r; if it is the declared one  @15
+  %125 = global r                                       ; if the global is intact  @15
+  run set %125.r = 1                                    ; @R.set r; if it is the declared one  @15
+  %126 = global r                                       ; if the global is intact  @15
+  %127 = call %126.toString()                           ; @R.toString; if it is the declared one  @15
+  %128 = text %127  @15
+  %129 = global any1                                    ; if the global is intact  @15
+  %130 = global r                                       ; if the global is intact  @15
+  %131 = there %129  @15
+  %132 = key %130                                       ; if it converts as meant  @15
+  %133 = read %129[%132]                                ; not known  @15
+  %134 = %133 + 1 as whatever they are                  ; not known  @15
+  write %129[%132] = %134                               ; not known  @15
+  %135 = global maybe                                   ; if the global is intact  @15
+  %136 = claim %135 : Named                             ; was string | Named; written `as`, which its kind tells; if the claim holds  @15
+  %137 = read %136.name                                 ; if plain data  @15
+  %138 = global named                                   ; if the global is intact  @15
+  %139 = read %138.name                                 ; if plain data  @15
+  %140 = global un                                      ; if the global is intact  @15
+  %141 = claim %140 : string | undefined                ; was unknown; written `as`; if the claim holds  @15
+  %142 = claim %141 : string                            ; was string | undefined; written `!`; if the claim holds  @15
+  %143 = global map                                     ; if the global is intact  @16
+  %144 = read %143.a                                    ; undefined where there is none; if plain data  @16
+  %145 = absent %144  @16
+  %146 = if %145  @16
+  then:
+    give 1  @16
+  else:
+    give %144  @16
+  const d1: number = %146  @16
+  %147 = global any1                                    ; if the global is intact  @16
+  %148 = claim %147 : unknown                           ; was any; written `as`; if the claim holds  @16
+  %149 = claim %148 : Error                             ; was unknown; written `as`, which its class tells; if the claim holds  @16
+  const d2: Error = %149  @16
+  try  @16
+  body:
+  catch:
+    %150 = global what was thrown  @16
+    catch e: unknown = %150  @16
+    %151 = claim e : { message: string; }               ; was unknown; written `as`; if the claim holds  @16
+    const x: { message: string; } = %151  @16
+  %152 = global an                                      ; if the global is intact  @17
+  const d5: ArrayLike<any> = %152  @17
+  %153 = global text                                    ; if the global is intact  @17
+  %154 = view %153 : String                             ; was string; does not fit by the algebra; if the view holds  @17
+  const d6: String = %154  @17
+  %155 = global ob                                      ; if the global is intact  @17
+  %156 = view %155 : { a?: number | undefined; }        ; was object; a: can be written here, which its source does not say; if the view holds  @17
+  const d8: { a?: number | undefined; } = %156  @17
+  %157 = global gr                                      ; if the global is intact  @17
+  %158 = view %157 : Grow<number>                       ; was Grow<1>; cannot be decided; if the view holds  @17
+  const d9: Grow<number> = %158  @17
+  %159 = global plain                                   ; if the global is intact  @17
+  %160 = view %159 : { a: number; b?: string | undefined; }  ; was { a: number; }; b: can change through another name; if the view holds  @17
+  const kids: { a: number; b?: string | undefined; } = %160  @17
+  %161 = global plain                                   ; if the global is intact  @17
+  %162 = view %161 : { a: number; b?: string | undefined; }  ; was { a: number; }; b: can change through another name; if the view holds  @17
+  const d7: { a: number; b?: string | undefined; } = %162  @17
+  function @doubts/runIsolated  @18
+  %163 = isolate @doubts/runIsolated (grants none)  @18
+  %164 = global any1                                    ; if the global is intact  @18
+  %165 = truth %164                                     ; was any  @18
+  %166 = if %165  @18
+  then:
+    give 1  @18
+  else:
+    give %164  @18
+  %167 = global un                                      ; if the global is intact  @18
+  %168 = truth %167                                     ; was unknown  @18
+  %169 = if %168  @18
+  then:
+    give 1  @18
+  else:
+    give %167  @18
+  function @takenFrom  @19
+  const takenFrom: (maker: { make(): number; }) => () => number = @takenFrom  @19
+  class Early  @20
+  function @wordOf  @20
+  const wordOf: (x: unknown) => x is string = @wordOf  @20
+  function @words  @21
+  const words: (x: unknown, pair: [number], list: number[], at: number, tag: Tags) => string = @words  @21
+  enum Tags { One = 1 }  @21
+  %170 = object { id: 1, then(): @then }  @22
+  const thenable: { id: number; then(): void; } = %170  @22
+  %171 = view thenable : { readonly id: number; }       ; was { id: number; then(): void; }; hides a `then`; if the view holds  @22
+  const hidden: { readonly id: number; } = %171  @22
+  function @needy  @22
+  %172 = view @needy : (...a: string[]) => void         ; was (a: string) => void; needs more than its place gives; if the view holds  @22
+  const needy: (...a: string[]) => void = %172  @22
+  class Lacking  @25
+  %173 = new Lacking()  @25
+  %174 = view %173 : { readonly a: number; readonly b?: number | undefined; }  ; was Lacking; is new, without an optional member of the place; if the view holds  @25
+  const lacks: { readonly a: number; readonly b?: number | undefined; } = %174  @25
+
+method @P.go(a: number) -> void  @1
+
+get @P.get size() -> number  @1
+  return 1  @1
+
+fields @P.fields  @1
+  define this.x = 1  @1
+
+fields @Q.fields  @1
+  define this.y = 2  @1
+
+method @go() -> void  @7
+
+func @w13(e: unknown) -> { name: unknown; } | undefined  @8
+  %1 = e instanceof Error                               ; if the global is intact  @8
+  if %1  @8
+    %2 = narrow e : Error                               ; was unknown  @8
+    const x: { name: string; } = %2  @8
+  %3 = typeof e  @8
+  %4 = %3 === "object"  @8
+  %7 = if %4  @8
+  then:
+    %5 = narrow e : object | null                       ; was unknown  @8
+    %6 = truth %5                                       ; was object | null  @8
+    give %6  @8
+  else:
+    give false  @8
+  %10 = if %7  @8
+  then:
+    %8 = narrow e : object                              ; was unknown  @8
+    %9 = "name" in %8  @8
+    give %9  @8
+  else:
+    give false  @8
+  if %10  @8
+    %11 = narrow e : object & Record<"name", unknown>   ; was unknown  @8
+    const x~2: { name: unknown; } = %11  @8
+    return x~2  @8
+
+func @lose() -> void  @11
+  kept = undefined  @11
+
+func @stale() -> number  @11
+  %1 = kept  @11
+  %2 = truth %1                                         ; was string | undefined  @11
+  if %2  @11
+    %3 = call @lose()  @11
+    %4 = kept : string                                  ; was string | undefined; if unchanged since the test  @11
+    %5 = read %4.length  @11
+    return %5  @11
+  return 0  @11
+
+func @mix() -> void  @11
+  mixed = 1  @11
+
+func @stale1() -> number  @11
+  %1 = mixed  @11
+  %2 = typeof %1  @11
+  %3 = %2 === "string"  @11
+  if %3  @11
+    %4 = call @mix()  @11
+    %5 = mixed : string                                 ; was string | number; if unchanged since the test  @11
+    %6 = read %5.length  @11
+    return %6  @11
+  return 0  @11
+
+async func @save() -> Promise<void>  @12
+
+func @doubts/catch() -> void  @12
+
+func @doubts/then() -> void  @12
+
+func @doubts/then~2() -> void  @12
+
+func @doubts/setTimeout() -> void  @12
+
+func @doubts/inner() -> void  @13
+
+func @doubts/inner~2() -> void  @13
+
+func @doubts/inner~3() -> number  @13
+  return 1  @13
+
+func @made() -> typeof (Anonymous class)  @14
+  %1 = class unnamed 14  @14
+  return %1  @14
+
+get @R.get r() -> number  @15
+  return 1  @15
+
+set @R.set r(a: number) -> void  @15
+
+method @R.toString() -> string  @15
+  return ""  @15
+
+func @d3~2(a: T) -> Record<PropertyKey, any>[]  @16
+  %1 = view a : Record<PropertyKey, any>                ; was T; shows members its source does not; if the view holds  @16
+  const x: Record<PropertyKey, any> = %1  @16
+  %2 = view a : Partial<T>                              ; was T; may have a member its source does not mention; if the view holds  @16
+  const y: Partial<T> = %2  @16
+  %3 = array [x, y]  @16
+  return %3  @16
+
+func @d4~2() -> Map<number, number>  @17
+  and what a function it holds does
+  %1 = global Map                                       ; if the global is intact  @17
+  %2 = class unnamed 17  @17
+  %3 = new %2()  @17
+  %4 = call %3.me()                                     ; @unnamed 17.me; if it is the declared one  @17
+  return %4  @17
+
+func @doubts/runIsolated() -> number  @18
+  return 1  @18
+
+func @takenFrom(maker: { make(): number; }) -> () => number  @19
+  %1 = read maker.make                                  ; if plain data; if it is called on its object  @19
+  return %1  @19
+
+constructor @Early.new() -> void  @20
+  %1 = call this.show()                                 ; @Early.show; if it is the declared one  @20
+  write this.level = 1                                  ; if plain data  @20
+
+method @Early.show() -> number  @20
+  %1 = read this.level                                  ; if plain data; if it has its first value  @20
+  return %1  @20
+
+fields @Early.fields  @20
+  define this.level = undefined  @20
+
+func @wordOf(x: unknown) -> boolean  @20
+  return true  @20
+
+func @wider(a: unknown) -> unknown  @20
+  return a  @20
+
+func @words(x: unknown, pair: [number], list: number[], at: number, let tag: Tags) -> string  @21
+  %1 = call @wordOf(x)                                  ; if the type test is right  @21
+  %2 = call @wider("a")                                 ; if the overload is right  @21
+  %3 = call pair.push(1)                                ; Array.push; if it is the declared one; if the length stays  @21
+  write list[at] = 1                                    ; if no item is left out  @21
+  %4 = claim at : Tags                                  ; was number; a number as one of an enum; if the claim holds  @21
+  tag = %4  @21
+  %5 = call JSON.stringify(x)                           ; if the global is intact; if the library's type is right  @21
+  return %5  @21
+
+method @then() -> void  @22
+
+func @needy(a: string) -> void  @22
+
+func @skipped(a: boolean | undefined, b: 0 | 1) -> 1  @24
+  %1 = absent a  @24
+  %3 = if %1  @24
+  then:
+    %2 = b !== 1  @24
+    give %2  @24
+  else:
+    give a  @24
+  if %3  @24
+    return 1  @24
+  %4 = narrow b : 1                                     ; was 0 | 1; if unchanged since the test  @24
+  return %4  @24
+
+fields @Lacking.fields  @25
+  define this.a = 1  @25
+
+method @unnamed 17.me() -> Map<number, number>  @17
+  return this  @17
+module ends.ts
+  export e1
+  export e2
+  export e3
+  export e4
+  export e5
+  export e6
+  export ends is @ends~2
+  export holds is @holds
+  export firsts
+  export later
+  export early is @early
+  export taking is @taking
+  export later2
+  ; TypeScript: 'using' declarations are not allowed in 'case' or 'default' clauses unless contained within a block.
+  ; TypeScript: Cannot find module 'nowhere' or its corresponding type declarations.
+  ; TypeScript: Block-scoped variable 'tdz' used before its declaration.
+  ; TypeScript: Variable 'tdz' is used before being assigned.
+  ; TypeScript: Class 'Early' used before its declaration.
+  ; TypeScript: Parameter 'a' cannot reference identifier 'b' declared after it.
+
+class Early~2
+
+start @ends  @1
+  and what a function it holds does
+  %1 = global gives                                     ; if the global is intact  @3
+  %2 = call %1()  @3
+  with items %3 of %2, all                              ; if it is the declared one  @3
+    %4 = read %3[0]  @3
+    const e1: any = %4  @3
+    %5 = read %3[1]  @3
+    %6 = read %3[2]  @3
+    %7 = missing %6  @3
+    %10 = if %7  @3
+    then:
+      %8 = global gives                                 ; if the global is intact  @3
+      %9 = call %8()  @3
+      give %9  @3
+    else:
+      give %6  @3
+    const e2: any = %10  @3
+    %11 = read %3[3]  @3
+    with items %12 of %11, first 1                      ; if it is the declared one  @3
+      %13 = read %12[0]  @3
+      const e3: any = %13  @3
+    %14 = read %3[4...]  @3
+    const e4: any = %14  @3
+  %15 = global gives                                    ; if the global is intact  @3
+  %16 = call %15()  @3
+  with items %17 of %16, first 0                        ; if it is the declared one  @3
+  %18 = global gives                                    ; if the global is intact  @3
+  %19 = call %18()  @3
+  with items %20 of %19, first 2                        ; if it is the declared one  @3
+    %21 = read %20[0]  @3
+    %22 = read %20[1]  @3
+  %23 = global gives                                    ; if the global is intact  @3
+  %24 = call %23()  @3
+  %25 = there %24  @3
+  %26 = global gives                                    ; if the global is intact  @3
+  %27 = call %26()  @3
+  %28 = there %27  @3
+  %29 = rest %27 without                                ; if all is shown  @3
+  const e5: any = %29  @3
+  %30 = global gives                                    ; if the global is intact  @3
+  %31 = call %30()  @3
+  %32 = there %31  @3
+  %33 = global gives                                    ; if the global is intact  @3
+  %34 = call %33()  @3
+  %35 = key %34                                         ; not known  @3
+  %36 = read %31[%35]                                   ; if plain data  @3
+  const e6: any = %36  @3
+  let e7: any  @3
+  let e8: any  @3
+  %37 = global gives                                    ; if the global is intact  @4
+  %38 = call %37()  @4
+  with items %39 of %38, all                            ; if it is the declared one  @4
+    %40 = read %39[0]  @4
+    e7 = %40  @4
+    %41 = read %39[1]  @4
+    %42 = read %39[2]  @4
+    %43 = missing %42  @4
+    %46 = if %43  @4
+    then:
+      %44 = global gives                                ; if the global is intact  @4
+      %45 = call %44()  @4
+      give %45  @4
+    else:
+      give %42  @4
+    with items %47 of %46, first 1                      ; if it is the declared one  @4
+      %48 = read %47[0]  @4
+      e8 = %48  @4
+    %49 = global gives                                  ; if the global is intact  @4
+    %50 = call %49()  @4
+    %51 = read %39[3...]  @4
+    write %50.a = %51                                   ; not known  @4
+  %52 = global gives                                    ; if the global is intact  @4
+  %53 = call %52()  @4
+  with items %54 of %53, first 2                        ; if it is the declared one  @4
+    %55 = read %54[0]  @4
+    %56 = read %54[1]  @4
+    e7 = %56  @4
+  %57 = global gives                                    ; if the global is intact  @4
+  %58 = call %57()  @4
+  %59 = there %58  @4
+  %60 = global gives                                    ; if the global is intact  @4
+  %61 = call %60()  @4
+  %62 = read %58.a                                      ; not known  @4
+  write %61.b = %62                                     ; not known  @4
+  %63 = global gives                                    ; if the global is intact  @4
+  %64 = call %63()  @4
+  %65 = there %64  @4
+  %66 = global gives                                    ; if the global is intact  @4
+  %67 = call %66()  @4
+  %68 = read %67.a                                      ; not known  @4
+  e7 = %68  @4
+  %69 = rest %67 without "a"                            ; if all is shown  @4
+  e8 = %69  @4
+  function @firsts  @7
+  const firsts: (a: any, ...[b, , c]: any[]) => any = @firsts  @7
+  %70 = import "./parts"                                ; parts.ts  @8
+  %71 = import "nowhere"  @8
+  %72 = global gives                                    ; if the global is intact  @8
+  %73 = call %72()  @8
+  %74 = import %73  @8
+  %75 = array [%70, %71, %74]  @8
+  const later: Promise<any>[] = %75  @8
+  function @later2  @10
+  const later2: (a?: any, b?: any, c?: any) => any = @later2  @10
+
+func @ends~2(argument 1: any, argument 2: any) -> any[]  @4
+  with items %1 of argument 1, first 2                  ; if it is the declared one  @4
+    %2 = read %1[0]  @4
+    parameter a: any = %2  @4
+    %3 = read %1[1]  @4
+    %4 = read %3.b                                      ; not known  @4
+    parameter b: any = %4  @4
+  %5 = missing argument 2  @4
+  %7 = if %5  @4
+  then:
+    %6 = object {  }  @4
+    give %6  @4
+  else:
+    give argument 2  @4
+  %8 = read %7.c                                        ; not known  @4
+  with items %9 of %8, first 1                          ; if it is the declared one  @4
+    %10 = read %9[0]  @4
+    parameter d: any = %10  @4
+  %11 = array [a, b, d]  @4
+  return %11  @4
+
+async func @holds(list: any) -> Promise<any>  @6
+  and what a function it holds does
+  suspends
+  scope  @6
+    %1 = global gives                                   ; if the global is intact  @6
+    %2 = call %1()  @6
+    const a: any = %2  @6
+    using a  @6
+    scope  @6
+      %3 = global gives                                 ; if the global is intact  @6
+      %4 = call %3()  @6
+      const b: any = %4  @6
+      await using b  @6
+      %5 = truth b                                      ; was any  @6
+      if %5  @6
+        return 1  @6
+    for each %6 of list L1                              ; not known; if it is the declared one  @6
+      scope  @6
+        const c: any = %6  @6
+        using c  @6
+        %7 = global gives                               ; if the global is intact  @6
+        %8 = call %7()  @6
+    for each %9 await of list L2                        ; not known; if it is the declared one  @6
+      scope  @6
+        const d: any = %9  @6
+        await using d  @6
+        %10 = global gives                              ; if the global is intact  @6
+        %11 = call %10()  @6
+    scope  @6
+      %12 = global gives                                ; if the global is intact  @6
+      %13 = call %12()  @6
+      const e: any = %13  @6
+      using e  @6
+      loop L3  @6
+        break L3  @6
+    switch 1 L4  @6
+    case 1:
+      %14 = global gives                                ; if the global is intact  @6
+      %15 = call %14()  @6
+      const f: any = %15  @6
+      using f  @6
+    const g: null = null  @6
+    using g  @6
+    return a  @6
+
+func @firsts(a: any, ...argument 2: any[]) -> any  @7
+  with items %1 of argument 2, first 3                  ; if it is the declared one  @7
+    %2 = read %1[0]  @7
+    parameter b: any = %2  @7
+    %3 = read %1[1]  @7
+    %4 = read %1[2]  @7
+    %5 = missing %4  @7
+    %6 = if %5  @7
+    then:
+      give a  @7
+    else:
+      give %4  @7
+    parameter c: any = %6  @7
+  %7 = b + c as whatever they are                       ; not known  @7
+  return %7  @7
+
+func @early(tdz2: any) -> void  @9
+  try  @9
+  body:
+    %1 = tdz  @9
+    let tdz: number = 1  @9
+  catch:
+    %2 = Early  @9
+    %3 = class Early~2  @9
+    const Early: typeof Early = %3  @9
+
+func* @taking(argument 1: any, b: any) -> Generator<any, void, unknown>  (a call runs the first 4)  @10
+  and what a function it holds does
+  suspends
+  with items %1 of argument 1, first 1                  ; if it is the declared one  @10
+    %2 = read %1[0]  @10
+    parameter a: any = %2  @10
+  %3 = missing b  @10
+  %6 = if %3  @10
+  then:
+    %4 = global gives                                   ; if the global is intact  @10
+    %5 = call %4()  @10
+    give %5  @10
+  else:
+    give b  @10
+  b = %6  @10
+  %7 = a + b as whatever they are                       ; not known  @10
+  %8 = yield %7  @10
+
+func @later2(argument 1: any, argument 2: any, argument 3: any) -> any  @10
+  %1 = missing argument 1  @10
+  %2 = if %1  @10
+  then:
+    give b  @10
+  else:
+    give argument 1  @10
+  parameter a: any = %2  @10
+  %3 = missing argument 2  @10
+  %4 = if %3  @10
+  then:
+    give 1  @10
+  else:
+    give argument 2  @10
+  parameter b: any = %4  @10
+  parameter c: any = argument 3  @10
+  %5 = a + b as whatever they are                       ; not known  @10
+  %6 = %5 + c as whatever they are                      ; not known  @10
+  return %6  @10
+module fields.ts
+
+class FieldLeft
+
+class FieldRight
+
+class FieldChild extends FieldBase
+
+class FieldChoice extends (true ? FieldLeft : FieldRight)
+
+start @fields  @1
+  %1 = object { a: 1 }  @3
+  const existing: { a: number; } = %1  @3
+  %2 = object { a: 2 }  @4
+  %3 = call Object.assign(existing, %2)                 ; if the global is intact  @4
+  %4 = object { b: 3 }  @5
+  %5 = call Object.assign(existing, %4)                 ; if the global is intact  @5
+  %6 = object { value: 4 }  @6
+  %7 = call Object.defineProperty(existing, "b", %6)    ; if the global is intact  @6
+  %8 = object { n: 1 }  @8
+  %9 = call Object.assign(@countFields, %8)             ; if the global is intact  @8
+  %10 = object { value: 2 }  @9
+  %11 = call Object.defineProperty(@countFields, "n", %10)  ; if the global is intact  @9
+  class FieldLeft  @10
+  class FieldRight  @11
+  const FieldBase: typeof FieldLeft = class FieldLeft  @12
+  class FieldChild  @13
+  %12 = if true  @14
+  then:
+    give class FieldLeft  @14
+  else:
+    give class FieldRight  @14
+  class FieldChoice  @14
+
+func @countFields() -> number  @7
+  return 1  @7
+module fixed.ts
+  asks for ./other
+  export own
+  export blocks is @blocks
+  export keyed
+  export taken
+  export taken2
+  export Keyed is class Keyed
+  ; TypeScript: Cannot assign to 'constant' because it is a constant.
+  ; TypeScript: Cannot assign to 'constant' because it is a constant.
+  ; TypeScript: Cannot assign to 'one' because it is an import.
+  ; TypeScript: Cannot assign to 'one' because it is a read-only property.
+  ; TypeScript: Cannot assign to 'x' because it is a read-only property.
+  ; TypeScript: Cannot assign to 'whole' because it is an import.
+  ; TypeScript: Cannot assign to 'constant' because it is a constant.
+  ; TypeScript: Cannot assign to 'each' because it is a constant.
+  ; TypeScript: Cannot assign to 'self' because it is a function.
+  ; TypeScript: An object literal cannot have multiple properties with the same name.
+
+class Keyed
+  b: number
+
+start @fixed  @1
+  const constant: 1 = 1  @3
+  write fixed constant = 2  @3
+  %1 = constant + 1 as count  @3
+  write fixed constant = %1  @3
+  write fixed one = 1  @3
+  write fixed all.one = 1  @3
+  write namespace inner.x = 1  @3
+  write fixed whole = 1  @3
+  %2 = array [1]  @3
+  with items %3 of %2, first 1                          ; if it is the declared one  @3
+    %4 = read %3[0]  @3
+    write fixed constant = %4  @3
+  const each: 0 = 0  @3
+  loop L1  @3
+  test:
+    %5 = each < 1 as number  @3
+    give %5  @3
+  body:
+  update:
+    %6 = each + 1 as count  @3
+    write fixed each = %6  @3
+  function @self  @4
+  const own: (n: number) => any = @self  @4
+  function @inTop  @7
+  %7 = call @inTop()  @7
+  %8 = claim "a" : "b"                                  ; was string; written `as`; if the claim holds  @9
+  const said: "b" = %8  @9
+  const known: "k" = "k"  @9
+  const told: 1 = 1  @9
+  enum Keys { k = "e", n = 1 }  @9
+  %9 = object { [said]: 1, k: 2, 1: 3, e: 4, 1: 5, [Symbol.iterator]: 6, t: 7 }  @10
+  const keyed: { b: number; k: number; e: number; 1: number; [Symbol.iterator]: number; t: number; } = %9  @10
+  %10 = there keyed  @10
+  %11 = read keyed[said]                                ; if plain data  @10
+  const taken: number = %11  @10
+  %12 = read keyed.k                                    ; if plain data  @10
+  const taken2: number = %12  @10
+  class Keyed with keys said, said  @10
+
+func @self(n: number) -> any  @4
+  write fixed self = 1  @4
+  %1 = n > 0 as number  @4
+  %4 = if %1  @4
+  then:
+    %2 = n - 1 as number  @4
+    %3 = call @self(%2)  @4
+    give %3  @4
+  else:
+    give @self  @4
+  return %4  @4
+
+func @blocks(n: number) -> void  @6
+  function @blocks/early  @6
+  %1 = call @blocks/early()  @6
+  function @blocks/late  @6
+  %2 = call @blocks/late()  @6
+  %3 = array [1]  @6
+  for each %4 of %3 L1                                  ; if it is the declared one  @6
+    const i: number = %4  @6
+    function @blocks/made  @6
+    %5 = call @blocks/made()  @6
+  function @blocks/shared  @6
+  switch n L2  @6
+  case 1:
+    %6 = call @blocks/shared()  @6
+    break L2  @6
+  default:
+
+func @inTop() -> void  @7
+
+method @Keyed.k() -> void  @10
+
+method @Keyed.b() -> void  under key 2 of class Keyed  @10
+
+fields @Keyed.fields  @10
+  define this[key 1 of class Keyed] = 1  @10
+
+func @blocks/early() -> void  @6
+
+func @blocks/late() -> number  @6
+  captures n
+  return n  @6
+
+func @blocks/made() -> number  @6
+  captures i
+  return i  @6
+
+func @blocks/shared() -> void  @6
+module members.ts
+  export Members is class Members
+  export Plain is class Plain
+  export Bare is class Bare
+  export Tried is class Tried
+  export Ordered is class Ordered
+  export held
+  export Replaced
+  export seen
+  export drop is @drop
+  ; TypeScript: A computed property name in a class property declaration must have a simple literal type or a 'unique symbol' type.
+  ; TypeScript: Property 'open' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: An 'accessor' property cannot be declared optional.
+  ; TypeScript: Property 'one' is used before its initialization.
+  ; TypeScript: The operand of a 'delete' operator must be a property reference.
+  ; TypeScript: The operand of a 'delete' operator must be a property reference.
+  ; TypeScript: The operand of a 'delete' operator must be a property reference.
+  ; TypeScript: The operand of a 'delete' operator must be a property reference.
+
+class Above
+
+class Members extends Above
+  one: any
+  readonly two: any
+  a: number
+  un: number | undefined
+  #p: number
+  #q: 1 | undefined
+  static s: number
+  static t: 1 | undefined
+  [computed]: number
+  static accessor behind: number  (after 2 of its functions)
+  accessor open: 1  (after 2 of its functions)
+  static #own: number
+
+class Plain
+  one: number
+  x: number
+  y: number | undefined
+
+class Bare
+  x: number | undefined
+
+class Only
+  x: number
+
+class Tried extends Above
+  one: any
+
+class Ordered
+  accessor x: number  (after 1 of its functions)
+
+class Replaced
+  static x: any
+
+class unnamed 11
+
+class unnamed 6
+  #p: number
+
+start @members  @1
+  and what a function it holds does
+  function @swapped  @11
+  swapped = @swapped  @11
+  class Above  @1
+  %1 = global gives                                     ; if the global is intact  @3
+  %2 = call %1()  @3
+  %3 = key %2                                           ; not known  @3
+  %4 = global gives                                     ; if the global is intact  @3
+  %5 = call %4()  @3
+  %6 = key %5                                           ; not known  @3
+  %7 = global gives                                     ; if the global is intact  @3
+  %8 = call %7()  @3
+  %9 = key %8                                           ; not known  @3
+  class Members with keys %3, %6, %9                    ; runs @Members.static  @2
+  class Plain  @8
+  class Bare  @8
+  class Only  @8
+  class Tried  @9
+  %10 = claim "x" : "b"                                 ; was "x"; written `as`; if the claim holds  @10
+  const k1: "b" = %10  @10
+  class Ordered with keys k1  @10
+  function @members/inner  @10
+  %11 = object { [k1]: @members/inner }  @10
+  const held: { b: () => void; } = %11  @10
+  class Replaced  @11
+  let Replaced: typeof Replaced = class Replaced  @11
+  call @Replaced.static()  @11
+  class unnamed 11  @11
+  Replaced = class unnamed 11  @11
+  let cast: number = 1  @11
+  cast = 2  @11
+  function @seen  @11
+  const seen: () => number = @seen  @11
+  %12 = global gives                                    ; if the global is intact  @11
+  %13 = call %12()  @11
+  swapped = %13  @11
+  %14 = swapped  @11
+  %15 = call %14()  @11
+
+func @swapped() -> void  @11
+
+constructor @Above.new(a: any) -> void  @1
+
+method @Members.[computed]() -> void  under key 2 of class Members  @3
+
+static method @Members.[computed]~2() -> void  under key 3 of class Members  @3
+
+static method @Members.of() -> number  @4
+  %1 = read class Members.#own                          ; private to Members  @4
+  %2 = read class Members.behind                        ; if plain data  @4
+  %3 = %1 + %2 as number  @4
+  return %3  @4
+
+get @Members.get size() -> number  @4
+  %1 = read this.#p                                     ; private to Members  @4
+  return %1  @4
+
+static get @Members.get size~2() -> number  @4
+  return 1  @4
+
+method @Members.#run() -> boolean  @4
+  %1 = read this.#p                                     ; private to Members  @4
+  %2 = %1 + 1 as count  @4
+  write this.#p = %2                                    ; private to Members  @4
+  %3 = #q in this                                       ; private to Members  @4
+  return %3  @4
+
+constructor @Members.new(one: any, two: any) -> void  @5
+  and what a function it holds does
+  %1 = missing one  @5
+  %4 = if %1  @5
+  then:
+    %2 = global gives                                   ; if the global is intact  @5
+    %3 = call %2()  @5
+    give %3  @5
+  else:
+    give one  @5
+  one = %4  @5
+  %5 = missing two  @5
+  %8 = if %5  @5
+  then:
+    %6 = global gives                                   ; if the global is intact  @5
+    %7 = call %6(2)  @5
+    give %7  @5
+  else:
+    give two  @5
+  two = %8  @5
+  %9 = global gives                                     ; if the global is intact  @5
+  %10 = call %9(3)  @5
+  %11 = call super(one)                                 ; @Above.new  @5
+  define this.one = one  @5
+  define this.two = two  @5
+  %12 = this  @5
+  %13 = call %12.#run()                                 ; @Members.#run; private to Members; if it is the declared one  @5
+
+method @Members.inner() -> typeof (Anonymous class)  @6
+  %1 = class unnamed 6  @6
+  return %1  @6
+
+fields @Members.fields  @2
+  define this.one = undefined  @5
+  define this.two = undefined  @5
+  define this.a = 1  @3
+  define this.un = undefined  @3
+  define this.#p = 2                                    ; private to Members  @3
+  define this.#q = undefined                            ; private to Members  @3
+  define this[key 1 of class Members] = 3  @3
+  define behind this.open = undefined  @3
+
+static @Members.static  @2
+  define this.s = 1  @3
+  define this.t = undefined  @3
+  define behind this.behind = 1  @3
+  define this.#own = 1                                  ; private to Members  @4
+
+constructor @Plain.new(one: number) -> void  @8
+  and what a function it holds does
+  define this.one = one  @8
+  %1 = global gives                                     ; if the global is intact  @8
+  %2 = call %1()  @8
+
+fields @Plain.fields  @8
+  define this.one = undefined  @8
+  %1 = read this.one                                    ; if plain data; if it has its first value  @8
+  define this.x = %1  @8
+  define this.y = undefined  @8
+
+fields @Bare.fields  @8
+  define this.x = undefined  @8
+
+constructor @Tried.new(one: any) -> void  @9
+  try  @9
+  body:
+    %1 = call super()                                   ; @Above.new  @9
+    define this.one = one  @9
+  finally:
+
+fields @Tried.fields  @9
+  define this.one = undefined  @9
+
+method @Ordered.first() -> void  @10
+
+method @Ordered.last() -> void  @10
+
+method @Ordered.b() -> void  under key 1 of class Ordered  @10
+
+fields @Ordered.fields  @10
+  define behind this.x = 1  @10
+
+func @members/inner() -> void  @10
+
+static @Replaced.static  @11
+  and what a function it holds does
+  %1 = global gives                                     ; if the global is intact  @11
+  %2 = call %1()  @11
+  define this.x = %2  @11
+
+func @seen() -> number  @11
+  %1 = cast  @11
+  return %1  @11
+
+func @drop(o: any, k: "a" | "b") -> "bigint" | "boolean" | "function" | "number" | "object" | "string" | "symbol" | "undefined"  @12
+  %1 = delete o.x  @12
+  %2 = delete o.y  @12
+  %3 = delete o[k]  @12
+  %4 = absent o  @12
+  %6 = if %4  @12
+  then:
+    give undefined  @12
+  else:
+    %5 = delete o.z  @12
+    give %5  @12
+  %7 = missing %6  @12
+  %8 = if %7  @12
+  then:
+    give true  @12
+  else:
+    give %6  @12
+  %9 = read o.x                                         ; not known  @12
+  %10 = typeof %9  @12
+  return %10  @12
+
+method @unnamed 6.same(o: any, m: Members) -> any  @6
+  %1 = read o.#p                                        ; not known; private to unnamed 6  @6
+  %2 = read m.#q                                        ; private to Members  @6
+  %3 = claim %2 : 1                                     ; was 1 | undefined; written `!`; if the claim holds  @6
+  %4 = %1 + %3 as whatever they are                     ; not known  @6
+  return %4  @6
+
+fields @unnamed 6.fields  @6
+  define this.#p = 1                                    ; private to unnamed 6  @6
+module names.ts
+  asks for ./other
+  asks for ./data.json with { type = json, b = c }, which is not here
+  asks for ./side with { type = x }
+  asks for ./old
+  asks for ./other with { type = x }
+  export kept is x
+  export * is ./other
+  export again is ./other with { type = x }
+  export even odder is one of ./other
+  export three is two of ./other
+  export whole is default of ./other
+  export only is default of ./other
+  export odd is odd name of ./other
+  export two is one of ./other
+  export used
+  ; TypeScript: Import assignment cannot be used when targeting ECMAScript modules. Consider using 'import * as ns from "mod"', 'import {a} from "mod"', 'import d from "mod"', or another module format instead.
+  ; TypeScript: An import alias cannot use 'import type'
+
+start @names  @1
+  %1 = import default from ./data.json with { type = json, b = c }  @21
+  %2 = claim 0 : Kind                                   ; was unknown; written `as`; if the claim holds  @21
+  %3 = array [%1, old, namespace inner, module other.ts, %2]  @21
+  const used: ({ a: number; } | typeof import("other") | typeof inner | Kind)[] = %3  @21
+module old.ts
+  export = is exports
+  ; TypeScript: Export assignment cannot be used when targeting ECMAScript modules. Consider using 'export default' or another module format instead.
+
+start @old  @1
+  %1 = object { a: 1 }  @1
+  const old: { a: number; } = %1  @1
+  const exports: { a: number; } = old  @2
+module other.ts
+  export default is class Whole
+  export one
+  export two
+  export odd name is odd
+  export inner is namespace inner
+  export run
+
+class Whole
+
+start @other  @1
+  class Whole  @1
+  const one: 1 = 1  @3
+  const two: 2 = 2  @3
+  const odd: 3 = 3  @4
+  namespace inner { x: x }  @6
+  const x: 1 = 1  @6
+  function @run  @8
+  const run: () => void = @run  @8
+
+func @run() -> void  @8
+module page.tsx
+  asks for react/jsx-runtime, which is not here
+  JSX is jsx of react/jsx-runtime
+  export page
+  export generic
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+  ; TypeScript: Object is possibly 'undefined'.
+  ; TypeScript: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+
+start @page  @1
+  const x: 1 = 1  @3
+  %1 = element <i> {  }  @4
+  %2 = element <k> {  }  @4
+  %3 = global more                                      ; if the global is intact  @4
+  %4 = object { ...all %3 }                             ; if all is shown  @4
+  %5 = array [x]  @5
+  %6 = items %5 all now                                 ; if it is the declared one  @5
+  %7 = element <b> { "c" }  @5
+  %8 = global Box                                       ; if the global is intact  @5
+  %9 = read %8.Lid                                      ; not known  @5
+  %10 = element <Box.Lid> {  }  @5
+  %11 = global Box                                      ; if the global is intact  @5
+  %12 = read %11.a                                      ; not known  @5
+  %13 = read %12.b                                      ; not known  @5
+  %14 = element <Box.a.b> {  }  @5
+  %15 = read undefined.x  @5
+  %16 = element <this.x> {  }  @5
+  %17 = element <> { "a" }  @5
+  %18 = element <a-b> { c: "d", e:f: x, g: true, h: %1, j: %2, ...all %4, "text ", x, " ", ...all %6 as children, " ", " ", %7, " ", %10, " ", %14, " ", %16, " ", %17 }  @4
+  const page: any = %18  @4
+  function @generic  @7
+  const generic: <T>(a: T) => T = @generic  @7
+
+func @generic(a: T) -> T  @7
+  return a  @7
+module parts.ts
+  export React
+  export Whole
+
+start @parts  @1
+  %1 = object { createElement(): @createElement }  @1
+  const React: { createElement(...a: any[]): any; } = %1  @1
+  function @Whole~2  @1
+  const Whole: (a: any) => any = @Whole~2  @1
+
+method @createElement(...a: any[]) -> any  @1
+  return a  @1
+
+func @Whole~2(a: any) -> any  @1
+  return a  @1
+module scopes.ts
+  export scoped1 is @scoped1
+  export scoped2 is @scoped2
+  export scoped3 is @scoped3
+  export scoped4
+  export scoped5 is @scoped5
+  export scoped6 is @scoped6
+  ; TypeScript: Parameter '{ a, [a]: b }' cannot reference identifier 'a' declared after it.
+
+start @scopes  @1
+  function @scoped4  @4
+  const scoped4: (a: number, b?: number) => { a: number; b: number; } = @scoped4  @4
+
+func @scoped1(a: any, g: () => any) -> any[]  @1
+  and what g does
+  %1 = missing g  @1
+  %2 = if %1  @1
+  then:
+    function @scoped1/inner  @1
+    give @scoped1/inner  @1
+  else:
+    give g  @1
+  g = %2  @1
+  a~2 = a  @1
+  var a~2: any = 2  @1
+  %3 = a~2  @1
+  %4 = call g()  @1
+  function @scoped1/inner~2  @1
+  %5 = array [%3, %4, @scoped1/inner~2]  @1
+  return %5  @1
+
+func @scoped2(argument 1: any, c: any) -> () => any  @2
+  %1 = read argument 1.a                                ; not known  @2
+  parameter a: any = %1  @2
+  %2 = key a                                            ; not known  @2
+  %3 = read argument 1[%2]                              ; if plain data  @2
+  parameter b: any = %3  @2
+  a~2 = a  @2
+  c~2 = c  @2
+  var a~2: any  @2
+  var c~2: any  @2
+  %4 = a~2  @2
+  b = %4  @2
+  %5 = c~2  @2
+  %6 = %5 + 1 as count                                  ; not known  @2
+  c~2 = %6  @2
+  function @scoped2/returned  @2
+  return @scoped2/returned  @2
+
+func @scoped3(let a: any, argument 2: any) -> () => any  @3
+  %1 = read argument 2.b                                ; not known  @3
+  parameter b: any = %1  @3
+  parameter a: any = 1  @3
+  parameter b: any  @3
+  function @scoped3/returned  @3
+  return @scoped3/returned  @3
+
+func @scoped4(a: number, b: number) -> { a: number; b: number; }  @4
+  %1 = missing b  @4
+  %2 = if %1  @4
+  then:
+    give a  @4
+  else:
+    give b  @4
+  b = %2  @4
+  a~2 = a  @4
+  b~2 = b  @4
+  var a~2: number = 0  @4
+  loop L1  @4
+  test:
+    %3 = a~2  @4
+    %4 = %3 < 3 as number  @4
+    give %4  @4
+  body:
+    %5 = a~2  @4
+    var b~2: number = %5  @4
+  update:
+    %6 = a~2  @4
+    %7 = %6 + 1 as count  @4
+    a~2 = %7  @4
+  %8 = a~2  @4
+  %9 = b~2  @4
+  %10 = object { a: %8, b: %9 }  @4
+  return %10  @4
+
+func @scoped5() -> () => number  @5
+  %1 = array [1]  @5
+  for each %2 of %1 L1                                  ; if it is the declared one  @5
+    const a: number = %2  @5
+    var b: number = a  @5
+  var c: number = 1  @5
+  var c: number = 2  @5
+  function @scoped5/returned  @5
+  return @scoped5/returned  @5
+
+func @scoped6(a: a, b: number) -> a  @6
+  %1 = missing b  @6
+  %2 = if %1  @6
+  then:
+    give 1  @6
+  else:
+    give b  @6
+  b = %2  @6
+  return a  @6
+
+func @scoped1/inner() -> any  @1
+  captures a
+  return a  @1
+
+func @scoped1/inner~2() -> any  @1
+  captures let a~2
+  %1 = a~2  @1
+  return %1  @1
+
+func @scoped2/returned() -> any  @2
+  captures let a~2
+  %1 = a~2  @2
+  return %1  @2
+
+func @scoped3/returned() -> any  @3
+  captures let a
+  %1 = a  @3
+  return %1  @3
+
+func @scoped5/returned() -> number  @5
+  captures let b, let c
+  %1 = b  @5
+  %2 = c  @5
+  %3 = %1 + %2 as number  @5
+  return %3  @5
+module side.ts
+module sloppy.cts  (CommonJS)
+  ; TypeScript: 'with' statements are not allowed in strict mode.
+  ; TypeScript: The 'with' statement is not supported. All symbols in a 'with' block will have type 'any'.
+  ; TypeScript: Cannot find name 'a'.
+  ; TypeScript: 'with' statements are not allowed in strict mode.
+  ; TypeScript: The 'with' statement is not supported. All symbols in a 'with' block will have type 'any'.
+  ; TypeScript: Cannot find name 'a'.
+
+start @sloppy  @1
+  %1 = object {  }  @1
+  var o: any = %1  @1
+  %2 = o  @1
+  with %2                                               ; not known  @1
+    %3 = global a                                       ; not known; if the global is intact  @1
+  %4 = call "  ok".trimLeft()                           ; String.trimLeft; if it is the declared one  @3
+  %5 = regex /]/  @4
+  %6 = call %5.test("]")                                ; RegExp.test; if it is the declared one  @4
+  %7 = call "abcd".substr(1, 2)                         ; String.substr; if it is the declared one  @5
+  %8 = new SharedArrayBuffer(4)                         ; if the global is intact  @6
+  %9 = read %8.byteLength                               ; if plain data  @6
+  %10 = global Atomics.load                             ; if the global is intact  @7
+  %11 = new Int32Array(1)                               ; if the global is intact  @7
+  %12 = call %10 of Atomics(%11, 0)                     ; if the global is intact  @7
+
+func @f~3() -> any  @1
+  %1 = global arguments  @1
+  %2 = read %1[0]                                       ; if plain data  @1
+  return %2  @1
+
+func @inner~2() -> void  @2
+  let x: number = 1  @2
+  let x~2: number = 2  @2
+  %1 = object { x: 3 }  @2
+  with %1                                               ; not known  @2
+    %2 = x~2  @2
+    %3 = global a, binding  @2
+    %4 = x~2  @2
+    write name a = %4                                   ; through %3; not known  @2
+module steps.ts
+  ; TypeScript: Operator '<' cannot be applied to types 'string | number' and 'number'.
+  ; TypeScript: Block-scoped variable 'un' used before its declaration.
+  ; TypeScript: Left side of comma operator is unused and has no side effects.
+  ; TypeScript: 'a' is specified more than once, so this usage will be overwritten.
+  ; TypeScript: Untyped function calls may not accept type arguments.
+  ; TypeScript: Untyped function calls may not accept type arguments.
+  ; TypeScript: Type 'any' has no signatures for which the type argument list is applicable.
+  ; TypeScript: Untyped function calls may not accept type arguments.
+  ; TypeScript: Type 'undefined' is not assignable to type 'number'.
+  ; TypeScript: Parameter 'a' implicitly has an 'any' type.
+  ; TypeScript: Parameter 'a' implicitly has an 'any' type.
+  ; TypeScript: Parameter 'a' implicitly has an 'any' type.
+  ; TypeScript: Rest parameter 'c' implicitly has an 'any[]' type.
+  ; TypeScript: Untyped function calls may not accept type arguments.
+  ; TypeScript: Decorators are not valid here.
+  ; TypeScript: Untyped function calls may not accept type arguments.
+  ; TypeScript: The body of an 'if' statement cannot be the empty statement.
+  ; TypeScript: Cannot assign to 'list' because it is a constant.
+
+class unnamed 16
+
+class unnamed 16~2
+
+class C0
+  a1: T
+  readonly a2: number
+  a3: 1 | undefined
+  a: T
+
+class C1 extends C0  (standard decorators)
+  readonly a1: number
+  a3: 1 | undefined
+  a: number
+  b1: number
+  2: number
+  [computed]: number
+  #p: number
+  b2: 1 | undefined
+  b3: 1
+  static s: number
+  readonly r: 1
+  accessor acc: number
+  static accessor acc1: number
+  static readonly many: 1
+  pub: number
+  pro: number
+  static #h: number
+  e1: number
+  accessor e4: number  (after 14 of its functions)
+
+class C2 extends C1
+
+class C3 extends anyway.b
+
+class C4 extends (deco())
+
+class C5 extends deco().a.b()
+
+class C8 extends anyway.class(1)
+  [Symbol.iterator]: any
+  static #p: any
+  static a: any
+
+class C9 extends anyway<1>(1)
+
+class Named
+
+class C7 extends C1
+
+start @steps  (direct eval)  @1
+  uses     clock:read, code:run
+  and what a function it holds, { [k: string]: any; a: number; b?: { c: number; } | undefined; f(): number; }.f does
+  and anything: it calls what is not known
+  function @deco  @4
+  deco = @deco  @4
+  function @f0  @18
+  f0 = @f0  @18
+  function @f1  @19
+  f1 = @f1  @19
+  function @f2  @19
+  f2 = @f2  @19
+  function @f3  @19
+  f3 = @f3  @19
+  function @f4  @20
+  f4 = @f4  @20
+  function @f5  @39
+  f5 = @f5  @39
+  %1 = object { a: 1, f(): @f~4 }  @5
+  const o: { [k: string]: any; a: number; b?: { c: number; } | undefined; f(): number; } = %1  @5
+  let n: number = 1  @6
+  let s: string = "a"  @6
+  let big: bigint = 1n  @6
+  %2 = array [1, 2]  @6
+  const list: number[] = %2  @6
+  %3 = call Symbol()                                    ; if the global is intact  @6
+  const sym: unique symbol = %3  @6
+  var definite: number  @7
+  %4 = read o.a                                         ; if plain data  @7
+  %5 = missing %4  @7
+  %6 = if %5  @7
+  then:
+    give 2  @7
+  else:
+    give %4  @7
+  var v1: number = %6  @7
+  %7 = rest o without "a"                               ; if all is shown  @7
+  var rest1: { [k: string]: any; b?: { c: number; } | undefined; f(): number; } = %7  @7
+  with items %8 of list, all                            ; if it is the declared one  @7
+    %9 = read %8[0]                                     ; if in range  @7
+    var i0: number = %9  @7
+    %10 = read %8[1]  @7
+    %11 = read %8[2]  @7
+    %12 = missing %11  @7
+    %13 = if %12  @7
+    then:
+      give 3  @7
+    else:
+      give %11  @7
+    var i1: number = %13  @7
+    %14 = read %8[3...]  @7
+    var rest2: number[] = %14  @7
+  %15 = read o.b                                        ; if plain data  @7
+  %16 = missing %15  @7
+  %18 = if %16  @7
+  then:
+    %17 = object { c: 1 }  @7
+    give %17  @7
+  else:
+    give %15  @7
+  %19 = read %18.c                                      ; if plain data  @7
+  var v2: number = %19  @7
+  %20 = s  @7
+  %21 = read o[%20]                                     ; if plain data  @7
+  var v3: any = %21  @7
+  %22 = read o.a                                        ; if plain data  @7
+  var v4: number = %22  @7
+  %23 = s  @8
+  %24 = + %23  @8
+  n = %24  @8
+  %25 = n  @8
+  %26 = - %25  @8
+  n = %26  @8
+  %27 = n  @8
+  %28 = ~ %27  @8
+  n = %28  @8
+  %29 = n  @8
+  %30 = %29 + 1 as count  @8
+  n = %30  @8
+  %31 = n  @8
+  %32 = %31 - 1 as count  @8
+  n = %32  @8
+  %33 = n  @8
+  %34 = %33 + 1 as count  @8
+  n = %34  @8
+  %35 = n  @8
+  %36 = %35 - 1 as count  @8
+  n = %36  @8
+  %37 = n  @8
+  %38 = truth %37                                       ; was number  @8
+  %39 = ! %38  @8
+  %40 = n  @8
+  %41 = typeof %40  @8
+  %42 = delete o.b  @8
+  %43 = n  @9
+  %44 = n  @9
+  %45 = %43 + %44 as number  @9
+  %46 = n  @9
+  %47 = n  @9
+  %48 = %46 * %47 as number  @9
+  %49 = n  @9
+  %50 = %48 / %49 as number  @9
+  %51 = n  @9
+  %52 = %51 ** 2 as number  @9
+  %53 = %50 % %52 as number  @9
+  %54 = %45 - %53 as number  @9
+  n = %54  @9
+  %55 = n  @9
+  %56 = %55 << 1 as number  @9
+  %57 = %56 >> 1 as number  @9
+  %58 = %57 >>> 1 as number  @9
+  %59 = %58 & 1 as number  @9
+  %60 = 1 ^ 1 as number  @9
+  %61 = %59 | %60 as number  @9
+  n = %61  @9
+  %62 = big  @9
+  %63 = 2n ** 3n as bigint  @9
+  %64 = %62 * %63 as bigint  @9
+  %65 = %64 + 0x1n as bigint  @9
+  %66 = %65 + 1n as bigint  @9
+  %67 = %66 + 1n as bigint  @9
+  big = %67  @9
+  %68 = s  @9
+  %69 = n  @9
+  %70 = %68 + %69 as text  @9
+  s = %70  @9
+  %71 = anyway  @9
+  %72 = anyway  @9
+  %73 = %71 + %72 as whatever they are                  ; not known  @9
+  %74 = n  @10
+  %75 = %74 + 1 as number  @10
+  n = %75  @10
+  %76 = n  @10
+  %77 = %76 - 1 as number  @10
+  n = %77  @10
+  %78 = n  @10
+  %79 = %78 * 1 as number  @10
+  n = %79  @10
+  %80 = n  @10
+  %81 = %80 / 1 as number  @10
+  n = %81  @10
+  %82 = n  @10
+  %83 = %82 % 1 as number  @10
+  n = %83  @10
+  %84 = n  @10
+  %85 = %84 ** 1 as number  @10
+  n = %85  @10
+  %86 = n  @10
+  %87 = %86 << 1 as number  @10
+  n = %87  @10
+  %88 = n  @10
+  %89 = %88 >> 1 as number  @10
+  n = %89  @10
+  %90 = n  @10
+  %91 = %90 >>> 1 as number  @10
+  n = %91  @10
+  %92 = n  @10
+  %93 = %92 & 1 as number  @10
+  n = %93  @10
+  %94 = n  @10
+  %95 = %94 | 1 as number  @10
+  n = %95  @10
+  %96 = n  @10
+  %97 = %96 ^ 1 as number  @10
+  n = %97  @10
+  %98 = read o.a                                        ; if plain data  @10
+  %99 = truth %98                                       ; was number  @10
+  %100 = if %99  @10
+  then:
+    write o.a = 1                                       ; if plain data  @10
+    give 1  @10
+  else:
+    give %98  @10
+  %101 = read o.a                                       ; if plain data  @10
+  %102 = truth %101                                     ; was number  @10
+  %103 = if %102  @10
+  then:
+    give %101  @10
+  else:
+    write o.a = 1                                       ; if plain data  @10
+    give 1  @10
+  %104 = read o.b                                       ; if plain data  @10
+  %105 = absent %104  @10
+  %107 = if %105  @10
+  then:
+    %106 = object { c: 1 }  @10
+    write o.b = %106                                    ; if plain data  @10
+    give %106  @10
+  else:
+    give %104  @10
+  %108 = s  @11
+  %109 = n  @11
+  %110 = %108 < %109 as converted  @11
+  %111 = un  @11
+  %112 = claim %111 : {}                                ; was unknown; written `!`; if the claim holds  @11
+  %113 = claim %112 : string                            ; was {}; written `as`; if the claim holds  @11
+  %114 = n  @11
+  %115 = %114 < 1 as number  @11
+  %116 = n  @11
+  %117 = %116 > 1 as number  @11
+  %118 = n  @11
+  %119 = %118 <= 1 as number  @11
+  %120 = n  @11
+  %121 = %120 >= 1 as number  @11
+  %122 = n  @11
+  %123 = %122 == 1  @11
+  %124 = n  @11
+  %125 = %124 != 1  @11
+  %126 = n  @11
+  %127 = %126 === 1  @11
+  %128 = n  @11
+  %129 = %128 !== 1  @11
+  %130 = "a" in o  @11
+  %131 = o instanceof Date                              ; if the global is intact  @11
+  %132 = n  @11
+  %133 = truth %132                                     ; was number  @11
+  %135 = if %133  @11
+  then:
+    %134 = s  @11
+    give %134  @11
+  else:
+    give %132  @11
+  %136 = n  @11
+  %137 = truth %136                                     ; was number  @11
+  %139 = if %137  @11
+  then:
+    give %136  @11
+  else:
+    %138 = s  @11
+    give %138  @11
+  %140 = read o.b : { c: number; }                      ; was { c: number; } | undefined; if plain data; if unchanged since the test  @11
+  %141 = absent %140  @11
+  %143 = if %141  @11
+  then:
+    %142 = s  @11
+    give %142  @11
+  else:
+    give %140  @11
+  %144 = n  @11
+  %145 = truth %144                                     ; was number  @11
+  %147 = if %145  @11
+  then:
+    %146 = s  @11
+    give %146  @11
+  else:
+    give o  @11
+  %148 = n  @11
+  %149 = s  @11
+  %150 = regex /a/g  @12
+  %151 = n  @12
+  %152 = s  @12
+  %153 = text "a", %151, "b\n", %152  @12
+  %154 = n  @12
+  %155 = call String.raw with (text "a", %154, text "") ; if the global is intact  @12
+  %156 = array []  @13
+  %157 = array [1, nothing, 2]  @13
+  %158 = array [...all list]  @13
+  %159 = object {  }  @13
+  %160 = n  @13
+  %161 = s  @13
+  %162 = object { a: 1, n: %160, b: 2, 3: 4, [%161]: 5, ...all o, f(): @f~5, g(): @g, h(): @h, i(): @i, get j: @j, set j: @j~2, break: 6, prototype o, [Symbol.iterator]: 7 }  @13
+  var anyway: any = o  @14
+  let un: unknown = o  @14
+  %163 = read o.a                                       ; if plain data  @15
+  %164 = read o.a                                       ; if plain data  @15
+  %165 = s  @15
+  %166 = read o[%165]                                   ; if plain data  @15
+  %167 = read list[0]                                   ; undefined where there is none  @15
+  %168 = n  @15
+  %169 = read list[%168]                                ; undefined where there is none  @15
+  %170 = read o.b : { c: number; }                      ; was { c: number; } | undefined; if plain data  @15
+  %171 = absent %170  @15
+  %173 = if %171  @15
+  then:
+    give undefined  @15
+  else:
+    %172 = read %170.c                                  ; if plain data  @15
+    give %172  @15
+  %174 = read o.b : { c: number; }                      ; was { c: number; } | undefined; if plain data  @15
+  %175 = absent %174  @15
+  %177 = if %175  @15
+  then:
+    give undefined  @15
+  else:
+    %176 = read %174.c                                  ; if plain data  @15
+    give %176  @15
+  %178 = anyway  @15
+  %179 = absent %178  @15
+  %185 = if %179  @15
+  then:
+    give undefined  @15
+  else:
+    %180 = read %178.a                                  ; not known  @15
+    %181 = read %180.b                                  ; not known  @15
+    %182 = absent %181  @15
+    %184 = if %182  @15
+    then:
+      give undefined  @15
+    else:
+      %183 = call %181 of %180(1)                       ; not known  @15
+      give %183  @15
+    give %184  @15
+  %186 = anyway  @15
+  %187 = absent %186  @15
+  %189 = if %187  @15
+  then:
+    give undefined  @15
+  else:
+    %188 = call %186(1)                                 ; not known  @15
+    give %188  @15
+  %190 = anyway  @15
+  %191 = read %190.a                                    ; not known  @15
+  %192 = anyway  @15
+  %193 = read %192.a                                    ; not known  @15
+  %194 = read o.f                                       ; if plain data  @15
+  %195 = call %194 of o()                               ; whatever { [k: string]: any; a: number; b?: { c: number; } | undefined; f(): number; }.f is  @15
+  %196 = read o.f                                       ; if plain data  @15
+  %197 = absent %196  @15
+  %199 = if %197  @15
+  then:
+    give undefined  @15
+  else:
+    %198 = call %196 of o()                             ; whatever { [k: string]: any; a: number; b?: { c: number; } | undefined; f(): number; }.f is  @15
+    give %198  @15
+  %200 = anyway  @15
+  %201 = call %200(1, ...all list, 2)                   ; not known  @15
+  %202 = anyway  @15
+  %203 = call %202 with (text "a")                      ; not known  @15
+  %204 = anyway  @15
+  %205 = call %204(1)                                   ; not known  @15
+  %206 = anyway  @15
+  %207 = call %206 with (text "a")                      ; not known  @15
+  %208 = anyway  @15
+  %209 = new Date()                                     ; needs clock:read; if the global is intact  @16
+  %210 = new Date(1)                                    ; if the global is intact  @16
+  class unnamed 16  @16
+  %211 = new class unnamed 16()  @16
+  %212 = anyway  @16
+  %213 = read %212.a                                    ; not known  @16
+  %214 = read %213.b                                    ; not known  @16
+  %215 = new %214(1)                                    ; not known  @16
+  %216 = anyway  @16
+  %217 = s  @16
+  %218 = read %216[%217]                                ; not known  @16
+  %219 = new %218()                                     ; not known  @16
+  %220 = new Array(1)                                   ; if the global is intact; if no item is left out  @16
+  %221 = new Array()                                    ; if the global is intact  @16
+  class unnamed 16~2  @16
+  %222 = new class unnamed 16~2()  @16
+  %223 = anyway  @16
+  %224 = call %223()                                    ; not known  @16
+  %225 = new %224()                                     ; not known  @16
+  %226 = anyway  @16
+  %227 = new %226()                                     ; not known  @16
+  %228 = new %227()                                     ; not known  @16
+  %229 = anyway  @16
+  %230 = new %229(1)                                    ; not known  @16
+  %231 = un  @17
+  %232 = claim %231 : number                            ; was unknown; written `as`; if the claim holds  @17
+  %233 = anyway  @17
+  %234 = call %233(1)                                   ; not known  @17
+  %235 = claim %234 : number                            ; was any; written `as`; if the claim holds  @17
+  %236 = array ["a"]  @17
+  %237 = un  @17
+  %238 = claim %237 : number                            ; was unknown; written `as`; if the claim holds  @17
+  %239 = array ["a"]  @17
+  %240 = un  @17
+  %241 = un  @17
+  %242 = claim %241 : string                            ; was any; written `as`; if the claim holds  @17
+  function @steps/inner  @21
+  function @named  @21
+  function @steps/inner~2  @21
+  function @steps/inner~3  @21
+  function @steps/inner~4  @21
+  function @steps/inner~5  @21
+  function @steps/inner~6  @21
+  function @steps/inner~7  @21
+  function @steps/inner~8  @21
+  function @steps/inner~9  @21
+  function @steps/inner~10  @21
+  function @steps/inner~11  @21
+  function @steps/inner~12  @21
+  class C0  @22
+  let C0: typeof C0 = class C0  @22
+  %243 = deco  @23
+  %244 = deco  @23
+  %245 = call %244()  @23
+  %246 = deco  @23
+  %247 = call %246.call(1)                              ; CallableFunction.call; if it is the declared one  @23
+  %248 = deco  @23
+  %249 = anyway  @23
+  %250 = call %249(1)                                   ; not known  @23
+  %251 = C0  @23
+  %252 = s  @24
+  %253 = deco  @27
+  %254 = deco  @27
+  %255 = call %254()  @27
+  %256 = deco  @27
+  %257 = deco  @27
+  class C1 with keys %252, sym  @23
+  let C1: typeof C1  @23
+  decorate method C1.e2 with %255  @27
+  decorate getter C1.e3 with %256  @27
+  decorate accessor C1.e4 with %257  @27
+  decorate field C1.e1 with %253  @27
+  decorate class C1 with %243, %245, %247, %248, %250  @23
+  C1 = class C1  @23
+  call @C1.static()  @23
+  %258 = C1  @29
+  class C2  @29
+  let C2: typeof C2 = class C2  @29
+  %259 = anyway  @29
+  %260 = read %259.b                                    ; not known  @29
+  class C3  @29
+  let C3: typeof C3 = class C3  @29
+  %261 = deco  @29
+  %262 = call %261()  @29
+  class C4  @29
+  let C4: typeof C4 = class C4  @29
+  %263 = deco  @29
+  %264 = call %263()  @29
+  %265 = read %264.a                                    ; not known  @29
+  %266 = read %265.b                                    ; not known  @29
+  %267 = call %266 of %265()                            ; not known  @29
+  class C5  @29
+  let C5: typeof C5 = class C5  @29
+  %268 = anyway  @29
+  %269 = read %268.class                                ; not known  @29
+  %270 = call %269 of %268(1)                           ; not known  @29
+  class C8  @29
+  let C8: typeof C8 = class C8  @29
+  call @C8.static()  @29
+  %271 = anyway  @29
+  %272 = call %271(1)                                   ; not known  @29
+  class C9  @29
+  let C9: typeof C9 = class C9  @29
+  %273 = read o.a                                       ; if plain data  @29
+  const v5: number = %273  @29
+  %274 = read o.n                                       ; if plain data  @29
+  %275 = missing %274  @29
+  %276 = if %275  @29
+  then:
+    give 1  @29
+  else:
+    give %274  @29
+  const v6: any = %276  @29
+  %277 = read o.v7                                      ; if plain data  @29
+  %278 = missing %277  @29
+  %279 = if %278  @29
+  then:
+    give 1  @29
+  else:
+    give %277  @29
+  const v7: any = %279  @29
+  class Named  @29
+  const c6: typeof Named = class Named  @29
+  %280 = C1  @29
+  class C7  @29
+  let C7: typeof C7 = class C7  @29
+  enum E0 { a = 0, b = 2, c = "c", d = 3, e = 2 }  @30
+  %281 = read enum E0[0]                                ; undefined where there is none  @30
+  enum E1 { a = 1 }  @30
+  namespace N0 { a: a }  @31
+  const a: 1 = 1  @31
+  %282 = read namespace N0.a  @31
+  %283 = n  @32
+  %284 = truth %283                                     ; was number  @32
+  if %284  @32
+  %285 = n  @32
+  %286 = truth %285                                     ; was number  @32
+  if %286  @32
+  then:
+  else:
+  %287 = n  @32
+  %288 = truth %287                                     ; was number  @32
+  if %288  @32
+  then:
+    %289 = n  @32
+  else:
+    %290 = s  @32
+    %291 = truth %290                                   ; was string  @32
+    if %291  @32
+      %292 = s  @32
+  loop L1  @33
+    break L1  @33
+  let i: number = 0  @33
+  let j: number = 1  @33
+  loop L2  @33
+  test:
+    %293 = i  @33
+    %294 = %293 < 1 as number  @33
+    give %294  @33
+  body:
+    continue L2  @33
+  update:
+    %295 = i  @33
+    %296 = %295 + 1 as count  @33
+    i = %296  @33
+  n = 0  @33
+  loop L3  @33
+  test:
+    %297 = n  @33
+    %298 = %297 < 1 as number  @33
+    give %298  @33
+  body:
+  update:
+    %299 = n  @33
+    %300 = %299 + 1 as count  @33
+    n = %300  @33
+  for each %301 in o L4                                 ; if all is shown  @33
+    var k: string = %301  @33
+  for each %302 in o L5                                 ; if all is shown  @33
+    k = %302  @33
+  for each %303 of list L6                              ; if it is the declared one  @33
+    const a~2: number = %303  @33
+  for each %304 of list L7                              ; if it is the declared one  @33
+    n = %304  @33
+  %305 = anyway  @33
+  for each %306 of %305 L8                              ; not known; if it is the declared one  @33
+    with items %307 of %306, first 2                    ; if it is the declared one  @33
+      %308 = read %307[0]  @33
+      const a~3: any = %308  @33
+      %309 = read %307[1]  @33
+      %310 = read %309.b                                ; not known  @33
+      const b: any = %310  @33
+  for each %311 of list L9                              ; if it is the declared one  @33
+    write o.a = %311                                    ; if plain data  @33
+  loop L10  @34
+  test:
+    %312 = n  @34
+    %313 = truth %312                                   ; was number  @34
+    give %313  @34
+  body:
+    break L10  @34
+  loop L11  @34
+  body:
+    break L11  @34
+  test:
+    %314 = n  @34
+    %315 = truth %314                                   ; was number  @34
+    give %315  @34
+  loop L12  @34
+  body:
+    %316 = n  @34
+  test:
+    %317 = n  @34
+    %318 = truth %317                                   ; was number  @34
+    give %318  @34
+  loop out  @34
+    break out  @34
+  loop out1  @34
+  test:
+    %319 = n  @34
+    %320 = truth %319                                   ; was number  @34
+    give %320  @34
+  body:
+    continue out1  @34
+  label block  @34
+    break block  @34
+  %321 = n  @35
+  switch %321 L13  @35
+  case 1:
+  case 2:
+    break L13  @35
+  test:
+    %322 = n  @35
+    %323 = %322 + 1 as number  @35
+    give %323  @35
+  case:
+    break L13  @35
+  default:
+    %324 = n  @35
+  %325 = n  @35
+  switch %325 L14  @35
+  try  @36
+  body:
+    throw 1  @36
+  catch:
+  try  @36
+  body:
+  catch:
+    %326 = global what was thrown  @36
+    catch e: unknown = %326  @36
+  finally:
+  try  @36
+  body:
+  catch:
+    %327 = global what was thrown  @36
+    %328 = read %327.message                            ; not known  @36
+    catch message: any = %328  @36
+  try  @36
+  body:
+  finally:
+  try  @36
+  body:
+  catch:
+    %329 = global what was thrown  @36
+    catch e~2: unknown = %329  @36
+  debugger  @37
+  const inner: 1 = 1  @37
+  with items %330 of list, all                          ; if it is the declared one  @38
+    %331 = read %330[0]                                 ; if in range  @38
+    n = %331  @38
+    %332 = read %330[1]  @38
+    %333 = missing %332  @38
+    %334 = if %333  @38
+    then:
+      give 1  @38
+    else:
+      give %332  @38
+    n = %334  @38
+    %335 = read %330[2]  @38
+    %336 = read %330[3...]  @38
+    write fixed list = %336  @38
+  %337 = read o.a                                       ; if plain data  @38
+  n = %337  @38
+  %338 = read o.n                                       ; if plain data; if the key is there  @38
+  n = %338  @38
+  %339 = read o.s                                       ; if plain data  @38
+  %340 = missing %339  @38
+  %341 = if %340  @38
+  then:
+    give "b"  @38
+  else:
+    give %339  @38
+  s = %341  @38
+  %342 = read o.a                                       ; if plain data  @38
+  write o.a = %342                                      ; if plain data  @38
+  %343 = rest o without "a", "n", "s", "a"              ; if all is shown  @38
+  anyway = %343  @38
+  %344 = anyway  @38
+  with items %345 of %344, first 2                      ; if it is the declared one  @38
+    %346 = read %345[0]  @38
+    write o.a = %346                                    ; if plain data  @38
+    %347 = read %345[1]  @38
+    with items %348 of %347, first 1                    ; if it is the declared one  @38
+      %349 = read %348[0]  @38
+      n = %349  @38
+  %350 = anyway  @38
+  %351 = there %350  @38
+  %352 = read %350.a                                    ; not known  @38
+  %353 = read %352.b                                    ; if plain data  @38
+  n = %353  @38
+  scope  @39
+    %354 = anyway  @39
+    const d: any = %354  @39
+    using d  @39
+  %355 = global import.meta  @40
+  %356 = import "./side"                                ; side.ts  @40
+  %357 = object {  }  @40
+  %358 = object { with: %357 }  @40
+  %359 = import "./side", %358                          ; side.ts  @40
+  function @steps/inner~13  @40
+  %360 = call eval("1")                                 ; needs code:run; direct eval; if the global is intact  @41
+  %361 = new Function("1")                              ; needs code:run; if the global is intact  @41
+  %362 = anyway  @41
+  %363 = read %362.b                                    ; not known  @41
+  write %363.c = 1                                      ; not known  @41
+  %364 = anyway  @41
+  %365 = s  @41
+  write %364[%365] = 1                                  ; not known  @41
+  %366 = anyway  @41
+  %367 = read %366.b                                    ; not known  @41
+  %368 = %367 + 1 as whatever they are                  ; not known  @41
+  write %366.b = %368                                   ; not known  @41
+  %369 = anyway  @41
+  %370 = delete %369.b  @41
+  %371 = anyway  @41
+  %372 = s  @41
+  %373 = delete %371[%372]  @41
+  %374 = anyway  @41
+  for each %375 in %374 L15                             ; not known; if all is shown  @41
+    const a~4: string = %375  @41
+
+func @deco(...a: any[]) -> any  @4
+  function @deco/returned  @4
+  return @deco/returned  @4
+
+func @f0(a: number, b: string | undefined, c: number, argument 4: { d: number; }, argument 5: [number], ...g: number[]) -> void  @18
+  %1 = missing c  @18
+  %2 = if %1  @18
+  then:
+    give 1  @18
+  else:
+    give c  @18
+  c = %2  @18
+  %3 = missing argument 4  @18
+  %5 = if %3  @18
+  then:
+    %4 = object { d: 1 }  @18
+    give %4  @18
+  else:
+    give argument 4  @18
+  %6 = read %5.d                                        ; if plain data  @18
+  parameter d: number = %6  @18
+  %7 = missing argument 5  @18
+  %9 = if %7  @18
+  then:
+    %8 = array [1]  @18
+    give %8  @18
+  else:
+    give argument 5  @18
+  with items %10 of %9, first 1                         ; if it is the declared one  @18
+    %11 = read %10[0]  @18
+    parameter e: number = %11  @18
+  %12 = global arguments  @18
+  return  @18
+
+func* @f1() -> Generator<number, void, any>  @19
+  suspends
+  %1 = yield undefined  @19
+  %2 = yield 1  @19
+  %3 = yield* list  @19
+
+async func @f2() -> Promise<void>  @19
+  and what a function it holds does
+  suspends
+  %1 = await 1  @19
+  %2 = f3  @19
+  %3 = call %2()  @19
+  for each %4 await of %3 L1                            ; if it is the declared one  @19
+    const a: number = %4  @19
+
+async func* @f3() -> AsyncGenerator<number, void, unknown>  @19
+  suspends
+  %1 = yield 1  @19
+
+func @f4(a: any) -> any  @20
+  return a  @20
+
+async func @f5() -> Promise<void>  @39
+  suspends
+  scope  @39
+    %1 = anyway  @39
+    const a: any = %1  @39
+    using a  @39
+    %2 = anyway  @39
+    const b: any = %2  @39
+    await using b  @39
+    scope  @39
+      const c: null = null  @39
+      using c  @39
+
+method @f~4() -> number  @5
+  return 1  @5
+
+method @f~5() -> void  @13
+
+async method @g() -> Promise<void>  @13
+
+method* @h() -> Generator<never, void, unknown>  @13
+
+async method* @i() -> AsyncGenerator<never, void, unknown>  @13
+
+get @j() -> number  @13
+  return 1  @13
+
+set @j~2(a: number) -> void  @13
+
+func @steps/inner() -> void  @21
+
+func @named() -> void  @21
+
+func* @steps/inner~2() -> Generator<never, void, unknown>  @21
+
+async func @steps/inner~3() -> Promise<void>  @21
+
+async func* @steps/inner~4() -> AsyncGenerator<never, void, unknown>  @21
+
+func @steps/inner~5() -> void  @21
+
+func @steps/inner~6(a: any) -> any  @21
+  return a  @21
+
+async func @steps/inner~7(a: any) -> Promise<any>  @21
+  return a  @21
+
+async func @steps/inner~8() -> Promise<number>  @21
+  return 1  @21
+
+func @steps/inner~9(a: any, b: number, ...c: any[]) -> any  @21
+  %1 = missing b  @21
+  %2 = if %1  @21
+  then:
+    give 1  @21
+  else:
+    give b  @21
+  b = %2  @21
+  return a  @21
+
+func @steps/inner~10(a: T) -> T  @21
+  return a  @21
+
+async func @steps/inner~11(a: T) -> Promise<T>  @21
+  return a  @21
+
+func @steps/inner~12(a: number | undefined) -> boolean  @21
+  return true  @21
+
+constructor @C0.new(a1: T, a2: number, a3: 1 | undefined) -> void  @22
+  %1 = missing a2  @22
+  %2 = if %1  @22
+  then:
+    give 1  @22
+  else:
+    give a2  @22
+  a2 = %2  @22
+  define this.a1 = a1  @22
+  define this.a2 = a2  @22
+  define this.a3 = a3  @22
+
+fields @C0.fields  @22
+  define this.a1 = undefined  @22
+  define this.a2 = undefined  @22
+  define this.a3 = undefined  @22
+
+method @C1.toString() -> string  @24
+  %1 = call super.toString()                            ; Object.toString; if it is the declared one  @24
+  return %1  @24
+
+constructor @C1.new(a: number | undefined, a1: number, a3: 1 | undefined) -> void  @25
+  and what a function it holds does
+  %1 = missing a1  @25
+  %2 = if %1  @25
+  then:
+    give 1  @25
+  else:
+    give a1  @25
+  a1 = %2  @25
+  %3 = call super(1)  @25
+  define this.a1 = a1  @25
+  define this.a3 = a3  @25
+  %4 = this  @25
+  %5 = read %4.#p                                       ; private to C1  @25
+  %6 = this  @25
+  %7 = #p in %6                                         ; private to C1  @25
+  %8 = this  @25
+  write %8.#p = 1                                       ; private to C1  @25
+  %9 = global new.target  @25
+
+method @C1.b() -> void  @26
+
+async method @C1.c() -> Promise<void>  @26
+
+method* @C1.d1() -> Generator<never, void, unknown>  @26
+
+async method* @C1.d2() -> AsyncGenerator<never, void, unknown>  @26
+
+get @C1.get e() -> number  @26
+  %1 = call this.#g()                                   ; @C1.#g; private to C1; if it is the declared one  @26
+  return %1  @26
+
+set @C1.set e(a: number) -> void  @26
+
+method @C1.#g() -> number  @26
+  return 1  @26
+
+get @C1.get [computed]() -> number  under key 2 of class C1  @26
+  return 1  @26
+
+method @C1.f3(a: any) -> void  @26
+
+method* @C1.[Symbol.iterator]() -> Generator<number, void, unknown>  @27
+  suspends
+  %1 = yield 1  @27
+
+method @C1.e2() -> void  @27
+
+get @C1.get e3() -> number  @27
+  return 1  @27
+
+fields @C1.fields  @23
+  define this.a1 = undefined  @25
+  define this.a3 = undefined  @25
+  define this.a = 1  @24
+  define this.b1 = 1  @24
+  define this.2 = 3  @24
+  define this[key 1 of class C1] = 4  @24
+  define this.#p = 5                                    ; private to C1  @24
+  define this.b2 = undefined  @24
+  define this.b3 = undefined  @24
+  define this.r = 1  @24
+  define behind this.acc = 1  @24
+  define this.pub = 1  @24
+  define this.pro = 1  @24
+  define this.e1 = 1  @27
+  define behind this.e4 = 1  @27
+
+static @C1.static  @23
+  define this.s = 1  @24
+  define behind this.acc1 = 2  @24
+  define this.many = 1  @24
+  %1 = read this.s                                      ; if plain data  @26
+  define this.#h = 1                                    ; private to C1  @26
+
+static method @C8.make() -> void  @29
+  and what this does
+  and anything: it calls what is not known
+  %1 = new this()  @29
+  %2 = read this.#p                                     ; private to C8  @29
+  %3 = new %2()                                         ; not known  @29
+  %4 = read this.a                                      ; if plain data  @29
+  %5 = read %4.b                                        ; not known  @29
+  %6 = new %5()                                         ; not known  @29
+
+fields @C8.fields  @29
+  define this.[Symbol.iterator] = undefined  @29
+
+static @C8.static  @29
+  define this.#p = undefined                            ; private to C8  @29
+  define this.a = undefined  @29
+
+method @C7.b() -> void  @29
+  %1 = call super.b()                                   ; @C1.b; if it is the declared one  @29
+  %2 = read super.acc                                   ; if plain data  @29
+
+async func @steps/inner~13() -> Promise<void>  @40
+  and what typeof import("other").run does
+  suspends
+  %1 = import "./other"                                 ; other.ts  @40
+  %2 = await %1  @40
+  %3 = read %2.run                                      ; if plain data  @40
+  %4 = call %3 of %2()                                  ; whatever typeof import("other").run is  @40
+  return %4  @40
+
+func @deco/returned() -> void  @4
+module types.ts
+  export is is @is
+  export sure is @sure
+  export sure1 is @sure1
+  export Self is class Self
+  export l3 is enum l3
+  export Said11 is class Said11
+  export Said12 is enum Said12
+  export Said13 is enum Said13
+  ; TypeScript: Variance annotation 'in T' on 'Every' is incompatible with its use in the declaration.
+  ; TypeScript: 'const' modifier can only appear on a type parameter of a function, method or class
+  ; TypeScript: Namespace 'old' has no exported member 'a'.
+  ; TypeScript: 'unique symbol' types are not allowed here.
+  ; TypeScript: Mapped object type implicitly has an 'any' template type.
+  ; TypeScript: '?' at the end of a type is not valid TypeScript syntax. Did you mean to write '1 | undefined'?
+  ; TypeScript: Invalid module name in augmentation, module 'nothing' cannot be found.
+  ; TypeScript: Invalid module name in augmentation, module 'nothing/*' cannot be found.
+  ; TypeScript: A 'namespace' declaration should not be declared using the 'module' keyword. Please use the 'namespace' keyword instead.
+  ; TypeScript: Decorators are not valid here.
+  ; TypeScript: Decorators are not valid here.
+  ; TypeScript: Decorators are not valid here.
+  ; TypeScript: Decorators are not valid here.
+  ; TypeScript: 'get' and 'set' accessors cannot declare 'this' parameters.
+
+class Self
+
+class l5  (standard decorators)
+
+class Said11
+
+start @types  @1
+  class Self  @27
+  namespace Dotted { Name: namespace Name }  @31
+  namespace Name { a: a }  @31
+  const a: 1 = 1  @31
+  namespace Dotted { Name: namespace Name }  @32
+  namespace Name {  }  @32
+  let l1: number = 0  @35
+  enum l3 { a = 0 }  @37
+  class l5  @39
+  decorate class l5 with @d~2  @39
+  class Said11  @48
+  enum Said12 { a = "a", b = 4, c = 5 }  @48
+  enum Said13 { a = 0 }  @48
+
+func @is(a: unknown) -> boolean  @24
+  return true  @24
+
+func @sure(a: unknown) -> void  @25
+
+func @sure1(a: unknown) -> void  @26
+
+method @Self.is() -> boolean  @27
+  return true  @27
+
+method @Self.sure() -> void  @27
+
+func @d~2(...a: any[]) -> any  @34
+
+func @l2() -> void  @36
+module values.ts
+  export claimed
+  export chained
+  export member
+  export lone
+  export pair
+  export inTemplate
+  export proto
+  export notProto
+  export __proto__
+  export short
+  export method
+  export quoted
+  export x1
+  export x2
+  export x3
+  export x4
+  export x5
+  export rest
+  export keys
+  export readsText
+  export readsSymbol
+  export readsHash
+  ; TypeScript: Expected 0 arguments, but got 1.
+
+class Odd
+  [computed]: number
+  #p: number
+
+start @values  @1
+  and what a function it holds, { a: number; toString(): string; [Symbol.iterator](): Iterator<1, any, any>; }.toString, { b(): 1; }.b does
+  %1 = global tag                                       ; if the global is intact  @2
+  %2 = call %1 with (text "a")  @2
+  %3 = global tag                                       ; if the global is intact  @2
+  %4 = call %3 with (text "", "a", text "")  @2
+  %5 = global tag                                       ; if the global is intact  @2
+  %6 = call %5 with (text "", 1, text "", 2, text "b")  @2
+  %7 = global tag                                       ; if the global is intact  @2
+  %8 = global wild                                      ; if the global is intact  @2
+  %9 = call %7 with (text "\n", %8, text undefined written `\x`)  @2
+  %10 = global tag                                      ; if the global is intact  @2
+  %11 = call %10 with (text "a\\x\nb" written `a\\x\nb`)  @2
+  %12 = global thing                                    ; if the global is intact  @3
+  %13 = read %12.toString                               ; if plain data  @3
+  %14 = call %13 of %12 with (text "\uD83D\uDE00" written `\u{1F600}`)  ; whatever { a: number; toString(): string; [Symbol.iterator](): Iterator<1, any, any>; }.toString is  @3
+  let count: any = "1"  @4
+  %15 = count  @4
+  %16 = %15 + 1 as count                                ; not known  @4
+  count = %16  @4
+  %17 = count  @4
+  %18 = %17 + 1 as count                                ; not known  @4
+  count = %18  @4
+  %19 = count  @4
+  %20 = numeric %19  @4
+  %21 = %20 - 1 as count                                ; not known  @4
+  count = %21  @4
+  const old: number = %20  @4
+  %22 = global wild                                     ; if the global is intact  @4
+  %23 = read %22.a                                      ; not known  @4
+  %24 = %23 + 1 as count                                ; not known  @4
+  write %22.a = %24                                     ; not known  @4
+  %25 = count  @4
+  %26 = %25 + 1 as count                                ; not known  @4
+  count = %26  @4
+  loop L1  @4
+  test:
+    %27 = count  @4
+    %28 = numeric %27  @4
+    %29 = %28 + 1 as count                              ; not known  @4
+    count = %29  @4
+    %30 = truth %28                                     ; was number  @4
+    give %30  @4
+  body:
+  update:
+    %31 = count  @4
+    %32 = %31 + 1 as count                              ; not known  @4
+    count = %32  @4
+  %33 = global wild                                     ; if the global is intact  @4
+  %34 = global wild                                     ; if the global is intact  @4
+  %35 = read %34.b                                      ; not known  @4
+  %36 = there %33  @4
+  %37 = key %35                                         ; not known  @4
+  %38 = read %33[%37]                                   ; not known  @4
+  %39 = numeric %38  @4
+  %40 = %39 + 1 as count                                ; not known  @4
+  write %33[%37] = %40                                  ; not known  @4
+  %41 = global wild                                     ; if the global is intact  @4
+  %42 = read %41.a                                      ; not known  @4
+  %43 = %42 - 1 as count                                ; not known  @4
+  write %41.a = %43                                     ; not known  @4
+  %44 = array [%39, %43]  @4
+  const both: number[] = %44  @4
+  %45 = global wild                                     ; if the global is intact  @5
+  %46 = claim %45 : number                              ; was any; written `as`; if the claim holds  @5
+  %47 = absent %46  @5
+  %49 = if %47  @5
+  then:
+    give undefined  @5
+  else:
+    %48 = call %46.toString()                           ; Number.toString; if it is the declared one  @5
+    give %48  @5
+  const claimed: string = %49  @5
+  %50 = global wild                                     ; if the global is intact  @5
+  %51 = claim %50 : { a: { b(): 1; }; }                 ; was any; written `as`; if the claim holds  @5
+  %52 = absent %51  @5
+  %58 = if %52  @5
+  then:
+    give undefined  @5
+  else:
+    %53 = read %51.a                                    ; if plain data  @5
+    %54 = absent %53  @5
+    %57 = if %54  @5
+    then:
+      give undefined  @5
+    else:
+      %55 = read %53.b                                  ; if plain data  @5
+      %56 = call %55 of %53()                           ; whatever { b(): 1; }.b is  @5
+      give %56  @5
+    give %57  @5
+  const chained: 1 = %58  @5
+  %59 = global thing                                    ; if the global is intact  @5
+  %60 = absent %59  @5
+  %62 = if %60  @5
+  then:
+    give undefined  @5
+  else:
+    %61 = read %59.toString                             ; if plain data  @5
+    give %61  @5
+  %63 = call %62 of %59()                               ; whatever { a: number; toString(): string; [Symbol.iterator](): Iterator<1, any, any>; }.toString is  @5
+  const member: string = %63  @5
+  const lone: "\uD800a\uDC00" = "\uD800a\uDC00"  @6
+  const pair: "😀" = "\uD83D\uDE00"  @6
+  %64 = text "\uD800", lone  @6
+  const inTemplate: "\uD800\uD800a\uDC00" = %64  @6
+  %65 = global thing                                    ; if the global is intact  @7
+  %66 = object { prototype %65 }  @7
+  const proto: { __proto__: { a: number; toString(): string; [Symbol.iterator](): Iterator<1, any, any>; }; } = %66  @7
+  %67 = global thing                                    ; if the global is intact  @7
+  %68 = object { __proto__: %67 }  @7
+  const notProto: { __proto__: { a: number; toString(): string; [Symbol.iterator](): Iterator<1, any, any>; }; } = %68  @7
+  const __proto__: 1 = 1  @7
+  %69 = object { __proto__: __proto__ }  @7
+  const short: { __proto__: number; } = %69  @7
+  %70 = object { __proto__(): @__proto__ }  @7
+  const method: { __proto__(): void; } = %70  @7
+  %71 = object { prototype null }  @7
+  const quoted: { __proto__: null; } = %71  @7
+  %72 = global wild                                     ; if the global is intact  @8
+  %73 = there %72  @8
+  %74 = read %72["a, b"]                                ; not known  @8
+  const x1: any = %74  @8
+  %75 = read %72.a                                      ; not known  @8
+  const x2: any = %75  @8
+  %76 = read %72.[Symbol.iterator]                      ; not known  @8
+  const x3: any = %76  @8
+  %77 = read %72[""]                                    ; not known  @8
+  const x4: any = %77  @8
+  %78 = global sym                                      ; if the global is intact  @8
+  %79 = read %72[%78]                                   ; if plain data  @8
+  const x5: any = %79  @8
+  %80 = rest %72 without "a, b", "a", Symbol.iterator, "", %78  ; if all is shown  @8
+  const rest: any = %80  @8
+  %81 = object { ["[Symbol.iterator]"]: 1, [Symbol.iterator]: 2, ["#p"]: 3, ["#q"]: 4 }  @9
+  const keys: { "[Symbol.iterator]": number; [Symbol.iterator]: number; "#p": number; "#q": number; } = %81  @9
+  %82 = read keys["[Symbol.iterator]"]                  ; if plain data  @9
+  const readsText: number = %82  @9
+  %83 = global Symbol.iterator                          ; if the global is intact  @9
+  %84 = read keys[%83]                                  ; if plain data  @9
+  const readsSymbol: number = %84  @9
+  %85 = read keys["#p"]                                 ; if plain data  @9
+  const readsHash: number = %85  @9
+  write keys["[Symbol.iterator]"] = 1                   ; if plain data  @10
+  %86 = read keys["#p"]                                 ; if plain data  @10
+  %87 = %86 + 1 as count  @10
+  write keys["#p"] = %87                                ; if plain data  @10
+  %88 = "#p" in keys  @10
+  class Odd with keys "#p", "[x]"  @10
+
+method @__proto__() -> void  @7
+
+method @Odd.[computed]() -> void  under key 2 of class Odd  @10
+
+method @Odd.both() -> number | false  @10
+  %1 = #p in this                                       ; private to Odd  @10
+  %5 = if %1  @10
+  then:
+    %2 = read this["#p"]                                ; if plain data  @10
+    %3 = read this.#p                                   ; private to Odd  @10
+    %4 = %2 + %3 as number  @10
+    give %4  @10
+  else:
+    give %1  @10
+  return %5  @10
+
+fields @Odd.fields  @10
+  define this[key 1 of class Odd] = 1  @10
+  define this.#p = 2                                    ; private to Odd  @10

@@ -1,0 +1,8 @@
+module: RopeText
+language: typescript
+main: main.ts
+files:
+  main.ts
+  nodes.ts
+  rope.ts
+  script.ts

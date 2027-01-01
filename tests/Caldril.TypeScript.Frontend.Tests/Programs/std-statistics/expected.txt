@@ -1,0 +1,13 @@
+heights: n=12, sum=2068
+mean 172.333, median 171.5, sd 9.557
+quartiles 165.25 / 178, range 158..190
+contains 190: true, contains 200: false
+     158 - 166    ###
+     166 - 174    ####
+     174 - 182    ###
+     182 - 190    ##
+growth: arithmetic mean 1.086, geometric mean 1.0831
+orders of magnitude: 0 1 2 3 5 6
+bits needed: 1 2 8 9 16
+correlation hours/scores 0.998, hours/noise -0.214
+tally: 4 keys, a=4, c=2, z=0

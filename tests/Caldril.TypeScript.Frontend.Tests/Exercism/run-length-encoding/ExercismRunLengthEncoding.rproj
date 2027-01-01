@@ -1,0 +1,6 @@
+module: ExercismRunLengthEncoding
+language: typescript
+main: main.ts
+files:
+  main.ts
+  run-length-encoding.ts

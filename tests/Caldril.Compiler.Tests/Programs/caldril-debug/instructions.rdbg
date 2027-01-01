@@ -1,0 +1,10 @@
+rdbg 3
+module instructions
+bytes 8b38fca8034620d50d4a7ee1f04cf01843a545bd5cb120046229c3b5438b02f3
+fn 0 add
+  arg 0 a
+  arg 1 b
+  let 2 sum
+fn 1 main
+  mut 0 total
+  mut 1 index

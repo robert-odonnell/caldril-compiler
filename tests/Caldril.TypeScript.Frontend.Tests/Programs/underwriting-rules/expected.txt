@@ -1,0 +1,43 @@
+18 rules; first to last: under-age, toddler, many-claims, teen-driver, young-driver, young-any, ...
+veteran-novice = ((licence.years >= 10 and (age < 25 or licence.years < 3)) and age >= 40)
+city-bike = ((vehicle.type = "motorbike" and region != "valley") or ((not garaged) and vehicle.power > 200))
+line 3, toddler is unreachable: under-age always matches first and stops the evaluation
+line 8, young-street is unreachable: young-any always matches first in group age
+line 10, veteran-novice is contradictory: no applicant can satisfy its condition
+line 20, veteran is unreachable: loyal always matches first and stops the evaluation
+malformed 1: syntax error at 1:27: expected ':' but found 'when'
+malformed 2: syntax error at 2:17: the string is not closed on its line
+malformed 3: type error at 1:31: unknown fact 'vehicle.colour'
+malformed 4: type error at 2:20: 'licence.years' is a number but is compared with a string
+malformed 5: syntax error at 1:54: expected ')' but found 'then'
+malformed 6: syntax error at 1:45: unknown action 'waive'
+Ada base   480.00  declined driver is under 18
+Bo  base   540.00  quoted     718.20 [teen-driver, telematics]
+Cy  base  1060.00  quoted    1372.70 [young-driver, one-claim, paperwork]
+Di  base   720.00  quoted     705.60 [young-any, telematics]
+Ed  base   600.00  quoted     600.00 [senior, garaged, loyal]
+Flo base  1740.00  referred  1566.00 [loyal] high value kept on the street
+Gil base   520.00  quoted     728.00 [claims, city-bike, garaged, paperwork]
+Hal base   900.00  declined four or more claims in five years
+Ivy base   820.00  quoted     926.60 [claims, telematics]
+Jo  base  1600.00  referred  2240.00 [young-driver, city-bike, paperwork] high value kept on the street
+Kai base   660.00  quoted     561.00 [garaged, loyal]
+Lu  base   780.00  no quote MissingFactError: rule telematics needs the fact 'telematics'
+Bo: base 540.00, quoted at 718.20
+  teen-driver    +243.00  surcharge 45%
+  young-any               not applied: group age is already decided
+  telematics      -64.80  discount 12%
+  garaged                 not applied: group discount is already decided
+Ed: base 600.00, quoted at 600.00
+  senior          +90.00  surcharge 15%
+  garaged         -30.00  discount 5%
+  loyal           -60.00  discount 10%, then stop
+Jo: base 1600.00, referred at 2240.00
+  young-driver   +320.00  surcharge 20%
+  young-any               not applied: group age is already decided
+  young-street            not applied: group age is already decided
+  street-value            refer: high value kept on the street
+  city-bike      +288.00  surcharge 18%
+  paperwork       +32.00  surcharge 2%
+12 applicants: 2 declined, 7 quoted, 2 referred, 1 no quote; premium written 9418.10
+breakdowns that add up: 11 of 11; firings of the 4 dead rules: 0

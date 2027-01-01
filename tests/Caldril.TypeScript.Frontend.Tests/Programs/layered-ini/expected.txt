@@ -1,0 +1,23 @@
+read 8 lines, 0 issues
+image.workers=[6]
+image.format=[rgb]
+image.label=[shared]
+caption.workers=[2]
+caption.format=[text]
+caption.label=[shared]
+audio.workers=[2]
+audio.format=[unset]
+audio.label=[shared]
+read 8 lines, 3 issues
+line 6: invalid heading
+line 7: missing key or equals
+line 8: missing key or equals
+image.workers=[4]
+image.format=[mode=gray]
+image.label=[]
+caption.workers=[2]
+caption.format=[text]
+caption.label=[shared]
+audio.workers=[2]
+audio.format=[unset]
+audio.label=[shared]

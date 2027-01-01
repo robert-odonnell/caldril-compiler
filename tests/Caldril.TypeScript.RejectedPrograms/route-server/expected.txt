@@ -1,0 +1,21 @@
+GET /tasks
+POST /tasks
+GET /tasks/:id
+DELETE /tasks/:id
+POST /tasks/:id/:status
+GET /hello/:name
+GET /crash
+GET /tasks: 200 [{"id":1,"title":"Write the parser","status":"open","tags":["compiler"]},{"id":2,"title":"Fix the build","status":"open","tags":["ci","urgent"]}]
+POST /tasks: 201 {"id":3,"title":"Ship it","status":"open","tags":["urgent"]} location=/tasks/3
+POST /tasks: 422 {"error":"Invalid task","details":["title is required"]}
+POST /tasks: 422 {"error":"Invalid task","details":["title is required"]}
+GET /tasks?tag=urgent: 200 [{"id":2,"title":"Fix the build","status":"open","tags":["ci","urgent"]},{"id":3,"title":"Ship it","status":"open","tags":["urgent"]}]
+POST /tasks/2/done: 200 {"id":2,"title":"Fix the build","status":"done","tags":["ci","urgent"]}
+GET /tasks?tag=urgent&status=done: 200 [{"id":2,"title":"Fix the build","status":"done","tags":["ci","urgent"]}]
+GET /tasks/2: 200 {"id":2,"title":"Fix the build","status":"done","tags":["ci","urgent"]}
+DELETE /tasks/1: 204 -
+DELETE /tasks/1: 404 {"error":"Task 1 not found"}
+PUT /tasks/2: 405 - allow=DELETE, GET
+GET /tasks/two: 404 {"error":"No route for /tasks/two"}
+GET /hello/Ada%20L: 200 "Hello, Ada L!"
+GET /crash: 500 {"error":"Internal error"}

@@ -1,0 +1,14 @@
+ok Largest Series Product > finds the largest product if span equals length
+ok Largest Series Product > can find the largest product of 2 with numbers in order
+ok Largest Series Product > can find the largest product of 2
+ok Largest Series Product > can find the largest product of 3 with numbers in order
+ok Largest Series Product > can find the largest product of 3
+ok Largest Series Product > can find the largest product of 5 with numbers in order
+ok Largest Series Product > can get the largest product of a big number
+ok Largest Series Product > reports zero if the only digits are zero
+ok Largest Series Product > reports zero if all spans include zero
+ok Largest Series Product > rejects span longer than string length
+ok Largest Series Product > rejects empty string and nonzero span
+ok Largest Series Product > rejects invalid character in digits
+ok Largest Series Product > rejects negative span
+13 passed, 0 failed

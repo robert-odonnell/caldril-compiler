@@ -1,0 +1,6 @@
+module: ExercismRaindrops
+language: typescript
+main: main.ts
+files:
+  main.ts
+  raindrops.ts

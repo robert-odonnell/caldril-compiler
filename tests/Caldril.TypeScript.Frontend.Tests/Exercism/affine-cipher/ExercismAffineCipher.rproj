@@ -1,0 +1,6 @@
+module: ExercismAffineCipher
+language: typescript
+main: main.ts
+files:
+  main.ts
+  affine-cipher.ts

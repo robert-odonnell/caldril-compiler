@@ -1,0 +1,7 @@
+module: DiContainer
+language: typescript
+main: main.ts
+files:
+  main.ts
+  container.ts
+  services.ts

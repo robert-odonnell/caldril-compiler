@@ -1,0 +1,7 @@
+module: StdStatistics
+language: typescript
+main: main.ts
+files:
+  main.ts
+  stats.ts
+  list.ts

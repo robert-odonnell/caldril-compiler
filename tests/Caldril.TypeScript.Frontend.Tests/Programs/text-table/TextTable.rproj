@@ -1,0 +1,6 @@
+module: TextTable
+language: typescript
+main: main.ts
+files:
+  main.ts
+  table.ts

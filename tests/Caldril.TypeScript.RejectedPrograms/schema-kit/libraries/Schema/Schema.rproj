@@ -1,0 +1,5 @@
+module: Schema
+language: typescript
+files:
+  core.ts
+  types.ts

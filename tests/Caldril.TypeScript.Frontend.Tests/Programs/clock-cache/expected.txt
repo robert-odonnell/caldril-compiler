@@ -1,0 +1,38 @@
+-- the textbook string, three frames
+FIFO  FFFF.FFFFFF..FF..FFF 15 faults, holds 7,0,1
+CLOCK FFFF.F.FFF...F.F.F.. 11 faults, holds 0,1,7
+LRU   FFFF.F.FFFF..F.F.F.. 12 faults, holds 7,0,1
+2Q    FFFFFF.FFFF..F.F.F.F 14 faults, holds 7,0,1
+OPT                        9 faults
+-- the clock hand
+1 fault >1
+2 fault >1 2
+3 fault >1 2 3
+4 fault >1 2 3 4
+1 hit   >1* 2 3 4
+2 hit   >1* 2* 3 4
+5 fault 1 2 5 >4
+1 hit   1* 2 5 >4
+6 fault >1* 2 5 6
+3 fault 1 3 >5 6
+7 fault 1 3 7 >6
+bits cleared by the hand: 3
+-- Belady's anomaly: FIFO can fault more with more frames
+3 frames: FIFO 9, LRU 10, OPT 7
+4 frames: FIFO 10, LRU 8, OPT 6
+5 frames: FIFO 5, LRU 5, OPT 5
+== skewed workload: 600 references to 62 pages
+frames     FIFO  CLOCK    LRU     2Q    OPT
+4           440    406    416    373    287
+8           327    260    279    231    164
+16          207    160    160    157    108
+32          129    113    110    126     73
+== loop with scans: 224 references to 86 pages
+frames     FIFO  CLOCK    LRU     2Q    OPT
+4           224    224    224    224    143
+8           128    128    128    104     86
+12          128    104    128    110     86
+16          104     86     86     92     86
+-- 2Q keeps a scan out of the protected queue
+faults on the working set after a scan: 2Q 2, LRU 5; promotions 3
+2Q holds 3,4,0,1,2; LRU holds 105,106,107,0,1,2,3,4

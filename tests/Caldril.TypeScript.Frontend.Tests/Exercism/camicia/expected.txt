@@ -1,0 +1,29 @@
+ok Camicia > two cards, one trick
+ok Camicia > three cards, one trick
+ok Camicia > four cards, one trick
+ok Camicia > the ace reigns supreme
+ok Camicia > the king beats ace
+ok Camicia > the queen seduces the king
+ok Camicia > the jack betrays the queen
+ok Camicia > the 10 just wants to put on a show
+ok Camicia > simple loop with decks of 3 cards
+ok Camicia > the story is starting to get a bit complicated
+ok Camicia > two tricks
+ok Camicia > more tricks
+ok Camicia > simple loop with decks of 4 cards
+ok Camicia > easy card combination
+ok Camicia > easy card combination, inverted decks
+ok Camicia > mirrored decks
+ok Camicia > opposite decks
+ok Camicia > random decks #1
+ok Camicia > random decks #2
+ok Camicia > Kleber 1999
+ok Camicia > Collins 2006
+ok Camicia > Mann and Wu 2007
+ok Camicia > Nessler 2012
+ok Camicia > Anderson 2013
+ok Camicia > Rucklidge 2014
+ok Camicia > Nessler 2021
+ok Camicia > Nessler 2022
+ok Camicia > Casella 2024, first infinite game found
+28 passed, 0 failed

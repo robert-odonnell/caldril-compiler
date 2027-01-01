@@ -1,0 +1,21 @@
+empty
+tick 0, removed none
+0..0 mean 12.0, peak 12@0
+tick 1, removed none
+0..1 mean 10.5, peak 12@0
+tick 2, removed none
+0..2 mean 12.0, peak 15@2
+tick 3, removed 12
+1..3 mean 12.3, peak 15@2
+tick 4, removed 9
+2..4 mean 16.0, peak 20@4
+tick 5, removed 15
+3..5 mean 13.7, peak 20@4
+tick 6, removed 13
+4..6 mean 13.0, peak 20@4
+after reset: empty
+saved: 20/8/11
+status ready replaces none
+status busy replaces ready
+status idle replaces busy
+capacity must be a positive integer

@@ -1,0 +1,7 @@
+module: BigDecimal
+language: typescript
+main: main.ts
+files:
+  main.ts
+  natural.ts
+  decimal.ts

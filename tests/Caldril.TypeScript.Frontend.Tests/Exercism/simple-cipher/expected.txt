@@ -1,0 +1,16 @@
+ok Random key generation > generates keys at random
+ok Random key cipher > has a key made of letters
+ok Random key cipher > has a key that is at least 100 characters long
+ok Random key cipher > can encode
+ok Random key cipher > can decode
+ok Random key cipher > is reversible
+ok Substitution cipher > keeps the submitted key
+ok Substitution cipher > can encode
+ok Substitution cipher > can decode
+ok Substitution cipher > is reversible
+ok Substitution cipher > : double shift encode
+ok Substitution cipher > can wrap on encode
+ok Substitution cipher > can wrap on decode
+ok Substitution cipher > can encode messages longer than the key"
+ok Substitution cipher > can decode messages longer than the key
+15 passed, 0 failed

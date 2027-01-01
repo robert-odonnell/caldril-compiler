@@ -1,0 +1,10 @@
+module: AsyncEtlBatches
+language: typescript
+main: main.ts
+files:
+  main.ts
+  records.ts
+  stages.ts
+  sink.ts
+  checkpoint.ts
+  pipeline.ts

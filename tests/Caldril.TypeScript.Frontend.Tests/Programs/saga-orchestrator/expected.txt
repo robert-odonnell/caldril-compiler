@@ -1,0 +1,55 @@
+-- one saga at a time, with its audit log
+A-1 alice 2 x lamp to north -> completed in 5 steps
+  t=  20 reserve-stock  ok: R1 holds 2 x lamp
+  t= 140 charge-payment ok: P1 charged 49.00 to alice
+  t= 140 send-receipt   ok: receipt 1 sent
+  t= 200 book-shipment  ok: tracking T1-north
+  t= 230 load-parcel    ok: 2 x lamp on the truck, 1 shipment aboard
+  t= 230 saga           closed after 230 ms
+  state: lamp 8 free + 2 held; alice 151.00 + shop 49.00; shipments 1; receipts 1; balanced true
+A-2 alice 1 x lamp to south -> completed in 5 steps
+  t=  20 reserve-stock  ok: R1 holds 1 x lamp
+  t= 520 charge-payment attempt 1: payments.charge timed out after 500 ms; waiting 100 ms
+  t= 625 charge-payment attempt 2: payments.charge is busy, retry after 250 ms; waiting 250 ms
+  t= 995 charge-payment ok on attempt 3: P1 charged 24.50 to alice
+  t= 995 send-receipt   ok: receipt 1 sent
+  t=1055 book-shipment  ok: tracking T1-south
+  t=1085 load-parcel    ok: 1 x lamp on the truck, 1 shipment aboard
+  t=1085 saga           closed after 1085 ms
+  state: lamp 9 free + 1 held; alice 175.50 + shop 24.50; shipments 1; receipts 1; balanced true
+A-3 alice 3 x rope to island -> compensated after book-shipment failed
+  t=  20 reserve-stock  ok: R1 holds 3 x rope
+  t= 140 charge-payment ok: P1 charged 24.00 to alice
+  t= 140 send-receipt   ok: receipt 1 sent
+  t= 200 book-shipment  FAILED: AddressRejected: no delivery to island
+  t= 200 send-receipt   cannot be undone, left as it is
+  t= 320 charge-payment undo ok: refunded 24.00 of P1
+  t= 820 reserve-stock  undo attempt 1: inventory.release timed out after 500 ms; waiting 100 ms
+  t= 940 reserve-stock  undo ok on attempt 2: released R1
+  t= 940 saga           closed after 940 ms
+  undone: charge-payment, reserve-stock
+  state: rope 3 free + 0 held; alice 200.00 + shop 0.00; shipments 0; receipts 1; balanced true
+A-4 alice 1 x lamp to north -> STUCK after load-parcel failed
+  t=  20 reserve-stock  ok: R1 holds 1 x lamp
+  t= 140 charge-payment ok: P1 charged 24.50 to alice
+  t= 140 send-receipt   ok: receipt 1 sent
+  t= 200 book-shipment  ok: tracking T1-north
+  t= 200 load-parcel    FAILED: FatalError: shipping.load is out of service
+  t= 260 book-shipment  undo ok: cancelled T1-north
+  t= 260 send-receipt   cannot be undone, left as it is
+  t= 260 charge-payment undo FAILED: FatalError: payments.refund is out of service
+  t= 280 reserve-stock  undo ok: released R1
+  t= 280 saga           closed after 280 ms
+  undone: book-shipment, reserve-stock; needs attention: charge-payment (FatalError)
+  state: lamp 10 free + 0 held; alice 175.50 + shop 24.50; shipments 0; receipts 1; balanced true
+-- five independent sagas joined with Promise.all
+B-1 bob 2 x lamp to north -> compensated after charge-payment failed, 1 undone (160 ms, service calls: 3)
+    PaymentDeclined by payments: short by 19.00
+B-2 alice 11 x lamp to north -> compensated after reserve-stock failed, 0 undone (20 ms, service calls: 1)
+    OutOfStock: 1 short
+B-3 alice 2 x rope to south -> compensated after reserve-stock failed, 0 undone (515 ms, service calls: 3)
+    RetriesExhausted: 3 attempts, the last a ServiceBusy from inventory
+B-4 bob 3 x rope to south -> completed in 5 steps, 0 undone (830 ms, service calls: 5)
+B-5 alice 4 x lamp to north -> compensated after load-parcel failed, 3 undone (1855 ms, service calls: 9)
+    RetriesExhausted: 3 attempts, the last a ServiceTimeout from shipping
+5 sagas: 1 completed, 4 compensated, 0 stuck; 3380 ms of simulated time; all balanced true

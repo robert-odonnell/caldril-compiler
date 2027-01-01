@@ -1,0 +1,46 @@
+-- nothing is computed until it is asked for
+pipeline built over the naturals: 0 pulled
+first five even squares: 0 4 16 36 64; 9 pulled
+the same sequence again: 0 4 16 36 64; 9 pulled
+first multiple of 7 above 100: 105; 16 pulled
+naturals below 5: 0 1 2 3 4; 6 pulled
+after dropping 1000: 1000; 1001 pulled; take(0) has 0; 0 pulled
+zipped with a cycle: 0a 1b 2c 3a 4b 5c 6a; 7 pulled
+-- operators
+chunks of 4: [1 2 3 4] [5 6 7 8] [9 10]; windows of 3: [1 2 3] [2 3 4] [3 4 5] [4 5 6]
+moving average of 4 over 3 1 4 1 5 9 2 6 5 3: 2.25 2.75 4.75 4.25 5.5 5.5 4
+flatMap n -> 0..n-1: 0 0 1 0 1 2 0 1 2 3
+running totals: 1 3 6 10 15 21 28 36; running maximum: 3 3 4 4 5 9 9 9 9 9
+distinct of 20 from a cycle: 3 1 2 4; 20 pulled
+one town per initial: Aarhus Bergen Cork Dover
+concat then drop 2: 2 10 11 12; by threes from 20 down: 20 17 14 11 8 5 2
+doubling: 1 2 4 8 16 32 64 128 256 512 1024; first above a million: 1048576
+digits of 90210, lowest first: 0 1 2 0 9; digit sum of 2^15: 26
+1..20 grouped by remainder mod 3: 1: 1 4 7 10 13 16 19 | 2: 2 5 8 11 14 17 20 | 0: 3 6 9 12 15 18
+-- primes
+first 15: 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
+100th: 541; below 1000: 168; first above 1000: 1009
+twin primes below 100: 3-5 5-7 11-13 17-19 29-31 41-43 59-61 71-73
+sum below 100: 1060; widest gap below 1000: 887 to 907
+-- Collatz and Fibonacci
+27 reaches 1 in 111 steps, peaking at 9232; it starts 27 82 41 124 62 31 94 47
+longest trajectory from a start below 300: 231 with 127 steps
+Fibonacci: 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377
+even terms below four million sum to 4613732; first term of ten digits: F(45) = 1134903170
+-- a log pipeline
+20 lines, 17 entries; rejected lines: 6 (bad time '9:04'), 11 (unknown level 'DEBUG'), 16 (only 3 fields)
+by level: INFO 9, WARN 3, ERROR 5; services in order of appearance: api billing search
+errors: billing at 09:04 and 09:05; api at 09:05 and 09:14; search at 09:09
+first two requests over a second: 09:04 billing 3000ms, 09:05 billing 3000ms; 8 lines read
+all: 09:04 billing 3000ms, 09:05 billing 3000ms, 09:05 api 1502ms, 09:12 billing 61250ms; 20 lines read
+three errors in a row: 09:04 to 09:05
+13 timed entries, 70422 ms in all, slowest 61250 ms
+errors per batch of five entries: 0 3 1 1
+api: 9 timed requests, mean 272.4 ms
+-- refused arguments
+cycle([]): SeqError in cycle: there is nothing to repeat
+chunk(0): SeqError in chunk: the size must be a whole number of at least 1, got 0
+take(-1): SeqError in take: the limit must be a whole number of at least 0, got -1
+window(2.5): SeqError in window: the size must be a whole number of at least 1, got 2.5
+range(0, 10, 0): SeqError in range: the step must be positive, got 0
+drop(3): 3 4

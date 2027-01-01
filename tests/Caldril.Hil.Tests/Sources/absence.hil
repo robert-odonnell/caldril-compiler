@@ -1,0 +1,486 @@
+module absence.ts
+  export a is @a
+  export b is @b
+  export c is @c
+  export d is @d
+  export e is @e
+  export f is @f
+  export g is @g
+  export h is @h
+  export i is @i
+  export j is @j
+  export k is @k
+  export l is @l
+  export m is @m
+  export n is @n
+  export o is @o
+  export p is @p
+  export q is @q
+  export r is @r
+  export s is @s
+  export t is @t
+  export u is @u
+  export v is @v
+  export w is @w
+  export x is @x
+  export y is @y
+  export z is @z
+  export aa is @aa
+  export ab is @ab
+  export ac is @ac
+  export ad is @ad
+  export ae is @ae
+  export af is @af
+  export ag is @ag
+
+func @a(xs: string[]) -> string
+  %1 = read xs[0]                                       ; undefined where there is none
+  %2 = absent %1
+  %3 = if %2
+  then:
+    give "none"
+  else:
+    give %1
+  return %3
+
+func @b(xs: string[]) -> number
+  %1 = read xs[0]                                       ; undefined where there is none
+  const x: string = %1
+  %2 = x === undefined
+  if %2
+    return 0
+  %3 = read x.length
+  return %3
+
+func @c(xs: string[]) -> number
+  let n: number = 0
+  let i: number = 0
+  loop L1
+  test:
+    %1 = i
+    %2 = read xs.length
+    %3 = %1 < %2 as number
+    give %3
+  body:
+    %4 = n
+    %5 = i
+    %6 = read xs[%5]
+    %7 = read %6.length
+    %8 = %4 + %7 as number
+    n = %8
+  update:
+    %9 = i
+    %10 = %9 + 1 as count
+    i = %10
+  %11 = n
+  return %11
+
+func @d(xs: string[]) -> number
+  %1 = read xs.length
+  %2 = %1 > 0 as number
+  %5 = if %2
+  then:
+    %3 = read xs[0]
+    %4 = read %3.length
+    give %4
+  else:
+    give 0
+  return %5
+
+func @e(m: Record<string, number>, k: string) -> number
+  %1 = read m[k]                                        ; undefined where there is none; if plain data
+  %2 = absent %1
+  %3 = if %2
+  then:
+    give 0
+  else:
+    give %1
+  return %3
+
+func @f(m: Record<string, number>) -> number
+  %1 = read m["a"]                                      ; undefined where there is none; if plain data
+  %2 = %1 !== undefined
+  if %2
+    %3 = read m["a"]                                    ; if plain data
+    return %3
+  return 0
+
+func @g(xs: string[]) -> number
+  %1 = read xs.length
+  %2 = %1 > 0 as number
+  if %2
+    %3 = call xs.pop()                                  ; Array.pop; if it is the declared one
+    %4 = read xs[0]                                     ; if in range
+    %5 = read %4.length
+    return %5
+  return 0
+
+func @h(xs: string[]) -> number
+  let n: number = 0
+  let i: number = 0
+  loop L1
+  test:
+    %1 = i
+    %2 = read xs.length
+    %3 = %1 < %2 as number
+    give %3
+  body:
+    %4 = n
+    %5 = i
+    %6 = read xs[%5]                                    ; if in range
+    %7 = read %6.length
+    %8 = %4 + %7 as number
+    n = %8
+  update:
+    %9 = i
+    %10 = %9 + 0.5 as number
+    i = %10
+  %11 = n
+  return %11
+
+func @i(xs: string[]) -> number
+  %1 = read xs.length
+  %2 = %1 > 0 as number
+  if %2
+    %3 = call xs.pop()                                  ; Array.pop; if it is the declared one
+    %4 = read xs.length
+    %5 = %4 > 5 as number
+    if %5
+      return 1
+    %6 = read xs[0]                                     ; if in range
+    %7 = read %6.length
+    return %7
+  return 0
+
+func @j(xs: string[]) -> number
+  let n: number = 0
+  %1 = read xs.length
+  %2 = %1 - 1 as number
+  let i: number = %2
+  loop L1
+  test:
+    %3 = i
+    %4 = %3 >= 0 as number
+    give %4
+  body:
+    %5 = n
+    %6 = i
+    %7 = read xs[%6]
+    %8 = read %7.length
+    %9 = %5 + %8 as number
+    n = %9
+  update:
+    %10 = i
+    %11 = %10 - 1 as count
+    i = %11
+  %12 = n
+  return %12
+
+func @k(m: Record<string, number>) -> number
+  let n: number = 0
+  %1 = call Object.keys(m)                              ; if the global is intact
+  for each %2 of %1 L1                                  ; if it is the declared one
+    const k: string = %2
+    %3 = n
+    %4 = read m[k]                                      ; if plain data
+    %5 = %3 + %4 as number
+    n = %5
+  %6 = n
+  return %6
+
+func @l(m: Record<string, number>) -> number
+  let n: number = 0
+  for each %1 in m L1                                   ; if all is shown
+    const k: string = %1
+    %2 = k + "a" as text
+    %3 = delete m[%2]
+    %4 = n
+    %5 = read m[k]                                      ; if plain data; if the key is there
+    %6 = %4 + %5 as number
+    n = %6
+  %7 = n
+  return %7
+
+func @m(xs: string[]) -> number
+  with items %1 of xs, first 2                          ; if it is the declared one
+    %2 = read %1[0]                                     ; if in range
+    const first: string = %2
+    %3 = read %1[1]
+    %4 = missing %3
+    %5 = if %4
+    then:
+      give "x"
+    else:
+      give %3
+    const second: string = %5
+  %6 = read first.length
+  %7 = read second.length
+  %8 = %6 + %7 as number
+  return %8
+
+func @n(xs: [string, string]) -> number
+  with items %1 of xs, first 1                          ; if it is the declared one
+    %2 = read %1[0]
+    const first: string = %2
+  %3 = read first.length
+  return %3
+
+func @o(xs: string[]) -> number
+  %1 = read xs[0]                                       ; if in range
+  %2 = read %1.length
+  return %2
+
+func @p(xs: string[]) -> string | undefined
+  %1 = read xs[0]                                       ; undefined where there is none
+  return %1
+
+func @q(xs: string[]) -> number
+  let i: number = 0
+  let n: number = 0
+  loop L1
+  test:
+    %1 = i
+    %2 = read xs.length
+    %3 = %1 < %2 as number
+    give %3
+  body:
+    %4 = n
+    %5 = i
+    %6 = read xs[%5]
+    %7 = read %6.length
+    %8 = %4 + %7 as number
+    n = %8
+    %9 = i
+    %10 = %9 + 1 as count
+    i = %10
+    %11 = n
+    %12 = i
+    %13 = read xs[%12]                                  ; if in range
+    %14 = read %13.length
+    %15 = %11 + %14 as number
+    n = %15
+  %16 = n
+  return %16
+
+func @r(xs: string[]) -> number
+  %1 = read xs[0]                                       ; undefined where there is none
+  const x: string = %1
+  %2 = truth x                                          ; was string
+  %4 = if %2
+  then:
+    %3 = read x.length
+    give %3
+  else:
+    give 0
+  return %4
+
+func @s(xs: string[]) -> number
+  %1 = read xs[0]                                       ; if in range
+  const x: string = %1
+  %2 = read x.length
+  return %2
+
+func @t(xs: string[]) -> number
+  %1 = read xs.length
+  %2 = truth %1                                         ; was number
+  %3 = ! %2
+  if %3
+    return 0
+  function @t/cb
+  const cb: () => number = @t/cb
+  %4 = call @t/cb()
+  return %4
+
+func @u(xs: string[], y: string[]) -> number
+  %1 = read xs.length
+  %2 = %1 === 0
+  if %2
+    throw 1
+  %3 = call y.pop()                                     ; Array.pop; if it is the declared one
+  %4 = read xs[0]                                       ; if in range
+  %5 = read %4.length
+  return %5
+
+func @v(xs: string[]) -> number
+  let n: number = 0
+  let i: number = 0
+  %1 = read xs.length
+  let l: number = %1
+  loop L1
+  test:
+    %2 = i
+    %3 = %2 < l as number
+    give %3
+  body:
+    %4 = n
+    %5 = i
+    %6 = read xs[%5]
+    %7 = read %6.length
+    %8 = %4 + %7 as number
+    n = %8
+  update:
+    %9 = i
+    %10 = %9 + 1 as count
+    i = %10
+  %11 = n
+  return %11
+
+func @w(xs: string[]) -> number
+  let n: number = 0
+  %1 = read xs.length
+  const l: number = %1
+  %2 = call xs.pop()                                    ; Array.pop; if it is the declared one
+  let i: number = 0
+  loop L1
+  test:
+    %3 = i
+    %4 = %3 < l as number
+    give %4
+  body:
+    %5 = n
+    %6 = i
+    %7 = read xs[%6]                                    ; if in range
+    %8 = read %7.length
+    %9 = %5 + %8 as number
+    n = %9
+  update:
+    %10 = i
+    %11 = %10 + 1 as count
+    i = %11
+  %12 = n
+  return %12
+
+func @x(xs: string[]) -> number
+  let n: number = 0
+  %1 = read xs.length
+  %2 = %1 - 1 as number
+  let i: number = %2
+  loop L1
+  test:
+    %3 = i
+    %4 = %3 >= 0 as number
+    give %4
+  body:
+    %5 = n
+    %6 = i
+    %7 = read xs[%6]                                    ; if in range
+    %8 = read %7.length
+    %9 = %5 + %8 as number
+    n = %9
+    write xs.length = 0
+  update:
+    %10 = i
+    %11 = %10 - 1 as count
+    i = %11
+  %12 = n
+  return %12
+
+func @y(xs: string[]) -> number
+  %1 = read xs.length
+  %2 = %1 - 1 as number
+  %3 = read xs[%2]                                      ; if in range
+  %4 = read %3.length
+  return %4
+
+func @z(xs: string[]) -> number
+  %1 = read xs.length
+  %2 = %1 === 0
+  if %2
+    return 0
+  %3 = read xs.length
+  %4 = %3 - 1 as number
+  %5 = read xs[%4]
+  %6 = read %5.length
+  return %6
+
+func @aa(p: Spot) -> number
+  with items %1 of p, first 1                           ; if it is the declared one
+    %2 = read %1[0]
+    const x: number = %2
+  %3 = read p[1]                                        ; if plain data
+  %4 = x + %3 as number
+  return %4
+
+func @ab(s: string) -> number
+  %1 = call s.split(",")                                ; String.split; if it is the declared one
+  with items %2 of %1, first 2                          ; if it is the declared one
+    %3 = read %2[0]
+    const first: string = %3
+    %4 = read %2[1]                                     ; if in range
+    const second: string = %4
+  %5 = read first.length
+  %6 = read second.length
+  %7 = %5 + %6 as number
+  return %7
+
+func @ac(s: string) -> number
+  %1 = call s.split(",")                                ; String.split; if it is the declared one
+  const parts: string[] = %1
+  %2 = read parts[0]
+  %3 = read %2.length
+  %4 = call s.split("-")                                ; String.split; if it is the declared one
+  %5 = read %4[0]
+  %6 = read %5.length
+  %7 = %3 + %6 as number
+  %8 = read parts[1]                                    ; if in range
+  %9 = read %8.length
+  %10 = %7 + %9 as number
+  return %10
+
+func @ad(s: string) -> number
+  %1 = regex /a(b)?/
+  %2 = call %1.exec(s)                                  ; RegExp.exec; if it is the declared one
+  const m: RegExpExecArray | null = %2
+  %3 = truth m                                          ; was RegExpExecArray | null
+  %10 = if %3
+  then:
+    %4 = narrow m : RegExpExecArray                     ; was RegExpExecArray | null
+    %5 = read %4[0]                                     ; if plain data
+    %6 = read %5.length
+    %7 = read %4[1]                                     ; if plain data; if in range; if the library's type is right
+    %8 = read %7.length
+    %9 = %6 + %8 as number
+    give %9
+  else:
+    give 0
+  return %10
+
+func @ae() -> number
+  %1 = array ["a", "b"]
+  const xs: string[] = %1
+  %2 = read xs[1]
+  %3 = read %2.length
+  const n: number = %3
+  %4 = call xs.pop()                                    ; Array.pop; if it is the declared one
+  %5 = read xs[1]                                       ; if in range
+  %6 = read %5.length
+  %7 = n + %6 as number
+  return %7
+
+func @af(let a: number, let b: number) -> number
+  %1 = b
+  %2 = a
+  %3 = array [%1, %2]
+  with items %4 of %3, first 2                          ; if it is the declared one
+    %5 = read %4[0]
+    a = %5
+    %6 = read %4[1]
+    b = %6
+  %7 = a
+  %8 = b
+  %9 = %7 - %8 as number
+  return %9
+
+func @ag(xs: number[]) -> number
+  let a: number = 0
+  with items %1 of xs, first 1                          ; if it is the declared one
+    %2 = read %1[0]                                     ; if in range
+    a = %2
+  %3 = a
+  return %3
+
+func @t/cb() -> number
+  captures xs
+  %1 = read xs[0]                                       ; if in range
+  %2 = read %1.length
+  return %2

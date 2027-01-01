@@ -1,0 +1,57 @@
+parse 'as KH 10d 7c 2S': As Kh Td 7c 2s
+parse 'Ah Kh 1h': CardError [bad-rank] card 3 "1h": no rank "1"
+parse 'Qs Qx': CardError [bad-suit] card 2 "Qx": no suit "x"
+parse 'Td 9d Td 2c 3c': CardError [duplicate] card 3 "Td": Td was already given
+a hand of 'Ah Kh Qh Jh': CardError [wrong-count] "Ah Kh Qh Jh": expected 5 cards, read 4
+the best five of four cards: CardError [wrong-count] "Ah Kh Qh Jh": a hand needs five to seven cards
+Ah Jd 8c 5s 3h  high-card       ace high                   ranks 14 11 8 5 3
+Ks Kd 9h 6c 2s  pair            pair of kings              ranks 13 9 6 2
+As Ad 8s 8c Qh  two-pair        aces and eights            ranks 14 8 12
+7s 7h 7d Kc 2d  three-of-a-kind three sevens               ranks 7 13 2
+9c 8d 7h 6s 5s  straight        straight, nine high        ranks 9
+Kh Jh 9h 4h 2h  flush           flush, king high           ranks 13 11 9 4 2
+Ts Td Th 4c 4s  full-house      tens full of fours         ranks 10 4
+9s 9h 9d 9c Ad  four-of-a-kind  four nines                 ranks 9 14
+Jc Tc 9c 8c 7c  straight-flush  straight flush, jack high  ranks 11
+sorting a scrambled copy restores this order: true; strengths 012345678
+Ah Ad Kc 7s 3d v As Ac Kd 7h 2c: pair: first on rank 4 of 4, 3 v 2
+Kh Kd 7c 7s Ad v Ks Kc 8d 8h 2c: two-pair: second on rank 2 of 3, 7 v 8
+Qh Qd Qc 5s 5d v Js Jh Jd As Ac: full-house: first on rank 1 of 2, 12 v 11
+Ah Qh 9h 6h 3h v As Qs 9s 6s 4s: flush: second on rank 5 of 5, 3 v 4
+9s 8s 7d 6c 5h v 9h 8d 7c 6s 5d: straight, nine high v straight, nine high: tie
+Ad 2c 3h 4s 5d v 2d 3s 4h 5c 6d: straight: second on rank 1 of 1, 5 v 6
+Ad 2c 3h 4s 5d v Ah Kd Qc Js 9h: straight, five high v ace high: first on category
+As 2s 3s 4s 5s v 9h 9d 9c 9s Kd: straight flush, five high v four nines: first on category
+Ts Jd Qh Kc As v Qs Kd Ah 2c 3s: straight, ace high v ace high: first on category
+2s 3d + Ac Kc Qc Jc Tc: royal flush, Ac Kc Qc Jc Tc (0 from the hole)
+9s 9d + 9h 4c 4d Kh Ks: nines full of kings, 9s 9d 9h Kh Ks (2 from the hole)
+Ad Ac + Kd Kc Qh Qs Js: aces and kings, Ad Ac Kd Kc Qh (2 from the hole)
+7h 7d + 7c 5s 5d 5h Ad: sevens full of fives, 7h 7d 7c 5s 5d (2 from the hole)
+8h 9h + Th Jh Qd Kh 2s: flush, king high, 8h 9h Th Jh Kh (2 from the hole)
+board Ts 9d 8h 3c 2s, pot 101, paid out 101:
+  Ann Jh 7c (straight, jack high) wins 51; Bob Tc Td (three tens); Cyd Jd 7s (straight, jack high) wins 50
+board As Ks Qs Js Ts, pot 100, paid out 100:
+  Ann Ah Ad (royal flush) wins 34; Bob 9s 8s (royal flush) wins 33; Cyd 2c 7d (royal flush) wins 33
+board Ah 9d 7c 7s 2d, pot 90, paid out 90:
+  Ann Ac Jh (aces and sevens); Bob As Qd (aces and sevens) wins 90; Cyd Kc Qh (pair of sevens)
+the same card in two hands: CardError [duplicate] card 8 "Qh": Qh is on the table twice
+shuffled: 52 distinct cards of 52, top of the deck Kc 5c Ts Tc 4h 6h
+round 1: board 6s 5s Js 8h 2s: Cyd Ts Qc (flush, jack high) wins 100
+round 2: board 6d Qc 2d Jd Kh: Ann Jc Td (pair of jacks) wins 50; Dee Js Th (pair of jacks) wins 50
+round 3: board Js 3c 6c Ah 8h: Bob Ac 3h (aces and threes) wins 100
+round 4: board Ts Kd 7c 7h 6h: Ann Ad Ks (kings and sevens) wins 100
+round 5: board Jd Qc 7c Ac Tc: Bob 8c 8h (flush, ace high) wins 100
+stacks: Ann 225, Bob 275, Cyd 175, Dee 125; chips on the table 800; 36 cards left in the deck
+dealing 40 more cards: DeckError: cannot deal 40 cards from the 36 left (asked 40, left 36)
+                 counted formula   52 cards
+straight-flush         4       4         40
+four-of-a-kind        80      80        624
+full-house           480     480      3,744
+flush                  0       0      5,108
+straight           1,020   1,020     10,200
+three-of-a-kind    1,920   1,920     54,912
+two-pair           4,320   4,320    123,552
+pair               7,680   7,680  1,098,240
+high-card              0       0  1,302,540
+all hands         15,504  15,504  2,598,960
+C(20,5) = 15,504, C(52,5) = 2,598,960

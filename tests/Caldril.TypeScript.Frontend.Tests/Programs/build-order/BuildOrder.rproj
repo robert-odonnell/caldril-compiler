@@ -1,0 +1,6 @@
+module: BuildOrder
+language: typescript
+main: main.ts
+files:
+  main.ts
+  graph.ts

@@ -1,0 +1,8 @@
+module: MeterContracts
+language: typescript
+main: main.ts
+files:
+  main.ts
+  public.ts
+  rate.ts
+  table.ts

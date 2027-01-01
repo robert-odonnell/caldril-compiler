@@ -1,0 +1,9 @@
+module: TypedClient
+language: typescript
+main: main.ts
+files:
+  main.ts
+  api.ts
+  backend.ts
+references:
+  libraries/Contract/Contract.rhil

@@ -1,0 +1,10 @@
+module: ProtocolHandshake
+language: typescript
+main: main.ts
+files:
+  main.ts
+  segment.ts
+  errors.ts
+  link.ts
+  endpoint.ts
+  simulation.ts

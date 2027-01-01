@@ -1,0 +1,8 @@
+module: UndoBuffer
+language: typescript
+main: main.ts
+files:
+  main.ts
+  buffer.ts
+  commands.ts
+  editor.ts

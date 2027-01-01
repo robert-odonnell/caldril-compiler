@@ -1,0 +1,17 @@
+ok ocr > recognizes zero
+ok ocr > recognizes one
+ok ocr > recognizes two
+ok ocr > recognizes three
+ok ocr > recognizes four
+ok ocr > recognizes five
+ok ocr > recognizes six
+ok ocr > recognizes seven
+ok ocr > recognizes eight
+ok ocr > recognizes nine
+ok ocr > recognizes ten
+ok ocr > identifies garble
+ok ocr > converts 110101100
+ok ocr > identifies garble mixed in
+ok ocr > converts 1234567890
+ok ocr > converts 123 456 789
+16 passed, 0 failed

@@ -1,0 +1,507 @@
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser521128.ts	dd96a47cc0d9d44deef3caa7e6a16d9f4a7535225c5842e68122cac2038e96f7	1005:1:15
+tests/cases/conformance/decorators/invalid/decoratorOnUsing.ts	0a2ddbb52c6a8f6f59b3d8db84f17a6dedf0bcb1f1118cd1eaf3932164bf9b1a	1134:4:7
+tests/cases/conformance/es6/destructuring/destructuringObjectBindingPatternAndAssignment3.ts	a169ce0af0c502950430f52b3623a2097ee737207464d61475de67743778e8e5	1005:2:7	1005:6:7	1005:6:15	1005:7:12
+tests/cases/conformance/decorators/invalid/decoratorOnAwait.ts	bb40f410b001817429bde73815770b8d1b20e416ebf29451f2f2a23c11f34f19	1146:3:5
+tests/cases/compiler/errorRecoveryWithDotFollowedByNamespaceKeyword.ts	c6dec4ef5c232799fad54fe6faf569e8490353254d6f7625c6a3c5fb3b5659b2	1003:4:15	1005:9:2
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens4.ts	01f7c2a8df8faebfcdbcfa0f5bf300d326c19c27e1c2af37a78eff6483edd91d	1127:1:1
+tests/cases/conformance/es6/destructuring/destructuringParameterDeclaration6.ts	e5b990ceee98671e037f561ca81bc27968bc9ffbed08ee3bcaf2eb5c7740309a	1005:7:18	1181:9:14	1005:9:19	1109:9:21	1005:9:24	1005:9:32	1128:9:33	1359:10:16	1005:10:21
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/IfStatements/parserErrorRecoveryIfStatement3.ts	2f5e4695266b75457d4fddb577e3cc6e3b49bdfd5313760390bc9667d0a4f599	1005:4:3
+tests/cases/conformance/types/typeParameters/typeParameterLists/varianceAnnotationsWithCircularlyReferencesError.ts	667c2da4c7d63f6103135a6cae71b7e58f20fb91e518d5a05f9baf57c0bc35f5	1359:1:12
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens3.ts	ee06486b4d4ae8449264ab3fc62188ece107a73777dfc73ab4b454c81fa7b1f5	1127:1:1	1127:1:5
+tests/cases/conformance/async/es5/functionDeclarations/asyncFunctionDeclaration9_es5.ts	1a08c4f854eb13f9c7d23af41f1b1df1d77ea3fc7c8362727983ea3a6e53bf0a	1109:2:19
+tests/cases/conformance/es6/destructuring/objectBindingPatternKeywordIdentifiers02.ts	78e4e472fa4e51056a8561897e680b32abef94c0dbf7c7dbe54cd02aa0af3f35	1359:1:14	1005:1:20
+tests/cases/compiler/missingCloseBracketInArray.ts	fb6a3fb52f750e5ce08195bf3b6cac9d286964ec61a888cc4f19b77dfef9e8d8	1005:1:48
+tests/cases/conformance/scanner/ecmascript5/scannerUnicodeEscapeInKeyword1.ts	88001379cbadc757238b50f9986b407f2ae97d40ecc0ffa516d4b6079815b3b5	1260:1:1
+tests/cases/compiler/taggedTemplatesWithIncompleteTemplateExpressions4.ts	4a2989868cc9e19aad7f1ed240eae0bbad6a4198150be3227150d234fe619651	1109:5:24	1109:5:27	1005:5:28
+tests/cases/conformance/es7/exponentiationOperator/exponentiationOperatorSyntaxError2.ts	4bc6e458dac71d79eaab68d72b58230184084efaf8936917cee26a0d5265bd5f	17006:4:1	17006:5:1	17006:6:1	17006:7:1	17006:10:6	17006:11:6	17006:12:6	17006:13:6	17006:15:1	17006:16:1	17006:17:1	17006:18:1	17006:19:1	17006:21:6	17006:22:6	17006:23:6	17006:24:6	17006:25:6	17006:27:1	17006:28:1	17006:29:1	17006:30:1	17006:31:1	17006:33:6	17006:34:6	17006:35:6	17006:36:6	17006:37:6	17006:39:1	17006:40:1	17006:41:1	17006:42:1	17006:43:1	17006:45:6	17006:46:6	17006:47:6	17006:48:6	17006:49:6	17006:51:1	17006:52:1	17006:53:1	17006:54:1	17006:55:1	17006:57:6	17006:58:6	17006:59:6	17006:60:6	17006:61:6	17007:63:1	17007:64:1	17007:65:1	17007:66:1	17007:67:1
+tests/cases/compiler/exportInFunction.ts	ce1df26b615178060923432103132908632239350a3d6006d50668a25fad1cab	1005:3:1
+tests/cases/conformance/decorators/invalid/decoratorOnArrowFunction.ts	0980e75249f38ac2d0f5dd06b692a6a2822e1957dc9a364c4b7d8543aa291265	1109:3:16
+tests/cases/conformance/es6/templates/templateStringInFunctionParameterTypeES6.ts	bb8c5aa17862d920a19c1f1415471123cabe6fe85e9921c451d14126297728f9	1003:1:12
+tests/cases/conformance/classes/classStaticBlock/classStaticBlock26.ts	cff707bd8ea8d21c629abb5117979d91b6cbce1d712b3bc4cc71248f9158df7e	1109:3:14	1109:9:18	1109:13:19	1005:17:18	1109:20:14	1003:21:15	1109:21:20	1109:25:26	1005:25:28	1109:26:27
+tests/cases/compiler/isLiteral1.ts	968fa9c934e7f745a1cd1c2bef274147bf3c4f11b4e9603039a3a132954fca3b	1121:1:17
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser509669.ts	c83896ec297b4cf66a3419b817c8a6da24da280c33c80d6623d182573d36f615	1005:2:17
+tests/cases/conformance/parser/ecmascript5/IndexMemberDeclarations/parserIndexMemberDeclaration10.ts	4f276a9c6bf23d8106bc0ed927761bc42a8f602c3b2e53ecdf695bec3b77dab2	1434:2:11
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArrowFunctions/parserX_ArrowFunction1.ts	12085ab7d419241b0d8d7202e50592086f30c47353166a6c149ece6e565285b4	1110:1:13
+tests/cases/compiler/functionTypesLackingReturnTypes.ts	d8279ef436100d7888772a70b5ec6f5c3a671a037df075d4521f48c0757e1ff0	1005:2:17
+tests/cases/conformance/classes/members/privateNames/privateNameNotAllowedOutsideClass.ts	78d0f51b7b96d2e2cf9d744ea00ee79ffbe1ac0cd930006bb8a5e613dfb49418	18029:1:7
+tests/cases/conformance/es6/templates/templateStringUnterminated5_ES6.ts	d8aa01ad823fe3ee5c5ccf46fb36c2143102ad1580f4eaea4ee0179bf839a01a	1160:1:8
+tests/cases/conformance/expressions/literals/strictModeOctalLiterals.ts	92d0bbe13c37147b54246880640dce20416c2a2662afafa199e0856f95e70ae4	1121:2:14	1121:4:16	1121:4:21
+tests/cases/compiler/parseInvalidNames.ts	b7f897a4d4c798623360758e0ffd80224b9dfc0f23d373126ac3bc004f4b3719	2819:1:11	1005:1:15	2427:2:11	1005:2:15	2457:3:6	1005:3:10	1128:5:1	2819:5:18	1005:5:22	1128:6:1	2427:6:18	1005:6:22	1128:7:1	2457:7:13	1005:7:17
+tests/cases/compiler/unusedLocalsAndParameters.ts	f40f3444d222c59684979d580bd0285cc1df947ace4a4bf9146ca9f8606bbbef	1005:90:14	1005:91:6	1109:92:1
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArgumentLists/parserErrorRecovery_ArgumentList4.ts	c5f776da209315a000e897a30510272c4447f72075568518c0a411165047faf4	1005:3:4
+tests/cases/compiler/errorRecoveryInClassDeclaration.ts	c65a4957317c23bcd2659a714475a1787e2b060513f0ac856b3f55360bdb9f05	1005:4:20	1005:4:27
+tests/cases/conformance/classes/classDeclarations/classHeritageSpecification/classExtendsEveryObjectType2.ts	da3857bfd890a05a7d5c8dee78202c8992c463e0420c3cd4471604d80fa22ea6	1005:1:31
+tests/cases/compiler/missingCloseBrace.ts	293c7940a27760d1d1809d918804f4799c6288c76a76afd785864cd832eae67e	1005:9:1
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserUnterminatedGeneric1.ts	5750d16a19059055d53b6faeac1942d0953d2e4c25b70359b1c0f0e6eea8bf82	1005:2:54
+tests/cases/conformance/es6/templates/templateStringInModuleName.ts	7b2581c23f17a0474b80ea2ff9a5e65d9881e705ec4930d3affde84482e29f8d	1443:1:16	1443:4:16
+tests/cases/compiler/taggedTemplatesWithIncompleteNoSubstitutionTemplate2.ts	a29bd84c6441dcf9ed69c52f5ab24e8033f39406f7e5520cf3b9b36f509826a1	1160:5:4
+tests/cases/compiler/expressionWithJSDocTypeArguments.ts	8f61f2f08ab85b0251c33dae29bc83c2fd0157ccb553a367a449ae431144eb3f	1110:9:22	1110:14:29	1110:19:22	1110:24:29
+tests/cases/conformance/expressions/typeGuards/typeGuardFunctionErrors.ts	67e5c9deaf8526085fd75fc996c20e3e6054d28e43a2a5e5d0d48f5203ea178b	1144:17:57	1434:17:60	1131:30:5	1128:31:1	1005:95:11	1005:95:14	1005:96:18	1005:96:21	1144:97:22	1434:97:25	1005:119:25	1128:120:1
+tests/cases/conformance/es6/functionPropertyAssignments/FunctionPropertyAssignments2_es6.ts	afc20a6ec3a544e1ff8eb9d29a067008399b2d34b5e6b2f5abf7170c14e9c241	1003:1:12
+tests/cases/compiler/unexpectedStatementBlockTerminator.ts	16a9646585337178733095804e027fa59a70056e54b9f4d73d876ee66edbc89f	1128:4:1
+tests/cases/compiler/interfaceNaming1.ts	d37388ba0edcf07a981f570c4febcf687f570de9963d572a289ea8874ca2d3e7	1438:1:11
+tests/cases/conformance/async/es6/asyncArrowFunction/asyncArrowFunction8_es6.ts	f570b26a1b6731b8aaae02a7c04e6eebc94ddb0b80d50896129463e2c72fe47e	1109:2:19
+tests/cases/conformance/es6/templates/templateStringWithEmbeddedYieldKeyword.ts	bb58ee5a33cf029a6b4399525db0f12913a52aee44f5f5baa2d799ae97e1c3ec	1005:1:15
+tests/cases/conformance/parser/ecmascript5/Expressions/parserUnaryExpression5.ts	1b5f0eb75c9456adb7fe087a9b1bf4c19eaa3ced3af0b30608c6999d4c658e23	1109:1:4
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/IfStatements/parserErrorRecoveryIfStatement4.ts	eea7044ca02ade0837a7cb5fc91ff3f1e0d8cf9eebc511d97a09a3f5da14a05a	1109:4:3
+tests/cases/conformance/parser/ecmascript5/parserS7.9_A5.7_T1.ts	4242562e7bd6faf4b324da122ca3dc6161dfbee2a700aa4b8bd6f7d5379f36f8	1109:17:1
+tests/cases/conformance/parser/ecmascript5/MissingTokens/parserMissingToken2.ts	1aa8057576692ba2ce5c25b35d897c8a88173c644d9742b75bc5dcd0a23f0f97	1161:1:1
+tests/cases/compiler/typeAliasDeclareKeywordNewlines.ts	bc83e55a95090f77cbb229f42d9ee720ba26da3e5cf6688bbf0d602c5b32fa04	1142:6:1
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates07.ts	f686b027e440d8f2a536e9fe4a918fe1dd38eca7d6cb3e8b85d2f3bed3882c75	1198:3:13
+tests/cases/conformance/expressions/unaryOperators/incrementOperator/incrementOperatorWithAnyOtherTypeInvalidOperations.ts	0263ad1eade3808ad021f650a6b41f5f0eeb4eec242ddc6f4cfd4a0ebfd990b2	1005:67:7	1109:67:9	1005:68:7	1109:68:9	1005:69:10	1109:69:12
+tests/cases/compiler/declarationEmitUnknownImport2.ts	8ef4bf499e5fd70a3114b7bf20912eb32af3a548e4cbc7a0233829f436b059f0	1005:1:12	1005:1:17
+tests/cases/conformance/scanner/ecmascript5/scannerNumericLiteral2.ts	938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4	1121:1:1
+tests/cases/compiler/octalLiteralAndEscapeSequence.ts	a3d3b0a1e9216137f38d1817c27241bac37d17d39f176734609934ab0b571aaf	1121:1:1	1121:2:1	1121:3:1	1121:4:1	1121:5:1	1121:6:5	1121:7:5	1121:8:5	1121:9:5	1121:10:5	1121:11:4	1121:12:4	1121:13:4	1121:14:4	1121:15:4	1487:18:2	1487:19:2	1487:20:2	1487:21:2	1487:22:2	1487:23:2	1487:24:2	1487:26:2	1487:27:2	1487:28:2	1487:29:2	1487:30:2	1487:31:2	1487:32:2	1487:34:2	1487:35:2	1487:36:2	1487:37:2	1487:38:2	1487:39:2	1487:40:2	1487:41:2	1487:42:2	1487:43:2	1487:44:2	1487:45:2	1487:46:2	1487:47:2	1487:48:2	1487:49:2	1487:50:2	1487:51:2	1488:52:2	1488:53:2	1487:54:2	1487:55:2	1488:56:2	1488:57:2	1487:58:2	1487:59:2	1487:60:2	1487:61:2	1487:62:2	1487:63:2	1487:64:2	1487:65:2	1487:66:2	1487:67:2	1487:68:2	1487:69:2	1487:70:2	1487:71:2	1487:72:2	1487:73:2	1487:74:2	1487:75:2	1487:76:2	1487:77:2	1488:78:2	1488:79:2	1487:80:2	1487:81:2	1488:82:2	1488:83:2	1487:84:2	1487:85:2	1487:88:2	1487:89:2	1487:90:2	1487:91:2	1487:92:2	1487:93:2	1487:94:2	1487:96:6	1487:97:6	1487:98:6	1487:99:6	1487:100:6	1487:101:6	1487:102:6	1487:104:2	1487:105:2	1487:106:2	1487:107:2	1487:108:2	1487:109:2	1487:110:2	1487:112:6	1487:113:6	1487:114:6	1487:115:6	1487:116:6	1487:117:6	1487:118:6
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ObjectLiterals/parserErrorRecovery_ObjectLiteral5.ts	2b7dd3bf779403073b1dc5f05db66495415435e5e522436e026feac265724f4d	1005:2:7	1005:2:8
+tests/cases/conformance/enums/enumErrors.ts	8a23fef2aa9187e67fd9f338a302b8513b7c0ca55b35c167774c8eb2b8904350	1357:48:18	1357:49:24	1357:50:28	1357:50:31	1357:53:16	1357:53:22	1357:53:30
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserEqualsGreaterThanAfterFunction2.ts	02c278858409636477aab3a533ed96dfcb182e23fe09e7d0917c77cf40e4b712	1003:1:10	1005:1:13	1005:1:17	1005:1:18
+tests/cases/conformance/parser/ecmascript5/RealWorld/parserharness.ts	f13df1fd16e8b72b3a57c5fe6bdcaf2a95e6e9638b41016d4cd4756c678fd360	1128:1430:9
+tests/cases/compiler/missingCloseParenStatements.ts	9cc8c7ebc218efb15fa5b4f1f733ab020b42bcde9a60b53ec3c9521b9ebc3eae	1005:2:26	1005:4:5	1005:8:39	1005:11:35
+tests/cases/conformance/scanner/ecmascript5/scannerS7.4_A2_T2.ts	e8c4ffbcc216173b374ff35719395d5f09b5695ce9b4a6bfc6c5dd32604fa475	1010:14:1
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserUnfinishedTypeNameBeforeKeyword1.ts	2c47f34c46ab480becd3f365fdc9f961b763cd41c51269763b98fbe98e3a9d31	1003:1:20
+tests/cases/conformance/es6/templates/templateStringInPropertyNameES6_2.ts	9ad5d9ac5cd7a026b59dc9c662c9cc9f0a8b06dbbb95da7fb4cfbdd308d66f9b	1136:2:5	1005:2:32	1134:2:34	1128:3:1
+tests/cases/conformance/es6/templates/templateStringUnterminated3.ts	c17e0a9f1fdfab5d7bc802446b10707592c7d7e465e8962c9de3cdaf23fda470	1160:1:4
+tests/cases/conformance/interfaces/interfaceDeclarations/interfacesWithPredefinedTypesAsNames.ts	ee5baca7c439faf9f0b38f16e07d3c66a6982b33199dcd9e05d0108a2e0a54a7	2427:5:11
+tests/cases/compiler/superInLambdas.ts	05450bbe6daa7724f19c978027791eea0e188c68872dd760b8efd23bd425cd35	1034:61:34	1034:65:34
+tests/cases/conformance/ambient/ambientModuleDeclarationWithReservedIdentifierInDottedPath.ts	f1834d54783927edc7f9fc7e2fb9c12de47b21544d1194444fb308cf85447e9a	2819:11:19	1005:11:28
+tests/cases/conformance/es6/templates/templateStringInFunctionParameterType.ts	bb8c5aa17862d920a19c1f1415471123cabe6fe85e9921c451d14126297728f9	1003:1:12
+tests/cases/conformance/scanner/ecmascript3/scannerES3NumericLiteral2.ts	938db8c9f82c8cb58d3f3ef4fd250036a48d26a712753d2fde5abd03a85cabf4	1121:1:1
+tests/cases/conformance/async/es2017/asyncArrowFunction/asyncArrowFunction6_es2017.ts	5afb3803a4284f9e6fc9dc928e2a885ad905cde3ac0e5685621a9eb2707a01ab	1109:1:27
+tests/cases/compiler/objectLiteralWithSemicolons5.ts	acb1fc34f83c3a226677d2783f331d72cdb94ef567ca31396e669901aa745281	1005:1:20	1005:1:26	1005:1:41
+tests/cases/conformance/parser/ecmascript5/Expressions/parserTypeAssertionInObjectCreationExpression1.ts	4d0d5d39e2a1485c306185787b1ebcd6997e5e1511d0f3211e19ce7fa138feef	1109:1:5
+tests/cases/compiler/enumWithParenthesizedInitializer1.ts	0c774b7e95ad69830871dfefab826b0d93c5fd07a4ce99a220799a4cda069c17	1005:3:1
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ClassElements/parserErrorRecovery_ClassElement3.ts	a1886c4d3425e8b2e1cea22345253196c462bae319b1a6d07a2ff7281ee5a170	1127:2:4	1109:6:4	1127:7:4	1005:7:5
+tests/cases/conformance/parser/ecmascript5/MemberVariableDeclarations/parserMemberVariableDeclaration2.ts	07c7071fa720d7cfc16599cf2355faf7690bc89e7980b335a113fd44e91529c7	1434:2:10
+tests/cases/conformance/es6/shorthandPropertyAssignment/objectLiteralShorthandPropertiesErrorWithModule.ts	855ef469a0d83d349935161ed54a2f5d8d0b14551a59813f7f147c845a87be61	1005:10:10
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/SwitchStatements/parserErrorRecovery_SwitchStatement2.ts	3e384d146156a3f10f0d7055b08d38a769f2d27809d2b35cc68b3d7876eef57e	1130:5:1	1005:6:2
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser512325.ts	546b9eef94fcc0ad819357b476c6769ca655fb61adfbba13f23f5f899e97ceba	1005:1:22
+tests/cases/compiler/templateLiteralEscapeSequence.ts	ec8596613f77e2f500ff2af838b2beaf9601ea7265287f62c0ce8573965d5139	1125:3:4	1125:4:5	1125:5:6	1125:6:7	1125:8:5	1198:9:5	1125:10:4	1125:11:5	1125:13:8	1125:14:9	1125:15:10	1125:16:11	1125:18:9	1198:19:9	1125:20:8	1125:21:9	1125:23:4	1125:24:5	1125:25:6	1125:26:7	1125:28:5	1198:29:5	1125:30:4	1125:31:5	1125:33:8	1125:34:9	1125:35:10	1125:36:11	1125:38:9	1198:39:9	1125:40:8	1125:41:9	1121:85:8	1121:86:8	1121:87:8	1121:88:8	1121:89:8	1121:90:7	1121:91:7	1121:92:7	1121:93:7	1121:94:7
+tests/cases/compiler/es6ImportParseErrors.ts	62c0bd0c48fc82b8ee608fe9c46016a2a667b9f1922633905448a48329f7e0ce	1128:1:1
+tests/cases/conformance/classes/classDeclarations/classWithPredefinedTypesAsNames2.ts	50893b3c031325edaaae35282833bd312f9472ff90939b9b8b59e40624841fa6	1005:3:7
+tests/cases/conformance/async/es5/asyncArrowFunction/asyncArrowFunction8_es5.ts	f570b26a1b6731b8aaae02a7c04e6eebc94ddb0b80d50896129463e2c72fe47e	1109:2:19
+tests/cases/conformance/parser/ecmascript5/StrictMode/octalLiteralInStrictModeES3.ts	5170aac2d665ff563c233eeaf4dd1ba935f7980f46cdf7dfa478f0551e6fbda8	1121:2:1
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArgumentLists/parserErrorRecovery_ArgumentList1.ts	227cae157c795645e7a3e76506cd902e287492c4f406e8f0aa8e402248275fca	1135:3:4
+tests/cases/compiler/enumMemberResolution.ts	2c5f42a612a1b8935eb78bea538713349a6c3f73d692bab6b0d1cde053fc6d81	1003:4:29
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/AccessibilityAfterStatic/parserAccessibilityAfterStatic6.ts	0f9d26fa153948d309cb981a7d41d5b4ad64f3337bb6b553fb8db9bf98c9f418	1005:3:14
+tests/cases/conformance/parser/ecmascript5/Generics/parserMemberAccessOffOfGenericType1.ts	fd86094362531a29517b9576cee1d50585faad811c2036ddbbed582eb70d31cd	1477:1:13
+tests/cases/conformance/parser/ecmascript5/MemberFunctionDeclarations/parserMemberFunctionDeclaration2.ts	cc6b1df1be68a6f83a4e2c95cb432c91b33a06c3c4428e5425edc909f14772ec	1434:2:12
+tests/cases/compiler/reservedWords2.ts	fa0b762601f0280e5b3fabc8f719b51a2e34890327058694f408ac92e80ed220	1109:1:8	1005:1:14	1005:1:31	1359:2:14	1005:2:20	1005:2:25	1389:4:5	1109:4:12	1359:5:10	1005:5:18	2819:6:11	1005:7:11	1005:7:19	1005:8:10	1005:8:30	1181:9:6	1005:9:14	1005:9:18	1128:9:20	1359:10:6	1359:11:12	1359:12:13	1138:12:17
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/VariableLists/parserInvalidIdentifiersInVariableStatements1.ts	0d66da6d1d327bc39abd3d7b86d13ac9df901171cad9ee4907bf07c8049e3f03	1389:1:5	1389:3:5	1005:3:10
+tests/cases/compiler/es6ClassTest9.ts	ae95e06d60fdec61623299902cd08a64167028d53eb004e6bf7042e92efcc900	1005:1:18	1109:1:19
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserUnterminatedGeneric2.ts	ea107937351f14f8070107e284807f303a29ab2edbc4209562ca4c31afa44f12	1435:2:5	1005:3:42	1005:4:23	1005:4:35	1005:4:41	1005:8:54
+tests/cases/compiler/superAccess2.ts	2cc2dad10ee639c661727952f2d5d07312ac1396451cbc2b588324f4c5572505	1034:7:15	1034:8:22	1034:11:33	1034:11:45	1034:11:64	1034:15:19	1034:20:26
+tests/cases/conformance/scanner/ecmascript3/scannerES3NumericLiteral3.ts	585a3b52d8e6406b7eb592316b47b18dcd2d3f390555560c1c580d4418ad5b0d	1121:1:1	1005:1:3
+tests/cases/compiler/validRegexp.ts	7316bc1882fe5540f3079b6ef1c6d150831ce498e7b56d4dc5c9be18df239c43	1005:1:24
+tests/cases/conformance/parser/ecmascript5/parserRealSource11.ts	d89ca5b0dd479751b093d9ca1b94b8ca51baf84894f424f6e3c7e10de509bc01	1011:193:41	1011:1009:46	1011:1024:48
+tests/cases/compiler/invalidUnicodeEscapeSequance.ts	07f5cce16c2a514f13a0be70db1c0cdc6b22312d0294d66814fb66a3fd132ce1	1127:1:8
+tests/cases/conformance/scanner/ecmascript5/scannerNumericLiteral3.ts	585a3b52d8e6406b7eb592316b47b18dcd2d3f390555560c1c580d4418ad5b0d	1121:1:1	1005:1:3
+tests/cases/conformance/expressions/operators/incrementAndDecrement.ts	f8ec58b4d393de12ad600738eba3445a6db548616f76d9acf478404eeb432f27	1005:8:5	1005:11:5	1005:14:5	1005:17:5	1005:24:4	1109:24:6	1005:25:4	1109:25:6	1005:26:4	1109:26:6	1005:27:4	1109:27:6	1005:34:4	1109:34:6	1005:35:4	1109:35:6	1005:36:4	1109:36:6	1005:37:4	1109:37:6	1005:44:4	1109:44:6	1005:45:4	1109:45:6	1005:46:4	1109:46:6	1005:47:4	1109:47:6	1005:55:4	1109:55:6	1005:56:4	1109:56:6	1005:57:4	1109:57:6	1005:58:4	1109:58:6
+tests/cases/conformance/classes/members/privateNames/privateNameHashCharName.ts	d5348256526835b79bcdb507183c3f4b7922dca56206bdbffc56d26581574814	1127:1:1	1127:4:5	1127:7:14
+tests/cases/conformance/async/es6/functionDeclarations/asyncFunctionDeclaration6_es6.ts	a9132131244c951f1b1eaab9f2738e3d45e56fbbeab7fe83bc4e20a8a7b0b945	1109:1:29
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/Expressions/parserErrorRecovery_Expression1.ts	fb6dc02e0cc3dee1b172431bcf397bbdc5ae7f20cf54a455607174ba2a6e42ee	1109:1:10
+tests/cases/conformance/parser/ecmascript6/ComputedPropertyNames/parserComputedPropertyName30.ts	7e7631cf2eace3c97c0d60d3dcd62f4231752933910830502cbc8d9b8c9a2e86	1357:4:5
+tests/cases/compiler/conflictMarkerTrivia4.ts	91b9be1d15e150ee31c2b5cb065e266ce48bb7f6ab7980b071a2138f19811c75	1185:2:1	1109:1:16
+tests/cases/conformance/async/es6/functionDeclarations/asyncFunctionDeclaration10_es6.ts	1bb89123d0dd989e4926390aeae9540971febda35ab1ce03b6616ea1c1126229	1109:1:30
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity14.ts	f0a23cb1764630861890c20450048b60b37214f8c91e1d0d887e7c414d3f4cfe	1109:2:1
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens17.ts	5247453ddb7241fbac6ae8584c56de7cf973a9283b76873500093cdb628da5ec	1127:1:8	1005:1:9
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens9.ts	79f856bd7c721135d9a24dbb7b94e65847c1ed559897832921e5295385b81716	1127:2:9
+tests/cases/conformance/es6/memberFunctionDeclarations/MemberFunctionDeclaration4_es6.ts	37619a48db7f8f9c63ba4d29ebf81e080947af1abd827d96c54f9e9060f4bcf7	1003:2:5
+tests/cases/conformance/scanner/ecmascript5/scannerNumericLiteral6.ts	fb346aaddef670dedd5e4209580bc32df6dde4b89ba9abd9a18fe3e0779cbb9f	1124:1:4
+tests/cases/conformance/jsdoc/jsdocDisallowedInTypescript.ts	f2efba26ad74aa0566cec662a52747dcbb4fe6711ef97698bb6867b997f625a4	1005:7:28	1109:7:32	1005:7:48	1128:7:49	1005:10:26	1005:10:56	1110:14:13	1005:15:16	1005:15:32
+tests/cases/compiler/superErrors.ts	e67a5abd365b086c77b138ff2536f16fd5fe8cfe6a83b0f8d94d9cba8724a8ac	1034:3:18	1034:4:24	1034:5:36	1034:31:41	1034:43:41	1034:47:22	1034:48:28	1034:49:40
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ObjectLiterals/parserErrorRecovery_ObjectLiteral3.ts	647c7712b85156793fe2c55bc4ac3dc191344055a9324bd8dbe7596ed670d2d2	1109:2:1	1005:2:7	1005:2:8
+tests/cases/conformance/es6/binaryAndOctalIntegerLiteral/invalidBinaryIntegerLiteralAndOctalIntegerLiteral.ts	4f9eb923d85e71ad713722df4a330918e5105b7d0213fce6f5a16b12329088a2	1177:2:16	1177:3:17	1178:4:15	1178:5:15
+tests/cases/compiler/intTypeCheck.ts	f35b128139ea73f99887dffdeeac0402d6f8ee13d1069fb39e977aa184414295	1109:106:20	1109:120:21	1109:134:21	1109:148:21	1109:162:21	1109:176:21	1109:190:21	1109:204:21
+tests/cases/conformance/es6/destructuring/objectBindingPatternKeywordIdentifiers03.ts	5e08864d52effae64f6ac42c963d7f1124b6248a749809db1de6e8910a5cf4ae	1005:1:15
+tests/cases/compiler/overloadConsecutiveness.ts	38e601bc4174f8fa12c351af6d9b0332a273eabba61fcba42faf9471e0980752	1144:3:14	1144:4:14	1128:5:17	1144:8:6	1144:9:6	1068:10:9
+tests/cases/conformance/expressions/unaryOperators/decrementOperator/decrementOperatorWithAnyOtherTypeInvalidOperations.ts	72b703f9625382027eca7e4d2078b658e5a8af9455c49949ce1111f9e001fdbf	1005:67:7	1109:67:9	1005:68:7	1109:68:9	1005:69:7	1109:69:9	1005:70:10	1109:70:12	1005:71:10	1109:71:12	1005:72:10	1109:72:12
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity9.ts	c6969623d08d5b86d688a5ca814f0b73be7e726386dacc242179aac63eec1c1d	1109:2:1
+tests/cases/compiler/interfaceDeclaration4.ts	902bd613fbeb769ed9a9144fb3358b2b1bb76eca82758babb58435508f5ed010	1005:39:14	1434:39:15
+tests/cases/conformance/parser/ecmascript6/ComputedPropertyNames/parserComputedPropertyName1.ts	fb332151fa506bc17f0a3c09ae7732fda825cb6968b9e1a2ff895ad41e0105b6	1005:1:15
+tests/cases/compiler/multipleClassPropertyModifiersErrors.ts	79742a3b877cb67333e204dd7d03ccafc557baba1aae21ab4648088130f5fb96	1434:4:9
+tests/cases/compiler/fatarrowfunctionsErrors.ts	0d2a46a0e0f428b75eed42209398b4142f93140f00770ec3a1bb4081beffe35f	1005:2:8	1005:2:18	1005:2:19	1005:5:10	1005:5:18	1005:9:19	1005:10:27	1005:11:21	1005:12:23
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates12.ts	1d09053dded93505d72f1a9b39c0be226a298e1e2d78584814feebd8d0582a9e	1198:1:13
+tests/cases/conformance/es6/templates/templateStringInPropertyNameES6_1.ts	0c431243914382e4b2945aca1585c69fa82398189ce7def546eeeb340531d730	1136:2:5	1005:2:8	1134:2:10	1128:3:1
+tests/cases/compiler/malformedObjectDestructuringAssignmentClassFields.ts	4862561abbce12378b80652aabe943d9f5c9ab58a3aa23e19fe34e062bd0fa9f	1005:1:6	1127:1:7	1109:1:10	1005:2:1
+tests/cases/conformance/es6/functionPropertyAssignments/FunctionPropertyAssignments3_es6.ts	aec43d8fe486fb8e647d6c5c7c657f06568b73c15f911c2f9bb1eb685c12d941	1003:1:12
+tests/cases/conformance/parser/ecmascript5/EnumDeclarations/parserEnum4.ts	5b42e07be2c440d2ca8e57ea36ab4284dc00222d6b947100d04d97128bef71f2	1132:2:9
+tests/cases/conformance/async/es6/functionDeclarations/asyncFunctionDeclaration7_es6.ts	944ffff3d5a91fc92b076e6ba47b73d9ae493c6b65cd95e09dea4b7acba5022c	1109:3:31
+tests/cases/conformance/classes/nestedClassDeclaration.ts	7711cf9f429b8225316c2e08e8083421af6e6cfcdc7ce7572c7fd6bc27797c75	1068:5:5	1128:7:1	1005:15:11	1005:15:14	1128:17:1
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens16.ts	d726f1ae4f5b2d629c2c140ac13662a05ecbf89b9e68c460f3860aec5c1d677c	1005:1:6	1434:1:8	1127:2:22	1109:3:3	1138:6:5	1109:8:14
+tests/cases/conformance/classes/indexMemberDeclarations/privateIndexer2.ts	1e4486564996bba74ad3ea74d1f3883d65c35af9e97497f7a969d022e57e8e95	1005:4:15	1005:4:23	1136:4:24	1005:4:32
+tests/cases/compiler/invalidLetInForOfAndForIn_ES5.ts	ad9603636d5541344bc0a87dd2d1a4f8f82b360422eee67ca1541d7d52e30b58	1005:5:13	1181:5:14	1005:5:19	1128:5:20
+tests/cases/compiler/enumConflictsWithGlobalIdentifier.ts	5301a676a1423381a0e8700298ff37244860429a1a3c43f07261244d4900679b	1003:4:29
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ParameterLists/parserErrorRecovery_ParameterList2.ts	4b5ab0a5ff8c25b4650ab4fd1ae5a2aee4190640baf8cfa0e2ce6afd6c4f8cdc	1005:2:2
+tests/cases/compiler/throwWithoutNewLine1.ts	7b0456581bef4cb1f0e2c9c52ab9a3d80989f8aabe74e609d3cc183c365363de	1109:1:6
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens2.ts	b11b4ca186c00769a40d69f084d0f73538b4c3942e13b0ae9b7c5ff763876e3c	1127:1:1	1127:1:2
+tests/cases/conformance/expressions/literals/literals.ts	e2a7ba8dbace826027f32e54c6f2caa2496e4dfd7a01e2ee94be8b945cdd4fe8	1121:19:9	1121:24:9
+tests/cases/conformance/importAttributes/importAttributes4.ts	77fb6327ac09f0d699cb812282a3f1882ee26b5683e8d54cebcafb19ba0c359e	1005:1:34
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/TypeArgumentLists/TypeArgumentList1.ts	09990af8b542789017aa374f87eb4072a566de44bd8c28f35efc24d2e15e0c79	1127:1:9
+tests/cases/conformance/parser/ecmascript5/ArrowFunctionExpressions/parserArrowFunctionExpression2.ts	42a82dfeb817bbf93bd203e2fbb888b3988e64af030e9dac92ecce567c634fd0	1005:1:15
+tests/cases/compiler/disallowUnerasableAssertion.ts	1cbc53b0be97cbf3e12f08b64bc4832157c91ff1ff8a4e624a8d5b83dd6d2a51	1005:9:36	1005:10:43	1005:33:37	1005:34:44	1005:41:37	1005:42:44	1005:47:43	1005:48:57	1005:71:44	1005:72:58	1005:79:44	1005:80:58
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/SourceUnits/parserErrorRecovery_SourceUnit1.ts	355ccb9d05356cf891c34b38dca70a581df60978bed23b8198261bdb25822ed1	1128:3:1
+tests/cases/conformance/classes/members/accessibility/privateInstanceMemberAccessibility.ts	21fec26cb0960f98440cd54f60c2aa9d7f5bf27103edd8a9357cb02fb5a44848	1442:12:12
+tests/cases/conformance/async/es6/functionDeclarations/asyncFunctionDeclaration9_es6.ts	1a08c4f854eb13f9c7d23af41f1b1df1d77ea3fc7c8362727983ea3a6e53bf0a	1109:2:19
+tests/cases/conformance/es6/templates/templateStringUnterminated5.ts	d8aa01ad823fe3ee5c5ccf46fb36c2143102ad1580f4eaea4ee0179bf839a01a	1160:1:8
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArrowFunctions/ArrowFunction1.ts	12085ab7d419241b0d8d7202e50592086f30c47353166a6c149ece6e565285b4	1110:1:13
+tests/cases/conformance/classes/classDeclarations/classBody/classBodyWithStatements.ts	859c8113316e125de3091a77f85e14940719ce065071b116ca8264e87c02229b	1068:2:5	1128:3:1	1068:6:5	1128:7:1
+tests/cases/conformance/async/es5/asyncArrowFunction/asyncArrowFunction9_es5.ts	90805a0a12ad445f03f20f56e4161efd4d2c413d22c436d61ce9b1da6ed6de53	1005:1:37	1005:1:46	1109:1:53
+tests/cases/compiler/moduleKeywordRepeatError.ts	a6b44fee2a76eaac112e0e90c6c569f6d473ee8489b6bc606688138e17a8d6da	1005:3:15
+tests/cases/compiler/numericLiteralsWithTrailingDecimalPoints02.ts	3de7cf0a7f16a512ec04e350bde9aa9fabab5f3bc8e967d497e823f639ce3a35	1351:3:3	1351:9:15	1005:9:23	1109:9:24
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings19.ts	2018a73d8e2a84d93d04f6f9232496d4f7a25fb95a7094b893146222ce777ba0	1125:1:13
+tests/cases/conformance/parser/ecmascript5/MissingTokens/parserMissingToken1.ts	18bc24ab5b4f678fa66878e41287546f0ca56cde81d14434e50faf7cd42a3420	1109:1:5	1005:1:12
+tests/cases/conformance/parser/ecmascript5/parserKeywordsAsIdentifierName2.ts	0597e61b741c0f36b9120f0e7ec5fde3ea1315667f3fd3318fb182d8b8ca62dc	1010:2:12
+tests/cases/conformance/statements/tryStatements/invalidTryStatements.ts	3c8fcff90c9ceac65d8de13c8e7026c0902967010b46288c75f46573aa110340	1005:2:5	1472:6:12	1005:10:5	1005:11:5	1005:15:5	1005:17:5	1003:19:20
+tests/cases/conformance/classes/constructorDeclarations/superCalls/derivedClassSuperCallsInNonConstructorMembers.ts	3a858f8d37ca02373d78d9190c9139afdfa1ffc82f312c9e44b8495b9d23c63f	1441:8:13	1068:8:14	1441:20:20	1068:20:21
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens12.ts	9ec030a32d1b840f2621dc486eb68f8a9f1637d92b43b0e2dab6931b0e5a3c9d	1127:1:1	1127:1:3	1127:1:5
+tests/cases/conformance/es6/templates/templateStringInObjectLiteral.ts	908a0282abce2897245b050e26381c10744a348e4e204b797dd73475f6933bd9	1136:3:5	1005:3:8	1134:3:10	1128:4:1
+tests/cases/conformance/es7/exponentiationOperator/exponentiationOperatorInTemplateStringWithSyntaxError1.ts	86365cc464d8c71f54c4af2a00344a88fb56af039b6731755647c7a19f3b72be	17006:7:8	17006:8:4	17006:9:4	17006:10:4	17006:11:4	17006:12:4	17006:14:4	17006:14:21	17006:15:4	17006:15:23	17006:16:4	17006:16:23	17006:17:4	17006:17:25	17006:18:4	17006:18:28	17006:19:8	17006:19:36	17006:21:4	17006:21:34	17006:22:4	17006:22:36	17006:23:4	17006:23:36	17006:24:4	17006:24:38	17006:25:4	17006:25:41	17006:26:8	17006:26:49
+tests/cases/compiler/ambiguousGenericAssertion1.ts	53706a203b0cedb2b9b028b109ee1e16955fcab6b0869c7cb42d721c684d5bf5	1109:4:10	1005:4:16	1005:4:19	1005:4:21
+tests/cases/compiler/fatarrowfunctionsOptionalArgs.ts	be7e28f27106e86ab9cf4b6fb281c7acf5314436797b01166ee661f792ac95da	1005:88:23	1005:88:38
+tests/cases/compiler/taggedTemplatesWithIncompleteTemplateExpressions1.ts	79e45499f0422db8f15d9ab0e9bd5dff459f7af0c874dbca834b3685318b2ae7	1109:5:17
+tests/cases/conformance/types/objectTypeLiteral/propertySignatures/stringNamedPropertyDuplicates.ts	a9d4db44562db81aeabdce24ebb4cc01ac676ea859080e4ec371a0f7873f3b2b	1005:20:5
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/TypeArgumentLists/parserX_TypeArgumentList1.ts	09990af8b542789017aa374f87eb4072a566de44bd8c28f35efc24d2e15e0c79	1127:1:9
+tests/cases/compiler/bases.ts	f8bc9b3bba2a0afb8d2e49d3813482243e4efe8a6e23b0331db5396a0bffa88e	1005:7:15	1005:13:15
+tests/cases/compiler/varArgWithNoParamName.ts	ffececc273147013e095d65b142714dcc059ec1ef2a7cd817124cebe9b4b5a2f	1003:1:16
+tests/cases/conformance/parser/ecmascript5/ObjectTypes/parserObjectType5.ts	8384caac75f207fb510db61ecd4b1760928d70c87e34a68ff82d0c7ffc22aa4a	1005:3:7
+tests/cases/compiler/parserUnparsedTokenCrash2.ts	7d58a061006eb096420ed31472835bd87893ceb752d0c91305bf3ad38e4a5c36	1109:1:10	1109:1:27	1005:1:39	1005:2:1
+tests/cases/compiler/nestedGlobalNamespaceInClass.ts	2e8ae95fb065994f2eb02193a8f5f956257575cf5422f7e00b545690ba2b9328	1068:3:5	1005:3:12	1128:4:1
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity13.ts	564d5c9311be5c0f9083ca372496291295456bf38cae42e7433b433393478fbb	1109:1:9
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/IfStatements/parserErrorRecoveryIfStatement6.ts	489adfd08a233949adb8c60695b402a72397acdec16fe67a538509352431c897	1128:5:3
+tests/cases/conformance/es6/yieldExpressions/YieldStarExpression3_es6.ts	76d486d280b690825d1ed745d54b6c3b1c5efeea423e1ee838ce87ae83f5d531	1109:2:12
+tests/cases/compiler/invalidUnicodeEscapeSequance2.ts	afdf6d7dcd93bb60ffb0b56ce609debb51c2525a0442e087586bb7fa16a9f3c3	1127:1:8
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArgumentLists/parserErrorRecovery_ArgumentList3.ts	2afc7f938d658ebaad1c6b5e59c7fde95e71007447afd539107608df82c9bfcf	1135:3:4
+tests/cases/conformance/es7/exponentiationOperator/exponentiationOperatorInTemplateStringWithSyntaxError2.ts	6ed8cd95f77a3a2549289d1a2dd6f4b0901563021dbd9a44079496cec8580692	17006:7:10	17006:8:10	17006:9:10	17006:10:10	17006:11:10	17006:12:14	17006:14:10	17006:14:27	17006:15:10	17006:15:29	17006:16:10	17006:16:29	17006:17:10	17006:17:31	17006:18:10	17006:18:34	17006:19:14	17006:19:42	17006:21:10	17006:21:40	17006:22:10	17006:22:42	17006:23:10	17006:23:42	17006:24:10	17006:24:44	17006:25:10	17006:25:47	17006:26:14	17006:26:55
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArrayLiteralExpressions/parserErrorRecoveryArrayLiteralExpression1.ts	71fe5f88e0dc8694496760a2923e793d1211653971567f44cbb726002dc0013d	1005:2:1
+tests/cases/conformance/async/es2017/asyncArrowFunction/asyncArrowFunction8_es2017.ts	f570b26a1b6731b8aaae02a7c04e6eebc94ddb0b80d50896129463e2c72fe47e	1109:2:19
+tests/cases/compiler/objectCreationExpressionInFunctionParameter.ts	95e2416684e84b9e9a9fad8d72c81a190b5035dc114ab9c2cc79d1ca851f03e5	1128:6:2
+tests/cases/conformance/scanner/ecmascript5/scannerUnexpectedNullCharacter1.ts	6e54eb665d8c7aa1248db7c3969e9014b80412ccab36b10d660682ec5ea93956	1127:1:4	1127:1:6
+tests/cases/compiler/declarationEmitInvalidExport.ts	900100e884d2f0df9738c4a166a4e8d3beb6e6cf826c7b20140620bd80fce8c8	1128:5:1
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserPublicBreak1.ts	97b4aefeef3b1151d2b7f9567c9622bba802e3018473a70906a5adc195d17cdc	1128:1:1
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens1.ts	a9253dc8529dd214e5f22397888e78d3390daa47593e26f68c18f97fd7a3876b	1127:1:1
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens13.ts	32edf3d3a20231cd4b5028caa1110d1771d95e1c996c7368cc0d0d2443b15f93	1127:1:10
+tests/cases/conformance/es7/trailingCommasInGetter.ts	0f4739b4a83a0939e34ec30a25a53fc4086b3fbf005cf7a3504b7abdb10a1cb2	1138:2:11
+tests/cases/compiler/incompleteObjectLiteral1.ts	37f103143d4b542060ac6f753f2bebf0268bb1f4871fb984aba5bbdba29f55e0	1005:1:14
+tests/cases/conformance/parser/ecmascript5/parserRealSource10.ts	de1a6039df63bd519f2845c076187ad816d670f2b4250f078721df07ad63b303	1011:127:43	1011:128:43	1011:129:48	1011:130:43	1011:449:41
+tests/cases/compiler/parseUnmatchedTypeAssertion.ts	0a7e24aabbff114ff3224a4500b0f446dc2bcc31ce301257e8d2f279ec3916d2	1109:1:2	1005:2:1	1109:1:21
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/Blocks/parserErrorRecovery_Block1.ts	6b43bac70e0ba9acd83fb00b5eda6c9963d01aab3752840c20c00e5e9680b93a	1109:3:5
+tests/cases/compiler/cannotInvokeNewOnErrorExpression.ts	bbea42499dd383d3153de5258949f4b8af08eccfb4960f93b604fd699c19d0cc	1011:5:22
+tests/cases/compiler/parseErrorDoubleCommaInCall.ts	e59f7b9c213d2bc4e424ae0340c97239f21938577429601cd4e49aa8cea5aef1	1136:2:10
+tests/cases/compiler/functionsMissingReturnStatementsAndExpressions.ts	79645de2854004e0901f53d8200a42b56f8a97ea3bbbe5f43ad3b13795db63e7	1003:153:5
+tests/cases/compiler/objectLiteralWithSemicolons4.ts	cd6810b0d33159f2a27d3c85624d789e9c68745073ec643ce004e58473f37e92	1005:3:1
+tests/cases/conformance/parser/ecmascript5/EnumDeclarations/parserEnum5.ts	435b7640400f85e226f76a582fb8a1e2d0b782daff88d7a856b7139fd43f8b5a	1357:2:12	1357:3:15	1357:3:24
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserEqualsGreaterThanAfterFunction1.ts	c91bf9a5f1e2473e60d66bdc5151d42fef9c4662b4f601519d81d81e1f4d37ec	1003:1:10
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings14.ts	c82707fed80cf219e3c9a1261cc9322739773137fed980549b4182d37cef0601	1125:2:13
+tests/cases/compiler/fatarrowfunctionsOptionalArgsErrors2.ts	23a09221d05dcdb259ee709feecaf8ffb766ce01672416da607e0e178e99fe9e	1005:1:23	1005:2:23	1005:4:17
+tests/cases/conformance/scanner/ecmascript3/scannerES3NumericLiteral6.ts	fb346aaddef670dedd5e4209580bc32df6dde4b89ba9abd9a18fe3e0779cbb9f	1124:1:4
+tests/cases/conformance/es6/templates/templateStringUnterminated2.ts	44eda30278595b3451014ebfe108bab99a1bc9145cf9c45788fd7c64f15fdc13	1160:1:4
+tests/cases/compiler/externModule.ts	933db1fde3d664aef99723220ba5bcb65d850250a674bf718c2766cd9fd205ec	1437:1:16
+tests/cases/conformance/parser/ecmascript5/parserRealSource9.ts	c9d8736026ba32df5e956d85953482f83b79611a3c09b4986391c55b188bcfea	1011:12:40
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens8.ts	e9112ff2e849c7e83f265c41fd8328ab46d4c8224561a2353a4bb7cbe4c2bed2	1127:2:9
+tests/cases/compiler/parseErrorIncorrectReturnToken.ts	0f425ed0806cdcdb7c69cb74b8998a0e8448a677b2b86b254c9a150f6722cafc	1005:2:17	1005:4:22	1005:9:18	1434:9:21	1128:12:1
+tests/cases/compiler/taggedTemplatesWithIncompleteTemplateExpressions2.ts	ae6042a2579247069e0909b3c28b9c878cccf16fd38c1cf96af84b31509762b3	1109:5:18	1109:5:21
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ModuleElements/parserErrorRecovery_ModuleElement2.ts	c0137301e9764461649671eb2ca081fef2752e61b74bf18da34eb8fcaa01c276	1128:7:1	1128:8:1
+tests/cases/compiler/unterminatedStringLiteralWithBackslash1.ts	386cf314bb05acdaaabdf4da1caf140167271a26bd08bf34c3a7427d4bc4431f	1126:1:3
+tests/cases/conformance/types/objectTypeLiteral/callSignatures/callSignaturesWithParameterInitializers2.ts	850e446391bdb518a5fe969a52c0364de2c7da63aed8c09e6d0464a8293a2b27	1005:20:15
+tests/cases/conformance/es6/binaryAndOctalIntegerLiteral/binaryIntegerLiteralError.ts	11a0e87c9027dc270c289173ef7ef035882478ad4388a71956e3527e914c447e	1005:2:17	1005:3:17
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArgumentLists/parserErrorRecovery_ArgumentList6.ts	29382cebc894cc543d9fecc87fae634644b5d7086b28a0cc62e9b80a8ee9c0ea	1135:1:5	1005:1:6
+tests/cases/conformance/types/objectTypeLiteral/propertySignatures/numericNamedPropertyDuplicates.ts	cf5c0f4afd63ee0d878e97d32a2e2610257485bb24f4da88cfcc67b1ffb04d2d	1005:20:5
+tests/cases/conformance/parser/ecmascript5/RegularExpressions/parserRegularExpressionDivideAmbiguity7.ts	46506c9281bccd2c71fdd5ea239b13e4d79d2673a2374a817b39f09ebb58b2fe	1005:2:3
+tests/cases/compiler/invalidOptionalChainFromNewExpression.ts	2260831f8857460464e14c14fa1b99e811e9016238c3aa914cd3f02ddd0cb132	1209:5:6
+tests/cases/conformance/parser/ecmascript5/EnumDeclarations/parserEnumDeclaration4.ts	c3d948420095630e15a8358a182a8d66e5d544fcb3d899572cb49c8ca886e1ef	1359:1:6
+tests/cases/compiler/superWithTypeArgument.ts	00d0d27b0c0657254ab53fc80237e69b546c028c9ad4e6a78b6a5d1f79ad2efe	2754:7:14
+tests/cases/conformance/async/es2017/asyncArrowFunction/asyncArrowFunction7_es2017.ts	b62762ff1896e80407820e4c6721db31cec99bf817008118f622b17d06b90b0e	1109:3:29
+tests/cases/conformance/expressions/propertyAccess/propertyAccessNumericLiterals.ts	5c65373e6680d2efe7092a1aca50996fea7ce55e6055ea184e3362c5d875be96	1121:6:1	1489:7:1	6188:8:2	1489:10:1	6188:11:3
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser509630.ts	e1f9d6dec6f7afb549d49a8a9a9c67b232996dd491403d1573ee4b3e97296df8	1137:3:1
+tests/cases/conformance/expressions/typeGuards/typePredicateOnVariableDeclaration02.ts	823b2cd8f1eaa090bef48bbadeb66f5483faac86bf8b3c224b8751518b6f8fc2	1005:1:10	1005:1:13
+tests/cases/conformance/scanner/ecmascript5/scannerNumericLiteral8.ts	7a7a0870277cdef2dc316bc2784dd12dee4605f7dba76fcdb5e0db9fc16e6b62	1121:1:1
+tests/cases/compiler/objectLiteralWithSemicolons2.ts	2dbc037ab91e594518514ddeda8b0243577ffdd1acbd67a27fba9fb91cc10f1f	1005:2:4	1005:3:4
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens10.ts	657632189dd9c64cfe67272c1a68bdd3412973466767cbfed48c7f4c4e2cacb7	1127:1:1	1127:2:1
+tests/cases/conformance/parser/ecmascript5/Types/parserTypeQuery4.ts	3e67ef4580e177ca08ce7d0dd6e927f918ddd11f1492bc4b2df8a3c074d7880a	1003:1:17
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity7.ts	304988feb8d79d208eacb9604da6f26629d7ddee7ea00dc2f2500bc65a03c03a	1109:1:6
+tests/cases/conformance/parser/ecmascript5/Types/parserTypeQuery3.ts	0632d33e0b28554e5c5b144c29607465e74c784bed24546efa80800e3a3f1483	1003:1:17
+tests/cases/conformance/types/objectTypeLiteral/objectTypeLiteralSyntax2.ts	b53b540954fa247d176439960c3c1dd138fa9daa64130fdc592778810526d84f	1005:12:22
+tests/cases/conformance/scanner/ecmascript5/scannerNumericLiteral9.ts	5371e1a064f3cfff62decbc181fdfa0fe8e6fc078afad0e36e438a960d38a4e3	1489:1:1
+tests/cases/conformance/types/specifyingTypes/predefinedTypes/objectTypesWithPredefinedTypesAsName2.ts	191fa85b5c47218ba2dd0873508e0b8780efe020cc746d4a3257ea7d937f1484	1005:3:7
+tests/cases/compiler/newExpressionWithCast.ts	5e6d72c0c380b697e944410a4306fde05c0cf18ac997f546c5bf2f550bf30525	1109:7:17
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserErrantEqualsGreaterThanAfterFunction2.ts	7b3a14656815d589becfab87bfa92ea04d56da14be8b43a02cb116d2d5c9ca0b	1144:1:18
+tests/cases/compiler/overloadingStaticFunctionsInFunctions.ts	d8b19f7a823f77ba7ac21f3b115d864719b6d40a0f8a060fa294f4ab336b90df	1005:1:14	1128:2:3	1128:3:3	1005:3:19	1128:4:3	1109:4:20	1005:4:25
+tests/cases/conformance/parser/ecmascript5/MemberAccessorDeclarations/parserMemberAccessorDeclaration8.ts	db1c5ca632031693c87229bac79924e1d393a69fa0e8939254cf7a539579a79e	1434:2:12
+tests/cases/conformance/parser/ecmascript5/Fuzz/parser0_004152.ts	cebfde7e46832b54f79bc8781f5f9581acb8bb91178d3265d46869dc6bf2e7fc	1137:2:45	1005:2:46	1005:2:49	1005:2:52	1005:2:55	1005:2:58	1005:2:61	1005:2:64	1005:2:67	1005:2:70	1005:2:73	1005:2:76	1005:2:79	1005:2:82	1005:2:85	1068:2:86	1434:2:88	1068:2:94	1005:2:97
+tests/cases/conformance/classes/classStaticBlock/classStaticBlock6.ts	9130a4438e53e4f6aa7e084d8a2bb153b72e373f2f9277b280d6368e44ae1785	1109:13:14	1109:18:14	1109:42:18	1109:46:22
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ClassElements/parserErrorRecovery_ClassElement2.ts	38eb4c2d93dc236597f5b4fdbb3f87ea37ea7ddbae263d11186e4ee919576783	1068:4:3
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens6.ts	8a6ac012172c624152c056782d9bf934ce5a60c95ab9274b6ee55a26c85cbc66	1127:1:9
+tests/cases/compiler/innerModExport2.ts	9b19077dc9417233108f846c66ae1b041b68de307d3105a5b5fda50a6e28e3fd	1437:5:12
+tests/cases/compiler/staticModifierAlreadySeen.ts	47b1e35e399dbc826b0798abf93b59be48a56bffed9384088e50b54d3cd4d720	1434:2:12	1434:3:19
+tests/cases/conformance/es6/functionPropertyAssignments/FunctionPropertyAssignments6_es6.ts	fa026ada1647ccfbeb2905624dd7c2795927a110cd1c29b9ee1407581f123bf9	1003:1:12
+tests/cases/conformance/classes/members/privateNames/privateNamesNotAllowedInVariableDeclarations.ts	78d0f51b7b96d2e2cf9d744ea00ee79ffbe1ac0cd930006bb8a5e613dfb49418	18029:1:7
+tests/cases/compiler/incompleteDottedExpressionAtEOF.ts	c9941e384bcfff0ca21e633b61463e696656a82dbb7d5f5baf66a9af18bd2eed	1003:2:17
+tests/cases/conformance/expressions/unaryOperators/voidOperator/voidOperatorInvalidOperations.ts	c44d4b19a21b538e660b1916d5456fbcbe317488f19833e162d05dbf8a500b71	1005:4:15	1109:4:20	1109:7:17
+tests/cases/conformance/parser/ecmascript5/Expressions/parserMemberAccessAfterPostfixExpression1.ts	e06465c8b31b88f378481142ad4c707ec89235e6087eca2d7e905d153d558c60	1005:1:4
+tests/cases/conformance/parser/ecmascript5/ExportAssignments/parserExportAssignment4.ts	321322784bcf35512052a13ccb31ea7aaa4031f0daee12b786e8a53f1f6f3f08	1109:1:10
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArrayLiteralExpressions/parserErrorRecoveryArrayLiteralExpression2.ts	d8c4fab01d117b8ae1077d8c8f2e26996cef079c6e14b19fe06aa55f4ec7b41b	1005:3:2
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens11.ts	261ccb84a4a3345f4395f92b4f22b634b56c26551c6bf97e9ff4a4421b7e8119	1127:1:3	1127:1:5	1127:1:7
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/IfStatements/parserErrorRecoveryIfStatement2.ts	6f47e2bf9004d6f459ee94004ba864546dc495d95047f90eac17f5af347728e3	1005:4:3
+tests/cases/compiler/unicodeIdentifierName2.ts	213b93b7b34d894c1001b456697b3faaabe6bef3be2ac3b3aa0f8d2613366311	1127:1:6	1134:1:8	1134:1:10	1127:1:26
+tests/cases/compiler/uncaughtCompilerError2.ts	98c5ed683778aa9f4f4d5068899ccd398a2a7205998b8c07f73f9fa507b09d83	1109:2:5
+tests/cases/conformance/expressions/unaryOperators/plusOperator/plusOperatorInvalidOperations.ts	45d7d16cb79cee58d34a4b038580a494fd6393b6fceda14504aa52e09932dad0	1109:5:17	1109:8:15
+tests/cases/conformance/expressions/assignmentOperator/assignmentLHSIsValue.ts	6b2c2b63380cd6bcdb422f648fd00f511abbd6f994350258e966f7a11f43ea3d	2809:35:9	1034:42:36	1034:44:19	1034:46:27	2809:50:20	2809:51:11	1005:51:13
+tests/cases/conformance/es6/variableDeclarations/VariableDeclaration13_es6.ts	bc752431f17811b821d62c66cbcf765d044fefc6180474123d3c1c42a39f4ac2	1181:4:5	1005:4:6	1128:4:8
+tests/cases/conformance/expressions/unaryOperators/negateOperator/negateOperatorInvalidOperations.ts	7204ab186ac0604696fdfe1b6e5575573057c270b42d2bae69d4a9f362b21cf2	1109:4:15	1005:4:25	1109:4:26	1109:12:14
+tests/cases/conformance/classes/members/privateNames/privateNamesNotAllowedAsParameters.ts	0a8cfbd227635da2ddac44c4b7e9574c2e66ac9505b018bdb27e17bd972d1f2f	18009:2:12
+tests/cases/compiler/errorForUsingPropertyOfTypeAsType01.ts	8e785960d0f2ac55dfac146c41a17fc4b90ec51ee784af1bbd1958a9dfb75d33	1003:44:24
+tests/cases/conformance/types/specifyingTypes/typeQueries/invalidTypeOfTarget.ts	3b23549c2ff71b0f0712a9cf5f3c8e67482fa78d4f8851d974f0c5d011235f07	1003:1:16	1003:2:16	1005:2:24	1003:3:16	1003:4:16	1003:5:16	1005:7:25	1005:7:26	1005:7:29	1003:8:16
+tests/cases/compiler/switchStatementsWithMultipleDefaults.ts	2f6685771ffdc821fb0af85ce6f68adc9c98fb77dffb52e32e9e3c1611ca96c6	1260:25:13
+tests/cases/conformance/es6/destructuring/objectBindingPatternKeywordIdentifiers04.ts	2d1466df95ee1db7c920785409c73834e0ff8b119f1d213e1f484ff23cd676fa	1359:1:16	1005:1:22
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser509667.ts	808799fd93c296ce3ab78cf7327d5cebbd50989fdb218ad661ac74b1ca2041ef	1003:4:4
+tests/cases/conformance/async/es2017/await_unaryExpression_es2017_3.ts	c16b3d8e1b1d04f15a8a5f54c90f896d9f1b99e99903facb6e38285a901fc6ba	1109:2:7	1109:6:7
+tests/cases/conformance/es6/templates/templateStringInPropertyName1.ts	0c431243914382e4b2945aca1585c69fa82398189ce7def546eeeb340531d730	1136:2:5	1005:2:8	1134:2:10	1128:3:1
+tests/cases/compiler/stringLiteralsErrors.ts	b88f2fe565ee7e25c40ac74716703724833c0770094fd5b6bf832805510fa96b	1002:2:18	1002:3:3	1002:4:18	1002:5:3	1002:8:20	1002:9:3	1002:10:20	1002:11:3	1002:14:24	1002:15:24	1002:18:26	1002:19:26	1125:22:16	1125:23:17	1125:24:16	1125:25:15	1002:28:14
+tests/cases/compiler/staticAsIdentifier.ts	92d5ae8bf86d5564f96f31e96cf057db191265c0f00d7998bd164ec77468a36f	1434:12:12	1434:16:12
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArgumentLists/parserErrorRecovery_ArgumentList7.ts	57618c3dbf9d6a287930ab276a7b8764c188c033aa5aac3d331f07d5483eeed7	1135:1:7	1005:1:8
+tests/cases/conformance/async/es5/functionDeclarations/asyncFunctionDeclaration10_es5.ts	1bb89123d0dd989e4926390aeae9540971febda35ab1ce03b6616ea1c1126229	1109:1:30
+tests/cases/conformance/parser/ecmascript6/ComputedPropertyNames/parserComputedPropertyName33.ts	3fc8c87743c26d5113bae2ac40c8aa131d6c0de4bb31840e96e6f78796683532	1005:4:12	1128:5:1
+tests/cases/conformance/expressions/unaryOperators/bitwiseNotOperator/bitwiseNotOperatorInvalidOperations.ts	0eea8b95ee31e117b2ddc45c959ca4a5862f31891e49fd139c93cd126085f9e4	1005:5:10	1109:5:11	1134:8:27	1109:11:9
+tests/cases/compiler/unicodeSpellingSuggestions.ts	175c5cae9ddc9bf734645f179cae94c750678a7a5fb983a424a1873a2efae136	1435:3:1	1435:6:1	1435:9:1
+tests/cases/compiler/destructionAssignmentError.ts	dec6b4c83332ff6a3c347cc3dd502bea4f8ba6dcd875d11414f3c2bdb151f349	2809:6:10	2809:12:1
+tests/cases/conformance/statements/throwStatements/invalidThrowStatement.ts	fca275db4128a2d15bda812db1615cef783f0b5da20c17b4bfe6c6e12b827843	1109:1:6	1128:3:1
+tests/cases/compiler/staticsInAFunction.ts	7dce9d123b7095ef5cb0f3dbcc388cc4926fbc16576509c5859f6bbf7acf22c5	1005:1:13	1128:2:4	1128:3:4	1005:3:20	1128:4:4	1109:4:21	1005:4:26
+tests/cases/compiler/conflictMarkerTrivia2.ts	70d3ace4b0bd0a5542a539570e3b59142b48163fd88c8fa3e13feee218e73129	1185:3:1	1185:6:1	1185:9:1
+tests/cases/conformance/importAttributes/importAttributes5.ts	60ce82650c52eb030ee66d8872cb1d058e53e98c7ed977ed60e4d096e4758ac7	1005:1:36
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser512097.ts	e80d90c721ca1b8131395349024a0a32f061cbeb5ee447204f98fea53f2998e0	1005:1:14
+tests/cases/conformance/parser/ecmascript6/ShorthandPropertyAssignment/parserShorthandPropertyAssignment2.ts	21dd108f8a855d414449ed73bbe94c37d31b216d3b98ee6f0375401d4f22ddcb	1005:1:17
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings22.ts	bffa366172974deabdffcf8a7d0ab065490c8674c85b290999b6944bacb4be34	1199:1:27
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings12.ts	c677c9d6232318ca88e0e7f73583f86b18df3d921a126547fb51993688e02763	1198:1:13
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/Blocks/parserErrorRecovery_Block2.ts	27eabcf4008a807e14bbe34144fdaf69495fed6c952d3144ec655bebf25e0340	1127:2:5
+tests/cases/conformance/parser/ecmascript6/ShorthandPropertyAssignment/parserShorthandPropertyAssignment3.ts	42d6c0d1ad2af766db479018a84def50f70e1937e0ca246f8d86a40dfc98c7d9	1005:1:14
+tests/cases/conformance/decorators/invalid/decoratorOnFunctionParameter.ts	fe163374d6a5276779542555d6f05f384bd353a90344585931297fe34dbfa402	1433:5:17	1433:6:17
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity3.ts	8f4fad0aa74cf8ad74c3107ce1c269196d1f05ce686bcef6cc43e8cf3ae6ddf1	1109:1:8
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArrayLiteralExpressions/parserErrorRecoveryArrayLiteralExpression3.ts	d7556d4951667167c100d2ff3b04686bf90b2aef90e64a4be1c0fd27b639db7f	1005:1:54	1005:1:105
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/IncompleteMemberVariables/parserErrorRecovery_IncompleteMemberVariable2.ts	a6ae652e1146fe20265cb96f8b63294e6aa80e3f7a8fbda4ce994e6165534e0f	1442:12:22
+tests/cases/compiler/optionalChainWithInstantiationExpression1.ts	9e83874ef6309b87c54327120c9a75d702b5b3984071a043a7b010490743705c	1477:12:5
+tests/cases/conformance/expressions/unaryOperators/typeofOperator/typeofOperatorInvalidOperations.ts	a02f73f984e8de8ee9f074f6a8b72bb54b814d23830df90303dd17c33f9991e9	1005:4:15	1109:4:22	1109:7:19
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserErrantAccessibilityModifierInModule1.ts	916b37366ef98e74b2767beff915f606ab7f255798b75aeddc7b2c0c4c8c434c	1128:3:5
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings24.ts	956022996b5a48b7c6b9c27227c64197b6c2f99210b669c2fa786e979d3aaee8	1199:1:27
+tests/cases/compiler/invalidUnicodeEscapeSequance3.ts	92dfbd6c58d2c61f3f8bf85ca116414d149dd3bb089025ee7db578d95b29bd49	1127:1:2
+tests/cases/conformance/expressions/superCalls/errorSuperCalls.ts	e28c9f1afbc386c52c8e9872804ccb78c975298bdab9339cea8cd4099daa0aa4	2754:46:14
+tests/cases/compiler/taggedTemplatesWithIncompleteNoSubstitutionTemplate1.ts	09f4dfe053436d47cc298667e7522c7b4abf3a8976983c6c0fe5ed5dcdcfc328	1160:5:15
+tests/cases/conformance/parser/ecmascript5/Expressions/parseIncompleteBinaryExpression1.ts	1d75e71bc7dfe44446a5a803f2132925822bfee6568d23458c1d811d06dad5b9	1109:1:9
+tests/cases/compiler/unparenthesizedConstructorTypeInUnionOrIntersection.ts	faede6fb648ddf0739e1b54e7ab56836984dca045eae5309b009a0a5f7a3f50b	1386:1:19	1386:2:19	1386:3:12	1386:4:12	1386:5:19	1386:8:4	1388:11:19	1388:12:19	1388:13:12	1388:14:12	1388:15:19	1388:18:4	1386:20:37	1388:21:31	1386:22:41	1388:22:16
+tests/cases/compiler/corrupted.ts	fbc51d81d24edda179d7dba4059e1cfe1f39984c70a92b869776d3babbe8c11f	1490:1:1
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates17.ts	2693342968834f65fbea723cc5b3b460e27d99617a653636f062c29e8dbf1303	1125:1:13	1125:1:18	1125:1:23
+tests/cases/compiler/parseErrorInHeritageClause1.ts	395e96639f1fc86a975383e6d018e0818f59ca34ae4352ed741733e9759a313c	1127:1:19
+tests/cases/compiler/slashBeforeVariableDeclaration1.ts	be0d5002118af5b253177e85ab046ea186812f939e8532f9ad2369ff977b96f4	1127:1:1
+tests/cases/conformance/importAssertion/importAssertion5.ts	7fae334dee4a0f7c35d8a7cd1f4a61f3b28b27de4eddcd0251497800ad1e0e18	1005:2:1
+tests/cases/compiler/defaultKeywordWithoutExport2.ts	e39a8b0ebd2626de10f0da1a455d0d12b5dcb133984f9b5e52a910d990d4ae45	1005:1:1	1003:1:18
+tests/cases/conformance/es6/memberFunctionDeclarations/MemberFunctionDeclaration6_es6.ts	3c92e66896341da364cd44f9dc685a42a3f8db6c8aeb52c4e76ebee8939d1f29	1005:3:1
+tests/cases/conformance/jsdoc/jsdocParseErrorsInTypescript.ts	973eff1d31d3ff4af703ecada406c2e6ca03fe097fd7af4ed33493df5f8d7941	1109:2:27
+tests/cases/conformance/expressions/typeAssertions/typeAssertions.ts	f1d087109bcc020f59719ef4e3b4aaae1c512c62ad32c0b5b8aacc0f8cbb7824	1005:44:14	1005:44:17	1005:44:48	1005:48:41	1434:48:44	1128:48:50
+tests/cases/compiler/newMissingIdentifier.ts	76d404f81b97db5420aab893fc80ae1b41b734537d189ff212a65c740f94537c	1109:1:14
+tests/cases/conformance/parser/ecmascript5/SuperExpressions/parserSuperExpression2.ts	73add9b1d7b35d2871bdd5d4ef800d45c5e24ce13e0918d204544f5b0e40d57f	2754:3:10
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser645086_2.ts	95c674eaac3eed30b4677c9008e02f9da6a106f33e0c2efc2fbb088b2eb0b512	1005:1:14	1134:1:15
+tests/cases/compiler/sourceMapUnclosedBlock.ts	021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96	1005:1:2
+tests/cases/conformance/classes/members/privateNames/privateNamesAndIndexedAccess.ts	dabdbc37a37f9add508b880bca1140012c5edc4bacbc681d950d18c94a0725e5	1005:7:28	1005:7:32	1134:7:34	1134:7:36
+tests/cases/conformance/es6/templates/templateStringUnterminated4.ts	c48b90b83346ddd0141bb1d40f565ce57969e49d6131ec7d63ef536c196332e5	1160:1:6
+tests/cases/compiler/optionalPropertiesSyntax.ts	51d147ba959de183ad223974cf94b9b5e726b84a2eb107662609ee784999631c	1005:11:7	1131:11:8	1131:12:5	1005:18:11	1131:18:12	1005:32:18	1131:32:19	1131:33:5
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings20.ts	537cf1e7599a47e16eb8f90218411b2e4e973a61a0d7509607338dc465b759ed	1125:1:13
+tests/cases/conformance/es7/exponentiationOperator/compoundExponentiationAssignmentLHSIsValue.ts	7517bea2d6261902ffec224b18b38aa6f700db706cc73473a99ad91894504f67	1128:43:10	1034:52:15	1034:56:15	1034:60:15	1128:65:21	1005:66:11
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity4.ts	e02fb8bcffcec57d98e8e7881d8afda0493fcb2fb131df3dff611aed6423b7c1	1109:2:1
+tests/cases/conformance/parser/ecmascript5/ConstructorDeclarations/parserConstructorDeclaration8.ts	5826b57b8bef8efe378d1eeec5f416a3ad3fc91db6e64ca3084669d756f24b6c	1005:3:21
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity12.ts	5943847e009e44f131483cbceda91c2830ed8420071001eafb2f0050d6b71e3a	1109:1:6
+tests/cases/compiler/es5-oldStyleOctalLiteralInEnums.ts	12f40d8fa2d93d75e35d757c9f6ffc06797a51e40d2a25fa358cab6b53641c32	1121:2:7	1121:3:7
+tests/cases/compiler/taggedTemplatesWithIncompleteTemplateExpressions6.ts	20e07d77e48a811eb82c5ea4c2c8020a0f47326e893558a4965424a6aaf25aea	1109:5:23
+tests/cases/conformance/controlFlow/dependentDestructuredVariablesNoCrash3.ts	d73aa2241559334d9c6a8a0ba6684ded1bab8336d8ee1d1cbc896bbfa5af90ba	1109:3:95
+tests/cases/conformance/parser/ecmascript5/parserS12.11_A3_T4.ts	4e1be41b059f57b07af772ac67dc40ffd61bc512b33cfe98e7c64a39f371858c	1109:16:9
+tests/cases/compiler/objectLitArrayDeclNoNew.ts	61df4a02a02c36fafd1d6c0caf9c1f0d9ffd93a9087083adfbf22bc5bcba79a2	1011:22:20	1128:27:1
+tests/cases/compiler/callExpressionWithMissingTypeArgument1.ts	36dedae0f68f8d0d4f0485d682a69aed0ec2b62479c060d557455d820f385d0c	1110:1:7
+tests/cases/conformance/expressions/assignmentOperator/compoundAssignmentLHSIsValue.ts	e475be90e522f4235ac5e5370bd67030368ac0d41dd30c43bccd887aa79a2b93	1128:58:9	1128:59:9	1034:69:15	1034:70:15	1034:74:15	1034:75:15	1034:79:15	1034:80:15	1128:85:21	1128:86:21	1005:87:11	1005:88:11
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings25.ts	5046500d93775a56fdf60c41f062a0a8a5cfd7a44b2c843476b17ed8c5c60f3a	1002:1:28
+tests/cases/compiler/classUpdateTests.ts	8339fe4aab9b2448280d204e44d82ff590428bc1baec975653fcf4288886e528	1128:93:3	1128:95:1	1128:99:3	1128:101:1	1128:105:3	1434:105:10	1068:105:14	1128:107:1	1128:111:3	1434:111:11	1068:111:15	1128:113:1
+tests/cases/conformance/async/es6/asyncArrowFunction/asyncArrowFunction6_es6.ts	5afb3803a4284f9e6fc9dc928e2a885ad905cde3ac0e5685621a9eb2707a01ab	1109:1:27
+tests/cases/compiler/moduleProperty1.ts	ccb6c0faa7351c04ee8b241f0ad49e7c76697ddca1ecaec101a5ab98358c14c7	1128:9:5
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity8.ts	f5e14e162707733cfd27124e776779f1b9a32f6a2fd9b06326dc635bbc3067f0	1109:1:9
+tests/cases/compiler/instantiateTypeParameter.ts	438d8714fbfad435f126e699ebb55b2bfa1b3477c1a558a273f5b0a54bcd2b04	1131:2:5	1128:3:1
+tests/cases/compiler/innerModExport1.ts	367165bb983e0d53af58d64c13f5293ef3f0c5c51fbe465c593f8ed6197d115c	1437:5:12
+tests/cases/conformance/parser/ecmascript5/Generics/parserMemberAccessExpression1.ts	72b5d60ecfe8357eeaa60e01f76f6dc647cfed6ffa9dc546a5e87a41e0334111	1477:3:4	1477:4:4
+tests/cases/conformance/types/objectTypeLiteral/methodSignatures/objectTypesWithOptionalProperties2.ts	d554ac1f7b919a26bed15bef00c369187be3831880f6d6f480b8225b7a016074	1005:4:8	1131:4:9	1005:8:8	1131:8:9	1144:12:8	1068:12:9	1005:16:8	1131:16:9	1144:20:8	1068:20:9	1005:25:8	1136:25:9	1005:26:1
+tests/cases/conformance/async/es5/functionDeclarations/asyncFunctionDeclaration6_es5.ts	a9132131244c951f1b1eaab9f2738e3d45e56fbbeab7fe83bc4e20a8a7b0b945	1109:1:29
+tests/cases/conformance/async/es6/await_unaryExpression_es6_3.ts	c16b3d8e1b1d04f15a8a5f54c90f896d9f1b99e99903facb6e38285a901fc6ba	1109:2:7	1109:6:7
+tests/cases/compiler/numberLiteralsWithLeadingZeros.ts	6d25d93b05ef6347ce19eed9d3b462e8a022bcc946e0c771db4d2a057880cabd	1121:1:1	1121:2:1	1121:3:1	1121:4:1	1489:5:1	1489:6:1	1121:8:1	1005:8:3	1121:9:1	1005:9:4	1121:10:1	1005:10:3	1121:11:1	1005:11:4	1489:12:1	1489:13:1	1121:15:1	1005:15:3	1121:16:1	1005:16:4	1121:17:1	1005:17:3	1121:18:1	1005:18:4	1489:19:1	1489:20:1	1121:22:1	1005:22:3	1121:23:1	1005:23:4	1121:24:1	1005:24:3	1121:25:1	1005:25:4	1489:26:1	1489:27:1	1121:29:1	1005:29:3	1121:30:1	1005:30:4	1121:31:1	1005:31:3	1121:32:1	1005:32:4	1489:33:1	1489:34:1	1121:36:1	1005:36:3	1121:37:1	1005:37:4	1121:38:1	1005:38:3	1121:39:1	1005:39:4	1489:40:1	1489:41:1	1121:43:1	1005:43:3	1121:44:1	1005:44:4	1121:45:1	1005:45:3	1121:46:1	1005:46:4	1489:47:1	1489:48:1	6188:50:2	6188:51:2	6188:52:2	6188:53:2	6188:54:2	6188:55:2	6188:56:2	6188:57:2	6188:58:2	6188:60:2	6188:61:2	6188:62:2	6188:63:2	6188:64:2	6188:65:2	6188:66:2	6188:67:2	6188:68:2	6188:70:2	6188:71:2	6188:72:2	6188:73:2	6188:74:2	6188:75:2	6188:76:2	6188:77:2	6188:78:2
+tests/cases/compiler/invalidUnicodeEscapeSequance4.ts	4920369fa241b6b0a2b9ca96cae4140773ea087989e883af9dd2e90b41d20e22	1127:2:5
+tests/cases/conformance/async/es6/asyncArrowFunction/asyncArrowFunction7_es6.ts	b62762ff1896e80407820e4c6721db31cec99bf817008118f622b17d06b90b0e	1109:3:29
+tests/cases/conformance/classes/classDeclarations/classAbstractKeyword/classAbstractCrashedOnce.ts	6f48d2aa27dc74c839d169390fac8b104f7ed47e027ed67c37d7cea40ecbb474	1003:8:5
+tests/cases/compiler/classMemberWithMissingIdentifier2.ts	116e43c75a6fdf418585fc8def3945191069ffe0dfe522705db341584dc22868	1146:2:11	1005:2:12	1005:2:18	1005:2:26	1128:3:1
+tests/cases/conformance/es6/destructuring/objectBindingPatternKeywordIdentifiers01.ts	989e9e9ab98a4ead4d287c1e211b7da9e5732acc68b8f44eba9092bbd75cb224	1005:1:13
+tests/cases/conformance/types/typeParameters/typeArgumentLists/instantiationExpressionErrors.ts	b81882f3c9a6c0d66d8b513bcd84a7ca6f27a25555f868450ef488235068a193	1477:7:13	1477:8:13	1109:18:29	1005:23:23
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/Blocks/parserErrorRecovery_Block3.ts	b8375cb4a12cbf648c152aa41a42945875f484468dae3eafbb2e1f8f3136cd79	1128:4:5
+tests/cases/conformance/scanner/ecmascript3/scannerES3NumericLiteral4.ts	a8196a36f4d736a540dff9a8a00387111ff0133f9848f4e149118092ac712426	1124:1:3
+tests/cases/compiler/createArray.ts	871ef49a3625cf8c47e17e48a74e0097ab694e9ef6fa0267e5f23cafbbf39d95	1011:1:19	1011:6:7	1011:7:20	1011:8:19
+tests/cases/compiler/disallowedBlockScopedInPresenceOfParseErrors1.ts	97ba12dc4414310ccbb213d2917bed679f49c5bdf244c40e0864584ec8d6b459	1128:8:1	1128:15:1	1128:24:1	1128:33:1
+tests/cases/conformance/es7/exponentiationOperator/exponentiationOperatorSyntaxError1.ts	a806d376a45379d0333121744a8ec83caa881f2229cf44f3dedd722350de3db6	17006:2:1	17006:3:1	17006:4:6	17006:5:6	17006:6:1	17006:6:7	17006:7:1	17006:11:1	17006:12:1	17006:13:1	17006:14:1	17006:15:6	17006:16:6	17006:17:6	17006:18:6	17006:20:1	17006:21:1	17006:22:1	17006:23:1	17006:24:1	17006:25:1	17006:26:1	17006:27:1	17006:28:1	17006:29:1	17006:30:1	17006:31:1	17006:32:1	17006:33:1	17006:34:1	17006:35:1
+tests/cases/compiler/aliasErrors.ts	5cc515061fbc0db006cfddf7d6028b2a83bd9e3a0e420b1c82e51560e8c239b5	1003:13:12	1003:14:12	1359:15:12
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ClassElements/parserErrorRecovery_ClassElement1.ts	1121ac6172d3a9522af80b4cd307fc4cbb48789749848a687f6f69b5432df24a	1068:5:1
+tests/cases/conformance/expressions/unaryOperators/deleteOperator/deleteOperatorInvalidOperations.ts	e5464600bb11f6801427ab7f2b2ddd646e326952a9cabd71b393556c051653b0	1005:5:20	1109:5:27	1109:8:23
+tests/cases/compiler/propertyWrappedInTry.ts	c49e8171c543fcb1b73044a4fa8751829893cd99fad818075265e848cd4e109b	1068:3:5	1128:5:9	1128:11:5	1005:11:18	1128:17:1
+tests/cases/conformance/es6/templates/templateStringInObjectLiteralES6.ts	908a0282abce2897245b050e26381c10744a348e4e204b797dd73475f6933bd9	1136:3:5	1005:3:8	1134:3:10	1128:4:1
+tests/cases/conformance/parser/ecmascript5/ExportAssignments/parserExportAssignment3.ts	3d79c531fa922eea55ff0c9744d58bc0179199cb4a3d7ae5dea4a454ccda49de	1109:1:9
+tests/cases/compiler/shebangError.ts	7ae4775c2c122b9ed5ad68c448a84ce44989cf2b1308b25b1f35f9ce2b3c1707	18026:2:1	1005:2:16
+tests/cases/compiler/missingCloseBraceInObjectLiteral.ts	60b3e06ed2e544f4cb4ed55dda33fd8cc1da22ad8504b847b222eed27bfadf8a	1005:5:1
+tests/cases/compiler/parseCommaSeparatedNewlineNew.ts	476ca3131b9ebdb5538b1fd277228a528c5c4b6560d199a1d29509d0c1bf5b1a	1109:2:4
+tests/cases/conformance/parser/ecmascript5/parserObjectCreationArrayLiteral3.ts	8eded515ce7d529404ed4f2da90aa535f15bf795a0d7dc0b831a4db03db57e13	1011:1:9
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ParameterLists/parserErrorRecovery_ParameterList5.ts	8b88c87578994c1f46036c70fbd2cfe85a3fd52940a8bde46c794b6684c84d05	1005:1:11	1005:1:17
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/LeftShifts/parserErrorRecovery_LeftShift1.ts	50080fe4d1f0e12deaa528a599151fb0e098c9e4eeb2794cd7566c155cc7c5ea	1109:1:29
+tests/cases/compiler/superWithTypeArgument3.ts	caf12b2f5552e133961b11ac739ffc706c7dac67fe7402a1c92cd6728b3d3e0e	2754:8:14
+tests/cases/compiler/extension.ts	e24fcb26aab567188723aaaeb76d57fb995f29bf95b96f71718ca6d6a4effb5f	1128:16:5	1434:16:12
+tests/cases/conformance/parser/ecmascript5/parserRealSource4.ts	295d931c249acba86ca3d8fde0119c6ff59375f9dd633fd1dad5e8782ebab2f7	1011:195:38
+tests/cases/compiler/numericLiteralsWithTrailingDecimalPoints01.ts	d79dde3a63f5283ba5c7019e894360a1e0dc1121b05c12fd319f3f4739c5c0f9	1351:3:3	1351:9:15	1005:9:23	1109:9:24
+tests/cases/conformance/parser/ecmascript5/Expressions/parserPostfixPostfixExpression1.ts	fd2f6124d7d3d815c49b6b72ac1e123aa132d643553ae6c65362947450377db6	1005:1:5	1109:1:7
+tests/cases/compiler/nestedUnaryExpressionHang.ts	49180c400df3288cb1684819740a683e1c38ebf30c24e22e3a32fc369e72740f	1109:1:34
+tests/cases/compiler/parse1.ts	52a13583aebc5b5ebe44fab3846412b253f0d690968169e70bfe04d9b67de913	1003:4:1
+tests/cases/compiler/for.ts	b37027905d24045e6ec37769b7dad4f10a7c3ac9c1b2e8afe9cf105405d9b721	1109:29:6
+tests/cases/compiler/emptyMemberAccess.ts	b8b1c95ae80bda4a8cfc9533e1c6bd5cbe35885d65a01f80b9c11fc2abeafcad	1109:3:5
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ObjectLiterals/parserErrorRecovery_ObjectLiteral1.ts	f525e22db8f597eeecf963bd2831140590d14ce68fb0680b9169ea552d3e7ca9	1005:1:16
+tests/cases/conformance/es6/functionDeclarations/FunctionDeclaration10_es6.ts	f649a424f2e419e39e1212e0dba9ed8a3968b7a59b5ce5996ebe3ab70b6531e8	1005:1:26
+tests/cases/compiler/staticsInConstructorBodies.ts	1904561f4b394381ceccaf46646923bf228b41b0e68ff0ab419c4d04a0b681bf	1128:3:3	1128:6:1
+tests/cases/conformance/parser/ecmascript5/Expressions/parserPostfixUnaryExpression1.ts	bd6dfebe68f49c5df95c03a23a24124f67c54186ea5d29ecee8bcaa504aa496a	1005:1:8	1109:1:10
+tests/cases/compiler/parse2.ts	dab115495cbb8120935e782dcb057f530dff2f867f01ba74bb913f162b94d161	1135:3:1
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArgumentLists/parserErrorRecovery_ArgumentList2.ts	2f440a26b19121a32ad9cbfe4a7b27d458462e1e6d6dfb403645d688f75ef8d6	1005:2:8
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser512084.ts	d6646df476852965ef4082fa6266955bc2d70bc6f1bdbcb4c127e87e8834ed6f	1005:2:1
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity17.ts	05750eef7c7929591d3c2b5bcb2df10adc0f66775929e35ce44860a20b0ee2c2	1109:1:7
+tests/cases/compiler/conflictMarkerDiff3Trivia1.ts	e40ee0a116b0630b05b1429c23c24dcde44ecd8a7c2e98d9a234c013966bd492	1185:2:1	1185:4:1	1185:6:1	1185:8:1
+tests/cases/conformance/async/es2017/asyncArrowFunction/asyncArrowFunction9_es2017.ts	90805a0a12ad445f03f20f56e4161efd4d2c413d22c436d61ce9b1da6ed6de53	1005:1:37	1005:1:46	1109:1:53
+tests/cases/conformance/es6/memberFunctionDeclarations/MemberFunctionDeclaration8_es6.ts	9485c82ccc06037a5b721da0b79466724452a7652f73625068b4ce04158b9d7e	1127:4:12	1109:4:14
+tests/cases/conformance/expressions/newOperator/newOperatorErrorCases.ts	44ee7b79a010d33ffaad9db634e30d7aa1a1f7358e76a7ed7971972ad19755d9	1005:26:16
+tests/cases/compiler/classMemberWithMissingIdentifier.ts	e00067b1e1fa81cc4706134b2adcd41733b9297702b41d64510a0c5f5492066e	1146:2:11	1005:2:12	1128:3:1
+tests/cases/compiler/taggedTemplatesWithIncompleteTemplateExpressions5.ts	4db56f99c88c067e03d9d3d0e7d4f1ff01c04f0dabdd32a538a16bcb6d8b056d	1109:5:29	1005:5:30
+tests/cases/conformance/controlFlow/dependentDestructuredVariablesNoCrash2.ts	11f868fd973338ca2b16c476474b8cc2c18d4f297b9935511f470ca237fd6134	1003:3:10
+tests/cases/compiler/arrowFunctionMissingCurlyWithSemicolon.ts	d3ba9aed982a33d47eb5ef68a181fc6824148981d9022c527d01c881b56e0af3	1109:2:15
+tests/cases/conformance/async/es5/functionDeclarations/asyncFunctionDeclaration7_es5.ts	944ffff3d5a91fc92b076e6ba47b73d9ae493c6b65cd95e09dea4b7acba5022c	1109:3:31
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens19.ts	be0d5002118af5b253177e85ab046ea186812f939e8532f9ad2369ff977b96f4	1127:1:1
+tests/cases/compiler/objectLiteralWithSemicolons3.ts	a9b9e8206669516411e69cfce6a72a2cf8caf4ca7d558bb37405833b7c7cc4de	1005:2:4	1005:3:4	1005:4:4
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArrowFunctions/ArrowFunction3.ts	10bf758e45a74ac09f1b1a20b31a103f3eba4e635912b66eccde0e86e099fff3	1005:1:12	1005:1:14
+tests/cases/conformance/classes/classDeclarations/classHeritageSpecification/classExtendingPrimitive.ts	ac85197acef0f2c062128b0a2b4d5ebe1feec555509fea511f62ddc2a34995b6	1109:7:19
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ModuleElements/parserErrorRecovery_ModuleElement1.ts	13148137e3a2ce2a1154a571143a7c92e921ab50483e190570d40c1955067877	1128:2:1	1128:4:1
+tests/cases/conformance/scanner/ecmascript5/scannerNumericLiteral4.ts	a8196a36f4d736a540dff9a8a00387111ff0133f9848f4e149118092ac712426	1124:1:3
+tests/cases/compiler/dontShowCompilerGeneratedMembers.ts	326b589cb589644a077824d54a5fa73bf897fbe50d815921778ea1e1553b3276	1139:3:6	1109:4:1
+tests/cases/conformance/es6/templates/templateStringInPropertyName2.ts	9ad5d9ac5cd7a026b59dc9c662c9cc9f0a8b06dbbb95da7fb4cfbdd308d66f9b	1136:2:5	1005:2:32	1134:2:34	1128:3:1
+tests/cases/compiler/missingArgument1.ts	ec5c8adaaf4d01729e92ed020cf77b45a0a4218f665ea1c56946c8ff8bfb0cfa	1135:1:7
+tests/cases/conformance/async/es2017/functionDeclarations/asyncFunctionDeclaration6_es2017.ts	a9132131244c951f1b1eaab9f2738e3d45e56fbbeab7fe83bc4e20a8a7b0b945	1109:1:29
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens20.ts	130993283f9d1f5db27538a118162e31ddbb4da87ff2cf4ba1f33bc690a60337	1127:1:12
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens5.ts	6c9ee40d91962526829e731850afff340f122eeec9ddd2d5ad990bd0015f80fe	1127:1:1
+tests/cases/compiler/class2.ts	6097d9ffa2e99fb31f1d996cd97cc97346065ffe885ac2665d2523cd5374c8c5	1128:1:29	1128:1:45
+tests/cases/conformance/importAssertion/importAssertion4.ts	cb2802b1819b0e705d0b3a108fd9f93582ccf599d61dac535ed1754f9171e0b4	1005:2:1
+tests/cases/compiler/genericCallWithoutArgs.ts	b13230f34e6e0dcef9684111085cbf8b873ab4bb2fe51f1c8b0603f6418270fb	1003:4:18	1477:4:2
+tests/cases/conformance/es7/exponentiationOperator/exponentiationOperatorInTemplateStringWithSyntaxError3.ts	ae1fa3a004fa9a50ca05f2d76a6dd96f0550c40666c1f22d76ff5cf932b43f43	17006:7:4	17006:8:4	17006:9:4	17006:10:4	17006:11:4	17006:12:8	17006:14:4	17006:14:21	17006:15:4	17006:15:23	17006:16:4	17006:16:23	17006:17:4	17006:17:25	17006:18:4	17006:18:28	17006:19:8	17006:19:36	17006:21:4	17006:21:34	17006:22:4	17006:22:36	17006:23:4	17006:23:36	17006:24:4	17006:24:38	17006:25:4	17006:25:41	17006:26:8	17006:26:49
+tests/cases/compiler/superWithTypeArgument2.ts	7a8d1fd337c1a68e395443384a2d72bff706333d7475542d2b35391ed6153d42	2754:7:14
+tests/cases/compiler/badArraySyntax.ts	02cd1adee8e616ef685ca702d9cd9f0859c1c7caa6aecc2d5f24dadedab6c916	1011:6:16	1011:7:16	1011:8:21	1011:9:21	1011:10:30	1011:10:41
+tests/cases/compiler/destructuringControlFlowNoCrash.ts	f2f1ff7a4dc7e32f16a2b95dee0d71d97d439487ec43699d0a57a0c837d1d630	1005:11:28
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/IfStatements/parserErrorRecoveryIfStatement5.ts	9db915defb8c23b950dc4dcaf4cc4f071ee6fef10b045fd17483e7ffd411bd79	1005:5:8	1005:7:8	1005:9:2
+tests/cases/conformance/async/es5/asyncArrowFunction/asyncArrowFunction7_es5.ts	b62762ff1896e80407820e4c6721db31cec99bf817008118f622b17d06b90b0e	1109:3:29
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser585151.ts	8e3d3761bcda3c7b298bd667e5f87d771977367b24b7ad29a6b54fd5502532db	1068:2:3	1128:3:1
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ObjectLiterals/parserErrorRecovery_ObjectLiteral4.ts	a73aca669e0f7cf566c079e1a7096d32cb8cad08f21e90326e8ab60ff3d51ee4	1005:2:1	1005:2:7	1005:2:8
+tests/cases/conformance/expressions/commaOperator/commaOperatorWithoutOperand.ts	eb4b64ec2ec2d897f70eca2321d8477ba3262f79d883c075c22535bf08305157	1109:9:7	1109:10:11	1109:11:10	1109:12:10	1109:13:10	1109:16:2	1109:17:2	1109:18:2	1109:19:2	1109:20:2	1109:23:3	1109:23:5
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/SwitchStatements/parserErrorRecovery_SwitchStatement1.ts	82d72a40e88b1eaf4242a81ddf69b834b042ef867676c87d797a32087372aded	1109:4:5	1109:6:5
+tests/cases/compiler/parseBigInt.ts	5133ad384509e7ab17e5b4613308319900a55c19ee552c77377e544d737840f9	1121:56:21	1005:56:25	1352:57:22	1353:58:19	1353:59:26	1177:60:23	1178:61:20	1125:62:20	6188:64:30	6189:65:33
+tests/cases/conformance/parser/ecmascript5/TupleTypes/TupleType4.ts	0f80178a2f1006ec0c2cff853ba4550543884523fa0fc049aa3781138f247c66	1005:1:9
+tests/cases/conformance/scanner/ecmascript5/scannerStringLiterals.ts	f085c865f758df5883d0fa7293a47cf92690e71c4547415ba7c02900f5f735c1	1002:10:34	1002:11:38
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens15.ts	c28776de1085f71d3334e6e8be86802087664c83757d2b569697fafc24c948b7	1127:2:1	1127:3:1
+tests/cases/compiler/anonymousModules.ts	75fc3cb3fc57c8d9e7eca715dc08b84504a8570c383abfdbb6b7eb4c4abde4f1	1437:1:8	1437:4:9	1437:10:9
+tests/cases/compiler/parserPrivateIdentifierInArrayAssignment.ts	618e788ec651a2d5dff2b2833100ea5c61b92a505486601aac12d0013567963b	1109:1:8
+tests/cases/compiler/malformedSuperDestructuringInDecoratedClassStaticBlock.ts	f35ac2638b177e0992f9a1bfda8433938528d0c11ede3328a335aeb00fce005c	1005:2:33
+tests/cases/conformance/es6/destructuring/destructuringParameterDeclaration2.ts	98a868fcbe236f4ec203bb62aa7ac100794b432ea39aafe6a93b87730b4064c1	1005:7:29
+tests/cases/compiler/ClassDeclaration26.ts	f461effd9921ee4675e8c9c4b07d29a25a353f43d2d1103511d69233ab420afd	1440:2:18	1068:4:5	1005:4:20	1005:4:23	1128:5:1
+tests/cases/compiler/identifierStartAfterNumericLiteral.ts	3f7df9a9ee5f416906f7e219f6d7567f379ae49d328de13d5032e3ca4c9dcf6b	1351:1:16	1351:3:2	1351:4:4	1124:5:3	1124:6:5	1351:7:2	1351:8:4	1124:9:3	1352:9:1	1124:10:5	1352:10:1	1351:11:2	1351:12:4	1351:13:4	1124:14:3	1124:15:5	1124:18:3	1124:19:5	1005:22:3	1005:23:5	1351:24:3	1351:25:5	1351:26:5
+tests/cases/conformance/es6/yieldExpressions/YieldExpression5_es6.ts	a0652ec34cc49a6d738ee4e03d09bfbbf18d1981561e44026fd808f100e57ba4	1109:3:1
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser566700.ts	fb6dc02e0cc3dee1b172431bcf397bbdc5ae7f20cf54a455607174ba2a6e42ee	1109:1:10
+tests/cases/conformance/classes/classDeclarations/classHeritageSpecification/classExtendsEveryObjectType.ts	3d703a434672c18231efd7b42a2f3dc9c0d7b9353d51ca6e5e69f7e021349b22	1005:6:31
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings17.ts	6ebaab8f053a603c9e920d49b71059e9e855a053826e2b2f0aab7c90fa1f20b8	1125:1:13	1125:1:18	1125:1:23
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens7.ts	d3dc709a542ac6ced536a7112f4659480d2193fe12832972246cc48e66830cfa	1127:1:9
+tests/cases/compiler/reachabilityChecksNoCrash1.ts	2db3129afc231ba5dca0e3c573214f08ca422b29d69d582c04c7022adffbca93	1005:1:54	1138:1:55	1005:1:70	1005:1:72	1109:1:73	1128:1:74	1011:1:86	1005:2:11	1005:2:19	1005:3:9	1109:3:16	1005:3:22	1005:3:24	1005:3:27	1005:3:40	1136:3:42	1005:4:12	1005:4:26	1109:7:1
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity2.ts	d308fbd7172f7262331d8c1031f79376cab6fcec68b428b02f4731df787e13ae	1109:1:5
+tests/cases/conformance/parser/ecmascript5/IndexMemberDeclarations/parserIndexMemberDeclaration5.ts	f8107fb644cb985ff65a15e3f8bfc3fd91d9d1c1454c04ea3ca27b3fddf5963a	1005:2:24
+tests/cases/conformance/async/es2017/functionDeclarations/asyncFunctionDeclaration9_es2017.ts	1a08c4f854eb13f9c7d23af41f1b1df1d77ea3fc7c8362727983ea3a6e53bf0a	1109:2:19
+tests/cases/conformance/interfaces/interfacesExtendingClasses/interfaceExtendingClass2.ts	351477542c8feec285763ef75d08bd387fe0e0fdb63c2a4a13c26d26bf9fad01	1131:13:13	1128:14:9	1128:15:5
+tests/cases/conformance/parser/ecmascript5/ArrowFunctionExpressions/parserArrowFunctionExpression3.ts	87f0df1c211ecef6705b20d173ae2178b51f8bfbf724572f6f5da4253ae93932	1005:1:16	1005:1:20
+tests/cases/conformance/es6/templates/templateStringUnterminated1.ts	8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3	1160:1:2
+tests/cases/conformance/types/spread/objectSpreadNegativeParse.ts	6e873b6a97389dcfc65aea09c02b7b016a5af5705dcab59b1ed035f3206e11c5	1109:1:18	1109:2:15	1005:3:28	1128:3:31	1005:4:20
+tests/cases/compiler/autoLift2.ts	af8a269d7226acda9bffe19ddadb1f3a57b6839fdeef066616d383c7d2539cad	1005:5:17	1005:6:17
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings07.ts	ded47fd94b0ec5fa14bc4f0fd805596e8344e1fc2d4b6d22c648a1381679f7d2	1198:3:13
+tests/cases/compiler/invalidLetInForOfAndForIn_ES6.ts	ad9603636d5541344bc0a87dd2d1a4f8f82b360422eee67ca1541d7d52e30b58	1005:5:13	1181:5:14	1005:5:19	1128:5:20
+tests/cases/conformance/es6/templates/templateStringUnterminated1_ES6.ts	8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3	1160:1:2
+tests/cases/conformance/async/es2017/functionDeclarations/asyncFunctionDeclaration10_es2017.ts	1bb89123d0dd989e4926390aeae9540971febda35ab1ce03b6616ea1c1126229	1109:1:30
+tests/cases/conformance/expressions/unaryOperators/logicalNotOperator/logicalNotOperatorInvalidOperations.ts	1268fee698a0692ec62a469bd2306fdfb2be2f35abb2e0d30bc92bd35a223c4e	1109:11:16
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserEmptyParenthesizedExpression1.ts	8615d91f67c802b9f3a509462381faf8933533b1c8a45a4488ef195a0ef9874d	1109:2:5
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates14.ts	d94b3c79507611934d4ba4cfb281559bd01a76e1e2bb308c23509de38aad86a2	1125:2:13
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/IfStatements/parserErrorRecoveryIfStatement1.ts	a5bcbbb1d47c3c9c6ae17b4cc6e6d880207c5de41fd5b3842fbb04242093b8b3	1109:4:3
+tests/cases/compiler/dottedModuleName.ts	b42ed91d01669e40497762231032fb064574e39491a7d8eb948b11efaaaf7140	1144:3:29
+tests/cases/compiler/constructorWithIncompleteTypeAnnotation.ts	132e4f4bb53b2541363f7dd3ff8d9694b759598a82945277c2ed99ce684cf46c	1005:11:19	1005:22:35	1005:24:28	1005:24:29	1128:27:18	1005:28:30	1005:28:34	1109:31:18	1005:34:26	1109:38:17	1002:40:45	1005:40:41	1005:46:13	1128:58:5	1109:69:13	1127:72:37	1109:81:13	1109:90:13	1109:105:29	1109:106:13	1109:138:13	1005:141:32	1005:143:13	1109:159:24	1005:159:30	1109:205:28	1068:218:10	1109:227:13	1005:234:14	1128:235:9	1005:235:27	1005:235:36	1128:238:9	1005:238:26	1128:241:5	1110:254:69	1128:256:9	1005:256:31	1128:257:9	1135:257:27	1005:257:33	1109:257:43	1011:257:59	1005:257:60	1109:257:65	1005:259:16	1109:259:35	1005:259:55	1128:261:1
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInStrings21.ts	d57ad75802d5fa07d5950bf7d415ea4280ed83890e2d405715137e9af64c0fbb	1199:1:15
+tests/cases/conformance/decorators/invalid/decoratorOnFunctionExpression.ts	012370bceee056eb9211642600ba86611256c99165f52e5a23992605c43874e3	1109:3:13	1005:3:14	1003:3:23
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser519458.ts	ebde449375341be27a8c46c10ae47ba9aa90129a6e8116ee8f430ff37ed4a0d4	1005:1:21
+tests/cases/conformance/classes/classDeclarations/classAbstractKeyword/classAbstractManyKeywords.ts	3f5c89e94ad54ed516b4eda90e1a16565f8eb0836c514964362c47fce63c2534	1005:3:1	1005:4:17
+tests/cases/compiler/TransportStream.ts	6852cb0be870ebefbda1981aeebc4b0d6c3f6f930f317d8f4965c1c2fe7e2d03	1434:1:1	1127:1:3	1490:1:1	1128:1:4
+tests/cases/conformance/parser/ecmascript5/parserObjectCreationArrayLiteral1.ts	99486c876a957909c73b99e6a7a054def5fb3f129742d701360b3e08cdc2a5b8	1011:1:9
+tests/cases/conformance/parser/ecmascript5/TupleTypes/TupleType6.ts	0c3feaf7edd621f29517506200d8e485a6378f00b039614afc66126b040104fa	1110:1:16
+tests/cases/compiler/badArrayIndex.ts	c66998d2a6ab67f5348430c5167328b72ad31ad7fe0580124c967a9cbae3f49e	1011:1:22
+tests/cases/compiler/newOperator.ts	d1ad85837d9edb309eedbb5daf6ee95c0f2aa6d1e785246a18771edee11b1926	1011:18:21	1011:22:2	1011:56:24
+tests/cases/compiler/castOfYield.ts	67dc466c4a834d2da35b78447aeaaf277d000be06526297f8db059ec63c4b778	1109:4:14
+tests/cases/compiler/conflictMarkerDiff3Trivia2.ts	1ecb63a708b00d2c16420bd5531f6fa8236d720c162ca33f84bcdd3581168752	1185:3:1	1185:6:1	1185:9:1	1185:12:1
+tests/cases/conformance/scanner/ecmascript5/scannerS7.8.3_A6.1_T1.ts	d8cffe5cd54763b67ecf580c76ee4bb5679b6099ef2f0608ad90c43f07157bd5	1125:13:3
+tests/cases/compiler/conflictMarkerTrivia1.ts	26d460fcec8dd43a8f7052a6f46b0e879d6ff0679b43968e9829b2b1f9cbd510	1185:2:1	1185:4:1	1185:6:1
+tests/cases/conformance/types/members/objectTypeWithStringNamedNumericProperty.ts	7cdf3af36b34f246cff36cca3c5e5b4a41286c50e50b227f9610cdc2b4488cef	1121:33:13	1121:34:13	1121:64:13	1121:65:13	1121:94:13	1121:95:13	1121:124:13	1121:125:13
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ParameterLists/parserErrorRecovery_ParameterList1.ts	d85b9e20f3682e939f350c23ddeac4d22774efda56821c1c4d22ee9a4b454729	1005:1:14	1005:2:2
+tests/cases/conformance/types/typeAliases/reservedNamesInAliases.ts	36402f2e7701a0e32e8d7f8bbe2bd9db246106a397ebb5332403e466726ff234	2457:6:6	1109:6:11
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ObjectLiterals/parserErrorRecovery_ObjectLiteral2.ts	739c1f16c36e1d06d71e96964b45d73521ab086295ab48fe33d77d6e5b353da3	1005:2:1	1005:2:7	1005:2:8
+tests/cases/conformance/parser/ecmascript5/parserRealSource7.ts	0c5ee835188cddff7b4985ba199b1ad390198ca233f40e9b412fa9934946b74d	1011:16:46
+tests/cases/conformance/async/es5/asyncArrowFunction/asyncArrowFunction6_es5.ts	5afb3803a4284f9e6fc9dc928e2a885ad905cde3ac0e5685621a9eb2707a01ab	1109:1:27
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ArrowFunctions/parserX_ArrowFunction3.ts	10bf758e45a74ac09f1b1a20b31a103f3eba4e635912b66eccde0e86e099fff3	1005:1:12	1005:1:14
+tests/cases/compiler/assertInWrapSomeTypeParameter.ts	073ce090ea1baeca6e07a1c79301b33dc7a3742ee28c48fb80e03f1b98acb189	1005:2:26
+tests/cases/conformance/parser/ecmascript6/Symbols/parserSymbolIndexer5.ts	1a402f88cfa8ce4a5856844053ac4d7e0f55752ceed4a15f96d984720734f96d	1005:2:7	1005:2:15	1136:2:16	1005:3:1
+tests/cases/compiler/unterminatedRegexAtEndOfSource1.ts	0bc0779485a9111e8f79d42b648c38d83c4001876b682e5f5288173a4be44c0e	1161:1:9
+tests/cases/conformance/es6/functionPropertyAssignments/FunctionPropertyAssignments4_es6.ts	22d29ae5a45d206036cb91f5171cc0eb528489fa0007f7de90808f03fb96277e	1003:1:13
+tests/cases/conformance/es6/templates/templateStringUnterminated4_ES6.ts	c48b90b83346ddd0141bb1d40f565ce57969e49d6131ec7d63ef536c196332e5	1160:1:6
+tests/cases/compiler/arrowFunctionsMissingTokens.ts	d4a18332f8609a0218fa257644388bfb1031ec753660157b56a5d1f726e2e772	1005:2:16	1005:4:22	1005:6:17	1005:8:36	1005:10:42	1005:15:23	1005:17:29	1005:19:24	1005:21:43	1005:23:49	1005:25:23	1109:29:23	1109:31:29	1109:33:24	1109:35:43	1109:37:49	1109:39:23	1128:40:5	1128:41:1	1109:44:14	1005:46:21	1005:50:35	1005:52:41
+tests/cases/conformance/types/thisType/thisTypeInFunctionsNegative.ts	80c958a070f66a2e2e41da399c9eb8f44e6551ee2f254b44bb2dcef249891e3f	1433:168:20	1359:169:23	1005:170:23	1433:171:20	1005:172:30	1359:172:32	1005:172:37	1109:172:38	1005:172:39	1128:172:40	1434:172:42
+tests/cases/compiler/reservedWords3.ts	505bf86f3271066b3f68111661ac2d231d54293a35e69d6b0671bff1d56824ca	1390:1:13	1003:1:17	1390:2:13	1005:2:18	1390:3:13	1003:3:21	1390:4:13	1005:4:18	1390:5:13	1005:5:16
+tests/cases/conformance/es6/templates/templateStringUnterminated2_ES6.ts	44eda30278595b3451014ebfe108bab99a1bc9145cf9c45788fd7c64f15fdc13	1160:1:4
+tests/cases/compiler/restParamModifier.ts	de0917793c6f4f54764c9f23d44192faffed4388c5819d2b96ae28283a628375	1005:2:27
+tests/cases/conformance/es6/yieldExpressions/YieldStarExpression2_es6.ts	de80c830af0c605dadf91f74ddd89bfb16e762bdb0189201cda08808aa566ca6	1109:1:8
+tests/cases/conformance/parser/ecmascript6/ComputedPropertyNames/parserComputedPropertyName27.ts	c79568e56363294a1271d090f1674cb1500f1224e62d08e1f257dcddca875942	1005:4:9
+tests/cases/conformance/es6/binaryAndOctalIntegerLiteral/octalIntegerLiteralError.ts	f3d1f540aee10fbaaf286499e1c5d3bc07a498b87f78e21ce5e09bcae3579128	1005:2:19	1005:3:18
+tests/cases/compiler/objectLiteralWithSemicolons1.ts	ba46f0495cc9629e8d9f29c91c93aaeaf8373be316489e6c6d82c0fde7a42f9b	1005:1:12	1005:1:15
+tests/cases/conformance/parser/ecmascript5/RegularExpressions/parserRegularExpressionDivideAmbiguity4.ts	231560887a9ca9b3ce6ff782ae67accf31961b06c396f8f7894f9d456b6f5905	1161:1:5
+tests/cases/conformance/classes/classDeclarations/classHeritageSpecification/classExtendingPrimitive2.ts	e41aa61afbc98c1a0e66f7a278251e83d8acab976b755b2719a566d47e3526d3	1109:3:19
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity19.ts	781b54ea7a31082a3059143e9d313ec120193ec266bdc4cfabd7de26f0dd40fb	1109:2:1
+tests/cases/conformance/parser/ecmascript5/RegressionTests/parser645086_1.ts	7b5fe03df1725c74176fee9f267381dbd99c2df7b6a99a7098f75b13751dd544	1005:1:13	1134:1:14
+tests/cases/compiler/unparenthesizedFunctionTypeInUnionOrIntersection.ts	bded21a0a9aca3f5a894a434d924a9fd83bd323cec3c74f9868e05d0c50db8f5	1385:1:19	1385:2:19	1385:3:12	1385:4:12	1385:5:19	1385:8:4	1387:11:19	1387:12:19	1387:13:12	1387:14:12	1387:15:19	1387:18:4	1385:20:37	1387:21:31	1385:22:37	1387:22:16
+tests/cases/compiler/panicForInEmptyDeclarationList.ts	791971295efd79a4e08e7e935307de1af4a0c8c78cb89fc8319fcdcd7bf010c5	1109:5:14
+tests/cases/conformance/es6/shorthandPropertyAssignment/objectLiteralShorthandPropertiesErrorFromNotUsingIdentifier.ts	09488cc0c582121bc771a8c6f51a648fbfb412d2ff4479442562a9a626cba74d	1005:3:20	1005:4:7	1005:5:10	1005:6:10	1005:7:9	1005:8:10	1005:9:8	1005:10:10	1005:12:1	1005:15:6	1005:16:6	1005:16:12	1005:17:6	1005:17:9	1005:20:17
+tests/cases/compiler/privateNameInTypeQuery.ts	195b97b06d742a9d1503707b62d286db8458efdba20eb43b426ffa59b2a6d887	1003:37:20	1003:41:22
+tests/cases/compiler/restArgMissingName.ts	21894f75ca84f370d2fabc2a249c9970a2be77e948d1b50f0232ebd55ae21def	1003:1:18
+tests/cases/compiler/fatarrowfunctionsOptionalArgsErrors3.ts	e55e1f4db1420de6d55cbb0f8265004965863004223c834a030bac1332c1d2e9	1003:1:5
+tests/cases/conformance/scanner/ecmascript5/scannerS7.8.4_A7.1_T4.ts	db7e6991bd0d8924bdf579c44cd81b2d2b7b6fc064c6843888f745d286de6dc2	1125:13:7
+tests/cases/conformance/async/es2017/functionDeclarations/asyncFunctionDeclaration7_es2017.ts	944ffff3d5a91fc92b076e6ba47b73d9ae493c6b65cd95e09dea4b7acba5022c	1109:3:31
+tests/cases/compiler/libMembers.ts	2bc4552255cb398614a865ce4173df4add818c65f94b26a9892f820c734f8922	1011:9:17
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserErrantEqualsGreaterThanAfterFunction1.ts	e54b39906378808341d209ec8c4e1914a5c6c300a243cdc95eb978e8fc14aff4	1144:1:14
+tests/cases/conformance/es6/templates/TemplateExpression1.ts	e5449fc7ebc7743345fafe6e4e78744cce52f5120688e05952b4026f0daa0012	1005:1:19
+tests/cases/conformance/ambient/ambientModuleDeclarationWithReservedIdentifierInDottedPath2.ts	e15bf08430605d7ca192600f5f7f907d0b096394eb01b06d367d53b442357cc8	2819:9:19	1005:9:28
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/ParameterLists/parserErrorRecovery_ParameterList4.ts	7e169dfeabc72fd7c5e40826dd182e934a28b70b89dd92b6f0645f9cd05c87a5	1127:1:14
+tests/cases/conformance/es2018/invalidTaggedTemplateEscapeSequences.ts	57c1a8efd38d6e86895a2b1c8a5f35b5ccb37e04d87bc4e06d08d9d90c877a8b	1125:8:15	1125:8:33	1125:8:75
+tests/cases/conformance/es6/memberFunctionDeclarations/MemberFunctionDeclaration5_es6.ts	861c1388314668a3e6d930bb8f7bceeb51a2212a8018d97c94710720d1090c4b	1003:3:1
+tests/cases/conformance/es6/templates/templateStringUnterminated3_ES6.ts	c17e0a9f1fdfab5d7bc802446b10707592c7d7e465e8962c9de3cdaf23fda470	1160:1:4
+tests/cases/compiler/staticClassProps.ts	9d4d4d8cbb67202d94c2982ecba4ca744247710db0193af8c2190ee9178710bf	1128:4:9	1128:6:1
+tests/cases/conformance/es6/templates/templateStringInModuleNameES6.ts	7b2581c23f17a0474b80ea2ff9a5e65d9881e705ec4930d3affde84482e29f8d	1443:1:16	1443:4:16
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens14.ts	8a786fbee6957aba7d711b380018c961bd5aec633fdde4c823c7b966e313407b	1127:1:1	1127:3:1
+tests/cases/compiler/taggedTemplatesWithIncompleteTemplateExpressions3.ts	6507893dbf2830acf3bfd62281b05c4b0f0ddd7b275cfc690c50bd377fef86c5	1109:5:23
+tests/cases/conformance/parser/ecmascript6/ShorthandPropertyAssignment/parserShorthandPropertyAssignment4.ts	7505271863b80d08372fb73507dc09cc6039dd81deab62d525f8badd0b874ebd	1005:1:13
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserMissingLambdaOpenBrace1.ts	10637abb693adcea847a04bc3fe2af653899018ac1a141330e2a21361a0f014c	1005:4:13
+tests/cases/compiler/es6ImportNamedImportIdentifiersParsing.ts	b5acf754bd9753ffc64f22b97198737a2e2d0b86b0c48a8a91fbd6e8a2883b15	1003:2:10	1003:3:19	1003:5:21
+tests/cases/conformance/parser/ecmascript5/ErrorRecovery/parserFuzz1.ts	cbb015babe66373ff16e191e879d57cc0e953543e70d3aef7eaff784dab77922	1005:1:9	1434:2:3	1128:2:5	1005:2:15
+tests/cases/compiler/commonjsExportNestedRestBinding.ts	5ef9c6d8a84eaa3170d8515cccf73e20e140876cdc7155f894306479f6001281	1003:2:18
+tests/cases/conformance/parser/ecmascript5/Generics/parserGreaterThanTokenAmbiguity18.ts	d56b273f1716bef0682450845b0e88373b0d145d5d19ee1d3ea7d454ed30af40	1109:1:10
+tests/cases/conformance/es6/unicodeExtendedEscapes/unicodeExtendedEscapesInTemplates19.ts	c9afe744c4f59603aa212383b6a0009abac729e149e76714193d42c588b60622	1125:1:13
+tests/cases/conformance/parser/ecmascript5/parservoidInQualifiedName1.ts	0ba7fff707b079895aed65cea21f627c1401852017de12011ea3e09f3ef6aa65	1005:1:13
+tests/cases/conformance/async/es6/asyncArrowFunction/asyncArrowFunction9_es6.ts	90805a0a12ad445f03f20f56e4161efd4d2c413d22c436d61ce9b1da6ed6de53	1005:1:37	1005:1:46	1109:1:53
+tests/cases/conformance/decorators/invalid/decoratorOnEnum2.ts	3d90a1e2afb67225ff1eec8d1d18072940037e2feefc4838f953f72df10bc8cd	1132:4:5	1146:4:9	1128:5:1
+tests/cases/conformance/parser/ecmascript5/SkippedTokens/parserSkippedTokens18.ts	671db1f9dd549ff754697686b3bbccc4b3a78e62a7b87e6828971db8e3e5b515	1127:1:7	1005:1:8
+tests/cases/conformance/classes/members/privateNames/privateNameInInExpressionTransform.ts	52be25c89600d531b3512fbca0773c5a39deeb1cb0058e87b4e9e65f993a612f	1005:29:21	1005:30:21

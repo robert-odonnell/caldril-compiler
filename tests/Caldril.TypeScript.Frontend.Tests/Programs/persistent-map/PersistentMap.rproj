@@ -1,0 +1,8 @@
+module: PersistentMap
+language: typescript
+main: main.ts
+files:
+  main.ts
+  hash.ts
+  hamt.ts
+  history.ts

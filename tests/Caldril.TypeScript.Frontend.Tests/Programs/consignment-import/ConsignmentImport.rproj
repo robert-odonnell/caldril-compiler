@@ -1,0 +1,7 @@
+module: ConsignmentImport
+language: typescript
+main: main.ts
+files:
+  main.ts
+  csv.ts
+  table.ts

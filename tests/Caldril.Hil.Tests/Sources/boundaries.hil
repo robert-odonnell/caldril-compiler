@@ -1,0 +1,87 @@
+module boundaries.ts
+  export main is @main
+  export apart is @apart
+  export apply is @apply
+  export applied
+
+start @boundaries
+  let seen: number = 0
+  const limit: 3 = 3
+  function @applied
+  const applied: () => void = @applied
+
+async func @load(id: string) -> Promise<{ id: string; }>
+  uses     clock:wait, random:read
+  suspends
+  leaves   code to run later
+  function @load/Promise
+  %1 = new Promise(@load/Promise)                       ; if the global is intact
+  %2 = await %1
+  %3 = call Math.random()                               ; needs random:read; if the global is intact
+  %4 = %3 > 0.5 as number
+  if %4
+    %5 = "no " + id as text
+    %6 = new Error(%5)                                  ; if the global is intact
+    throw %6
+  %7 = seen
+  %8 = %7 + 1 as count
+  seen = %8
+  %9 = object { id: id }
+  return %9
+
+async func @main() -> Promise<{ id: string; }>
+  uses     clock:wait, console:write, random:read
+  suspends
+  starts   fibers
+  leaves   code to run later
+  %1 = start @load("a")                                 ; shares let seen
+  %2 = start @load("b")                                 ; shares let seen
+  %3 = array [%1, %2]
+  const both: Promise<{ id: string; }>[] = %3
+  %4 = call @load("c")
+  %5 = await %4
+  const one: { id: string; } = %5
+  %6 = call Promise.all(both)                           ; if the global is intact
+  %7 = await %6
+  for each %8 of %7 L1                                  ; if it is the declared one
+    const x: { id: string; } = %8
+    %9 = global console.log                             ; if the global is intact
+    %10 = read x.id                                     ; if plain data
+    %11 = call %9 of console(%10)                       ; needs console:write; if the global is intact
+  return one
+
+func @apart() -> string
+  function @apart/runIsolated
+  %1 = array ["console"]
+  %2 = object { grants: %1, heapBytes: 1000 }
+  %3 = isolate @apart/runIsolated with %2 (grants: ["console"], heapBytes: 1000)  ; copies limit
+  return %3
+
+func @apply(f: (n: number) => void) -> void
+  and what f does
+  %1 = seen
+  %2 = call f(%1)
+
+func @applied() -> void
+  uses     console:write
+  function @applied/apply
+  %1 = call @apply(@applied/apply)
+  return %1
+
+func @load/Promise(done: (value: void | PromiseLike<void>) => void) -> number
+  uses     clock:wait
+  and what done does
+  leaves   code to run later
+  %1 = call setTimeout(done, 10)                        ; runs it later; needs clock:wait; if the global is intact
+  return %1
+
+func @apart/runIsolated() -> string
+  uses     console:write
+  %1 = call console.log("in")                           ; needs console:write; if the global is intact
+  %2 = text limit
+  return %2
+
+func @applied/apply(n: number) -> void
+  uses     console:write
+  %1 = call console.log(n)                              ; needs console:write; if the global is intact
+  return %1

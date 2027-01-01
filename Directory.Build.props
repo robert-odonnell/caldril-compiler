@@ -1,0 +1,27 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)eng/ReproducibleBuild.props" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <IsPackable>false</IsPackable>
+    <PackageVersion Condition="'$(RillCompilerVersionSuffix)' != ''">$(VersionPrefix)-$(RillCompilerVersionSuffix)</PackageVersion>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+    <!-- The commit, in each assembly's version and in its Source Link file, would recompile every project after every
+         commit. Release packages keep the version's; ReproducibleBuild.props has no Source Link either. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <IncludeSourceRevisionInInformationalVersion Condition="'$(ContinuousIntegrationBuild)' != 'true'">false</IncludeSourceRevisionInInformationalVersion>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+    <NuGetAudit>false</NuGetAudit>
+    <!-- rdpg, the parser generator, as a sibling component; override with -p:RdpgRoot=path. -->
+    <RdpgRoot Condition="'$(RdpgRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\caldril-rdpg'))</RdpgRoot>
+    <!-- The algebra of object shapes, as a sibling component; override with -p:RillShapesRoot=path. -->
+    <RillShapesRoot Condition="'$(RillShapesRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\caldril-shapes'))</RillShapesRoot>
+    <!-- The contracts and ServiceGen, as a sibling component; override with -p:RillContractsRoot=path. -->
+    <RillContractsRoot Condition="'$(RillContractsRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\caldril-contracts'))</RillContractsRoot>
+  </PropertyGroup>
+</Project>

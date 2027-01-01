@@ -1,0 +1,17 @@
+inserted duplicate 40: false
+size 10, height 4
+in order: 20 30 35 40 45 50 60 65 70 80
+levels: [50] [30,70] [20,40,60,80] [35,45,65]
+min 20, max 80
+has 65: true, has 66: false
+between 33 and 66: 35 40 45 50 60 65
+delete 20: true -> 30 35 40 45 50 60 65 70 80 (size 9)
+delete 30: true -> 35 40 45 50 60 65 70 80 (size 8)
+delete 50: true -> 35 40 45 60 65 70 80 (size 7)
+delete 99: false -> 35 40 45 60 65 70 80 (size 7)
+levels now: [60] [40,70] [35,45,65,80]
+words by length: dog, fox, the, lazy, over, brown, jumps, quick
+shortest "dog", longest "quick"
+empty: size 0, height 0, min undefined
+random tree: 200 values from 225 draws, height 15, ordered true
+first five 4 8 23 24 30, last five 947 961 967 973 996

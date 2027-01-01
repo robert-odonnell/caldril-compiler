@@ -1,0 +1,1898 @@
+// TypeScript grammar for Caldril.TypeScript.Frontend
+//
+// The lexer, parser and inspector share this grammar. The frontend builds the
+// TypeScript AST and checks the language profile. JSX tokens are available
+// only in TSX source files.
+//
+// Started as a port of TypeScriptParser.g4 (antlr/grammars-v4) and rewritten to
+// follow the language as TypeScript's own parser reads it. The reference is the
+// Go parser of microsoft/TypeScript (tsc/internal/parser, pinned at 502a981):
+// a source should parse here when that parser reports no syntax error for it.
+//
+// What is left of TypeScriptParser.g4 is under its licence:
+//
+//   The MIT License (MIT)
+//
+//   Copyright (c) 2014 by Bart Kiers (original author) and Alexandre Vitorelli (contributor -> ported to CSharp)
+//   Copyright (c) 2017 by Ivan Kochurkin (Positive Technologies):
+//       added ECMAScript 6 support, cleared and transformed to the universal grammar.
+//   Copyright (c) 2018 by Juan Alvarez (contributor -> ported to Go)
+//   Copyright (c) 2019 by Andrii Artiushok (contributor -> added TypeScript support)
+//   Copyright (c) 2024 by Andrew Leppard (www.wegrok.review)
+//
+//   Permission is hereby granted, free of charge, to any person
+//   obtaining a copy of this software and associated documentation
+//   files (the "Software"), to deal in the Software without
+//   restriction, including without limitation the rights to use,
+//   copy, modify, merge, publish, distribute, sublicense, and/or sell
+//   copies of the Software, and to permit persons to whom the
+//   Software is furnished to do so, subject to the following
+//   conditions:
+//
+//   The above copyright notice and this permission notice shall be
+//   included in all copies or substantial portions of the Software.
+//
+//   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+//   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+//   OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+//   NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+//   HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+//   WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+//   FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+//   OTHER DEALINGS IN THE SOFTWARE.
+//
+// Productions are top-level. @ll(k) requests lookahead on an individual rule.
+// The six @op(Expressions) productions share one operator table. Their right
+// sides specify the starting operands. An entry may select a range of levels,
+// exclude operators or choose its own production for a suffix.
+// The binding powers follow the order of @level blocks, from loose to tight.
+//
+//   - Contextual words (async, type, from, get, readonly, ...) are @soft tokens:
+//     each is its own token where the grammar names it and an Identifier
+//     wherever an identifier is expected. Where both readings compete, the
+//     keyword reading is an @ll(k) rule or a @guard that tests what follows.
+//   - Automatic semicolon insertion: Eos is `;`, or nothing before a line break,
+//     a `}`, or the end of input (the @virtual ImplicitEos).
+//   - Speculation (arrow functions, generic calls, method heads) is @try guards.
+//     A trial parse is not remembered, so a guard reads as little as decides.
+//
+// The reference parser accepts some forms that its checker later diagnoses,
+// including repeated modifiers and misplaced initializers. Keep those forms
+// distinguishable in the syntax tree so the frontend can diagnose them.
+
+@tokens
+{
+  Special
+  {
+    EndOfInput: EndOfInput;
+    Error: Error;
+  }
+
+  Literal
+  {
+    Identifier: Identifier;
+    StringLiteral: StringLiteral;
+    RegularExpressionLiteral: RegularExpressionLiteral;
+    DecimalLiteral: DecimalLiteral;
+    HexIntegerLiteral: HexIntegerLiteral;
+    OctalIntegerLiteral: OctalIntegerLiteral;
+    OctalIntegerLiteral2: OctalIntegerLiteral2;
+    BinaryIntegerLiteral: BinaryIntegerLiteral;
+    BigDecimalIntegerLiteral: BigDecimalIntegerLiteral;
+    BigHexIntegerLiteral: BigHexIntegerLiteral;
+    BigOctalIntegerLiteral: BigOctalIntegerLiteral;
+    BigBinaryIntegerLiteral: BigBinaryIntegerLiteral;
+    // Template strings: the lexer emits the backticks, raw text atoms, escapes,
+    // and `${` ... `}` around each substitution.
+    BackTick: BackTick;
+    TemplateStringAtom: TemplateStringAtom;
+    TemplateStringStartExpression: TemplateStringStartExpression;
+    TemplateCloseBrace: TemplateCloseBrace;
+    TemplateStringEscapeAtom: TemplateStringEscapeAtom;
+    "true": True;
+    "false": False;
+    "null": Null;
+  }
+
+  Keyword
+  {
+    "break": Break;
+    "case": Case;
+    "catch": Catch;
+    "class": Class;
+    "const": Const;
+    "continue": Continue;
+    "debugger": Debugger;
+    "default": Default;
+    "delete": Delete;
+    "do": Do;
+    "else": Else;
+    "enum": Enum;
+    "export": Export;
+    "extends": Extends;
+    "finally": Finally;
+    "for": For;
+    "function": Function;
+    "if": If;
+    "implements": Implements;
+    "import": Import;
+    "in": In;
+    "instanceof": Instanceof;
+    "interface": Interface;
+    "let": Let;
+    "new": New;
+    "package": Package;
+    "private": Private;
+    "protected": Protected;
+    "public": Public;
+    "return": Return;
+    "static": Static;
+    "super": Super;
+    "switch": Switch;
+    "this": This;
+    "throw": Throw;
+    "try": Try;
+    "typeof": Typeof;
+    "var": Var;
+    "void": Void;
+    "while": While;
+    "with": With;
+    "yield": Yield;
+    "await": Await;
+  }
+
+  // Contextual words: identifiers everywhere an identifier is expected.
+  ContextualModifier @soft($Identifier)
+  {
+    "async": Async;
+    "abstract": Abstract;
+    "readonly": ReadOnly;
+    "declare": Declare;
+    "override": Override;
+    "accessor": Accessor;
+  }
+
+  ContextualDeclaration @soft($Identifier)
+  {
+    "type": TypeAlias;
+    "namespace": Namespace;
+    "module": Module;
+    "global": Global;
+    "using": Using;
+  }
+
+  ContextualModule @soft($Identifier)
+  {
+    "from": From;
+    "require": Require;
+    "defer": Defer;
+    "source": Source;
+  }
+
+  ContextualOperator @soft($Identifier)
+  {
+    "as": As;
+    "satisfies": Satisfies;
+    "of": Of;
+  }
+
+  ContextualAccessor @soft($Identifier)
+  {
+    "get": Get;
+    "set": Set;
+    "constructor": Constructor;
+  }
+
+  ContextualType @soft($Identifier)
+  {
+    "keyof": KeyOf;
+    "unique": Unique;
+    "any": AnyType;
+    "unknown": UnknownType;
+    "boolean": BooleanType;
+    "bigint": BigIntType;
+    "number": NumberType;
+    "object": ObjectType;
+    "never": NeverType;
+    "string": StringType;
+    "undefined": UndefinedType;
+    "symbol": Symbol;
+    "infer": Infer;
+    "is": Is;
+    "asserts": Asserts;
+    "out": Out;
+  }
+
+  // `!` straight after a token that can end an expression. Only the lexer tells
+  // it from any other `!` (what follows a `/` depends on it); the parser takes
+  // it wherever it takes `!`.
+  ContextualNot @soft("!")
+  {
+    NotAfterOperand: NotAfterOperand;
+  }
+
+  // In TSX the lexical goal changes between tag names, text and ordinary
+  // expressions. The language adapter supplies these tokens (TsxScanner.cs).
+  Jsx
+  {
+    JsxOpen: JsxOpen;
+    JsxClose: JsxClose;
+    JsxName: JsxName;
+    JsxText: JsxText;
+    JsxString: JsxString;
+  }
+
+  Punctuation
+  {
+    "(": OpenParen;
+    ")": CloseParen;
+    "[": OpenBracket;
+    "]": CloseBracket;
+    "{": OpenBrace;
+    "}": CloseBrace;
+    ";": SemiColon;
+    ",": Comma;
+    ":": Colon;
+    ".": Dot;
+    "...": Ellipsis;
+    "?": QuestionMark;
+    "?.": QuestionMarkDot;
+    "#": Hashtag;
+    "@": At;
+  }
+
+  Operator
+  {
+    "=": Assign;
+    "=>": ARROW;
+    "+": Plus;
+    "++": PlusPlus;
+    "+=": PlusAssign;
+    "-": Minus;
+    "--": MinusMinus;
+    "-=": MinusAssign;
+    "*": Multiply;
+    "*=": MultiplyAssign;
+    "**": Power;
+    "**=": PowerAssign;
+    "/": Divide;
+    "/=": DivideAssign;
+    "%": Modulus;
+    "%=": ModulusAssign;
+    "==": Equals_;
+    "===": IdentityEquals;
+    "!=": NotEquals;
+    "!==": IdentityNotEquals;
+    "<": LessThan;
+    "<=": LessThanEquals;
+    ">": MoreThan;
+    ">=": GreaterThanEquals;
+    ">=>": CloseArrow;
+    ">>=>": CloseTwoArrow;
+    ">>>=>": CloseThreeArrow;
+    "<<": LeftShiftArithmetic;
+    "<<=": LeftShiftArithmeticAssign;
+    ">>": RightShiftArithmetic;
+    ">>=": RightShiftArithmeticAssign;
+    ">>>": RightShiftLogical;
+    ">>>=": RightShiftLogicalAssign;
+    "&": BitAnd;
+    "&=": BitAndAssign;
+    "&&": And;
+    "&&=": AndAssign;
+    "|": BitOr;
+    "|=": BitOrAssign;
+    "||": Or;
+    "||=": OrAssign;
+    "^": BitXOr;
+    "^=": BitXorAssign;
+    "~": BitNot;
+    "!": Not;
+    "??": NullCoalesce;
+    "??=": NullishCoalescingAssign;
+  }
+}
+
+// `>>` and friends are real tokens that split back into `>`s inside angle-bracket
+// lists, so `Array<Array<T>>` closes both.
+@split
+{
+  angle: ">>"   -> ">", ">";
+  angle: ">="   -> ">", "=";
+  angle: ">>="  -> ">", ">", "=";
+  angle: ">>>"  -> ">", ">", ">";
+  angle: ">>>=" -> ">", ">", ">", "=";
+  // A type can close immediately before an arrow. Keep => whole.
+  angle: ">=>"   -> ">", "=>";
+  angle: ">>=>"  -> ">", ">", "=>";
+  angle: ">>>=>" -> ">", ">", ">", "=>";
+
+  // For an instantiation expression `f<T>`: its `>` must end a token, so
+  // `a < b >= c` stays a comparison.
+  generic: ">>"  -> ">", ">";
+  generic: ">>>" -> ">", ">", ">";
+
+  // `<<` opens two lists at once in `ReturnType<<T>(x: T) => number>`. Only
+  // where TypeScript itself reads it so: after a type's name, and where an
+  // expression may take type arguments. `typeof f<<T>...`, a class's base and
+  // `<<T>() => void>x` keep the shift.
+  shift: "<<" -> "<", "<";
+}
+
+// ===========================================================================
+// Expression operators
+// ===========================================================================
+
+@operators Expressions @leveled
+{
+  // Resolve names in the complete table before selecting operators for an entry.
+  // Operators in one block tie. Declaration order breaks ties between virtual
+  // suffixes at the same level.
+
+  // Assignment requires a left-hand-side expression. Reject x++ = 1 and a + b = c.
+  @level assignment
+  {
+    @right @over(leftHandSide):
+      "=", "*=", "/=", "%=", "+=", "-=", "<<=", ">>=", ">>>=", "&=", "^=", "|=",
+      "**=", "??=", "||=", "&&=";
+  }
+
+  @level conditional     { @suffix: "?" -> ConditionalSuffix; }
+  @level logicalOr       { @left: "||", "??"; }
+  @level logicalAnd      { @left: "&&"; }
+  @level bitwiseOr       { @left: "|"; }
+  @level bitwiseXor      { @left: "^"; }
+  @level bitwiseAnd      { @left: "&"; }
+  @level equality        { @left: "==", "!=", "===", "!=="; }
+
+  @level relational
+  {
+    @left: "<", ">", "<=", ">=", "instanceof", "in";
+    // Casts bind at the same level as comparisons.
+    @suffix: CastSuffix @virtual @guard { @any("as", "satisfies") && !@newline };
+  }
+
+  @level shift           { @left: "<<", ">>", ">>>"; }
+  @level additive        { @left: "+", "-"; }
+  @level multiplicative  { @left: "*", "/", "%"; }
+  // Keep the complete left operand for TS17006 and TS17007 in the syntax tree sink.
+  @level exponentiation  { @right: "**"; }
+
+  @level unary
+  {
+    @prefix: "delete", "void", "typeof", "+", "-", "~", "!", "await";
+  }
+
+  @level update
+  {
+    @prefix: "++", "--";
+    @suffix:
+      PostIncrementSuffix @virtual @guard { @any("++") && !@newline },
+      PostDecrementSuffix @virtual @guard { @any("--") && !@newline };
+  }
+
+  @level leftHandSide
+  {
+    @suffix:
+      "[" -> MemberIndexSuffix,
+      "." -> MemberDotSuffix,
+      "?." -> OptionalChainSuffix,
+      "(" -> CallSuffix,
+      $BackTick -> TaggedTemplateSuffix;
+
+    @suffix: NonNullSuffix @virtual @guard { @any("!") && !@newline };
+
+    // A call or tagged template follows the type arguments.
+    @suffix: TypeArgumentsSuffix @virtual @guard @limit(65536)
+    {
+      @split(shift, @any("<") && @try(TypeArguments, ( "(" | $BackTick )))
+    };
+
+    // A bare f<T> must end where a comparison could no longer continue.
+    @suffix: InstantiationSuffix @virtual @guard @limit(65536)
+    {
+      @split(shift, @any("<")) && @split(generic, @try(( @split(shift, TypeArguments) ), InstantiationEnd))
+    };
+  }
+}
+
+// ===========================================================================
+// Program and statements
+// ===========================================================================
+
+Program @start = { Statement }@loop, $EndOfInput ;
+
+// `;`, or nothing before a line break, a `}`, or the end of input.
+Eos @expected(1005, "';' expected.") = ";" | ImplicitEos ;
+ImplicitEos @virtual @guard { @any($EndOfInput, "}") || @newline } = ;
+
+Statement @recover(";", "}")
+  = Block
+  | Declaration
+  | ImportDeclaration
+  | ExportDeclaration
+  | EmptyStatement
+  | IfStatement
+  | IterationStatement
+  | ContinueStatement
+  | BreakStatement
+  | ReturnStatement
+  | ThrowWithoutOperand
+  | ThrowStatement
+  | TryStatement
+  | SwitchStatement
+  | DebuggerStatement
+  | WithStatement
+  | LabelledStatement
+  | ExpressionStatement
+  | KeywordExpressionStatement
+  ;
+
+Block @recover("}") = "{", { Statement }@loop, "}" ;
+
+EmptyStatement = ";" ;
+
+// An expression statement cannot begin like a block, a function or a class.
+ExpressionStatement @guard { !@any("{", "function", "class", "@") } = Expression, Eos ;
+
+// A statement that begins with a strict-mode reserved word used as a name:
+// `static();`, `let = 30;`, `private[key] = value;`.
+KeywordExpressionStatement
+     @guard { (@try("interface", AfterLineBreak) || @any("let", "static", "public", "private", "protected", "package")) &&
+              !@try("let", ( Identifier | KeywordName | "{" | "[" )) }
+  = KeywordOperandExpression, Eos
+  ;
+KeywordOperandExpression
+     @first("let", "static", "public", "private", "protected", "package", "interface")
+  = Expression
+  ;
+
+IfStatement = "if", "(", Expression, ")", Statement, [ "else", Statement ]@guarded ;
+
+IterationStatement
+  = "do", Statement, "while", "(", Expression, ")", [ ";" ]           // # DoStatement
+  | "while", "(", Expression, ")", Statement                          // # WhileStatement
+  | "for", ( "await", "(", ForAwaitHead | "(", ForHead ), ")", Statement
+  ;
+
+// The await modifier requires an 'of' separator, even outside async code.
+ForAwaitHead = ForInitializer, ForOfTail ;
+ForOfTail = "of", SingleExpression ;
+ForHead = ForInHead | @when({ @any(";") }, ForTail) | ForInitializer, ForTail ;
+ForInitializer
+  = ForEmptyHead
+  | ForUsingHead
+  | VarModifier, VariableDeclarationList
+  | Expression
+  ;
+
+// Read the initializer with DisallowIn. Parentheses, subscripts and the
+// true branch of a conditional still admit an ordinary 'in' expression.
+ForInHead @guard @limit(65536) { @try(ForInStart, "in") } = ForInStart, "in", Expression ;
+ForInStart
+  = VarModifier, ForInDeclarations
+  | ForInExpression
+  ;
+ForInDeclarations = ForInDeclaration, { ",", ForInDeclaration }@loop ;
+ForInDeclaration = BindingTarget, [ TypeAnnotation ], [ ForInValue ] ;
+ForInValue = "=", ForInExpression ;
+
+// `for (var of xs)`, `for (var in x)`: a declaration list with no declaration.
+ForEmptyHead @guard { @try(( VarModifier | "await", "using" ), "of", ( Identifier | KeywordName ), ")") || @try(VarModifier, "in") }
+  = VarModifier | UsingModifier
+  ;
+
+// `for (using x of xs)`, `for (await using x of xs)`; `for (using of xs)` names
+// a variable `using`, unless what follows `of` continues a declaration of `of`.
+// Only plain `using` has this restriction. `await using of of xs` binds `of`.
+ForUsingHead
+     @guard { @try(UsingModifier, SameLine, ( Identifier | KeywordName | "{" )) &&
+              ( !@try("using", "of") || @try("using", "of", ( "=" | ";" | ":" )) ) }
+  = UsingModifier, VariableDeclarationList
+  ;
+
+ForTail
+  = ";", [ Expression ], ";", [ Expression ]
+  | "in", Expression
+  | "of", SingleExpression
+  ;
+
+ContinueStatement = "continue", [ SameLineIdentifier ], Eos ;
+BreakStatement = "break", [ SameLineIdentifier ], Eos ;
+ReturnStatement = "return", [ SameLineExpression ], Eos ;
+ThrowStatement = "throw", Expression, Eos ;
+
+// `throw` then a line break throws nothing: the statement ends at the break.
+// That it has no operand is judged later.
+ThrowWithoutOperand @guard { @try("throw", NextLine) } = "throw", NextLine ;
+NextLine = AfterLineBreak | $Error ;
+AfterLineBreak @virtual @guard { @newline } = ;
+DebuggerStatement = "debugger", Eos ;
+WithStatement = "with", "(", Expression, ")", Statement ;
+
+// Nothing may come between `return` / `break` / `continue` and a line break.
+SameLineIdentifier @guard { !@newline } = Identifier ;
+SameLineExpression @guard { !@newline } = Expression ;
+
+LabelledStatement @ll(2) = ( Identifier | KeywordName ), ":", Statement ;
+
+TryStatement = "try", Block, ( CatchClause, [ FinallyClause ] | FinallyClause ) ;
+CatchClause = "catch", [ "(", BindingTarget, [ TypeAnnotation ], [ CatchInitializer ], ")" ], Block ;
+CatchInitializer = Initializer ;
+FinallyClause = "finally", Block ;
+
+SwitchStatement = "switch", "(", Expression, ")", "{", { CaseClause }@loop, "}" ;
+CaseClause @recover("case", "default", "}")
+  = ( "case", Expression | "default" ), ":", { Statement }@loop
+  ;
+
+// ===========================================================================
+// Declarations
+// ===========================================================================
+
+Declaration
+  = VariableStatement
+  | FunctionDeclaration
+  | AsyncFunctionDeclaration
+  | ClassDeclaration
+  | AbstractClassDeclaration
+  | DecoratedClassDeclaration
+  | InterfaceDeclaration
+  | TypeAliasDeclaration
+  | EnumDeclaration
+  | NamespaceDeclaration
+  | DeclareDeclaration
+  | UsingStatement
+  | EmptyVariableStatement
+  | GlobalAugmentation
+  | ModifiedDeclaration
+  ;
+
+VariableStatement = VarModifier, VariableDeclarationList, Eos ;
+
+// `using x = f();`, `await using x = f();`: `using` declares only when a
+// binding follows it on its line.
+UsingStatement @guard { @try(UsingModifier, SameLine, ( Identifier | KeywordName | "{" )) }
+  = UsingModifier, VariableDeclarationList, Eos
+  ;
+UsingModifier = [ "await" ], "using" ;
+
+// Holds where no line break comes before the next token. A decision of its
+// own, so that a trial parse consults the guard.
+SameLine = NoLineBreak | $Error ;
+NoLineBreak @virtual @guard { !@newline } = ;
+
+// `var;`: a declaration list with no declaration is refused later, not here.
+EmptyVariableStatement @guard { @try(( "var" | "const" ), ( ";" | $EndOfInput )) } = ( "var" | "const" ), Eos ;
+
+// `global { ... }` outside `declare`.
+GlobalAugmentation @ll(2) = GlobalDeclaration ;
+
+// Any other run of modifiers and decorators before a declaration: the
+// reference parser reads modifiers first and judges them later
+// (`async interface I {}`, `declare export function f()`, `@dec enum E {}`).
+ModifiedDeclaration
+     @guard { !@any("export", "default") && !@try(DecoratedClassProbe) && @try(DeclarationModifierRun, ModifiedBodyStart) }
+  = DeclarationModifierRun, ModifiedBody
+  ;
+DecoratedClassProbe = DecoratorList, [ "export", [ "default" ] ], [ "abstract" ], "class" ;
+// A modifier word counts only when the declaration goes on along its line.
+DeclarationModifierRun
+  = ( Decorator | ExportModifier | DeclarationModifierWord, SameLine ),
+    { Decorator | ExportModifier | DeclarationModifierWord, SameLine }@loop
+  ;
+ExportModifier @guard { !@try("export", ( "=" | "*" | "{" | "as" | "default" )) } = "export" ;
+DeclarationModifierWord
+  = "declare" | "abstract" | "async" | "public" | "private" | "protected" | "static"
+  | "readonly" | "accessor" | "override" | "default"
+  ;
+ModifiedBodyStart
+  = "var" | "let" | "const" | "function" | "class" | "interface" | "enum" | "import" | "export"
+  | "await", "using", SameLine, ( Identifier | KeywordName | "{" )
+  | ( "type" | "namespace" | "module" | "using" ), SameLine, ( Identifier | $StringLiteral | "{" )
+  | "global", ( Identifier | "{" )
+  ;
+ModifiedBody
+  = VariableStatement
+  | EmptyVariableStatement
+  | UsingStatement
+  | FunctionDeclaration
+  | ClassDeclaration
+  | InterfaceDeclaration
+  | TypeAliasDeclaration
+  | EnumDeclaration
+  | NamespaceDeclaration
+  | GlobalDeclaration
+  | ImportDeclaration
+  | ExportDeclaration
+  ;
+VarModifier = "var" | "let" | "const" ;
+VariableDeclarationList = VariableDeclaration, { ",", VariableDeclaration }@loop, [ "," ] ;
+
+// `let x!: T` asserts definite assignment.
+VariableDeclaration = BindingTarget, [ "!" ], [ TypeAnnotation ], [ Initializer ] ;
+
+Initializer = "=", SingleExpression ;
+
+// ---- binding patterns ----------------------------------------------------
+
+BindingTarget = Identifier | ObjectBindingPattern | ArrayBindingPattern | KeywordName ;
+
+// Words reserved only in strict mode, and `yield` and `await`, name a binding
+// where the reference parser takes any identifier; whether the name is allowed
+// there is judged later.
+KeywordName
+  = "let" | "yield" | "await" | "static" | "public" | "private" | "protected"
+  | "package" | "implements" | "interface"
+  ;
+// parseNameOfClassDeclarationOrExpression treats implements as the class
+// name unless the next token can name the implemented type.
+ClassKeywordName @guard { !@try("implements", IdentifierName) }
+  = "implements" | "let" | "yield" | "await" | "static" | "public" | "private" | "protected" | "package" | "interface"
+  ;
+
+ObjectBindingPattern
+  = "{", [ BindingProperty, { ",", BindingProperty }@loop, [ "," ] ], "}"
+  ;
+
+// A rest property can have a parsed property name. The checker reports
+// TS2566 on the local name. A shorthand still requires an identifier.
+BindingProperty
+  = @when({ @try("...", ( Identifier | KeywordName )) }, "...", BindingTarget, [ ":", BindingElement | RestInitializer ])
+  | @when({ !@try(NotAShorthandName, ( "," | "}" | "=" )) }, PropertyName), [ ":", BindingElement | Initializer ]
+  ;
+// A property name that names no binding or value: a string, a number, a computed or
+// private name, or a reserved word that is never an identifier.
+NotAShorthandName
+  = $StringLiteral | NumericLiteral | BigintLiteral | "[", SingleExpression, "]" | "#", IdentifierName
+  | "break" | "do" | "instanceof" | "typeof" | "case" | "else" | "new" | "var" | "catch" | "finally"
+  | "return" | "void" | "continue" | "for" | "switch" | "while" | "debugger" | "function" | "this"
+  | "with" | "default" | "if" | "throw" | "delete" | "in" | "try" | "class" | "enum" | "extends"
+  | "super" | "const" | "export" | "import" | "null" | "true" | "false"
+  ;
+RestInitializer = Initializer ;
+
+ArrayBindingPattern = "[", [ ArrayBindingItem ], { ",", [ ArrayBindingItem ] }@loop, "]" ;
+ArrayBindingItem = "...", BindingTarget, [ RestInitializer ] | BindingElement ;
+BindingElement = BindingTarget, [ Initializer ] ;
+
+// ---- functions -------------------------------------------------------------
+
+// The name is optional only for `export default function`.
+FunctionDeclaration
+  = "function", [ "*" ], FunctionName, CallSignature, ( FunctionBody | ";" | ImplicitEos )
+  ;
+FunctionName @expected(1003, "Identifier expected.") = Identifier | KeywordName ;
+AsyncFunctionDeclaration @guard { @try("async", SameLine, "function") } = "async", FunctionDeclaration ;
+
+DefaultFunctionDeclaration
+  = "function", [ "*" ], [ Identifier | KeywordName ], CallSignature, ( FunctionBody | ";" | ImplicitEos )
+  ;
+DefaultAsyncFunctionDeclaration @guard { @try("async", SameLine, "function") } = "async", DefaultFunctionDeclaration ;
+
+FunctionBody @recover("}") = "{", { Statement }@loop, "}" ;
+
+CallSignature = [ TypeParameters ], "(", [ ParameterList ], ")", [ ReturnTypeAnnotation ] ;
+
+ParameterList = Parameter, { ",", Parameter }@loop, [ "," ] ;
+
+// Decorators and accessibility/readonly modifiers make a parameter property.
+Parameter @recover(",", ")")
+  = { Decorator }@loop, { ParameterModifier }@loop, [ AccessibilityModifier ], ParameterBody
+  ;
+
+// A modifier beyond one accessibility word and `readonly`: the reference parser
+// takes any run of modifiers before a parameter.
+ParameterModifier @guard { @try(ParameterModifierWord, ModifierFollow) && !@try(PlainParameterProbe) }
+  = ParameterModifierWord
+  ;
+ParameterModifierWord
+  = "public" | "private" | "protected" | "static" | "readonly" | "abstract" | "async"
+  | "override" | "declare" | "accessor" | "export" | "default" | "in" | "out"
+  ;
+PlainParameterProbe
+  = [ AccessibilityModifier ], [ "readonly" ],
+    ( "{" | "[" | "..." | ( Identifier | "this" ), ( "?" | ":" | "=" | "," | ")" ) )
+  ;
+// What may follow a word for it to be a modifier.
+ModifierFollow = IdentifierName | $StringLiteral | NumericLiteral | BigintLiteral | "[" | "{" | "*" | "..." | "#" ;
+
+ParameterBody
+  = ReadonlyParameter
+  | PlainParameter
+  | RestParameter
+  ;
+
+ReadonlyParameter @ll(2) = "readonly", PlainParameter ;
+PlainParameter = ParameterName, [ "?" ], [ TypeAnnotation ], [ Initializer ] ;
+RestParameter = "...", BindingTarget, [ RestOptionalMark ], [ TypeAnnotation ], [ RestInitializer ] ;
+RestOptionalMark = "?" ;
+ParameterName = BindingTarget | "this" ;
+
+// An accessibility word followed by what ends a parameter is its name.
+AccessibilityModifier
+     @guard { !@try(( "public" | "private" | "protected" ), ( "," | ")" | "=" | ":" | "?" )) }
+  = "public" | "private" | "protected"
+  ;
+
+ReturnTypeAnnotation = ":", ReturnType ;
+
+// `x is T`, `asserts x`, `asserts x is T`, or a type.
+ReturnType = TypePredicate | AssertsPredicate | Type ;
+// `is` on a later line begins the next member, not a predicate.
+TypePredicate @guard { @try(PredicateSubject, SameLine, "is") } = PredicateSubject, "is", Type ;
+// The subject is a parameter name, including contextual script bindings.
+// The next line after a type called `asserts` can start another member.
+AssertsPredicate @guard { @try("asserts", SameLine, PredicateSubject) }
+  = "asserts", PredicateSubject, [ "is", Type ] ;
+PredicateSubject = Identifier | KeywordName | "this" ;
+
+// ---- classes -------------------------------------------------------------
+
+ClassDeclaration = "class", [ Identifier | ClassKeywordName ], [ TypeParameters ], ClassHeritage, ClassBody ;
+AbstractClassDeclaration @guard { @try("abstract", SameLine, "class") } = "abstract", ClassDeclaration ;
+
+DecoratedClassDeclaration
+  = DecoratorList, [ "export", [ "default" ] ], ( ClassDeclaration | AbstractClassDeclaration )
+  ;
+
+ClassHeritage
+  = [ GeneralHeritage ], [ "extends", ExtendsTarget, { ",", HeritageElement }@loop ],
+    [ "implements", TypeReference, { ",", TypeReference }@loop ], { HeritageClause }@loop
+  ;
+
+// Any other heritage the reference parser takes: a base that is an expression
+// (`extends f<T>()`, `extends (a, B)`, `extends class {}`), several bases, and
+// clauses repeated or out of order. What makes a class valid is checked later.
+//
+// The guard never reads a base's arguments. `extends mixin(class extends …)`
+// nests a class in them, and a trial parse is not remembered: probing through
+// the arguments doubled the work at each level. A name followed by `(` keeps
+// the plain reading, and what the plain reading cannot say after the
+// arguments (`f(x).y`, `f(a)(b)`, a second base, a second clause) follows it
+// in rules of its own. Route yield through the expression grammar so that
+// the operand rule can diagnose a misplaced yield.
+GeneralHeritage
+     @guard { @try("extends", "yield") || ( !@try("extends", NamespaceName, "(") && !@try(PlainHeritageProbe) ) }
+  = HeritageClause, { HeritageClause }@loop
+  ;
+PlainHeritageProbe
+  = [ "extends", NamespaceName, [ TypeArguments ] ],
+    [ "implements", TypeReference, { ",", TypeReference }@loop ], "{"
+  ;
+HeritageClause
+  = ( "extends" | "implements" ), [ HeritageElement,
+      { @when({ !@try(",", ( "extends" | "implements" )) &&
+                ( !@try(",", "{", "}") || @try(",", "{", "}", ( "," | "{" | "extends" | "implements" )) ) },
+              ",", HeritageElement) }@loop,
+      [ "," ] ]
+  ;
+// An empty pair of braces ends the heritage list unless the following token
+// continues it. Otherwise an empty class body becomes an object literal.
+HeritageElement @guard { !@try("{", "}") || @try("{", "}", ( "," | "{" | "extends" | "implements" )) }
+  = LeftHandSideExpression, [ TypeArguments ]
+  ;
+
+// `extends Base<T>`, `extends ns.Base`, `extends mixin(Base)`.
+ExtendsTarget = NamespaceName, [ Arguments ], [ TypeArguments ], [ ExtendsContinuation ] ;
+
+// What may still follow a base that began as a name and its arguments.
+ExtendsContinuation
+  = ExtendsAccess, { ExtendsAccess }@loop, [ TypeArguments ]
+  ;
+ExtendsAccess
+  = ".", [ "#" ], IdentifierName
+  | "[", Expression, "]"
+  | Arguments
+  | TemplateLiteral
+  | ExtendsAssertion
+  | OptionalChain
+  ;
+ExtendsAssertion @guard { !@newline } = "!" ;
+
+ClassBody @recover("}") = "{", { ClassMember }@loop, "}" ;
+
+ClassMember @recover(";", "}")
+  = ";"
+  | StaticBlock
+  | ModifiedStaticBlock
+  | ClassElement
+  ;
+
+// Decorators or modifiers before a static block.
+ModifiedStaticBlock @guard { @try(ModifiedStaticBlockProbe) }
+  = StaticBlockPrefix, { StaticBlockPrefix }@loop, StaticBlock
+  ;
+ModifiedStaticBlockProbe = StaticBlockPrefix, { StaticBlockPrefix }@loop, "static", "{" ;
+StaticBlockPrefix = Decorator | StaticBlockModifier ;
+StaticBlockModifier @guard { !@try("static", "{") && (@any("export", "static") || @try(Modifier, SameLine)) }
+  = Modifier | "export" ;
+
+StaticBlock @ll(2) = "static", Block ;
+
+ClassElement = [ DecoratorList ], { MemberModifier | ExtraMemberModifier }@loop, MemberBody ;
+
+// The modifier words a class member never validly takes.
+ExtraMemberModifier @guard { @try(ExtraMemberModifierWord, ModifierFollow) &&
+                             (@any("export") || @try(ExtraMemberModifierWord, SameLine)) } = ExtraMemberModifierWord ;
+ExtraMemberModifierWord = "export" | "const" | "in" | "out" ;
+
+// A modifier word followed by what ends a member name is the name itself:
+// `static: number`, `get()`, `readonly = 1`.
+// Only static can modify a member across a line break. The other words
+// become property names with an implicit semicolon before the next line.
+MemberModifier @guard { (@any("static") || @try(Modifier, SameLine)) &&
+                        !@try(Modifier, ( "(" | ":" | "=" | ";" | "?" | "!" | "<" | "}" )) } = Modifier ;
+
+Modifier
+  = "public" | "private" | "protected" | "static" | "readonly" | "abstract"
+  | "async" | "override" | "declare" | "accessor"
+  ;
+
+MemberBody
+  = GetAccessor
+  | SetAccessor
+  | GeneralIndexSignature, Eos
+  | IndexSignature, Eos
+  | ConstructorField
+  | [ @when({ @try(GeneratorMethodHead) }, "*") ], PropertyName, [ "?" | "!" ], MemberTail
+  ;
+
+// An unquoted constructor starts a constructor declaration. A quoted
+// field name goes through the ordinary property production and checker.
+ConstructorField @guard { @any("constructor") && !@try("constructor", ( "(" | "<" )) }
+  = "constructor", MissingConstructorParameters, [ "?" | "!" ], MemberTail
+  ;
+MissingConstructorParameters @virtual @reject(1005, "'(' expected.") @guard { !@any("(", "<") } = ;
+
+// `*` marks a generator method; a property cannot take it (`*foo;`, `async * x = 1`).
+GeneratorMethodHead = "*", PropertyName, [ "?" | "!" ], ( "(" | "<" ) ;
+
+MemberTail
+  = CallSignature, ( FunctionBody | ";" | ImplicitEos )                 // # Method
+  | [ TypeAnnotation ], [ Initializer ], Eos              // # Property
+  ;
+
+GetAccessor @guard { @try("get", PropertyName) }
+  = "get", PropertyName, [ AccessorTypeParameters ], "(", [ GetAccessorParameters ], ")",
+    [ ReturnTypeAnnotation ], ( FunctionBody | ";" | ImplicitEos )
+  ;
+
+// What an accessor's signature never validly has, which the reference parser
+// reads all the same: type parameters, a getter's parameters, a setter's
+// return type.
+AccessorTypeParameters = TypeParameters ;
+GetAccessorParameters = ParameterList ;
+SetAccessorReturnType = ReturnTypeAnnotation ;
+
+SetAccessor @guard { @try("set", PropertyName) }
+  = "set", PropertyName, [ AccessorTypeParameters ], "(", [ ParameterList ], ")",
+    [ SetAccessorReturnType ], ( FunctionBody | ";" | ImplicitEos )
+  ;
+
+DecoratorList = Decorator, { Decorator }@loop ;
+
+Decorator = "@", ( GeneralDecoratorExpression | DecoratorExpression ) ;
+
+// Any other left-hand-side expression: `@a.b().c`, `@a!`, `@new A()`: whatever
+// the plain form does not reach the end of. A `[` does not continue a
+// decorator: it opens the computed name of the member. One trial parse decides.
+GeneralDecoratorExpression @guard { !@try(DecoratorExpression, DecoratorEnds) } = DecoratorOperand ;
+DecoratorEnds = DecoratorEnd | $Error ;
+DecoratorEnd @virtual @guard { !@any(".", "!", "(", "?.", "<", $BackTick) } = ;
+DecoratorExpression
+  = ( Identifier, { ".", IdentifierName }@loop | "(", Expression, ")" ), [ Arguments ]
+  ;
+
+// ---- interfaces, aliases, enums, namespaces --------------------------------
+
+InterfaceDeclaration @guard { @try("interface", SameLine) }
+  = "interface", ( Identifier | KeywordName ), [ TypeParameters ], [ GeneralInterfaceHeritage ],
+    [ "extends", TypeReference, { ",", TypeReference }@loop ], ObjectType
+  ;
+
+GeneralInterfaceHeritage @guard { !@try(PlainInterfaceHeritageProbe) } = HeritageClause, { HeritageClause }@loop ;
+PlainInterfaceHeritageProbe = [ "extends", TypeReference, { ",", TypeReference }@loop ], "{" ;
+
+// `type`, `namespace`, `module`, `async`, `abstract` and `declare` begin a
+// declaration only when what they introduce follows on the same line. Each
+// guard reads the second token as well, so it decides what @ll(2) decided.
+TypeAliasDeclaration @guard { @try("type", SameLine, Identifier) }
+  = "type", Identifier, [ TypeParameters ], "=", Type, Eos
+  ;
+
+EnumDeclaration @ll(2)
+  = [ "const" ], "enum", ( Identifier | KeywordName ), "{", [ EnumMember, { ",", EnumMember }@loop, [ "," ] ], "}"
+  ;
+
+EnumMember = PropertyName, [ Initializer ] ;
+
+NamespaceDeclaration @guard { @try(( "namespace" | "module" ), SameLine, ( Identifier | KeywordName | $StringLiteral )) }
+  = ( "namespace" | "module" ), ( NamespaceName | $StringLiteral, [ ModuleAttributes ] ),
+    ( ModuleBlock | ";" | ImplicitEos )
+  ;
+
+ModuleBlock @recover("}") = "{", { Statement }@loop, "}" ;
+
+NamespaceName = ( Identifier | KeywordName ), { ".", ( Identifier | KeywordName ) }@loop ;
+
+DeclareDeclaration @guard { @try("declare", SameLine, DeclaredBodyStart) } = "declare", DeclaredBody ;
+DeclaredBodyStart
+  = "var" | "let" | "const" | "function" | "async" | "class" | "abstract" | "interface" | "enum"
+  | "type" | ( "namespace" | "module" ), SameLine | "global"
+  ;
+
+DeclaredBody
+  = VariableStatement
+  | FunctionDeclaration
+  | AsyncFunctionDeclaration
+  | ClassDeclaration
+  | AbstractClassDeclaration
+  | InterfaceDeclaration
+  | TypeAliasDeclaration
+  | LineBrokenTypeAlias
+  | EnumDeclaration
+  | NamespaceDeclaration
+  | GlobalDeclaration
+  ;
+
+// After `declare`, `type` begins an alias even when its name is on the next line.
+LineBrokenTypeAlias @guard { @try("type", NextLine, Identifier) }
+  = "type", LineBrokenAliasName, [ TypeParameters ], "=", Type, Eos
+  ;
+LineBrokenAliasName @reject(1142, "Line break not permitted here.") = Identifier ;
+
+GlobalDeclaration @ll(2) = "global", ModuleBlock ;
+
+// ---- imports ---------------------------------------------------------------
+
+// `import` also begins `import(...)` and `import.meta` expressions.
+ImportDeclaration @ll(2) = "import", ImportBody ;
+
+ImportBody
+  = $StringLiteral, [ ImportAttributes ], Eos             // # side-effect import
+  | ImportAliasDeclaration
+  | TypeOnlyImportAlias
+  | TypeOnlyImportClause, FromClause, [ ImportAttributes ], Eos
+  | SideEffectImportPhase, $StringLiteral, [ ImportAttributes ], Eos
+  | PhasedImportClause, FromClause, [ ImportAttributes ], Eos
+  | ImportClause, FromClause, [ ImportAttributes ], Eos
+  ;
+
+// `import type X = require("m")`, `import type X = A.B`.
+TypeOnlyImportAlias @guard { @try("type", Identifier, "=") } = "type", ImportAliasDeclaration ;
+
+// `import defer * as ns from "m"`, `import source x from "m"` — but
+// `import defer from "m"` imports a default named `defer`.
+SideEffectImportPhase @guard { @try(( "defer" | "source" ), $StringLiteral) } = "defer" | "source" ;
+PhasedImportClause @guard { @try(( "defer" | "source" ), ImportClause, FromClause) }
+  = ( "defer" | "source" ), ImportClause
+  ;
+
+// `with { type: "json" }`. The earlier `assert { ... }` is a syntax error now.
+ImportAttributes @ll(2)
+  = "with", "{", [ ImportAttribute, { ",", ImportAttribute }@loop, [ "," ] ], "}"
+  ;
+ImportAttribute = ( IdentifierName | $StringLiteral ), ":", SingleExpression ;
+
+// Ambient module attributes use a type literal, including its member
+// separators. The checker restricts the properties to string literal types.
+ModuleAttributes @ll(2) = "with", ObjectType ;
+
+// `import type X from`, `import type { X } from`, `import type * as X from` —
+// but `import type from "m"` imports a default named `type`.
+TypeOnlyImportClause @guard { @try("type", ImportClause, FromClause) } = "type", ImportClause ;
+
+ImportClause
+  = ( Identifier | KeywordName ), [ ",", ( NamespaceImport | NamedImports ) ]
+  | NamespaceImport
+  | NamedImports
+  ;
+
+NamespaceImport = "*", "as", ( Identifier | KeywordName ) ;
+
+NamedImports = "{", [ ImportSpecifier, { ",", ImportSpecifier }@loop, [ "," ] ], "}" ;
+
+// A string names what is imported, never the binding: `{ "a b" as x }` needs its `as`.
+ImportSpecifier
+  = [ TypeModifier ],
+    ( @when({ !@any($StringLiteral) }, ModuleExportName, [ "as", ( Identifier | KeywordName ) ])
+    | ModuleExportName, "as", ( Identifier | KeywordName ) )
+  ;
+
+// `{ type X }` — but `{ type }` imports a binding named `type`.
+// `{ type as }` imports `as` as a type; `{ type as X }` and `{ type as as }`
+// import `type` under another name.
+TypeModifier
+     @guard { @try("type", ModuleExportName) &&
+              ( !@try("type", "as", IdentifierName) || @try("type", "as", "as", IdentifierName) ) }
+  = "type"
+  ;
+
+ModuleExportName = IdentifierName | $StringLiteral ;
+
+FromClause = "from", ( $StringLiteral | ModuleSpecifierExpression ) ;
+
+// A module specifier that is not a string is refused later, not here.
+ModuleSpecifierExpression @guard { !@any($StringLiteral) } = SingleExpression ;
+
+// `import x = require("m")`, `import x = a.b.c`.
+ImportAliasDeclaration @ll(2) = ( Identifier | KeywordName ), "=", ( RequireCall | NamespaceName ), Eos ;
+RequireCall @ll(2) = "require", "(", ( $StringLiteral | ModuleSpecifierExpression ), ")" ;
+
+// ---- exports ---------------------------------------------------------------
+
+ExportDeclaration = "export", ExportBody ;
+
+ExportBody
+  = "default", ExportDefaultBody
+  | "=", SingleExpression, Eos                            // # export = x
+  | "*", [ "as", ModuleExportName ], FromClause, [ ImportAttributes ], Eos      // # export * from
+  | NamedExports, [ FromClause ], [ ImportAttributes ], Eos                     // # export { a, b as c }
+  | TypeOnlyExport
+  | ExportAsNamespace
+  | Declaration
+  | ExportedImport
+  | ExportedModifiedDeclaration
+  | ExportedExport
+  ;
+
+// `export export = x;`: the first `export` is a modifier of the second.
+ExportedExport = ExportDeclaration ;
+
+// `export import X = N.M;`, and any other import under `export`.
+ExportedImport = ImportDeclaration ;
+
+// `export` before a further run of modifiers: `export export var x`,
+// `export public import a = b.c`, `export @dec class C {}`.
+ExportedModifiedDeclaration
+     @guard { !@any("default") && !@try(DecoratedClassProbe) && @try(DeclarationModifierRun, ModifiedBodyStart) }
+  = DeclarationModifierRun, ModifiedBody
+  ;
+
+TypeOnlyExport @ll(2)
+  = "type", ( NamedExports, [ FromClause ] | "*", [ "as", ModuleExportName ], FromClause ),
+    [ ImportAttributes ], Eos
+  ;
+
+ExportAsNamespace @ll(2) = "as", "namespace", Identifier, Eos ;
+
+NamedExports = "{", [ ExportSpecifier, { ",", ExportSpecifier }@loop, [ "," ] ], "}" ;
+
+ExportSpecifier = [ TypeModifier ], ModuleExportName, [ "as", ModuleExportName ] ;
+
+ExportDefaultBody
+  = DefaultFunctionDeclaration
+  | DefaultAsyncFunctionDeclaration
+  | ClassDeclaration
+  | AbstractClassDeclaration
+  | DecoratedClassDeclaration
+  | InterfaceDeclaration
+  | DefaultExpression
+  ;
+
+DefaultExpression @guard { !@any("function", "class", "@") } = SingleExpression, Eos ;
+
+// ===========================================================================
+// Types
+// ===========================================================================
+
+TypeAnnotation = ":", Type ;
+
+Type
+  = FunctionType
+  | ConstructorType
+  | AbstractConstructorType
+  | UnionType, [ ConditionalTypeTail ]
+  ;
+
+// `A extends B ? X : Y`. What follows `extends` is a type that is not itself
+// conditional: a function type may stand there bare (`T extends (...a: never[])
+// => infer R ? R : never`), and an `infer` there keeps its constraint (`T extends
+// infer U extends string ? ...`). No trial parse decides any of it.
+ConditionalTypeTail @guard { !@newline }
+  = "extends", UnconditionalType, "?", Type, ":", Type
+  ;
+UnconditionalType
+  = FunctionType
+  | ConstructorType
+  | AbstractConstructorType
+  | UnconditionalUnionType
+  ;
+UnconditionalUnionType = [ "|" ], UnconditionalIntersectionType, { "|", UnconditionalIntersectionType }@loop ;
+UnconditionalIntersectionType = [ "&" ], UnconditionalOperatorType, { "&", UnconditionalOperatorType }@loop ;
+UnconditionalOperatorType
+  = UnconditionalKeyOfType
+  | UnconditionalReadonlyType
+  | UnconditionalUniqueType
+  | ConstrainedInferType
+  | PostfixType
+  ;
+UnconditionalKeyOfType @ll(2) = "keyof", UnconditionalOperatorType ;
+UnconditionalReadonlyType @ll(2) = "readonly", UnconditionalOperatorType ;
+UnconditionalUniqueType @ll(2) = "unique", UnconditionalOperatorType ;
+ConstrainedInferType @ll(2) = "infer", Identifier, [ "extends", UnconditionalType ] ;
+
+// `(a: T) => U`, `<T>(a: T) => U` — a parenthesised type otherwise.
+FunctionType @guard { @try(FunctionTypeHead, "=>") } = FunctionTypeHead, "=>", ReturnType ;
+FunctionTypeHead = [ TypeParameters ], "(", [ ParameterList ], ")" ;
+
+ConstructorType = "new", FunctionTypeHead, "=>", ReturnType ;
+AbstractConstructorType @ll(2) = "abstract", ConstructorType ;
+
+UnionType = [ "|" ], IntersectionType, { "|", IntersectionType }@loop ;
+IntersectionType = [ "&" ], OperatorType, { "&", OperatorType }@loop ;
+
+OperatorType
+  = KeyOfType
+  | ReadonlyType
+  | UniqueSymbolType
+  | InferType
+  | PostfixType
+  ;
+
+KeyOfType @ll(2) = "keyof", OperatorType ;
+ReadonlyType @ll(2) = "readonly", OperatorType ;
+// The checker requires a symbol operand. The parser reads any operator type.
+UniqueSymbolType @ll(2) = "unique", OperatorType ;
+// Inside brackets, where a conditional type may stand again: `infer U extends
+// X` constrains U, unless a `?` follows, and then `infer U extends X ? A : B` is
+// a conditional type that tests `infer U`. The reference parser finds out by
+// parsing the constraint and looking at what follows; reading the constraint
+// first and the `?` after it says the same without parsing anything twice.
+InferType @ll(2) = "infer", Identifier, [ "extends", UnconditionalType, [ InferConditionalTail ] ] ;
+InferConditionalTail = "?", Type, ":", Type ;
+
+// `T[]` and `T[K]`; a `[` on a new line starts something else.
+PostfixType = PrimaryType, { TypeIndexSuffix | JSDocTypeSuffix }@loop ;
+// The TypeScript parser represents JSDoc notation in .ts files and lets
+// the checker diagnose it. A question mark followed by a type instead
+// starts a conditional branch. A tuple converts a final T? to OptionalType.
+JSDocTypeSuffix @guard { !@newline && !@try("?", TypeStart) } = "!" | "?" ;
+TypeStart
+  = Identifier | KeywordName | "void" | "null" | "this" | "typeof" | "{" | "[" | "<"
+  | "|" | "&" | "new" | $StringLiteral | NumericLiteral | BigintLiteral | "true" | "false"
+  | "*" | "?" | "!" | "..." | "import" | $BackTick | "function" | "("
+  | "-", ( NumericLiteral | BigintLiteral )
+  ;
+TypeIndexSuffix @guard { !@newline } = "[", [ Type ], "]" ;
+
+PrimaryType
+  = "(", Type, ")"                                   // # ParenthesizedType
+  | AssertsPredicate
+  | KeywordType
+  | TypeReference
+  | JSDocTypePrefix
+  | "*"
+  | TypeQuery                                        // # typeof x
+  | ImportType                                       // # import("m").T
+  | MappedType
+  | ObjectType
+  | TupleType
+  | TemplateLiteralType
+  | LiteralType
+  | ThisPredicateType
+  | "this"                                           // # ThisType
+  | "void"
+  ;
+
+// Primitive keywords cannot carry type arguments. Before a dot they
+// begin a qualified name, which may take arguments after its last part.
+KeywordType @guard { !@try(Identifier, ".") }
+  = "any" | "unknown" | "boolean" | "bigint" | "number" | "object" | "never" | "string" | "undefined" | "symbol"
+  ;
+
+JSDocTypePrefix = ( "!" | "?" | "??" ), OperatorType ;
+
+// `this is T` where a type stands, outside a return type.
+ThisPredicateType @guard { @try("this", SameLine, "is") } = "this", "is", Type ;
+
+// A `<` on a new line never opens a type's arguments: it begins what follows,
+// as a generic call signature does after a member that ends in a type.
+TypeReference = TypeName, [ @when({ !@newline }, @split(shift, TypeArguments)) ] ;
+TypeName = ( Identifier | KeywordName | ReservedTypeName ), { ".", IdentifierName }@loop ;
+// parseEntityName accepts an IdentifierName. Reserved words with their own
+// meaning as primary types are handled by those productions instead.
+ReservedTypeName
+  = "break" | "do" | "instanceof" | "case" | "else" | "var" | "catch" | "finally"
+  | "return" | "continue" | "for" | "switch" | "while" | "debugger" | "function"
+  | "with" | "default" | "if" | "throw" | "delete" | "in" | "try" | "class"
+  | "enum" | "extends" | "super" | "export"
+  ;
+
+TypeQuery = "typeof", ( ImportTypeQuery | QueryName ), [ @when({ !@newline }, TypeArguments) ] ;
+QueryName = IdentifierName, { ".", ( IdentifierName | PrivateQueryName ) }@loop ;
+PrivateQueryName = "#", IdentifierName ;
+
+// `typeof import("m")`
+ImportTypeQuery @ll(2) = ImportType ;
+
+ImportType @ll(2)
+  = "import", "(", ( ImportTypeArgument | $StringLiteral ), [ ",", ImportTypeOptions, [ "," ] ], ")",
+    { ".", IdentifierName }@loop, [ @when({ !@newline }, @split(shift, TypeArguments)) ]
+  ;
+
+// The argument is a type; only a string literal type names a module.
+ImportTypeArgument @guard { !@try($StringLiteral, ( ")" | "," )) } = Type ;
+// `import("m", { with: { "resolution-mode": "import" } })`
+ImportTypeOptions = "{", "with", ":", ImportAttributeList, [ "," ], "}" ;
+ImportAttributeList = "{", [ ImportAttribute, { ",", ImportAttribute }@loop, [ "," ] ], "}" ;
+
+LiteralType
+  = $StringLiteral
+  | NumericLiteral
+  | BigintLiteral
+  | "-", ( NumericLiteral | BigintLiteral )
+  | "true"
+  | "false"
+  | "null"
+  ;
+
+TemplateLiteralType = $BackTick, { TemplateTypeAtom }@loop, $BackTick ;
+TemplateTypeAtom
+  = $TemplateStringAtom
+  | $TemplateStringEscapeAtom
+  | $TemplateStringStartExpression, Type, $TemplateCloseBrace
+  ;
+
+// The `<` is read as the caller reads it: a caller that takes `<<` as two
+// openers says so with @split(shift, TypeArguments).
+TypeArguments = "<", @split(angle, [ Type, { ",", Type }@loop, [ "," ] ], ">") ;
+
+TypeParameters @split(angle)
+  = "<", ( TypeParameter, { ",", TypeParameter }@loop, [ "," ] | NoTypeParameters ), ">"
+  ;
+// `<>`: an empty list is refused later, not here.
+NoTypeParameters @virtual @guard { @any(">") } = ;
+TypeParameter
+  = { TypeParameterModifier }@loop, [ "const" ], ( Identifier | KeywordName ),
+    [ "extends", ( ExpressionConstraint | Type ) ], [ "=", Type ]
+  ;
+
+// parseTypeParameter recovers unary expressions as a separate child for
+// TS1110. A minus before a numeric or bigint literal starts a real type.
+ExpressionConstraint
+     @guard { @any("+", "~", "++", "--") || (@any("-") && !@try("-", ( NumericLiteral | BigintLiteral ))) }
+  = UnaryExpression
+  ;
+
+// `in`, `out` and any other modifier word before a type parameter. A lone
+// `const` before the name stays the token it was.
+TypeParameterModifier
+     @guard { @try(TypeParameterModifierWord, IdentifierName) &&
+              !@try("const", Identifier, ( "," | ">" | "extends" | "=" )) }
+  = TypeParameterModifierWord
+  ;
+TypeParameterModifierWord
+  = "in" | "out" | "const" | "public" | "private" | "protected" | "static" | "readonly"
+  | "abstract" | "async" | "override" | "declare" | "accessor" | "export" | "default"
+  ;
+
+TupleType = "[", [ TupleElement, { ",", TupleElement }@loop, [ "," ] ], "]" ;
+TupleElement = [ "..." ], ( NamedTupleMember | Type ) ;
+NamedTupleMember @ll(3) = IdentifierName, [ "?" ], ":", [ "..." ], Type ;
+
+// `{ [K in keyof T]: V }`, with optional `readonly` / `+` / `-` / `as` / `?`.
+MappedType @ll(5)
+  = "{", [ MappedReadonly ], "[", Identifier, "in", Type, [ "as", Type ], "]", [ MappedOptional ],
+    [ TypeAnnotation ], ( ";" | "," | ImplicitEos | MissingMemberSeparator ),
+    { TypeMember, ( ";" | "," | ImplicitEos | MissingMemberSeparator ) }@loop, "}"
+  ;
+MappedReadonly = [ "+" | "-" ], "readonly" ;
+MappedOptional = [ "+" | "-" ], "?" ;
+
+// Keep the delimiter at object level. An omitted separator before a
+// further member is valid only across a line break.
+ObjectType @recover("}") = "{", { TypeMember, ( ";" | "," | ImplicitEos | MissingMemberSeparator ) }@loop, "}" ;
+MissingMemberSeparator @virtual @reject(1005, "';' expected.")
+  @guard { !@newline && !@any(";", ",", "}", $EndOfInput) } = ;
+
+TypeMember @recover(";", ",", "}")
+  = CallSignature
+  | ConstructSignature
+  | AccessorSignature
+  | { TypeMemberModifier }@loop, [ ReadonlyModifier ], MemberSignature
+  ;
+
+// `get x(): T`, `set x(v: T)` in an object type or interface.
+AccessorSignature @guard { @try(( "get" | "set" ), PropertyName, ( "(" | "<" )) }
+  = ( "get" | "set" ), PropertyName, [ TypeParameters ], "(", [ ParameterList ], ")",
+    [ ReturnTypeAnnotation ], [ FunctionBody ]
+  ;
+
+// A modifier word no type member validly takes.
+TypeMemberModifier @guard { @try(TypeMemberModifierWord, ModifierFollow) &&
+                            (@any("static", "export") || @try(TypeMemberModifierWord, SameLine)) } = TypeMemberModifierWord ;
+TypeMemberModifierWord
+  = "public" | "private" | "protected" | "static" | "abstract" | "async" | "override"
+  | "declare" | "accessor" | "export" | "in" | "out"
+  ;
+
+ConstructSignature @ll(2) = "new", [ TypeParameters ], "(", [ ParameterList ], ")", [ TypeAnnotation ] ;
+
+// `readonly x` and `readonly [k: K]` — but `readonly: T` is a property named readonly.
+ReadonlyModifier @guard { @try("readonly", SameLine) &&
+                          !@try("readonly", ( ":" | "?" | "(" | "<" | ";" | "," | "}" )) } = "readonly" ;
+
+MemberSignature
+  = GeneralIndexSignature
+  | IndexSignature
+  | PropertyName, [ "?" ], [ CallSignature | TypeAnnotation ], [ SignatureInitializer ]
+  ;
+SignatureInitializer = Initializer ;
+
+// `[key: string]: T` — a computed property name otherwise.
+IndexSignature @ll(3) = "[", IdentifierName, ":", Type, "]", TypeAnnotation ;
+
+// Whatever else the reference parser reads as an index signature: any
+// parameter list in the brackets, and no type after them.
+// The guard reads the bracketed part only, never the type after it: index
+// signatures nest in their value types, and a trial parse is not remembered.
+GeneralIndexSignature @guard { !@try("[", IdentifierName, ":", Type, "]", ":") && ( @try(IndexSignatureStart) || @try("[", IndexModifierWord, Identifier, "]") ) }
+  = "[", [ ParameterList ], "]", [ TypeAnnotation ]
+  ;
+IndexSignatureStart
+  = "[", ( "]" | "..." | { IndexModifierWord }@loop, Identifier, ( ":" | "," | "?", ( ":" | "," | "]" ) ) )
+  ;
+IndexModifierWord = "public" | "private" | "protected" | "static" | "export" | "declare" ;
+
+// ===========================================================================
+// Names and literals
+// ===========================================================================
+
+PropertyName
+  = IdentifierName
+  | $StringLiteral
+  | NumericLiteral
+  | BigintLiteral
+  | "[", Expression, "]"                             // # computed
+  | "#", IdentifierName                              // # private
+  ;
+
+IdentifierName = Identifier | ReservedWord ;
+
+// Contextual words are @soft Identifiers, so this is every identifier.
+Identifier = $Identifier ;
+
+ReservedWord
+  = "break" | "do" | "instanceof" | "typeof" | "case" | "else" | "new" | "var"
+  | "catch" | "finally" | "return" | "void" | "continue" | "for" | "switch"
+  | "while" | "debugger" | "function" | "this" | "with" | "default" | "if"
+  | "throw" | "delete" | "in" | "try" | "class" | "enum" | "extends" | "super"
+  | "const" | "export" | "import" | "implements" | "let" | "private" | "public"
+  | "interface" | "package" | "protected" | "static" | "yield" | "await"
+  | "null" | "true" | "false"
+  ;
+
+NumericLiteral
+  = $DecimalLiteral
+  | $HexIntegerLiteral
+  | $OctalIntegerLiteral
+  | $OctalIntegerLiteral2
+  | $BinaryIntegerLiteral
+  ;
+
+BigintLiteral
+  = $BigDecimalIntegerLiteral
+  | $BigHexIntegerLiteral
+  | $BigOctalIntegerLiteral
+  | $BigBinaryIntegerLiteral
+  ;
+
+// ===========================================================================
+// Expressions
+// ===========================================================================
+
+Expression @recover(",", ")", ";", "]", "}")
+  = SingleExpression, { ",", SingleExpression }@loop ;
+
+// Pratt recursion stays in the current entry. Explicit production references
+// select the named entry, including inside parentheses, calls and subscripts.
+SingleExpression @op(Expressions) @recover(",", ")", ";", ":", "]", "}")
+  = PrimaryOperand ;
+
+// Retry the true branch when an arrow head may have consumed the colon.
+BranchExpression @op(Expressions)
+    @suffix("?" -> BranchConditionalSuffix)
+  = BranchAtom ;
+
+// The initializer stops before "in". UnaryExpression reads the upper levels.
+ForInExpression @op(Expressions) @below(unary) @except("in")
+    @suffix("?" -> ForInConditionalSuffix)
+  = UnaryExpression ;
+
+// @attach selects the first included level. Bare instantiations are available
+// only in the two full expressions. A decorator also leaves "[" for the member.
+UnaryExpression @op(Expressions) @attach(unary) @except(InstantiationSuffix)
+  = PrimaryOperand ;
+
+LeftHandSideExpression @op(Expressions) @attach(leftHandSide) @except(InstantiationSuffix)
+  = PrimaryOperand ;
+
+DecoratorOperand @op(Expressions) @attach(leftHandSide) @except(InstantiationSuffix, "[")
+  = PrimaryOperand ;
+
+// Shared starting tokens. The generator adds the prefix operators available
+// at each entry. ForInExpression gets those starts through UnaryExpression.
+PrimaryOperand
+  @first($Identifier, $StringLiteral, $RegularExpressionLiteral, $BackTick, $JsxOpen,
+         $DecimalLiteral, $HexIntegerLiteral, $OctalIntegerLiteral,
+         $OctalIntegerLiteral2, $BinaryIntegerLiteral,
+         $BigDecimalIntegerLiteral, $BigHexIntegerLiteral,
+         $BigOctalIntegerLiteral, $BigBinaryIntegerLiteral,
+         "null", "true", "false", "this", "super", "new", "function", "class",
+         "import", "yield", "await", "(", "[", "{", "<", "#", "@")
+  = Atom ;
+
+// An arrow function's head, which BranchExpression's arrow functions share.
+ArrowHead = [ AsyncArrowModifier ], ArrowParameters, "=>" ;
+ConditionalArrow = ArrowHead, BranchArrowBody ;
+
+// After an instantiation expression's `>`: a decision of its own, so that a trial
+// parse consults InstantiationFollow's guard.
+InstantiationEnd = InstantiationFollow | $Error ;
+CallArguments = Arguments ;
+
+OptionalChain
+  = "?.",
+    ( "[", Expression, "]"
+    | Arguments
+    | PrivateChainName
+    | IdentifierName
+    | @split(shift, TypeArguments), Arguments
+    | TemplateLiteral
+    ),
+    [ @when({ @try(ChainContinuation, ".", "#") }, ChainContinuation, ".", PrivateChainName) ]
+  ;
+PrivateChainName @reject(18030, "An optional chain cannot contain private identifiers.") = "#", IdentifierName ;
+
+// Continue a chain through member accesses, calls and non-null assertions.
+// Stop at a parenthesis around the chain. Keep the normal Pratt suffixes
+// for every valid expression, and consume only a rejected continuation here.
+ChainContinuation = { ChainProperty | "[", Expression, "]" | Arguments | NewCalleeAssertion
+                     | TemplateLiteral | @split(shift, TypeArguments), ( Arguments | TemplateLiteral ) }@loop ;
+ChainProperty @guard { @try(".", IdentifierName) } = ".", IdentifierName ;
+
+Atom @recover(",", ")", ";", ":", "]", "}")
+  = ArrowFunction
+  | FunctionExpression
+  | AsyncFunctionExpression
+  | ClassExpression
+  | NewExpression
+  | ImportExpression
+  | YieldExpression
+  | MisplacedYield
+  | "this"
+  | @when({ @try(SuperFollowed) }, "super")
+  | Identifier
+  | Literal
+  | TemplateLiteral
+  | ArrayLiteral
+  | ObjectLiteral
+  | "(", Expression, ")"                             // # ParenthesizedExpression
+  | JsxElement
+  | TypeAssertion
+  | MisplacedTypeAssertion
+  | PrivateNameOperand
+  | DecoratedClassExpression
+  | KeywordOperand
+  ;
+
+// JSX children switch back to the ordinary TypeScript grammar inside
+// braces. The adapter checks that the closing name matches the opening.
+JsxElement = $JsxOpen, (
+    ">", { JsxChild }@loop, $JsxClose, ">"
+  | JsxTag, [ TypeArguments ], { JsxAttribute }@loop,
+    ( "/", ">" | ">", { JsxChild }@loop, $JsxClose, JsxTag, ">" )
+  ) ;
+// A namespace separator admits trivia. A dotted name cannot also
+// be a namespaced name (parseJsxElementName in the reference parser).
+JsxTag = $JsxName, [ ":", $JsxName | ".", $JsxName, { ".", $JsxName }@loop ] ;
+JsxAttribute
+  = $JsxName, [ ":", $JsxName ], [ "=", ( $JsxString | JsxAttributeExpression | JsxElement ) ]
+  | "{", "...", Expression, "}"
+  ;
+// JSX children and spread attributes allow "...". A named attribute
+// initializer is an ordinary expression, even immediately after a newline.
+JsxAttributeExpression = "{", [ [ InvalidAttributeSpread ], Expression ], "}" ;
+InvalidAttributeSpread @reject(1109, "Expression expected.") = "..." ;
+JsxExpression = "{", [ [ "..." ], Expression ], "}" ;
+JsxChild = JsxElement | JsxExpression | $JsxText ;
+
+// `super` is called, or a member of it read: `super(x)`, `super.m`, `super[k]`. Anything
+// else after it, type arguments included, is a syntax error. (Atom and NewCalleeHead
+// take `super` only where this holds.)
+SuperFollowed = "super", ( "(" | "." | "[" ) ;
+
+// A strict-mode reserved word standing as a name.
+KeywordOperand = "let" | "static" | "public" | "private" | "protected" | "package" | "interface" ;
+
+// `<T>x`: the assertion takes a unary operand, so `<T>a + b` is `(<T>a) + b`.
+// A type assertion cannot be the operand of ++ or --, a class base or a decorator.
+TypeAssertion @attach(unary) = TypeAssertionHead, UnaryExpression ;
+MisplacedTypeAssertion @reject(1109, "Expression expected.") = "<" ;
+TypeAssertionHead @split(angle) = "<", ( "const" | Type ), ">" ;
+
+// `#x in obj`: a private name standing alone. Only the left of `in` is valid,
+// which is judged later.
+PrivateNameOperand = "#", IdentifierName ;
+
+DecoratedClassExpression = DecoratorList, ClassExpression ;
+
+// `x => ...`, `(a, b): T => ...`, `async (x) => ...`, `<T>(x: T) => ...`
+// An arrow function stands at assignment level. A line beginning with ( or [
+// after a block body starts a new statement. Parentheses around the arrow
+// allow a following call, as in (() => {})().
+ArrowFunction @attach(assignment) @guard { @try(ArrowHead) } = ArrowHead, ArrowBody ;
+AsyncArrowModifier @guard { @try("async", SameLine, ( Identifier | "(" | "<" )) } = "async" ;
+ArrowParameters
+  = Identifier
+  | [ TypeParameters ], "(", [ ParameterList ], ")", [ ReturnTypeAnnotation ]
+  ;
+ArrowBody = FunctionBody | ArrowExpressionBody ;
+ArrowExpressionBody @guard { !@any("{") } = SingleExpression ;
+
+FunctionExpression = "function", [ "*" ], [ Identifier | KeywordName ], CallSignature, FunctionBody ;
+AsyncFunctionExpression @ll(2) = "async", FunctionExpression ;
+
+ClassExpression = "class", [ Identifier | ClassKeywordName ], [ TypeParameters ], ClassHeritage, ClassBody ;
+
+// `new X`, `new X<T>(...)`, `new a.b.C(...)`, `new.target`
+NewExpression
+  = "new",
+    ( ".", IdentifierName
+    | NewCallee,
+      // Type arguments only when a whole list follows and ends as an expression's
+      // may: `new A < b` compares, and so does `new A<B> + 1`.
+      [ @when(@limit(65536)
+          {
+            @any("<") &&
+            ( @try(TypeArguments, ( "(" | $BackTick ))
+              || @split(generic, @try(( @split(shift, TypeArguments) ), InstantiationEnd)) )
+          }, TypeArguments) ],
+      [ NewShiftTypeArguments ], ( Arguments | MissingNewArguments | NoNewArguments )
+    )
+  ;
+NoNewArguments @virtual @guard { !@any("(", "?.") } = ;
+MissingNewArguments @virtual
+  @reject(1209, "Invalid optional chain from new expression. Did you mean to call '{0}()'?")
+  @guard { @any("?.") } = ;
+// `new A<<T>() => void>()`: `<<` opens the type arguments only when a whole
+// list follows it and ends as an expression's may, so `new A << 2` shifts.
+NewShiftTypeArguments @guard @limit(65536)
+{
+  @any("<<") &&
+  ( @split(shift, @try(TypeArguments, ( "(" | $BackTick )))
+    || @split(generic, @try(( @split(shift, TypeArguments) ), InstantiationEnd)) )
+}
+  = @split(shift, TypeArguments)
+  ;
+NewCallee = NewCalleeHead, { NewCalleeAccess }@loop, [ NewCalleeTypedTemplate, { NewCalleeAccess }@loop ] ;
+NewCalleeHead
+  = NewExpression
+  | "this"
+  | @when({ @try(SuperFollowed) }, "super")
+  | Identifier
+  | FunctionExpression
+  | ClassExpression
+  | "(", Expression, ")"
+  | NewPrimary
+  | MisplacedYield
+  | MisplacedTypeAssertion
+  ;
+// Any other primary expression after `new`.
+NewPrimary = Literal | TemplateLiteral | ArrayLiteral | ObjectLiteral ;
+NewCalleeAccess = ".", [ "#" ], IdentifierName | "[", Expression, "]" | NewCalleeAssertion | NewCalleeTemplate ;
+// `new (f() as any)!.C()`, ``new f`x`.C()``: these too belong to the callee.
+NewCalleeAssertion @guard { !@newline } = "!" ;
+NewCalleeTemplate = TemplateLiteral ;
+// ``new A<B>`x` ``: the tagged template, type arguments and all, is the callee.
+NewCalleeTypedTemplate @guard @limit(65536) { @split(shift, @any("<") && @try(TypeArguments, $BackTick)) }
+  = @split(shift, TypeArguments), TemplateLiteral ;
+
+// Type arguments are parsed first. The checker reports TS1326.
+ImportExpression = "import", ( Arguments | ".", IdentifierName | TypeArguments, [ Arguments ] ) ;
+
+// `yield*` delegates to an operand it must have; after `*` the operand may follow a line
+// break.
+YieldExpression @attach(assignment) = "yield", [ @when({ @any("*") }, "*", ( YieldOperand | @when({ @newline }, SingleExpression) )) | YieldOperand ] ;
+YieldOperand @guard { !@newline } = SingleExpression ;
+// A tighter operand position, as in 1 + yield 0, takes the diagnostic alternative.
+MisplacedYield @reject(1109, "Expression expected.") = "yield" ;
+
+Literal
+  = "null"
+  | "true"
+  | "false"
+  | $StringLiteral
+  | $RegularExpressionLiteral
+  | NumericLiteral
+  | BigintLiteral
+  ;
+
+TemplateLiteral = $BackTick, { TemplateAtom }@loop, $BackTick ;
+TemplateAtom
+  = $TemplateStringAtom
+  | $TemplateStringEscapeAtom
+  | $TemplateStringStartExpression, Expression, $TemplateCloseBrace
+  ;
+
+ArrayLiteral @recover("]") = "[", [ ArrayElement ], { ",", [ ArrayElement ] }@loop, "]" ;
+ArrayElement = [ "..." ], SingleExpression ;
+
+ObjectLiteral @recover("}")
+  = "{", [ PropertyAssignment, { ",", PropertyAssignment }@loop, [ "," ] ], "}"
+  ;
+
+PropertyAssignment @recover(",", "}")
+  = "...", SingleExpression                                  // # Spread
+  | GetAccessor                                              // # Getter
+  | SetAccessor                                              // # Setter
+  | ModifiedProperty
+  | MethodProperty                                           // # Method
+  | @when({ !@try(NotAShorthandName, ( [ ObjectMemberMark ] ), ( "," | "}" | "=" )) }, PropertyName),
+    [ ObjectMemberMark ], [ ":", SingleExpression | Initializer ]                     // # Property / shorthand
+  ;
+
+// A modifier word before an object literal member.
+ModifiedProperty @guard { @try(ObjectModifierWord, ModifierFollow) } = ObjectModifierWord, PropertyAssignment ;
+ObjectModifierWord
+  = "public" | "private" | "protected" | "static" | "readonly" | "abstract" | "override"
+  | "declare" | "accessor" | "export"
+  ;
+// `{ m?() {} }`, `{ a? }`, `{ a! }`
+ObjectMemberMark = "?" | "!" ;
+
+MethodProperty @guard { @try(MethodHead) }
+  = [ AsyncMethodModifier ], [ "*" ], PropertyName, [ ObjectMemberMark ], CallSignature, ( FunctionBody | ";" | ImplicitEos )
+  ;
+MethodHead = [ AsyncMethodModifier ], [ "*" ], PropertyName, [ ObjectMemberMark ], ( "(" | "<" ) ;
+AsyncMethodModifier @guard { @try("async", SameLine, ( PropertyName | "*" )) } = "async" ;
+
+Arguments = "(", [ Argument, { ",", Argument }@loop, [ "," ] ], ")" ;
+Argument = [ "..." ], SingleExpression ;
+
+// ===========================================================================
+// Conditional expressions
+// ===========================================================================
+
+// A return annotation may consume the conditional's colon in b ? (c) : d => e.
+// If the ordinary parse leaves no colon, retry the true branch. A second colon
+// can make a return annotation legal, as in a ? (b) : c => (d) : e => f.
+// The ordinary false branch always returns to SingleExpression.
+ConditionalSuffix
+  = "?", ( @when({ !@try(SingleExpression, ":") && @try("(", Expression, ")", ":") &&
+                    @try(ConditionalArrow, ":") }, ConditionalArrow, ":", SingleExpression)
+         | @when({ !@try(SingleExpression, ":") }, BranchExpression, ":", SingleExpression)
+         | SingleExpression, ":", SingleExpression )
+  ;
+
+// `(c) :` is the parenthesised `c` when the `(...)` reads as an expression; `async (c) :`
+// calls `async`. Any other arrow function is an arrow function whose expression body
+// is read under the same rule.
+BranchAtom @recover(",", ")", ";", ":", "]", "}")
+  = @when({ @try("(", Expression, ")", ":") }, "(", Expression, ")")
+  | @when({ @try("async", CallArguments, ":") }, Identifier)
+  | BranchArrowFunction
+  | PrimaryOperand
+  ;
+
+BranchArrowFunction @attach(assignment) @guard { @try(ArrowHead) } = ArrowHead, BranchArrowBody ;
+BranchArrowBody = FunctionBody | BranchArrowExpressionBody ;
+BranchArrowExpressionBody @guard { !@any("{") } = BranchExpression ;
+
+BranchConditionalSuffix = "?", BranchExpression, ":", BranchExpression ;
+
+// The true branch admits "in". The false branch preserves the loop separator.
+ForInConditionalSuffix = "?", BranchExpression, ":", ForInExpression ;
+
+// ===========================================================================
+// Expression suffixes
+// ===========================================================================
+
+CastSuffix = ( "as" | "satisfies" ), ( "const" | Type ) ;
+PostIncrementSuffix = "++" ;
+PostDecrementSuffix = "--" ;
+MemberIndexSuffix = "[", Expression, "]" ;
+MemberDotSuffix = ".", [ "#" ], IdentifierName ;
+OptionalChainSuffix = OptionalChain ;
+CallSuffix = Arguments ;
+TaggedTemplateSuffix = TemplateLiteral ;
+NonNullSuffix = "!" ;
+TypeArgumentsSuffix = @split(shift, TypeArguments), ( Arguments | TemplateLiteral ) ;
+InstantiationSuffix = @split(shift, TypeArguments) ;
+
+// After the `>` of `f<T>`: not `<`, `>`, `+`, `-` or `.`; and a line break, a binary
+// operator, or a token that cannot begin an expression. Not `=` either: it is the end of a `>=` that the
+// type arguments split (`a < b, c >= d` is two comparisons), and nothing can be assigned to `f<T>`.
+InstantiationFollow @virtual @guard
+{
+  !@any("<", ">", "+", "-", ".", "=") &&
+  ( @newline || @any("as", "satisfies") ||
+    !@any($Identifier, $StringLiteral, $RegularExpressionLiteral, $BackTick, $JsxOpen,
+          $DecimalLiteral, $HexIntegerLiteral, $OctalIntegerLiteral,
+          $OctalIntegerLiteral2, $BinaryIntegerLiteral,
+          $BigDecimalIntegerLiteral, $BigHexIntegerLiteral,
+          $BigOctalIntegerLiteral, $BigBinaryIntegerLiteral,
+          "null", "true", "false", "this", "super", "new", "function", "class",
+          "import", "yield", "await", "(", "[", "{", "#", "@",
+          "delete", "void", "typeof", "!", "~", "++", "--") )
+} = ;
+
+// The @lexer block (RDPG-LEX-001) describes ECMAScript's lexical grammar.
+// The compiler preserves token text and supplies diagnostic messages.
+@lexer
+{
+  @class Digit       = '0'..'9' ;
+  @class HexDigit    = '0'..'9' | 'a'..'f' | 'A'..'F' ;
+  @class OctalDigit  = '0'..'7' ;
+  @class BinaryDigit = '0' | '1' ;
+  @class LineBreak   = '\n' | '\r' | '\u{2028}' | '\u{2029}' ;
+  // TypeScript's scanner also skips NEXT LINE. The Caldril profile checks its use in trivia.
+  @class Space       = '\u{85}' | '\t' | '\v' | '\f' | ' ' | '\u{A0}' | '\u{FEFF}' | @unicode(Zs) ;
+  // Unicode's identifier characters (UAX #31), in every plane: a code point beyond
+  // the Basic Multilingual Plane is its surrogate pair (RDPG-LEX-003(4)).
+  // Add the Unicode 17 ranges missing from the generator's .NET 10 tables.
+  // Supplementary ranges are pairs of UTF-16 units, high first.
+  @fragment NewStart = '\u{88F}' | '\u{C5C}' | '\u{CDC}' | '\u{A7CE}'..'\u{A7CF}' | '\u{A7D2}'
+                       | '\u{A7D4}' | '\u{A7F1}' | ('\u{D802}', '\u{DD40}'..'\u{DD59}')
+                       | ('\u{D803}', '\u{DEC5}'..'\u{DEC7}') | ('\u{D807}', '\u{DDB0}'..'\u{DDDB}')
+                       | ('\u{D81B}', '\u{DEA0}'..'\u{DEB8}') | ('\u{D81B}', '\u{DEBB}'..'\u{DED3}')
+                       | ('\u{D81B}', '\u{DFF2}'..'\u{DFF6}') | ('\u{D821}', '\u{DFF8}'..'\u{DFFF}')
+                       | ('\u{D823}', '\u{DD09}'..'\u{DD1E}') | ('\u{D823}', '\u{DD80}'..'\u{DDF2}')
+                       | ('\u{D839}', '\u{DEC0}'..'\u{DEDE}') | ('\u{D839}', '\u{DEE0}'..'\u{DEE2}')
+                       | ('\u{D839}', '\u{DEE4}'..'\u{DEE5}') | ('\u{D839}', '\u{DEE7}'..'\u{DEED}')
+                       | ('\u{D839}', '\u{DEF0}'..'\u{DEF4}') | ('\u{D839}', '\u{DEFE}'..'\u{DEFF}')
+                       | ('\u{D86D}', '\u{DF3A}'..'\u{DF3F}') | ('\u{D873}', '\u{DEA2}'..'\u{DEAD}')
+                       | ('\u{D888}', '\u{DFB0}'..'\u{DFFF}') | ('\u{D889}', '\u{DC00}'..'\u{DFFF}')
+                       | ('\u{D88A}', '\u{DC00}'..'\u{DFFF}') | ('\u{D88B}', '\u{DC00}'..'\u{DFFF}')
+                       | ('\u{D88C}', '\u{DC00}'..'\u{DFFF}') | ('\u{D88D}', '\u{DC00}'..'\u{DC79}') ;
+  @fragment NewContinue = '\u{1ACF}'..'\u{1ADD}' | '\u{1AE0}'..'\u{1AEB}'
+                       | ('\u{D803}', '\u{DEFA}'..'\u{DEFB}') | ('\u{D806}', '\u{DF60}'..'\u{DF67}')
+                       | ('\u{D807}', '\u{DDE0}'..'\u{DDE9}') | ('\u{D839}', '\u{DEE3}')
+                       | ('\u{D839}', '\u{DEE6}') | ('\u{D839}', '\u{DEEE}'..'\u{DEEF}')
+                       | ('\u{D839}', '\u{DEF5}') ;
+  @fragment WordStart = @property(ID_Start) | NewStart | '_' | '$' ;
+  @fragment WordPart  = @property(ID_Continue) | NewStart | NewContinue | '$' | '\u{200C}' | '\u{200D}' ;
+
+  @fragment UnicodeEscape = '\\', 'u', ( HexDigit, HexDigit, HexDigit, HexDigit
+                                       | '{', HexDigit, { HexDigit }, '}' ) ;
+  @fragment Escape        = '\\', ( "\r\n" | Any ) ;
+  @fragment DoubleChar    = ~( '"' | '\\' | '\n' | '\r' ) ;
+  @fragment SingleChar    = ~( "'" | '\\' | '\n' | '\r' ) ;
+  @fragment Decimals      = Digit, { [ '_' ], Digit } ;
+  @fragment Loose         = { Digit | '_' } ;
+  @fragment Integer       = '0' | '1'..'9', { [ '_' ], Digit } ;
+  @fragment LooseInteger  = '0' | '1'..'9', Loose ;
+  @fragment LegacyOctal   = '0', OctalDigit, { OctalDigit } ;
+  @fragment LeadingZero   = '0', { OctalDigit }, '8'..'9', { Digit } ;
+  @fragment Exponent      = ( 'e' | 'E' ), [ '+' | '-' ], Decimals ;
+  @fragment LooseExponent = ( 'e' | 'E' ), [ '+' | '-' ], Loose ;
+  @fragment RegexEscape   = '\\', ~LineBreak ;
+  @fragment RegexClass    = '[', { ~( LineBreak | '\\' | ']' ) | RegexEscape }, ']' ;
+  @fragment RegexText     = ~( LineBreak | '\\' | '/' | '[' ) | RegexEscape | RegexClass ;
+  @fragment OpenClass     = '[', { ~( LineBreak | '\\' | ']' ) | RegexEscape } ;
+
+  @newline LineBreak ;
+  @tokenset AfterMinus = "-" ;
+
+  // After a token that can end an expression `/` divides; elsewhere it opens
+  // a regular expression.
+  @tokenset ExpressionEnd =
+    $Identifier, @soft($Identifier), $StringLiteral, $RegularExpressionLiteral, $BackTick,
+    $DecimalLiteral, $HexIntegerLiteral, $OctalIntegerLiteral, $OctalIntegerLiteral2,
+    $BinaryIntegerLiteral, $BigDecimalIntegerLiteral, $BigHexIntegerLiteral,
+    $BigOctalIntegerLiteral, $BigBinaryIntegerLiteral,
+    "true", "false", "null", "this", "super", ")", "]", "}", "++", "--", $NotAfterOperand ;
+
+  @mode Default
+  {
+    @trivia
+    {
+      Shebang      = "#!", { ~LineBreak } @bof ;
+      Whitespace   = ( Space | LineBreak ), { Space | LineBreak } ;
+      LineComment  = "//", { ~LineBreak } ;
+      BlockComment = "/*", @upto("*/"), "*/"
+                   | "/*", @upto("*/") @error(UnterminatedBlockComment) ;
+    }
+
+    // Every word spelling, soft ones included, lexes as its own kind. An
+    // escaped spelling is never a keyword.
+    // An escape must decode to a scalar allowed at this identifier position.
+    $Identifier @keywords = ( WordStart | UnicodeEscape ), { WordPart | UnicodeEscape } @validate(IdentifierEscape) ;
+
+    // Like scanNumber, finish a legacy octal before any fraction, exponent
+    // or suffix. A later 8 or 9 instead makes the whole run a decimal.
+    $OctalIntegerLiteral
+      = LegacyOctal @after(AfterMinus) @error(NegativeLegacyOctal)
+      | LegacyOctal @error(LegacyOctal)
+      ;
+
+    // Each loose alternative ties with the strict one on valid input and loses
+    // by order; on malformed input it is the longer match.
+    $DecimalLiteral
+      = LeadingZero, [ '.', [ Decimals ] ], [ Exponent ] @error(LeadingZeroDecimal)
+      | LeadingZero, [ '.', Loose ], [ LooseExponent ] @error(MalformedLeadingZero)
+      | '0', '_', Loose, [ '.', Loose ], [ LooseExponent ] @error(SeparatorAfterZero)
+      | Integer, [ '.', [ Decimals ] ], [ Exponent ]
+      | '.', Decimals, [ Exponent ]
+      | LooseInteger, [ '.', Loose ], [ LooseExponent ] @error(MalformedNumber)
+      | '.', Digit, Loose, [ LooseExponent ] @error(MalformedNumber)
+      ;
+    $BigDecimalIntegerLiteral
+      = Integer, 'n'
+      | '0', '_', Loose, 'n' @error(SeparatorAfterZero)
+      | LooseInteger, 'n' @error(MalformedNumber)
+      ;
+
+    $HexIntegerLiteral       = '0', ( 'x' | 'X' ), HexDigit, { [ '_' ], HexDigit }
+                             | '0', ( 'x' | 'X' ), { HexDigit | '_' } @error(MalformedNumber) ;
+    $BigHexIntegerLiteral    = '0', ( 'x' | 'X' ), HexDigit, { [ '_' ], HexDigit }, 'n'
+                             | '0', ( 'x' | 'X' ), { HexDigit | '_' }, 'n' @error(MalformedNumber) ;
+    $OctalIntegerLiteral2    = '0', ( 'o' | 'O' ), OctalDigit, { [ '_' ], OctalDigit }
+                             | '0', ( 'o' | 'O' ), Loose @error(MalformedNumber) ;
+    $BigOctalIntegerLiteral  = '0', ( 'o' | 'O' ), OctalDigit, { [ '_' ], OctalDigit }, 'n'
+                             | '0', ( 'o' | 'O' ), Loose, 'n' @error(MalformedNumber) ;
+    $BinaryIntegerLiteral    = '0', ( 'b' | 'B' ), BinaryDigit, { [ '_' ], BinaryDigit }
+                             | '0', ( 'b' | 'B' ), Loose @error(MalformedNumber) ;
+    $BigBinaryIntegerLiteral = '0', ( 'b' | 'B' ), BinaryDigit, { [ '_' ], BinaryDigit }, 'n'
+                             | '0', ( 'b' | 'B' ), Loose, 'n' @error(MalformedNumber) ;
+
+    $StringLiteral
+      = '"', { DoubleChar }, '"'
+      | "'", { SingleChar }, "'"
+      | '"', { DoubleChar }, Escape, { DoubleChar | Escape }, '"' @validate(StringEscape)
+      | "'", { SingleChar }, Escape, { SingleChar | Escape }, "'" @validate(StringEscape)
+      | '"', { DoubleChar | Escape }, [ '\\' ] @validate(UnterminatedString)
+      | "'", { SingleChar | Escape }, [ '\\' ] @validate(UnterminatedString)
+      ;
+
+    $RegularExpressionLiteral @after(!ExpressionEnd)
+      = '/', RegexText, { RegexText }, '/', { WordPart }
+      | '/', { RegexText | OpenClass }, [ '\\' ] @error(UnterminatedRegularExpression)
+      ;
+
+    $BackTick = '`' @push(Template) ;
+
+    // `x! / y` divides: this `!` ends an operand. A `!` anywhere else is the
+    // spelling, after which `/` opens a regular expression (`!/re/.test(s)`).
+    $NotAfterOperand = '!' @after(ExpressionEnd) ;
+
+    @spellings Punctuation, Operator ;
+    "{" @open ;
+    "}" @close ;
+    "?." @ahead(!Digit) ;          // `a ? .5 : b`
+  }
+
+  // Template text: no trivia; `${` opens a hole and a backtick ends the template.
+  @mode Template @eof(UnterminatedTemplate)
+  {
+    $TemplateStringAtom
+      = ( ~( '`' | '\\' ), { ~( '`' | '\\' ) } ) - ( { Any }, "${", { Any } ) @ahead(!'{') ;
+    $TemplateStringEscapeAtom      = Escape ;
+    $TemplateStringStartExpression = "${" @push(TemplateExpression) ;
+    $BackTick                      = '`' @pop ;
+  }
+
+  @mode TemplateExpression : Default
+  {
+    $TemplateCloseBrace = '}' @depth(0) @pop ;
+  }
+
+  // These two modes are selected by TsxScanner at an expression boundary.
+  // JSX syntax does not change the token stream for an ordinary .ts file.
+  @mode JsxTag
+  {
+    $JsxName = WordStart, { WordPart | '-' } ;
+    $JsxString = '"', { ~'"' }, '"' | '\'', { ~'\'' }, '\''
+               | '"', { ~'"' } @error(UnterminatedString)
+               | '\'', { ~'\'' } @error(UnterminatedString) ;
+  }
+
+  @mode JsxChildren
+  {
+    $JsxOpen = '<' ;
+    $JsxClose = "</" ;
+    $JsxText = ~( '<' | '{' ), { ~( '<' | '{' ) } ;
+  }
+}

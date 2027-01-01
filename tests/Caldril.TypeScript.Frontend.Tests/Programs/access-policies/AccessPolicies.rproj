@@ -1,0 +1,7 @@
+module: AccessPolicies
+language: typescript
+main: main.ts
+files:
+  main.ts
+  model.ts
+  engine.ts

@@ -1,0 +1,7 @@
+ok Spiral Matrix > empty spiral
+ok Spiral Matrix > trivial spiral
+ok Spiral Matrix > spiral of size 2
+ok Spiral Matrix > spiral of size 3
+ok Spiral Matrix > spiral of size 4
+ok Spiral Matrix > spiral of size 5
+6 passed, 0 failed

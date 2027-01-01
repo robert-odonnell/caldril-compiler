@@ -1,0 +1,8 @@
+module: ArithParser
+language: typescript
+main: main.ts
+files:
+  main.ts
+  tokens.ts
+  ast.ts
+  parser.ts

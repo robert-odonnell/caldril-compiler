@@ -1,0 +1,30 @@
+ok Yacht > Yacht
+ok Yacht > Not Yacht
+ok Yacht > Ones
+ok Yacht > Ones, out of order
+ok Yacht > No ones
+ok Yacht > Twos
+ok Yacht > Fours
+ok Yacht > Yacht counted as threes
+ok Yacht > Yacht of 3s counted as fives
+ok Yacht > Fives
+ok Yacht > Sixes
+ok Yacht > Full house two small, three big
+ok Yacht > Full house three small, two big
+ok Yacht > Two pair is not a full house
+ok Yacht > Four of a kind is not a full house
+ok Yacht > Yacht is not a full house
+ok Yacht > Four of a Kind
+ok Yacht > Yacht can be scored as Four of a Kind
+ok Yacht > Full house is not Four of a Kind
+ok Yacht > Little Straight
+ok Yacht > Little Straight as Big Straight
+ok Yacht > Four in order but not a little straight
+ok Yacht > No pairs but not a little straight
+ok Yacht > Minimum is 1, maximum is 5, but not a little straight
+ok Yacht > Big Straight
+ok Yacht > Big Straight as little straight
+ok Yacht > No pairs but not a big straight
+ok Yacht > Choice
+ok Yacht > Yacht as choice
+29 passed, 0 failed

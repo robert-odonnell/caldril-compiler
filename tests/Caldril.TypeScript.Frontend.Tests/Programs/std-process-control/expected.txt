@@ -1,0 +1,23 @@
+east reference mean 100.00, sd 1.00
+west reference mean 50.00, sd 2.00
+east/E4 median 103, mean 102.67 []
+west/W4 median 49, mean 49.00 []
+east/E5 median 103, mean 103.00 [two beyond warning]
+west/W5 median 47, mean 47.00 []
+east/E6 median 103, mean 103.33 [beyond control limit, two beyond warning]
+west/W6 median 47, mean 47.33 []
+east/E7 median 101, mean 101.33 [two beyond warning]
+west/W7 median 45, mean 45.00 []
+east/E8 median 103, mean 103.00 [two beyond warning, one-sided run]
+west/W8 median 44, mean 44.00 [two beyond warning, one-sided run]
+east/E9 median 100, mean 100.00 []
+east: trend -0.633, P90 103.17
+  100.0..101.1: 1
+  101.1..102.2: 1
+  102.2..103.3: 4
+west: trend -0.958, P90 48.33
+  44.0..45.7: 2
+  45.7..47.3: 1
+  47.3..49.0: 2
+review east E5-E8: 4 lots; two beyond warning, beyond control limit, one-sided run
+review west W8-W8: 1 lots; two beyond warning, one-sided run

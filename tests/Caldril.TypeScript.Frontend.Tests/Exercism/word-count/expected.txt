@@ -1,0 +1,15 @@
+ok count() > counts one word
+ok count() > counts one of each
+ok count() > counts multiple occurrences
+ok count() > handles cramped lists
+ok count() > handles expanded lists
+ok count() > ignores punctuation
+ok count() > includes numbers
+ok count() > normalizes case
+ok count() > with apostrophes
+ok count() > substrings from the beginning
+ok count() > multiple spaces not detected as a word
+ok count() > alternating word separators not detected as a word
+ok count() > quotation for word with apostrophe
+ok count() > handles properties that exist on Object’s prototype
+14 passed, 0 failed

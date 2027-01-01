@@ -1,0 +1,8 @@
+module: RetryPolicies
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  retry.ts
+  services.ts

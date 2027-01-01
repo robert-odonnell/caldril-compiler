@@ -1,0 +1,6 @@
+ok count all nucleotides in a strand > empty strand
+ok count all nucleotides in a strand > can count one nucleotide in single-character input
+ok count all nucleotides in a strand > strand with repeated nucleotide
+ok count all nucleotides in a strand > strand with multiple nucleotides
+ok count all nucleotides in a strand > strand with invalid nucleotides
+5 passed, 0 failed

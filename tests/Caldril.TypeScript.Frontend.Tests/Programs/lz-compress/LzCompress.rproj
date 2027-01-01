@@ -1,0 +1,9 @@
+module: LzCompress
+language: typescript
+main: main.ts
+files:
+  main.ts
+  tokens.ts
+  bits.ts
+  matcher.ts
+  container.ts

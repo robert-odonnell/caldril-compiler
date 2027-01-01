@@ -1,0 +1,16 @@
+[
+  "type X<T> = T extends (T extends (T extends [infer A extends [infer B extends",
+  "const f = (a = (b = (c = (d = <T>(e: T) =>",
+  "class C extends f<g<h<i<j<",
+  "for (using x of await using y of using",
+  "@a @b export @c default @d abstract",
+  "} ) ] > ; , : ? => ... @ # ` ${",
+  "x = `a${b`c${d",
+  "/* never closed",
+  "function f(a: (b: (c: (d: (e: (",
+  "let x: A<B<C<D<E<F<G<H<I<J<K<L<M<N<O<P<Q",
+  "type R = ReturnType<<T>(x: T) => number",
+  "const f = () => {\n(g)(",
+  "const n = new A<<T>() =>",
+  "class C extends bases[0"
+]

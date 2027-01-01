@@ -1,0 +1,41 @@
+H01 posted: clearing->quay 4529¢
+H02 posted: quay->market 1975¢
+H03 refused: cannot debit 3100 from market
+H04 refused: invalid amount 2.1
+H05 refused: invalid accounts
+H06 posted: clearing->market 1500¢
+batch 6: 3 posted, 0 duplicates, 3 refused
+H02 duplicate: ignored on replay
+H03 posted: market->quay 3100¢
+H04 posted: quay->market 210¢
+H07 refused: invalid accounts
+H08 posted: quay->clearing 1103¢
+batch 5: 3 posted, 1 duplicates, 1 refused
+H02 duplicate: ignored on replay
+H03 duplicate: ignored on replay
+H04 duplicate: ignored on replay
+H07 refused: invalid accounts
+H08 duplicate: ignored on replay
+batch 5: 0 posted, 4 duplicates, 1 refused
+clearing
+  H01 to quay: -4529
+  H06 to market: -1500
+  H08 from quay: +1103
+  closing 5074
+quay
+  H01 from clearing: +4529
+  H02 to market: -1975
+  H03 from market: +3100
+  H04 to market: -210
+  H08 to clearing: -1103
+  closing 4341
+market
+  H02 from quay: +1975
+  H06 from clearing: +1500
+  H03 to quay: -3100
+  H04 from quay: +210
+  closing 585
+clearing turnover 6029 debit 1103 credit
+quay turnover 3288 debit 7629 credit
+market turnover 3100 debit 3685 credit
+balanced 10000 cents across three accounts

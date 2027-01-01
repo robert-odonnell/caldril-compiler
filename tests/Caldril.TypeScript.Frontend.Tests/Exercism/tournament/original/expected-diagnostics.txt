@@ -1,0 +1,7 @@
+tournament.ts:39:25: RILL0400 OutOfProfile Destructuring an item that might be absent is not in Caldril at level 4. Give the binding a default value, as in const [first = 0] = items.
+tournament.ts:39:36: RILL0400 OutOfProfile Destructuring an item that might be absent is not in Caldril at level 4. Give the binding a default value, as in const [first = 0] = items.
+tournament.ts:49:24: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.
+tournament.ts:49:47: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.
+tournament.ts:55:30: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.
+tournament.ts:62:19: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.
+tournament.ts:63:19: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.

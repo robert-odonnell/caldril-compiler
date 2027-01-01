@@ -1,0 +1,1 @@
+run: exit 1: trap InvalidArray: kindergarten-garden.ts:32:15: InRange

@@ -1,0 +1,56 @@
+-- graphs are validated before anything runs
+a diamond: accepted, waves a / b c / d
+a missing task: UnknownDependency: task 'pack' depends on 'sign', which is not declared
+a cycle: Cycle: dependency cycle: b -> c -> d -> b
+a task twice: GraphError: task 'a' is declared twice
+-- a cold build: every task runs, the flaky test on its second attempt
+  wave 1 at  0 +4  codegen ran 3t | compile-util ran 4t | lint ran 2t
+  wave 2 at  4 +6  compile-core ran 6t | docs ran 2t
+  wave 3 at 10 +5  compile-app ran 5t
+  wave 4 at 15 +14 link ran 3t | test ran 14t in 2 attempts
+  wave 5 at 29 +2  package ran 2t
+  ran 9, cached 0, failed 0, skipped 0; 31 ticks in 5 waves for 41 ticks of work
+  critical path codegen(3) > compile-core(6) > compile-app(5) > test(14) > package(2) = 30 ticks
+  release [app.bin with 6 symbols; docs of 11 words and 2 constructors; 3 tests passed]
+  hashes: codegen 28bc4441, compile-app 5b340397, compile-core 22edce5d, compile-util 64139230
+-- the same tree again
+  ran 0, cached 9, failed 0, skipped 0; 0 ticks in 5 waves for 0 ticks of work
+-- util.src gains a function
+  ran compile-app compile-util link lint package test
+  exactly the tasks downstream of util.src: true
+  ran 6, cached 3, failed 0, skipped 0; 25 ticks in 5 waves for 30 ticks of work
+  critical path compile-util(4) > compile-app(5) > test(14) > package(2) = 25 ticks
+-- docs.md gains a line
+  ran docs package
+  exactly the tasks downstream of docs.md: true
+  ran 2, cached 7, failed 0, skipped 0; 4 ticks in 5 waves for 4 ticks of work
+  critical path docs(2) > package(2) = 4 ticks
+-- util.src is put back: its old hashes are still in the cache
+  ran package; cached codegen compile-app compile-core compile-util docs link lint test
+  ran 1, cached 8, failed 0, skipped 0; 2 ticks in 5 waves for 2 ticks of work
+  critical path package(2) = 2 ticks
+  same hash as in the cold build: compile-util true, link true, package false
+-- app.src loses report(): the test fails, package is skipped, link still finishes
+  wave 1 at  0 +2  codegen cached | compile-util cached | lint ran 2t
+  wave 2 at  2 +0  compile-core cached | docs cached
+  wave 3 at  2 +5  compile-app ran 5t
+  wave 4 at  7 +14 link ran 3t | test FAILED 14t in 2 attempts
+    test: ActionError: 1 of 3 tests failed: no 'report'
+  wave 5 at 21 +0  package skipped (needs test)
+  ran 3, cached 4, failed 1, skipped 1; 21 ticks in 5 waves for 24 ticks of work
+  critical path compile-app(5) > test(14) = 19 ticks
+  app.src restored: ran 0, cached 9; the cache holds 21 outputs
+-- a download that times out three times, with three attempts allowed and then four
+  wave 1 at  0 +12 clean ran 1t | fetch FAILED 12t in 3 attempts
+    fetch: TransientError: fetch timed out on attempt 3
+  wave 2 at 12 +0  unpack skipped (needs fetch)
+  wave 3 at 12 +0  index skipped (needs unpack)
+  ran 1, cached 0, failed 1, skipped 2; 12 ticks in 3 waves for 13 ticks of work
+  critical path fetch(12) = 12 ticks
+  wave 1 at  0 +16 clean cached | fetch ran 16t in 4 attempts
+  wave 2 at 16 +2  unpack ran 2t
+  wave 3 at 18 +1  index ran 1t
+  ran 3, cached 1, failed 0, skipped 0; 19 ticks in 3 waves for 19 ticks of work
+  critical path fetch(16) > unpack(2) > index(1) = 19 ticks
+-- a workspace without one of the inputs
+MissingInput: task 'test' reads 'tests.spec', which is not in the workspace

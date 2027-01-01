@@ -1,0 +1,13 @@
+filed 1: lights (1 open)
+filed 2: lift (2 open)
+filed 3: leak (3 open)
+handle #2 severity 4: lift
+filed 4: sign (3 open)
+filed 5: spill (4 open)
+filed 6: door (5 open)
+handle #5 severity 5: spill
+handle #3 severity 4: leak
+handle #1 severity 2: lights
+handle #6 severity 2: door
+handle #4 severity 1: sign
+desk clear

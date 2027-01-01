@@ -1,0 +1,8 @@
+module: FerryDiversions
+language: typescript
+main: main.ts
+files:
+  main.ts
+  cache.ts
+  graph.ts
+  paths.ts

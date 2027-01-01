@@ -1,0 +1,718 @@
+# The HIL compiler refuses a use at its stated level. The interpreter and reports can still see it.
+#
+# Caldril is not JavaScript and not TypeScript. What it leaves out, it leaves out by choice: tests/Caldril.Hil.Run.Tests/Excluded has a program
+# for each ban and check with a level, where this finds it, and which the interpreter runs as JavaScript does. A new one needs its own.
+#
+#   ban <name>        a program that has it is refused
+#   check <name>      the program is taken, and stops there where the thing is not so when it runs
+#   form <name>       not in question; how often it is used says what a runtime has to be good at
+#   why <reason>
+#   describe <use>    the operation a compiler message names
+#   instead <advice>  what to write in its place
+#   message <selector> | <use> | <advice>
+#                     more specific wording by source form, operation or member. {member} names the member.
+#   like <code>       a small example
+#   settles <fact>    what is certain once this is in force, with the others that settle the same
+#   from <level>      the first level that refuses it, 2, 3 or 4. One without is refused by none. A check is made from
+#                     level 2 on, until a level refuses it
+#   when <condition>; <condition>; ...
+#
+# There are four levels, and each refuses what the one before it does, and more:
+#
+#   1   nothing is refused: what JavaScript gives. Only code is never made of a text, at any level: `eval` and `new Function` throw
+#       an EvalError, which the standard leaves to a host. So what runs is what was compiled, and a runtime needs no compiler
+#   2   what makes a type untrue, or a runtime a JavaScript engine
+#   3   what has a plainer way to be written
+#   4   all but what is needed. Every fact that a ban can settle is certain here, and none by a check: a program that is
+#       taken does not stop because a value was not what its type says
+#
+# Refusing is all that a level does: what it takes means the same in every other. What 2 makes certain, such as that a read
+# runs no code, holds in a program that has no code of level 1 in it.
+#
+# A step of a program is found where every condition of one of the `when` lines holds. A condition is a word for what is
+# asked of the step and the values it may have, `|` between them: `type text | number`. A value can end in `*`, and `not`
+# before a condition turns it around. Traits.cs has the words and says what each means.
+
+ban changing a prototype
+  why Every method call could mean something else.
+  like Point.prototype.go = …
+  settles the declared member
+  from 2
+  describe Changing an object's prototype
+  instead Declare the methods in a class body.
+  when does write | write at; how prototype
+  when does read | write; name __proto__
+  when does object; with __proto__
+  when does call; library Object.setPrototypeOf | Reflect.setPrototypeOf
+
+ban replacing a method
+  why A call of it runs another function than the one its class has.
+  like point.go = …
+  settles the declared member
+  from 2
+  describe Replacing a method at run time
+  instead Pass the replacement as a callback.
+  when does write; how method; not on *
+  when does call; how method assignment
+
+ban an object in the place of a class
+  why It has the members the class shows, and code of its own behind them.
+  like const p: Point = { x: 1, go() {} }
+  settles the declared member
+  from 2
+  describe Using a plain object as a class instance
+  instead Construct an instance with new.
+  when does view; how was not made by the class its place names
+
+ban changing a global
+  why `Math` or `console` could be the program's own object.
+  like Math.max = …
+  settles the global
+  from 2
+  describe Assigning to a global or one of its properties
+  instead Keep the value in a local binding.
+  when does write | write at | delete; on *; not on document | location | history | navigator | localStorage | sessionStorage
+
+ban adding an undeclared field
+  why The object already has its fields and no place for another one.
+  like Object.assign(point, { label: "here" })
+  from 2
+  describe Adding a field the target type does not declare
+  instead Spread the values into a new object or declare the member on the target.
+  when does call; how added field
+
+ban fields on functions
+  why A function has no storage for fields supplied by a caller.
+  like Object.assign(run, { count: 0 })
+  from 2
+  describe Adding fields to a function
+  instead Use an object with a method and declare its fields.
+  when does call; how function fields
+
+ban members made by code
+  why A field of any object could run code: `Object.defineProperty`, `Proxy`, `Reflect`.
+  like Object.defineProperty(…)
+  settles plain data
+  from 2
+  describe Defining or intercepting properties at run time
+  instead Declare fields or accessors in a class.
+  when does call; library Object.defineProperty | globalThis.Object.defineProperty; not how added field | function fields
+  when does call; library Object.defineProperties | Object.create
+  when library Proxy | Reflect.*
+  when origin accessor
+
+ban accessors in object literals
+  why Reading a member of an interface could run code.
+  like { get a() { … } }
+  settles plain data
+  from 2
+  describe Declaring getters or setters in object literals
+  instead Use a class getter or an explicit method.
+  when does object; with getter | setter
+
+ban a class's accessor where the type shows data
+  why Reading a member of an interface could run code.
+  like const p: { size: number } = gauge
+  settles plain data
+  from 2
+  describe Exposing a class accessor as a data property
+  instead Declare the accessor in the exposed type.
+  when does view; how runs code where the type shows data
+
+ban using an `any`
+  why The operation is chosen when it runs, and nothing is checked.
+  like data.go()
+  from 2
+  describe Using a value of type `any` without narrowing it
+  instead Give the value a concrete type or narrow it from unknown before use.
+  when is open; not asks code:run; not does with | unsupported | write
+  when is open; not asks code:run; does write; not on *
+
+ban `any` or `unknown` as an object
+  why Only a walk through the whole value could tell, and that is for the program to ask for.
+  like JSON.parse(text) as User
+  settles the claim
+  from 2
+  describe Accessing an object through `any` or `unknown`
+  instead Check the fields and construct a typed object.
+  message constructor | Constructing an object with an inferred `any` type | Supply explicit type arguments to the constructor.
+  when does claim; how any; to object | array; not to function
+  when does claim; how as; type any | unknown; to object | array; not to function
+  when does view; how is an `any` where its place says what it is
+
+ban a value only said to be a function
+  why What a function takes and gives cannot be tested.
+  like data as () => void
+  settles the claim
+  from 2
+  describe Asserting that a value is callable
+  instead Pass a function with a declared signature.
+  when does claim; how any | as; to function
+
+check a value only said to be something simple
+  why It may be something else. One test of its kind tells.
+  like data as string
+  settles the claim
+  from 4
+  describe Asserting a primitive type without a check
+  instead Check the primitive with typeof first.
+  when does claim; how any | as; not to object | array | function | any | unknown
+
+check an object said to be a narrower one
+  why It may be another of them. One test tells where it has a class or a tag.
+  like node as Identifier
+  settles the claim
+  from 4
+  describe Asserting a narrower object type
+  instead Check the discriminant before using the narrower type.
+  when does claim; how {} where object is asked for
+  when does claim; how as, which its kind tells | as, which its class tells | as, which a tag tells; to object | array; not to function
+
+ban an object said to be one that nothing tells
+  why It may be another of them, and no single test can say.
+  like shape as Named
+  settles the claim
+  from 2
+  describe Asserting an object type without a distinguishing tag
+  instead Declare a discriminant and check it first.
+  when does claim; how as | as, with a tag that others may have; not type any | unknown; to object | array; not to function
+  when does claim; how as | as, with a tag that others may have; not type any; to unknown
+
+check `!`
+  why The program says a value is there, and may be wrong.
+  like user!.name
+  settles the claim
+  from 4
+  describe The non-null assertion operator `!`
+  instead Test for null and undefined first.
+  when does claim; how !
+
+check index outside an array
+  why The value is undefined, and its type does not say so.
+  like names[0]
+  settles the range
+  from 4
+  describe An indexed read that assumes the position exists
+  instead Use items.at(index) and handle undefined before reading the item.
+  message form BindingElement | Destructuring an item that might be absent | Give the binding a default value, as in const [first = 0] = items.
+  message kind WriteAt | A typed-array write without a proven index | Check the index against the view length before writing.
+  when relies on the range
+
+check key that is not there
+  why The value is undefined, and its type does not say so.
+  like prices["tea"]
+  settles the key
+  from 4
+  describe A lookup that assumes the key exists
+  instead Check key in object before reading object[key], or handle undefined at the read.
+  message form BindingElement | Destructuring a property that might be absent | Give the binding a default value, as in const { price = 0 } = prices.
+  when relies on the key
+
+check a method taken from its object
+  why Called by itself it has no `this`, and its type does not say so.
+  like const go = point.go
+  settles the object
+  from 4
+  describe Taking a method that uses `this` off its receiver
+  instead Call it on its receiver inside an arrow function.
+  when relies on the object
+  when does view; how is a method that uses its object, where its place shows a function
+
+check a value read before it is there
+  why A field, or a variable that a function uses, is undefined until it gets its first value, and the type does not say so.
+  like constructor() { this.show(); this.size = 1; }
+  settles the first value
+  from 4
+  describe Reading a binding or field before it is known to be initialized
+  instead Initialize the value before its first read.
+  when relies on the first value
+
+check a type test that the program wrote
+  why `x is User` is the program's word, as `x as User` is.
+  like function isUser(x: unknown): x is User { return true; }
+  settles the type test
+  from 4
+  describe Relying on a user-defined type predicate
+  instead Use an inline typeof or discriminant check.
+  when relies on the type test
+
+check what an overload promises
+  why TypeScript lets the body give something wider, and nobody looks.
+  like function pick(x: string): string; function pick(x: unknown): unknown
+  settles the overload
+  from 4
+  describe Relying on a return type guaranteed only by an overload
+  instead Use a single signature that describes the implementation.
+  when relies on the overload
+
+check an array with an item left out
+  why What was left out is undefined, and the type does not say so.
+  like list[list.length + 1] = 1
+  settles every item
+  from 4
+  describe An array operation that can leave a hole
+  instead Initialize every item. Use push to append or write an existing index.
+  when relies on every item
+
+ban a tuple whose length changes
+  why Its type says how many items it has, and the program takes that for so.
+  like pair.push(3)
+  settles the length
+  from 2
+  describe Changing the length of a tuple
+  instead Use an array for a variable number of items.
+  when relies on the length
+
+check a number as one of an enum
+  why Any number is taken for one, whether or not the enum has it.
+  like const color: Color = 7
+  settles the claim
+  from 4
+  describe Using a number as an enum member
+  instead Use a declared enum member.
+  when does claim; how a number as one of an enum
+
+check what the library leaves out
+  why Its types say a text where there can be none: a group of a match that took no part, `JSON.stringify(undefined)`.
+  like JSON.stringify(value).length
+  settles the library
+  from 4
+  describe Relying on a library result that can be absent or differ from its declaration
+  instead Handle the missing result before using it.
+  when relies on the library
+
+check a hook that the type hides
+  why `await` runs a `then`, and `for await` asks for an async iterator first, whatever the type shows.
+  like const plain: { id: number } = { id: 1, then() {} }
+  settles the view
+  from 4
+  describe Using a type that hides a method called implicitly
+  instead Include then or Symbol.asyncIterator in the type when the object implements it.
+  when does view; how hides a `then` | hides an async iterator
+
+ban a function that needs more than its place gives
+  why TypeScript takes `(first: string) => void` for `(...all: string[]) => void`, which can be called with nothing.
+  like const join: (...parts: string[]) => string = first => first
+  settles the view
+  from 2
+  describe Assigning a function that requires more arguments than callers supply
+  instead Make the extra parameters optional or supply defaults.
+  when does view; how needs more than its place gives
+
+check absence that was tested before other code ran
+  why The value may be gone by now. One test tells.
+  like if (this.user) { this.logOut(); this.user.name }
+  settles the test
+  from 4
+  describe Relying on an earlier null check across a possible change
+  instead Save the checked value in a const before the call.
+  when relies on the test; type undefined | null
+
+check a literal that a condition did not establish
+  why A call may have changed the value or the condition may have skipped its test.
+  settles the test
+  from 4
+  describe Relying on a literal value that may have changed or gone untested
+  instead Test the value again immediately before using it.
+  when relies on the test; is a literal test; not type undefined | null
+
+ban another fact that was tested before other code ran
+  why It may not hold any more, and one test cannot tell.
+  settles the test
+  from 2
+  describe Relying on a previous type check across a possible change
+  instead Check the value again after the call.
+  when relies on the test; not type undefined | null; not is a literal test
+
+ban one object, two writable types
+  why What is written through one breaks the other.
+  like const w: Loose = named
+  settles the view
+  from 4
+  describe Giving one object two incompatible writable types
+  instead Expose a readonly view or copy the fields.
+  when does view; how can be written as another type here
+
+ban one object, written as another type
+  why Something writes through the second type what the first one rules out.
+  like const w: Loose = named; w.name = 1
+  settles the view
+  from 2
+  describe Writing or deleting a field through an incompatible type
+  instead Write through the original type or make a separate copy.
+  when does view; how is written as another type | is taken away
+
+ban a required member as an optional one
+  why Code at the place may take it away, and the owner is told that it is there.
+  like const o: Options = settings
+  settles the view
+  from 4
+  describe Treating a required member as optional
+  instead Keep the member required in the destination.
+  when does view; how can be taken away here
+
+ban a method given what it does not take
+  why TypeScript lets a method take less than its place says, and here something gives it more.
+  like const h: Handler = clicks; h.go(key)
+  settles the view
+  from 2
+  describe Passing an argument outside the method's declared parameter type
+  instead Accept every argument allowed by the exposed signature.
+  when does view; how is given what it does not take
+
+ban a method that takes less than its place gives
+  why Code at the place may give it something else.
+  like const h: Handler = clicks
+  settles the view
+  from 4
+  describe Assigning a method that accepts fewer values than callers may pass
+  instead Match the method parameter types at the declaration.
+  when does view; how takes less than its place gives
+
+ban writing where the source is readonly
+  why The owner is told that nobody writes it.
+  like const w: Point = readonlyPoint
+  settles the view
+  from 2
+  describe Treating a readonly member as writable
+  instead Make a writable copy first.
+  when does call; how readonly assignment
+  when does view; how can be written here, which its source does not say | is readonly where it comes from, and can be written here
+
+ban a view that can stop being true
+  why Someone else can still change the object to what this type rules out.
+  settles the view
+  from 2
+  describe Keeping a narrowed object type while another reference can change it
+  instead Use a readonly view with stable member types.
+  when does view; how can change through another name
+
+ban a view the algebra does not take
+  why A member is of another kind or type than its place says, or its source does not show it.
+  settles the view
+  from 2
+  describe Using an object whose members cannot be verified against the requested type
+  instead Construct an object with the declared fields.
+  when does view; how does not fit by the algebra | shows members its source does not | cannot be decided | decided when it runs
+
+ban an optional member the source does not mention
+  why The object may have it all the same, as another type.
+  settles the view
+  from 2
+  describe Assuming an undeclared optional member has the requested type
+  instead Declare the optional member in the source type.
+  when does view; how may have a member its source does not mention
+
+ban a new object without an optional member of its place
+  why Its class can declare the member, which says so in the program.
+  like const v: { readonly a: number; readonly b?: number } = new C()
+  settles the view
+  from 4
+  describe Assuming an undeclared optional member has the requested type
+  instead Declare the optional member in the source type.
+  when does view; how is new, without an optional member of the place
+
+ban copying what the type does not show
+  why The copy has members nobody named.
+  like { ...options }
+  settles all members
+  from 4
+  describe Copying properties missing from the declared type
+  instead Copy each intended field explicitly or declare all the source properties.
+  when does object | rest | call; relies on all members
+
+ban `for in`
+  why It lists members the type does not show, inherited ones too.
+  like for (k in o)
+  settles all members
+  from 2
+  describe A `for...in` loop
+  instead Iterate over Object.keys with for of.
+  when does for each; by in
+
+ban objects made into text or numbers
+  why It runs `toString` or `valueOf`, and mostly gives "[object Object]".
+  like `${user}`
+  settles the conversion
+  from 2
+  describe Implicitly converting an object to text or a number
+  instead Read a field or call a conversion method explicitly.
+  when relies on the conversion
+
+ban `==` and `!=`
+  why Values of different types are converted. A comparison with null is not one of these.
+  like a == b
+  from 2
+  describe Loose equality (`==` or `!=`)
+  instead Use === or !==.
+  when does loosely same
+
+ban arithmetic on other than numbers
+  why The operands are converted first.
+  like "4" < n
+  from 2
+  describe Arithmetic that implicitly converts its operands
+  instead Convert each operand to a number first.
+  when does binary; how converted; not relies on *
+
+ban truth of a number
+  why 0 and NaN are false.
+  like if (count)
+  when does truth; type number | bigint; not type any | unknown
+
+ban truth of a text
+  why The empty text is false.
+  like if (name)
+  when does truth; type text; not type any | unknown
+
+ban `||` on a text or a number
+  why The empty text and 0 are replaced too. `??` is for what is absent.
+  like name || "none"
+  when does truth; in ||; type text | number | bigint; not type any | unknown
+
+ban truth of an object
+  why Only undefined and null are false, which a comparison says.
+  like if (user)
+  when does truth; not type any | unknown | number | bigint | text
+
+ban truth of an `any`
+  why It is a use of it.
+  like if (data)
+  from 2
+  describe Testing the truth of an `any` value
+  instead Narrow the value and test the result explicitly.
+  when does truth; type any
+
+ban truth of an `unknown`
+  why What is false depends on what it is.
+  like if (value)
+  when does truth; type unknown
+
+ban `delete`
+  why The object has another shape afterwards.
+  like delete o.x
+  from 2
+  describe Deleting a property with `delete`
+  instead Use a Map with delete or assign undefined to an optional slot.
+  when does delete
+
+ban code made from text
+  why `eval` and `new Function`: nothing here holds for it.
+  like eval(…)
+  from 2
+  describe Executing code from a string
+  instead Pass a function or parse data with JSON.parse.
+  when asks code:run
+
+ban `arguments`
+  why The parameters without their names or types.
+  like arguments[0]
+  from 2
+  describe The implicit `arguments` object
+  instead Declare a rest parameter.
+  when does global; name arguments
+
+ban a promise dropped without a word
+  why Its failure is lost, and nobody can see whether that was meant. `void save()` says so.
+  like save();
+  from 2
+  describe Ignoring a promise without handling it
+  instead Await the promise or use void to mark an intentional discard.
+  when does call; how dropped
+
+ban a promise nobody waits for
+  why What it does outlives the call.
+  like void save();
+  from 4
+  describe Leaving a promise unawaited
+  instead Await the promise.
+  when does call; how dropped with void | dropped, and its failure is dealt with
+
+ban a base chosen at run time
+  why The inherited fields and methods must be known when the class is compiled.
+  like class Child extends (flag ? Left : Right) {}
+  from 2
+  describe Choosing a base class at run time
+  instead Extend a named class or a const alias of it.
+  when does class; origin dynamic base; not is made anew
+
+ban a class made in a function
+  why Each call makes another class, so that what a class is comes to be known only while the program runs.
+  like (Base) => class extends Base {}
+  from 2
+  describe Defining a class inside a function
+  instead Move the class declaration to module scope.
+  when does class; is made anew
+
+ban `var`, labels and `debugger`
+  why There is an ordinary way to write each.
+  like outer: for (…)
+  from 3
+  describe A var declaration
+  instead Use let or const and declare the binding before its first use.
+  message kind Label | A labelled statement | Use an unlabelled loop or return from a helper function.
+  message kind Debugger | A debugger statement | Remove debugger and set a breakpoint in the debugger instead.
+  when does declare; how var
+  when does label | debugger
+
+ban a decorator
+  why A decorator can replace a class or member while the program loads. Even one that returns nothing can keep and call the original.
+  like @Injectable() class A {}
+  from 2
+  describe Applying a decorator
+  instead Write the call in the method or use a table for registration.
+  when does decorate
+  when does class; origin decorated parameter
+
+ban `import()`
+  why Code would come in that was not there when the program was checked and pinned.
+  like import("./page")
+  from 4
+  describe Dynamic import with `import()`
+  instead Use a static import declaration.
+  when does import
+
+ban JSX
+  why It is for drawing pages, which Caldril does not do. It says a call, and can be written as one.
+  like <Button size={2} />
+  from 4
+  describe JSX
+  instead Call a factory function directly.
+  when does element
+
+form await
+  when does await
+
+form a fiber started
+  when is a fiber started
+
+form code left to run later
+  when is run later
+
+form an isolate
+  when does isolate
+
+form yield
+  when does yield | yield all
+
+form a class
+  when does class
+
+form a class that extends another
+  when does class; is derived
+
+form an accessor run
+  when does read accessor | write accessor
+
+form a function made
+  when does function
+
+form a function that captures
+  when does function; is capturing
+
+form a call of a known function
+  when does call; calls a known function
+
+form a call of one of several methods
+  when does call; calls one of several methods
+
+form a call through an interface
+  when does call; calls through an interface
+
+form a call of a function value
+  when does call; calls a function value
+
+form a call into the library
+  when does call; calls the library
+
+form a call into a package
+  when calls a package
+
+form an object made
+  when does object
+
+form an object made from another
+  when does object; with spread
+
+form an array made
+  when does array
+
+form text put together
+  when does text
+  when does binary; how text
+
+form a regular expression
+  when does regex
+
+form try
+  when does try
+
+form instanceof
+  when does instance of
+
+form using
+  when does using
+
+ban the Annex B library
+  why Caldril leaves out the optional web compatibility library.
+  like " text".trimLeft()
+  from 2
+  describe Using a legacy library operation
+  instead Use the corresponding standard library method.
+  message member trimLeft | Calling or reading `{member}` | Use trimStart().
+  message member trimRight | Calling or reading `{member}` | Use trimEnd().
+  message member getYear | Calling or reading `{member}` | Use getFullYear() and subtract 1900 if you need the offset.
+  message member setYear | Calling or reading `{member}` | Use setFullYear() with the full year.
+  message member toGMTString | Calling or reading `{member}` | Use toUTCString().
+  message member compile | Calling or reading `{member}` | Construct a new RegExp with the pattern and flags.
+  message member escape | Calling or reading `{member}` | For a URL component, use encodeURIComponent.
+  message member unescape | Calling or reading `{member}` | For a URL component, use decodeURIComponent.
+  message member * | Calling or reading `{member}` | Write the HTML explicitly in a template string.
+  when name escape | unescape
+  when library escape | unescape | String.anchor | String.big | String.blink | String.bold | String.fixed | String.fontcolor | String.fontsize | String.italics | String.link | String.small | String.strike | String.sub | String.sup | String.trimLeft | String.trimRight | Date.getYear | Date.setYear | Date.toGMTString | RegExp.compile
+  when origin legacy
+
+ban Annex B syntax
+  why Modules use the ordinary grammar.
+  like if (flag) function f() {}
+  from 2
+  describe A function declaration used as a single statement
+  instead Put the function declaration inside a block.
+  message form TryStatement | Redeclaring a catch parameter with var | Use a distinct local in the catch block.
+  when origin legacy syntax
+
+ban unsupported regular expression
+  why The VM accepts a bounded grammar for its linear matcher.
+  like new RegExp("a(b")
+  from 2
+  describe This regular expression
+  instead Use a supported pattern and flags.
+  when origin unsupported pattern
+
+ban `with`
+  why A name would depend on the properties of an object at run time.
+  like with (point) { log(x); }
+  from 2
+  describe The `with` statement
+  instead Refer to the object explicitly, for example point.x.
+  when does with
+
+ban String.prototype.substr
+  why Caldril uses slice with an end index.
+  like s.substr(1, 2)
+  from 2
+  describe String.prototype.substr
+  instead Use slice with an end position. For example, write s.slice(1, 3) for s.substr(1, 2).
+  when library String.substr
+  when origin substr
+
+ban shared memory and atomic operations
+  why An isolate shares no memory. Its inputs are copied or moved.
+  like Atomics.load(values, 0)
+  from 2
+  describe Using shared memory or atomic operations
+  instead Use ArrayBuffer and ordinary typed array operations. Copy or transfer data to the other isolate.
+  when name SharedArrayBuffer | Atomics | Atomics.*
+  when on SharedArrayBuffer | Atomics
+  when library SharedArrayBuffer | Atomics.*
+  when origin shared

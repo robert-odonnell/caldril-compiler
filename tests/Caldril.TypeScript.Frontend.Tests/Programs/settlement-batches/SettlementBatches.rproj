@@ -1,0 +1,7 @@
+module: SettlementBatches
+language: typescript
+main: main.ts
+files:
+  main.ts
+  csv.ts
+  ledger.ts

@@ -1,0 +1,10 @@
+module: PayrollRun
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  money.ts
+  employees.ts
+  deductions.ts
+  payroll.ts

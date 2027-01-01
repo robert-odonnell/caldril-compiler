@@ -1,0 +1,6 @@
+module: ExercismSquareRoot
+language: typescript
+main: main.ts
+files:
+  main.ts
+  square-root.ts

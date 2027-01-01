@@ -1,0 +1,26 @@
+user  Hello   Ideas   Secrets 
+rita  r---    ----    ----
+sam   r---    ----    ----
+ann   rw--    rw-d    ----
+ed    rwp-    rwp-    rwpd
+root  rwp-    rwpd    rwpd
+guest ----    ----    ----
+rita sees Hello
+> rita: Nice!
+ForbiddenError - Cannot publish: no role may publish this article
+sam sees Hello
+ForbiddenError - Cannot write: you are suspended
+ForbiddenError - Cannot publish: no role may publish this article
+ann sees Hello,Ideas
+> ann: Nice!
+ForbiddenError - Cannot publish: no role may publish this article
+ed sees Hello,Ideas,Secrets
+> ed: Nice!
+> ed published Ideas
+published
+guest sees nothing
+ForbiddenError - Cannot write: no role may write this comment
+ForbiddenError - Cannot publish: no role may publish this article
+published articles stay
+{"allowed":true,"by":"admin"}
+draft

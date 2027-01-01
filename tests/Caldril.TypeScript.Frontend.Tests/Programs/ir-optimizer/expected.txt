@@ -1,0 +1,54 @@
+pick: 4 blocks, 15 instructions
+  entry: a = 4; b = a * 3; c = b - 2; big = 20 < c; br big, large, small
+  large: k = 100; r = n * k; goto join
+  small: k = 2; t = n + c; u = t; r = u * k; goto join
+  join: s = r + k; ret s
+  strict dominators: large{entry} join{entry} small{entry}
+  round 1: 7 constants, 3 folded, 1 branches, 1 copies, 5 dead, 1 blocks removed
+  round 2: 1 constants, 0 folded, 0 branches, 0 copies, 1 dead, 0 blocks removed
+  optimized: 3 blocks, 6 instructions, reads back unchanged
+  entry: goto small
+  small: t = n + 10; r = t * 2; goto join
+  join: s = r + 2; ret s
+  pick(0) = 22; same optimized, 12 -> 6 steps
+  pick(7) = 36; same optimized, 12 -> 6 steps
+  pick(-12) = -2; same optimized, 12 -> 6 steps
+weighted: 6 blocks, 20 instructions
+  entry: scale = 2 * 3; debug = scale < 5; stop = n + 1; i = 0; sum = 0; goto head
+  head: more = i < stop; br more, body, exit
+  body: term = i * scale; br debug, trace, step
+  trace: sum = sum + 1000; goto step
+  step: sum = sum + term; old = i; i = old + 1; goto head
+  exit: mean = sum / n; spare = sum % n; half = sum / 2; ret mean
+  strict dominators: head{entry} body{entry head} trace{entry head body} step{entry head body} exit{entry head}
+  round 1: 3 constants, 2 folded, 1 branches, 1 copies, 4 dead, 1 blocks removed
+  optimized: 5 blocks, 14 instructions, reads back unchanged
+  entry: stop = n + 1; i = 0; sum = 0; goto head
+  head: more = i < stop; br more, body, exit
+  body: term = i * 6; goto step
+  step: sum = sum + term; i = i + 1; goto head
+  exit: mean = sum / n; spare = sum % n; ret mean
+  weighted(5) = 18; same optimized, 60 -> 51 steps
+  weighted(1) = 6; same optimized, 28 -> 23 steps
+  weighted(0) = division by zero in exit; same optimized
+gcd: 3 blocks, 7 instructions
+  head: stop = b == 0; br stop, done, step
+  step: r = a % b; a = b; b = r; goto head
+  done: ret a
+  strict dominators: done{head} step{head}
+  optimized: 3 blocks, 7 instructions, reads back unchanged
+  gcd(1071, 462) = 21; same optimized, 21 -> 21 steps
+  gcd(17, 5) = 1; same optimized, 21 -> 21 steps
+  gcd(0, 9) = 9; same optimized, 9 -> 9 steps
+rejected sources:
+  entry: ret 0: 1:1 expected 'func' but found 'entry:'
+  func f(x) | entry: y = x +; ret y: 2:15 expected an operand but found ';'
+  func f(x) | entry: y = x ^ 2; ret y: 2:14 expected an operator but found '^'
+  func f(x) | entry: ret x | entry: ret 0: 3:1 expected a label not used before but found 'entry:'
+  func f(x) | entry: br x, yes, no | yes: ret 1: 2:19 unknown label 'no'
+  func f(x) | entry: y = x | next: ret y: 2:1 block 'entry' does not end in goto, br or ret
+  func f(x) | entry: ret x; x = 1: 2:15 expected a block label but found 'x'
+  func f(x) | entry: goto: 2:12 expected a label but found the end of the line
+runtime errors:
+  spin(0): step limit of 400 exceeded in loop; spin(): spin expects 1 argument(s) but got 0 in loop
+  early(1) = 1; early(0): 'x' is read before it is assigned in use

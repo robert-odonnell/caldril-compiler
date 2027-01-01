@@ -1,0 +1,18 @@
+11 cities, 11 roads
+bfs from Amsterdam: Amsterdam, Utrecht, Haarlem, Rotterdam, Arnhem, Leiden, The Hague, Breda, Eindhoven
+dfs from Amsterdam: Amsterdam, Utrecht, Rotterdam, The Hague, Leiden, Haarlem, Breda, Eindhoven, Arnhem
+components: {Amsterdam, Arnhem, Breda, Eindhoven, Haarlem, Leiden, Rotterdam, The Hague, Utrecht} {Assen, Groningen}
+fewest hops Haarlem to Eindhoven: Haarlem > Amsterdam > Utrecht > Arnhem > Eindhoven
+Haarlem to Assen: unreachable
+  Amsterdam     0 km via Amsterdam
+  Arnhem      109 km via Amsterdam > Utrecht > Arnhem
+  Breda       150 km via Amsterdam > Haarlem > Leiden > The Hague > Rotterdam > Breda
+  Eindhoven   194 km via Amsterdam > Utrecht > Arnhem > Eindhoven
+  Haarlem      20 km via Amsterdam > Haarlem
+  Leiden       53 km via Amsterdam > Haarlem > Leiden
+  Rotterdam    98 km via Amsterdam > Haarlem > Leiden > The Hague > Rotterdam
+  The Hague    71 km via Amsterdam > Haarlem > Leiden > The Hague
+  Utrecht      45 km via Amsterdam > Utrecht
+Assen reachable: false
+build order: configure -> fetch -> compile -> docs -> link -> test -> package
+refused, 5 steps in cycle: compile -> link -> test -> package -> configure -> compile

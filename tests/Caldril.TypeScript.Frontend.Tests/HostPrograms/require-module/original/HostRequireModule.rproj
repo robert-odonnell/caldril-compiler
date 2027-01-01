@@ -1,0 +1,5 @@
+module: HostRequireModule
+language: typescript
+main: main.ts
+files:
+  main.ts

@@ -1,0 +1,44 @@
+-- options
+some(6) none
+none some(3)
+0 3 some(7)
+some(3x) none
+none none some('')
+some(1+2+3) none
+compact: a,b
+apple 12 in stock, half a crate: some(6)
+pear  unavailable, half a crate: none
+fig   3 in stock, half a crate: none
+kiwi  unavailable, half a crate: none
+first even: some(4), first negative: none
+-- results
+ok(2.5) err(division by zero)
+ok(5) err(division by zero)
+err(DIVISION BY ZERO) ok(0)
+-1 some(3) none
+first error: division by zero
+all ok: 4,3
+partition: 2 values, 2 errors
+2.25
+1 4 9
+caught: negative length
+-- booking forms
+[name=Mira&email=Mira@Example.org&guests=2&nights=3&note=late arrival]
+  first: Mira <mira@example.org>, 2 guest(s), 3 night(s), note: late arrival
+  all:   Mira <mira@example.org>, 2 guest(s), 3 night(s), note: late arrival
+[name=Otto&email=otto@example.org&guests=4&nights=1]
+  first: Otto <otto@example.org>, 4 guest(s), 1 night(s)
+  all:   Otto <otto@example.org>, 4 guest(s), 1 night(s)
+[name=&email=nobody&guests=two&nights=45]
+  first: name is required
+  all:   4 problem(s): name is required; email should be an email address; guests 'two' is not a number; nights 45 is outside 1..30
+[email=x@y.z&guests=9&nights=0&name=Pia]
+  first: guests 9 is outside 1..8
+  all:   2 problem(s): guests 9 is outside 1..8; nights 0 is outside 1..30
+[name=Quinn&email=quinn@host.&guests=1.5]
+  first: email should be an email address
+  all:   3 problem(s): email should be an email address; guests '1.5' is not a number; nights is required
+[(empty)]
+  first: name is required
+  all:   4 problem(s): name is required; email is required; guests is required; nights is required
+2 valid bookings, 10 guest-nights; first errors by kind: missing, out-of-range, bad-format, missing

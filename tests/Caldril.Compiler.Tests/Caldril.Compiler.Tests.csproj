@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+    <!-- The tests compile on every processor at once, and the workstation collector stops
+         all of them for each collection, on one thread. The server collector cut the suite's
+         wall time by about a quarter at the same CPU time (engineering/test-suite-speed.html). -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="Fixtures/Security/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Programs/**" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(RillContractsRoot)\IntrinsicLifecycle.json"
+          Link="TestData\IntrinsicLifecycle.json"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\csharp\tools\caldril-compile\caldril-compile.csproj" />
+    <ProjectReference Include="..\..\src\csharp\tools\caldril-index\caldril-index.csproj" />
+    <ProjectReference Include="$(RillContractsRoot)\tools\Caldril.ServiceGen\Caldril.ServiceGen.csproj" />
+  </ItemGroup>
+
+</Project>

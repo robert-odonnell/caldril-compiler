@@ -1,0 +1,9 @@
+ok Crypto > empty plaintext results in an empty ciphertext
+ok Crypto > normalization results in empty plaintext
+ok Crypto > Lowercase
+ok Crypto > Remove spaces
+ok Crypto > Remove punctuation
+ok Crypto > 9 character plaintext results in 3 chunks of 3 characters
+ok Crypto > 8 character plaintext results in 3 chunks, the last one with a trailing space
+ok Crypto > 54 character plaintext results in 8 chunks, the last two with trailing spaces
+8 passed, 0 failed

@@ -1,0 +1,10 @@
+ok Hamming > empty strands
+ok Hamming > single letter identical strands
+ok Hamming > single letter different strands
+ok Hamming > long identical strands
+ok Hamming > long different strands
+ok Hamming > disallow first strand longer
+ok Hamming > disallow second strand longer
+ok Hamming > disallow empty first strand
+ok Hamming > disallow empty second strand
+9 passed, 0 failed

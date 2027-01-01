@@ -1,0 +1,7 @@
+module: LineDiff
+language: typescript
+main: main.ts
+files:
+  main.ts
+  diff.ts
+  hunks.ts

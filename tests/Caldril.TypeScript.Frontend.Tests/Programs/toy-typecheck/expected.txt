@@ -1,0 +1,60 @@
+ok    arithmetic : int
+ok    conditional : text
+ok    let : int
+ok    shadowing : int
+ok    lambda : (int) -> int
+ok    application : int
+ok    higher-order : ((int) -> int, (int) -> int) -> (int) -> int
+ok    composition : int
+ok    list : [int]
+ok    list-append : [int]
+ok    map : [int]
+ok    sum-of-map : int
+ok    record : {x: int, y: int}
+ok    member : int
+ok    width-subtyping : text
+ok    annotated-let : text
+ok    record-branches : {name: text}
+ok    nested-lists : [[int]]
+ok    list-length : int
+ok    closure : (int) -> int
+ok    equality : bool
+error mixed-arithmetic : no operator for int + text
+        in (1 + "one")
+error bad-condition : a condition must be bool, not int
+        in 1
+error branch-mismatch : branches differ: int and text
+        in if true then 1 else "one"
+error unbound : unbound name missing
+        in missing
+error not-callable : cannot call a value of type int
+        in 3
+error arity : expected 1 arguments, got 2
+        in fn(n) => (n * 2)(1, 2)
+error argument : argument 1 should be int, not text
+        in "two"
+error empty-list : an empty list needs an element type
+        in []
+error mixed-list : list of int cannot hold bool
+        in true
+error missing-field : no field z in {x: int, y: int}
+        in {x: 3, y: 4}.z
+error member-of-int : int has no members
+        in 1.x
+error narrow-record : argument 1 should be {name: text}, not {x: int, y: int}
+        in {x: 3, y: 4}
+error annotation : n is declared int but its value is text
+        in "five"
+error hidden-field : no field x in {name: text}
+        in p.x
+error function-equality : no operator for (int) -> int == (int) -> int
+        in (fn(n) => (n * 2) == fn(n) => (n * 2))
+error repeated-parameter : parameter a is repeated
+        in fn(a, a) => a
+error repeated-field : field a is repeated
+        in {a: 1, a: 2}
+error callback-type : argument 1 should be (int) -> int, not (text) -> int
+        in fn(s) => 1
+21 accepted, 18 rejected
+214 nodes checked, deepest scope 2
+example: fn(f, g) => fn(n) => f(g(n))(fn(n) => (n * 2), fn(n) => (n * 2))(3)

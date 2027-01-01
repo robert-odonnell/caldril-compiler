@@ -1,0 +1,19 @@
+after 2: [1 milk, 2xbread, 3 eggs] 1/3
+  filter all -> open
+open: [1 milk, 3 eggs] 0/2
+again: [1 milk, 3 eggs] 0/2
+cleared: [1 milk, 3 eggs] 0/2
+  filter open -> all
+undone: [1 milk, 2xbread, 3 eggs] 1/3
+  filter all -> open
+redone: [1 milk, 3 eggs] 0/2
+start: [1 milk, 2 bread, 3 eggs] 0/3
+1 0 {"todos":{"nextId":5,"items":[{"id":1,"text":"milk","done":false},{"id":2,"text":"bread","done":false},{"id":3,"text":"eggs","done":false},{"id":4,"text":"tea","done":false}]},"filter":"all"}
+6 11 undoable(todos+filter)
+todo/added...... 4
+history/undo.... 3
+todo/cleared.... 2
+filter/changed.. 1
+history/jump.... 1
+history/redo.... 1
+todo/toggled.... 1

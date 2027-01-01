@@ -1,0 +1,9 @@
+module: AsyncMigrations
+language: typescript
+main: main.ts
+files:
+  main.ts
+  database.ts
+  migration.ts
+  runner.ts
+  catalog.ts

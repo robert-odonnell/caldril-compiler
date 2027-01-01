@@ -1,0 +1,2 @@
+ocr-numbers.ts:26:17: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+ocr-numbers.ts:39:16: RILL0400 OutOfProfile String.prototype.substr is not in Caldril at level 4. Use slice with an end position. For example, write s.slice(1, 3) for s.substr(1, 2).

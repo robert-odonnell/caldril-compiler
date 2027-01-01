@@ -1,0 +1,18 @@
+skip annex/en: no articles in annex
+harbour/fr: attempt 1
+  quay: 380 words
+  boat: 240 words
+skip forest/en: duplicate trail
+lights/en: attempt 3
+  lamp: 100 words
+  buoy: 95 words
+harbour/en: attempt 1
+  quay: 350 words
+  boat: 220 words
+skip lights/sv: invalid length for buoy
+skip forest/fr: no edition forest/fr
+harbour/quay fr=Nouveau quai | en=New quay
+harbour/boat fr=Premier départ | en=First ferry
+lights/lamp en=North lantern
+lights/buoy en=West buoy
+4 articles, 1385 words, 4 editions withheld

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Expressions.tsv" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Programs/**/*;Excluded/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../caldril-vm/tests/portable/fixtures/f64-math.bin" Link="math.bin" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../../caldril-vm/tests/portable/fixtures/f64-math.bin')" />
+    <None Include="../../../caldril-vm/tests/portable/fixtures/v8-math.bin" Link="math.bin" CopyToOutputDirectory="PreserveNewest" Condition="!Exists('../../../caldril-vm/tests/portable/fixtures/f64-math.bin') And Exists('../../../caldril-vm/tests/portable/fixtures/v8-math.bin')" />
+    <None Include="../Caldril.Hil.Tests/Everything/*" Link="Everything/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/csharp/tools/hil/hil.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,31 @@
+price: 42
+  get h1; get s1 | h1 s1 | 0/3/0
+again: 30
+  from the cache | s1 h1 | 2/3/0
+missing: 0
+  get zz | s1 h1 zz | 2/4/0
+still missing: 12
+  from the cache | s1 zz h1 | 4/4/0
+tools: hammer, saw
+  find category=tools | zz h1 s1 | 4/4/0
+tools again: hammer, saw
+  from the cache | zz h1 s1 | 4/4/0
+both: gloves
+  find category=garden&price=6 | h1 s1 g1 | 4/4/1
+raise: {"id":"h1","name":"hammer","category":"tools","price":13.2}
+  from the cache | s1 g1 h1 | 5/4/1
+raise nothing: ! No product zz
+  get zz | g1 h1 zz | 5/5/2
+tools after: hammer
+  find category=tools&price=13.2 | g1 zz h1 | 5/5/2
+expired: 13.2
+  get h1 | g1 zz h1 | 5/6/2
+remove: true
+  from the cache | g1 zz | 5/6/2
+remove again: false
+  from the cache | g1 zz | 5/6/2
+gone: 0
+  get h1 | g1 zz h1 | 5/7/2
+everything: gloves, rake, saw
+  find all | s1 r1 g1 | 5/7/5
+3 10

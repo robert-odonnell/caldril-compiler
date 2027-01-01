@@ -1,0 +1,48 @@
+-- all sources together, budget 8 requests and 1000 ms each
+source   state    req retry    ms items  kept  note
+wire     ok         4     0   160     8     8
+blog     ok         2     0   240     5     4  arrived out of order, sorted
+forum    ok         6     2   700     5     5
+archive  failed     1     0    20     -     -  UnauthorizedError: the token was refused
+ticker   ok         5     0   150     7     7
+mirror   ok         3     1   660     5     2
+podcast  ok         1     0    90     0     0
+fetched 30 items from 6 of 7 sources: 26 unique, 4 dropped as duplicates; digest 8d5ac16d
+  duplicate w1 from mirror at 1009, kept wire at 1005
+  duplicate f2 from mirror at 1040, kept forum at 1034
+  duplicate t6 from mirror at 1070, kept ticker at 1066
+  duplicate w6 from blog at 1085, kept wire at 1080
+in time order: true; from 1002 to 1120
+tags: transport 10, city 7, markets 7, weather 5, opinion 3, politics 3, culture 2
+timeline from 1040 to 1062:
+  1040 ticker  t4  Bond yields ease
+  1047 wire    w4  Ferry timetable changes
+  1047 blog    b3  A walk on the new bridge
+  1052 ticker  t5  Insurers slip on storm
+  1055 mirror  m1  Exclusive: tram plans
+  1061 wire    w5  Museum extends hours
+  1062 forum   f3  Best seats on the ferry
+-- one source after another, same budget
+same reports: true; same digest: true
+simulated time: 700 ms together (slowest: forum), 2020 ms one by one
+-- all sources together, budget 4 requests and 300 ms each
+source   state    req retry    ms items  kept  note
+wire     ok         4     0   160     8     8
+blog     ok         2     0   240     5     4  arrived out of order, sorted
+forum    failed     3     1   300     -     -  BudgetError: budget of 300 ms spent
+archive  failed     1     0    20     -     -  UnauthorizedError: the token was refused
+ticker   failed     4     0   120     -     -  BudgetError: budget of 4 requests spent
+mirror   failed     2     0   300     -     -  BudgetError: budget of 300 ms spent
+podcast  ok         1     0    90     0     0
+fetched 13 items from 3 of 7 sources: 12 unique, 1 dropped as duplicates; digest db2c1b5b
+-- cursors
+wire from the start: [w1 w2 w3] next after:w3 on attempt 1 (1 sent, 0 retried, 40 ms)
+wire after:w6: [w7 w8] next none on attempt 1 (2 sent, 0 retried, 80 ms)
+wire after:w8: [] next none on attempt 1 (3 sent, 0 retried, 120 ms)
+wire after:x9: CursorError: cursor 'after:x9' names no item (4 sent, 0 retried, 160 ms)
+blog after:b1: CursorError: cursor 'after:b1' given to a source without pages (5 sent, 0 retried, 280 ms)
+-- the retry wrapper, at most 3 attempts
+count after two timeouts: 0 on attempt 3 (3 sent, 2 retried, 550 ms)
+count behind three timeouts: TimeoutError: no answer after 150 ms (3 sent, 2 retried, 600 ms)
+count after a rate limit: 0 on attempt 2 (2 sent, 1 retried, 600 ms)
+count of a locked source: UnauthorizedError: the token was refused (1 sent, 0 retried, 100 ms)

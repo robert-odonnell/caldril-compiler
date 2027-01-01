@@ -1,0 +1,9 @@
+module: PaymentErrors
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  card.ts
+  gateway.ts
+  service.ts

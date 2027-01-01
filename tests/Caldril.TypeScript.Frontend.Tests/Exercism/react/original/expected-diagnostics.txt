@@ -1,0 +1,20 @@
+main.ts:31:99: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+main.ts:40:99: RILL0400 OutOfProfile An indexed read that assumes the position exists is not in Caldril at level 4. Use items.at(index) and handle undefined before reading the item.
+main.ts:106:9: RILL0400 OutOfProfile Relying on an earlier null check across a possible change is not in Caldril at level 4. Save the checked value in a const before the call.
+main.ts:108:15: RILL0400 OutOfProfile Relying on an earlier null check across a possible change is not in Caldril at level 4. Save the checked value in a const before the call.
+react.ts:74:20: RILL0400 OutOfProfile Asserting an object type without a distinguishing tag is not in Caldril at level 4. Declare a discriminant and check it first.
+react.ts:79:20: RILL0400 OutOfProfile Asserting an object type without a distinguishing tag is not in Caldril at level 4. Declare a discriminant and check it first.
+react.ts:84:20: RILL0400 OutOfProfile Asserting an object type without a distinguishing tag is not in Caldril at level 4. Declare a discriminant and check it first.
+react.ts:127:7: RILL0400 OutOfProfile Relying on a user-defined type predicate is not in Caldril at level 4. Use an inline typeof or discriminant check.
+react.ts:132:22: RILL0400 OutOfProfile The non-null assertion operator `!` is not in Caldril at level 4. Test for null and undefined first.
+react.ts:133:8: RILL0400 OutOfProfile The non-null assertion operator `!` is not in Caldril at level 4. Test for null and undefined first.
+react.ts:139:9: RILL0400 OutOfProfile Relying on a user-defined type predicate is not in Caldril at level 4. Use an inline typeof or discriminant check.
+react.ts:170:21: RILL0400 OutOfProfile Asserting an object type without a distinguishing tag is not in Caldril at level 4. Declare a discriminant and check it first.
+react.ts:197:7: RILL0400 OutOfProfile Relying on a user-defined type predicate is not in Caldril at level 4. Use an inline typeof or discriminant check.
+react.ts:206:24: RILL0400 OutOfProfile Reading a binding or field before it is known to be initialized is not in Caldril at level 4. Initialize the value before its first read.
+react.ts:211:7: RILL0400 OutOfProfile Relying on a user-defined type predicate is not in Caldril at level 4. Use an inline typeof or discriminant check.
+react.ts:218:7: RILL0400 OutOfProfile Relying on a user-defined type predicate is not in Caldril at level 4. Use an inline typeof or discriminant check.
+react.ts:224:7: RILL0400 OutOfProfile Reading a binding or field before it is known to be initialized is not in Caldril at level 4. Initialize the value before its first read.
+react.ts:224:37: RILL0400 OutOfProfile Reading a binding or field before it is known to be initialized is not in Caldril at level 4. Initialize the value before its first read.
+react.ts:226:10: RILL0400 OutOfProfile The non-null assertion operator `!` is not in Caldril at level 4. Test for null and undefined first.
+react.ts:239:10: RILL0400 OutOfProfile Relying on an earlier null check across a possible change is not in Caldril at level 4. Save the checked value in a const before the call.

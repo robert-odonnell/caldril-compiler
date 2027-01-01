@@ -1,0 +1,39 @@
+== a pure 440 Hz tone
+rms 0.7071, peak 1.0000, crest 3.01 dB, zero crossings 43
+[     #                                            ] 0..4000 Hz
+    440 Hz  amplitude 1.000     0.0 dB  A4 +0 cents
+== a fifth and an octave above it
+rms 0.8101, peak 1.5935, crest 5.88 dB, zero crossings 44
+[     #  -  :                                      ] 0..4000 Hz
+    440 Hz  amplitude 1.000     0.0 dB  A4 +0 cents
+    660 Hz  amplitude 0.500    -6.0 dB  E5 +2 cents
+    880 Hz  amplitude 0.250   -12.0 dB  A5 +0 cents
+== the chord with noise
+rms 0.8119, peak 1.7724, crest 6.78 dB, zero crossings 44
+[     #  =  :                                      ] 0..4000 Hz
+    440 Hz  amplitude 0.990    -0.1 dB  A4 +0 cents
+    660 Hz  amplitude 0.497    -6.1 dB  E5 +2 cents
+    880 Hz  amplitude 0.255   -11.9 dB  A5 +0 cents
+signal-to-noise 16.75 dB
+== Goertzel against the transform
+  440 Hz  goertzel 1.0000  transform 1.0000
+  660 Hz  goertzel 0.5000  transform 0.5000
+  880 Hz  goertzel 0.2500  transform 0.2500
+ 1000 Hz  goertzel 0.0000  transform 0.0000
+ 1320 Hz  goertzel 0.0000  transform 0.0000
+== a tone between two bins leaks; a Hann window contains it
+rectangular bins 400..500 Hz: 0.135 0.219 0.643 0.630 0.206 0.121; worst above 1 kHz -42.5 dB
+hann        bins 400..500 Hz: 0.024 0.170 0.849 0.849 0.170 0.024; worst above 1 kHz -96.8 dB
+== smoothing as a low-pass filter
+width  1: 100 Hz 1.000, 2000 Hz 1.000, zero crossings 199
+width  4: 100 Hz 0.996, 2000 Hz 0.003, zero crossings 9
+width  8: 100 Hz 0.983, 2000 Hz 0.004, zero crossings 9
+width 16: 100 Hz 0.930, 2000 Hz 0.006, zero crossings 9
+== notes
+    440 Hz is A4
+ 261.63 Hz is C4
+ 329.63 Hz is E4
+    450 Hz is A4 +39 cents
+   27.5 Hz is A0
+   4186 Hz is C8
+refused: signals of 400 and 10 samples

@@ -1,0 +1,11 @@
+ok RotationalCipher > rotate a by 1
+ok RotationalCipher > rotate a by 26, same output as input
+ok RotationalCipher > rotate a by 0, same output as input
+ok RotationalCipher > rotate m by 13
+ok RotationalCipher > rotate n by 13 with wrap around alphabet
+ok RotationalCipher > rotate capital letters
+ok RotationalCipher > rotate spaces
+ok RotationalCipher > rotate numbers
+ok RotationalCipher > rotate punctuation
+ok RotationalCipher > rotate all letters
+10 passed, 0 failed

@@ -1,0 +1,21 @@
+{
+  "name": "@caldril/compiler-wasm",
+  "version": "0.2.0",
+  "description": "The TypeScript compiler for the Caldril VM (caldril-compile's command contract), compiled to .NET browser-wasm, with the runtime library it links.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "./caldril-compiler.js",
+  "types": "./caldril-compiler.d.ts",
+  "exports": {
+    ".": {
+      "types": "./caldril-compiler.d.ts",
+      "default": "./caldril-compiler.js"
+    },
+    "./manifest.json": "./manifest.json",
+    "./package.json": "./package.json",
+    "./std/*": "./std/*",
+    "./_framework/*": "./_framework/*"
+  },
+  "sideEffects": false
+}

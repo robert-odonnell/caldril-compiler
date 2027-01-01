@@ -1,0 +1,16 @@
+accepted A
+rejected B: cannot debit 2500 from travel
+accepted B
+duplicate A
+rejected C: invalid accounts
+rejected D: invalid accounts
+desk statement
+  A to tax: -750
+  B from travel: +1250
+  closing 10500
+travel statement
+  B to desk: -1250
+  closing 750
+tax statement
+  A from desk: +750
+  closing 750

@@ -1,0 +1,6 @@
+module: ExercismFoodChain
+language: typescript
+main: main.ts
+files:
+  main.ts
+  food-chain.ts

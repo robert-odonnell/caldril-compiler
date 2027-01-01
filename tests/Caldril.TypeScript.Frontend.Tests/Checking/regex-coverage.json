@@ -1,0 +1,1009 @@
+[
+  {
+    "code": 1005,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(/",
+    "target": "es2026",
+    "expectedCode": 1005,
+    "start": 13,
+    "end": 13,
+    "native": {
+      "regexp.go.scanAlternative": [
+        326
+      ],
+      "regexp.go.scanClassSetSubExpression": [
+        753,
+        755
+      ],
+      "regexp.go.scanExpectedChar": [
+        1068
+      ]
+    },
+    "caldril": "Scan, Quantifier, GroupName, ClassSet, ClassRanges, PropertyEscape, ClassStrings"
+  },
+  {
+    "code": 1125,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\x/u",
+    "target": "es2026",
+    "expectedCode": 1125,
+    "start": 14,
+    "end": 14,
+    "native": {
+      "scanner.go.scanEscapeSequence": [
+        1871
+      ],
+      "scanner.go.scanUnicodeEscape": [
+        1924
+      ]
+    },
+    "caldril": "HexEscape"
+  },
+  {
+    "code": 1126,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\u{ab/u",
+    "target": "es2026",
+    "expectedCode": 1126,
+    "start": 17,
+    "end": 17,
+    "native": {
+      "scanner.go.scanEscapeSequence": [
+        1749
+      ],
+      "scanner.go.scanUnicodeEscape": [
+        1939
+      ]
+    },
+    "caldril": "HexEscape"
+  },
+  {
+    "code": 1161,
+    "status": "compile",
+    "phase": "syntax",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /abc",
+    "target": "es2026",
+    "expectedCode": 1161,
+    "start": 11,
+    "end": 15,
+    "native": {
+      "scanner.go.ReScanSlashToken": [
+        1217
+      ]
+    },
+    "caldril": "Syntax/SyntaxTree.cs",
+    "reason": "The initial slash rescan reports an unterminated literal before checker dispatch."
+  },
+  {
+    "code": 1198,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\u{110000}/u",
+    "target": "es2026",
+    "expectedCode": 1198,
+    "start": 15,
+    "end": 21,
+    "native": {
+      "scanner.go.scanUnicodeEscape": [
+        1933
+      ]
+    },
+    "caldril": "HexEscape"
+  },
+  {
+    "code": 1199,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\u{ABz/u",
+    "target": "es2026",
+    "expectedCode": 1199,
+    "start": 17,
+    "end": 17,
+    "native": {
+      "scanner.go.scanUnicodeEscape": [
+        1946
+      ]
+    },
+    "caldril": "HexEscape"
+  },
+  {
+    "code": 1369,
+    "status": "analysis",
+    "phase": "related",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(?<foo>)\\k<Foo>/",
+    "target": "es2026",
+    "expectedCode": 1532,
+    "start": 23,
+    "end": 26,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        932,
+        946,
+        965
+      ],
+      "regexp.go.run": [
+        1093
+      ]
+    },
+    "caldril": "Report",
+    "reason": "Related information on TS1532. The pin prints this suggestion in compiler/regularExpressionGroupNameSuggestions.errors.txt. It is not an independent error.",
+    "suggestion": "foo"
+  },
+  {
+    "code": 1487,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\01/",
+    "target": "es2026",
+    "expectedCode": 1487,
+    "start": 12,
+    "end": 15,
+    "native": {
+      "scanner.go.scanEscapeSequence": [
+        1781
+      ]
+    },
+    "caldril": "Escape"
+  },
+  {
+    "code": 1488,
+    "status": "open",
+    "phase": "non-regex",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\8/",
+    "target": "es2026",
+    "expectedCode": 1534,
+    "start": 13,
+    "end": 14,
+    "native": {
+      "scanner.go.scanEscapeSequence": [
+        1793
+      ]
+    },
+    "caldril": "Scan",
+    "reason": "The shared escape scanner emits TS1488 outside regexes. In regexes, an atom consumes decimal escapes as backreferences (TS1534 here). A class consumes them as TS1537.",
+    "nonRegexControl": {
+      "method": "DecimalEscapeOutsideTheRegexUsesTheSharedStringDiagnostic",
+      "text": "const s = \"\\8\"",
+      "start": 11,
+      "end": 13,
+      "caldril": "Syntax/LiteralEscapes.cs"
+    }
+  },
+  {
+    "code": 1499,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /x/𝘨",
+    "target": "es2026",
+    "expectedCode": 1499,
+    "start": 14,
+    "end": 16,
+    "native": {
+      "scanner.go.ReScanSlashToken": [
+        1230
+      ],
+      "regexp.go.scanPatternModifiers": [
+        385
+      ]
+    },
+    "caldril": "Flags"
+  },
+  {
+    "code": 1500,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /x/gg",
+    "target": "es2026",
+    "expectedCode": 1500,
+    "start": 15,
+    "end": 16,
+    "native": {
+      "scanner.go.ReScanSlashToken": [
+        1232
+      ],
+      "regexp.go.scanPatternModifiers": [
+        387
+      ]
+    },
+    "caldril": "Flags"
+  },
+  {
+    "code": 1501,
+    "status": "options",
+    "phase": "target",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /x/d",
+    "target": "es2021",
+    "expectedCode": 1501,
+    "start": 14,
+    "end": 15,
+    "native": {
+      "regexp.go.checkRegularExpressionFlagAvailability": [
+        53
+      ]
+    },
+    "caldril": "Flags",
+    "reason": "The d flag requires ES2022 or later. Caldril compiles with ES2026.",
+    "options": {
+      "target": "es2021"
+    }
+  },
+  {
+    "code": 1502,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /x/uv",
+    "target": "es2026",
+    "expectedCode": 1502,
+    "start": 15,
+    "end": 16,
+    "native": {
+      "scanner.go.ReScanSlashToken": [
+        1234
+      ]
+    },
+    "caldril": "Flags"
+  },
+  {
+    "code": 1503,
+    "status": "options",
+    "phase": "target",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(?<x>a)/",
+    "target": "es2017",
+    "expectedCode": 1503,
+    "start": 14,
+    "end": 17,
+    "native": {
+      "regexp.go.scanAlternative": [
+        263
+      ]
+    },
+    "caldril": "GroupName",
+    "reason": "Named capturing groups require ES2018 or later. Caldril compiles with ES2026.",
+    "options": {
+      "target": "es2017"
+    }
+  },
+  {
+    "code": 1504,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(?-:x)/",
+    "target": "es2026",
+    "expectedCode": 1504,
+    "start": 14,
+    "end": 15,
+    "native": {
+      "regexp.go.scanAlternative": [
+        275
+      ]
+    },
+    "caldril": "Scan"
+  },
+  {
+    "code": 1505,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /a{,2}/u",
+    "target": "es2026",
+    "expectedCode": 1505,
+    "start": 14,
+    "end": 14,
+    "native": {
+      "regexp.go.scanAlternative": [
+        306
+      ]
+    },
+    "caldril": "Quantifier"
+  },
+  {
+    "code": 1506,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /a{11,10}/",
+    "target": "es2026",
+    "expectedCode": 1506,
+    "start": 14,
+    "end": 19,
+    "native": {
+      "regexp.go.scanAlternative": [
+        314
+      ]
+    },
+    "caldril": "Quantifier"
+  },
+  {
+    "code": 1507,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /a++/",
+    "target": "es2026",
+    "expectedCode": 1507,
+    "start": 14,
+    "end": 15,
+    "native": {
+      "regexp.go.scanAlternative": [
+        341
+      ]
+    },
+    "caldril": "Quantifier"
+  },
+  {
+    "code": 1508,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /)/",
+    "target": "es2026",
+    "expectedCode": 1508,
+    "start": 12,
+    "end": 13,
+    "native": {
+      "regexp.go.scanAlternative": [
+        308,
+        319,
+        364
+      ],
+      "regexp.go.scanClassSetExpression": [
+        687
+      ],
+      "regexp.go.scanClassSetSubExpression": [
+        744,
+        748
+      ],
+      "regexp.go.scanClassSetCharacter": [
+        862
+      ]
+    },
+    "caldril": "Scan, Quantifier, Unexpected"
+  },
+  {
+    "code": 1509,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(?g:a)/",
+    "target": "es2026",
+    "expectedCode": 1509,
+    "start": 14,
+    "end": 15,
+    "native": {
+      "regexp.go.scanPatternModifiers": [
+        389
+      ]
+    },
+    "caldril": "Flags"
+  },
+  {
+    "code": 1510,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\k(?<x>a)/",
+    "target": "es2026",
+    "expectedCode": 1510,
+    "start": 12,
+    "end": 14,
+    "native": {
+      "regexp.go.scanAtomEscape": [
+        416
+      ]
+    },
+    "caldril": "HasNamedCapture, Escape"
+  },
+  {
+    "code": 1511,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\q/v",
+    "target": "es2026",
+    "expectedCode": 1511,
+    "start": 12,
+    "end": 14,
+    "native": {
+      "regexp.go.scanAtomEscape": [
+        421
+      ]
+    },
+    "caldril": "Escape"
+  },
+  {
+    "code": 1512,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\c/u",
+    "target": "es2026",
+    "expectedCode": 1512,
+    "start": 12,
+    "end": 14,
+    "native": {
+      "regexp.go.scanCharacterEscape": [
+        475
+      ]
+    },
+    "caldril": "Escape"
+  },
+  {
+    "code": 1513,
+    "status": "open",
+    "phase": "unreachable",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /abc\\",
+    "target": "es2026",
+    "expectedCode": 1161,
+    "start": 11,
+    "end": 16,
+    "native": {
+      "regexp.go.scanCharacterEscape": [
+        465
+      ]
+    },
+    "caldril": "Escape",
+    "reason": "A final backslash leaves no unescaped closing slash. The lexer reports TS1161 before the checker can reach this end-of-pattern guard."
+  },
+  {
+    "code": 1514,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(?<>a)/",
+    "target": "es2026",
+    "expectedCode": 1514,
+    "start": 15,
+    "end": 15,
+    "native": {
+      "regexp.go.scanGroupName": [
+        504
+      ]
+    },
+    "caldril": "GroupName"
+  },
+  {
+    "code": 1515,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(?<x>a)(?<x>b)/",
+    "target": "es2026",
+    "expectedCode": 1515,
+    "start": 22,
+    "end": 23,
+    "native": {
+      "regexp.go.scanGroupName": [
+        508
+      ]
+    },
+    "caldril": "GroupName"
+  },
+  {
+    "code": 1516,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[\\d-x]/u",
+    "target": "es2026",
+    "expectedCode": 1516,
+    "start": 13,
+    "end": 15,
+    "native": {
+      "regexp.go.scanClassRanges": [
+        558,
+        563
+      ],
+      "regexp.go.scanClassSetExpression": [
+        663,
+        672
+      ]
+    },
+    "caldril": "ClassRanges, ClassSet"
+  },
+  {
+    "code": 1517,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[z-a]/",
+    "target": "es2026",
+    "expectedCode": 1517,
+    "start": 13,
+    "end": 16,
+    "native": {
+      "regexp.go.scanClassRanges": [
+        572
+      ],
+      "regexp.go.scanClassSetExpression": [
+        677
+      ]
+    },
+    "caldril": "ClassRanges, ClassSet"
+  },
+  {
+    "code": 1518,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[^b\\q{xy}]/v",
+    "target": "es2026",
+    "expectedCode": 1518,
+    "start": 15,
+    "end": 21,
+    "native": {
+      "regexp.go.scanClassSetExpression": [
+        622,
+        633,
+        641,
+        668,
+        710
+      ],
+      "regexp.go.scanCharacterClassEscape": [
+        957
+      ]
+    },
+    "caldril": "ClassSet, PropertyEscape"
+  },
+  {
+    "code": 1519,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[a&&b--c]/v",
+    "target": "es2026",
+    "expectedCode": 1519,
+    "start": 17,
+    "end": 19,
+    "native": {
+      "regexp.go.scanClassSetExpression": [
+        657,
+        685,
+        704
+      ],
+      "regexp.go.scanClassSetSubExpression": [
+        731,
+        734,
+        741
+      ]
+    },
+    "caldril": "ClassSet"
+  },
+  {
+    "code": 1520,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[a&&]/v",
+    "target": "es2026",
+    "expectedCode": 1520,
+    "start": 16,
+    "end": 16,
+    "native": {
+      "regexp.go.scanClassSetExpression": [
+        613
+      ],
+      "regexp.go.scanClassSetSubExpression": [
+        760
+      ]
+    },
+    "caldril": "ClassSet"
+  },
+  {
+    "code": 1521,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[\\q]/v",
+    "target": "es2026",
+    "expectedCode": 1521,
+    "start": 13,
+    "end": 15,
+    "native": {
+      "regexp.go.scanClassSetOperand": [
+        797
+      ]
+    },
+    "caldril": "ClassStrings"
+  },
+  {
+    "code": 1522,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[a++]/v",
+    "target": "es2026",
+    "expectedCode": 1522,
+    "start": 14,
+    "end": 16,
+    "native": {
+      "regexp.go.scanClassSetCharacter": [
+        855
+      ]
+    },
+    "caldril": "ClassSetCharacter"
+  },
+  {
+    "code": 1523,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p{=Unknown}/u",
+    "target": "es2026",
+    "expectedCode": 1523,
+    "start": 15,
+    "end": 15,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        927
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1524,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p{Sc=Unknown}/u",
+    "target": "es2026",
+    "expectedCode": 1524,
+    "start": 15,
+    "end": 17,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        929
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1525,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p{sc=}/u",
+    "target": "es2026",
+    "expectedCode": 1525,
+    "start": 18,
+    "end": 18,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        939
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1526,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p{sc=unknownX}/u",
+    "target": "es2026",
+    "expectedCode": 1526,
+    "start": 18,
+    "end": 26,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        943
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1527,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p{}/u",
+    "target": "es2026",
+    "expectedCode": 1527,
+    "start": 15,
+    "end": 15,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        952
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1528,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p{RGI_Emoji}/u",
+    "target": "es2026",
+    "expectedCode": 1528,
+    "start": 15,
+    "end": 24,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        955
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1529,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p{ascii}/u",
+    "target": "es2026",
+    "expectedCode": 1529,
+    "start": 15,
+    "end": 20,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        962
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1530,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p{L}/",
+    "target": "es2026",
+    "expectedCode": 1530,
+    "start": 12,
+    "end": 17,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        971
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1531,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\p/u",
+    "target": "es2026",
+    "expectedCode": 1531,
+    "start": 12,
+    "end": 14,
+    "native": {
+      "regexp.go.scanCharacterClassEscape": [
+        974
+      ]
+    },
+    "caldril": "PropertyEscape"
+  },
+  {
+    "code": 1532,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\k<missing>/",
+    "target": "es2026",
+    "expectedCode": 1532,
+    "start": 15,
+    "end": 22,
+    "native": {
+      "regexp.go.run": [
+        1089
+      ]
+    },
+    "caldril": "Scan"
+  },
+  {
+    "code": 1533,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(a)\\2/",
+    "target": "es2026",
+    "expectedCode": 1533,
+    "start": 16,
+    "end": 17,
+    "native": {
+      "regexp.go.run": [
+        1104
+      ]
+    },
+    "caldril": "Scan"
+  },
+  {
+    "code": 1534,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\1/",
+    "target": "es2026",
+    "expectedCode": 1534,
+    "start": 13,
+    "end": 14,
+    "native": {
+      "regexp.go.run": [
+        1106
+      ]
+    },
+    "caldril": "Scan"
+  },
+  {
+    "code": 1535,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\_/u",
+    "target": "es2026",
+    "expectedCode": 1535,
+    "start": 12,
+    "end": 14,
+    "native": {
+      "scanner.go.scanEscapeSequence": [
+        1902
+      ]
+    },
+    "caldril": "Escape"
+  },
+  {
+    "code": 1536,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[\\1]/",
+    "target": "es2026",
+    "expectedCode": 1536,
+    "start": 13,
+    "end": 15,
+    "native": {
+      "scanner.go.scanEscapeSequence": [
+        1779
+      ]
+    },
+    "caldril": "Escape"
+  },
+  {
+    "code": 1537,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /[\\8]/",
+    "target": "es2026",
+    "expectedCode": 1537,
+    "start": 13,
+    "end": 15,
+    "native": {
+      "scanner.go.scanEscapeSequence": [
+        1791
+      ]
+    },
+    "caldril": "Escape"
+  },
+  {
+    "code": 1538,
+    "status": "compile",
+    "phase": "checker",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /\\u{10000}/",
+    "target": "es2026",
+    "expectedCode": 1538,
+    "start": 12,
+    "end": 21,
+    "native": {
+      "scanner.go.scanEscapeSequence": [
+        1823
+      ]
+    },
+    "caldril": "HexEscape"
+  },
+  {
+    "code": 18062,
+    "status": "options",
+    "phase": "target",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(?i:a)/",
+    "target": "es2024",
+    "expectedCode": 18062,
+    "start": 14,
+    "end": 15,
+    "native": {
+      "regexp.go.scanAlternative": [
+        280
+      ]
+    },
+    "caldril": "Scan",
+    "reason": "Pattern modifiers require ES2025 or later. Caldril compiles with ES2026.",
+    "options": {
+      "target": "es2024"
+    }
+  },
+  {
+    "code": 18063,
+    "status": "options",
+    "phase": "target",
+    "test": "Checking/RegexScannerCoverageTests.cs",
+    "method": "PinnedScannerControl",
+    "text": "const re = /(?<x>a)|(?<x>b)/",
+    "target": "es2024",
+    "expectedCode": 18063,
+    "start": 23,
+    "end": 24,
+    "native": {
+      "regexp.go.scanGroupName": [
+        515
+      ]
+    },
+    "caldril": "GroupName",
+    "reason": "Duplicate names on disjoint alternatives require ES2025 or later. Caldril compiles with ES2026.",
+    "options": {
+      "target": "es2024"
+    }
+  }
+]

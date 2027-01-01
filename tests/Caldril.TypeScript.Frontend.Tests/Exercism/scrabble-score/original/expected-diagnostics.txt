@@ -1,0 +1,1 @@
+scrabble-score.ts:39:15: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.

@@ -1,0 +1,49 @@
+-- validation through Either
+14 rows: 9 accepted, 5 rejected
+  line  7: name is missing
+  line  9: team 'sales' is not a team
+  line 10: id 'x10' is not a whole number
+  line 11: salary '72k' is not a whole number
+  line 13: row has 5 fields, not 6
+fold: line 1 is Ines Okafor of platform, line 7 is rejected for its name
+salary or else 0: line 2 gives 7200, line 11 gives 0
+-- grouped totals
+platform 4 people, payroll 31100, average 7775.00
+design   3 people, payroll 16900, average 5633.33
+support  2 people, payroll 8200, average 4100.00
+3 teams, 9 people, payroll 56200; the team totals add up to 56200
+-- sorted: by team, best paid first, ties by name
+design   Tom Achterberg 6100, Lia Fontaine 5400, Vera Holm 5400
+platform Ines Okafor 9800, Marek Bell 7200, Selin Kaya 7200, Sunita Rao 6900
+support  Noor Haddad 4300, Oskar Lind 3900
+longest serving: Ines Okafor, Marek Bell, Tom Achterberg; newest: Oskar Lind, Lia Fontaine, Selin Kaya
+input sorted by that listing: false; output: true; reversed output: false
+-- combinators
+partition: 3 joined before 2020 (Ines Okafor, Marek Bell, Tom Achterberg), 6 since
+scan, payroll as people joined: 9800 17000 23100 30000 35400 39700 46900 52300 56200
+zip: Ines=9800 Marek=17000 Tom=23100 Sunita=30000 ... (9 pairs); unzip restores both: true
+uniqueBy, first hire per team: platform 2015 Ines Okafor; design 2019 Tom Achterberg; support 2021 Noor Haddad
+chunk by 4: Ines+Marek+Tom+Sunita | Vera+Noor+Selin+Lia | Oskar
+chunk by 0: ArgumentError (size): chunk size must be a positive whole number, not 0
+-- Maybe: who manages whom
+Sunita Rao reports to Marek Bell, and above that Ines Okafor
+Oskar Lind reports to Noor Haddad, and above that Ines Okafor
+Ines Okafor reports to nobody, and above that nobody
+nobody with id 7 reports to nobody, and above that nobody
+-- memoize
+levels below the top, by id: 1:0 2:1 3:2 4:1 5:2 6:1 8:2 12:2 14:2 (9 computed, 8 reused)
+asked again: 012121222 (9 computed, 17 reused)
+fib(60) = 1548008755920 with 61 computed and 58 reused; unmemoized it takes 5009461563921 calls
+-- Lazy
+before reading: evaluated false, mapped false, thunk ran 0 times
+9 PEOPLE COST 674400 A YEAR / 9 people cost 674400 a year
+after reading both, the mapped one twice: thunk ran 1 time, evaluated true, 27 characters
+-- laws, checked on samples
+pipe is associative: holds on 8 samples
+compose is pipe backwards: holds on 8 samples
+identity is neutral: holds on 8 samples
+map identity: holds on 8 samples
+map composition: holds on 8 samples
+flatMap identities: holds on 8 samples
+curried equals uncurried: holds on 8 samples
+chunks concatenate back: holds on 8 samples

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\caldril-compile\caldril-compile.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The page and its module sit beside the runtime in the app bundle. -->
+    <WasmExtraFilesToDeploy Include="wwwroot\**" />
+    <WasmExtraFilesToDeploy Include="..\..\Caldril.TypeScript.Frontend\THIRD-PARTY-NOTICES.md" />
+  </ItemGroup>
+
+  <!-- CMP-HIL-001(5). The browser uses the checked source pack, not the native parser image. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Caldril.DeclarationWriter\Caldril.DeclarationWriter.csproj"
+                      GlobalPropertiesToRemove="SelfContained;PublishSingleFile;PublishReadyToRun;RuntimeIdentifier"
+                      ReferenceOutputAssembly="false" PrivateAssets="all" OutputItemType="DeclarationWriter" />
+  </ItemGroup>
+  <Target Name="BundleDeclarations" AfterTargets="_WasmGenerateAppBundle" Condition="'$(WasmGenerateAppBundle)' == 'true'">
+    <MakeDir Directories="$(WasmAppDir)/std" />
+    <Exec Command="dotnet &quot;@(DeclarationWriter)&quot; ../caldril-compile/typescript &quot;$(WasmAppDir)/std/TypeScript.declarations&quot; --pack" />
+  </Target>
+
+  <PropertyGroup>
+    <_ExtraTrimmerArgs>$(_ExtraTrimmerArgs) --substitutions &quot;$(MSBuildProjectDirectory)/ILLink.Substitutions.xml&quot;</_ExtraTrimmerArgs>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-browser</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- The generated [JSExport] marshalling thunks are unsafe. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmMainJSPath>wwwroot\main.js</WasmMainJSPath>
+    <!-- caldril-compile is an executable, but this project consumes it as the library of
+         its command contract. browser-wasm is always self-contained, which the
+         SDK otherwise refuses to pair with a framework-dependent executable. -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+    <PublishTrimmed>true</PublishTrimmed>
+    <!-- Compiling in the browser is about three times as fast; the download grows from 3.0 to 8.1 MB. Debug stays quick to build. -->
+    <RunAOTCompilation Condition="'$(Configuration)' == 'Release'">true</RunAOTCompilation>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <InvariantTimezone>true</InvariantTimezone>
+  </PropertyGroup>
+
+</Project>

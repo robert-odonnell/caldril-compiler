@@ -1,0 +1,10 @@
+visible (3)
+  [North]
+  [West]
+  [East]
+number (3)
+  [1. North]
+  [2. West]
+  [3. East]
+failed loop: cycle at loop
+failed unknown: missing unknown

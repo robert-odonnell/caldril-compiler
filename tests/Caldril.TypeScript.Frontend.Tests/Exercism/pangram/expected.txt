@@ -1,0 +1,11 @@
+ok Pangram() > empty sentence
+ok Pangram() > perfect lower case
+ok Pangram() > only lower case
+ok Pangram() > missing the letter 'x'
+ok Pangram() > missing the letter 'h'
+ok Pangram() > with underscores
+ok Pangram() > with numbers
+ok Pangram() > missing letters replaced by numbers
+ok Pangram() > mixed case and punctuation
+ok Pangram() > a-m and A-M are 26 different characters but not a pangram
+10 passed, 0 failed

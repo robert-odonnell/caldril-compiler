@@ -1,0 +1,8 @@
+module: ColdChain
+language: typescript
+main: main.ts
+files:
+  main.ts
+  exposure.ts
+  ring.ts
+  signal.ts

@@ -1,0 +1,7 @@
+48
+cbf43926
+HEAD 3 1 2 3
+TEXT 9 49 50 51 52 53 54 55 56 57
+TAIL 0 
+read HEAD
+chunk TEXT at 15 is damaged

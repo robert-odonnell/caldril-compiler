@@ -1,0 +1,12 @@
+200 index 1 >a>b<b<a
+404 - 1 >a>post>b<b<post<a
+200 hello ann 1 >a>b<b<a
+! /admin Who are you?
+401 Who are you? 1 >a
+! /crash a string
+500 Internal error 1 >a>b
+! /twice next() was called more than once
+500 Internal error 1 >a>b
+500
+24 n=2
+200 200bo 404

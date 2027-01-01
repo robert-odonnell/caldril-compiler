@@ -1,0 +1,19 @@
+ok Phone Number > Cleanup user-entered phone numbers > cleans the number
+ok Phone Number > Cleanup user-entered phone numbers > cleans numbers with dots
+ok Phone Number > Cleanup user-entered phone numbers > cleans numbers with multiple spaces
+ok Phone Number > Cleanup user-entered phone numbers > invalid when 9 digits
+ok Phone Number > Cleanup user-entered phone numbers > invalid when 11 digits does not start with a 1
+ok Phone Number > Cleanup user-entered phone numbers > valid when 11 digits and starting with 1
+ok Phone Number > Cleanup user-entered phone numbers > valid when 11 digits and starting with 1 even with punctuation
+ok Phone Number > Cleanup user-entered phone numbers > invalid when more than 11 digits
+ok Phone Number > Cleanup user-entered phone numbers > invalid with letters
+ok Phone Number > Cleanup user-entered phone numbers > invalid with punctuations
+ok Phone Number > Cleanup user-entered phone numbers > invalid if area code starts with 0
+ok Phone Number > Cleanup user-entered phone numbers > invalid if area code starts with 1
+ok Phone Number > Cleanup user-entered phone numbers > invalid if exchange code starts with 0
+ok Phone Number > Cleanup user-entered phone numbers > invalid if exchange code starts with 1
+ok Phone Number > Cleanup user-entered phone numbers > invalid if area code starts with 0 on valid 11-digit number
+ok Phone Number > Cleanup user-entered phone numbers > invalid if area code starts with 1 on valid 11-digit number
+ok Phone Number > Cleanup user-entered phone numbers > invalid if exchange code starts with 0 on valid 11-digit number
+ok Phone Number > Cleanup user-entered phone numbers > invalid if exchange code starts with 1 on valid 11-digit number
+18 passed, 0 failed

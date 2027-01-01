@@ -1,0 +1,9 @@
+module: MiniInterpreter
+language: typescript
+main: main.ts
+files:
+  main.ts
+  lexer.ts
+  nodes.ts
+  environment.ts
+  parser.ts

@@ -1,0 +1,109 @@
+# The usage tasks of the coverage baseline (CoverageBaseline.cs, group "usage"), frozen at S0.
+#
+# Each task is carried out by a usage agent with the toolchain under test: it writes an ordinary
+# TypeScript project (an .rproj with `language: typescript`) for the statement, without seeing
+# how earlier agents solved it. The task succeeds when caldril-compile compiles the project without an
+# error and its run, given the input on standard input, prints exactly the output. A failure
+# is recorded with the first diagnostic or difference, as the corpora record theirs. The agent
+# may restructure its own source to get past a refusal only in the ways the refusal's message
+# names; it records each such change.
+#
+# A block starts with "## <id>"; "input:" and "output:" introduce the exact texts, each line
+# indented by two spaces (an empty input is "input: none").
+
+## word-frequency
+Read text from standard input, split it into words at every character that is not a letter
+(a to z, A to Z), lower-case them, and print the three most frequent words with their counts,
+most frequent first and, between equal counts, in alphabetical order.
+input:
+  the cat and the hat and the bat
+output:
+  the 3
+  and 2
+  bat 1
+
+## json-orders
+Read a JSON array of orders from standard input with JSON.parse, each order a customer name and
+a list of items with a sku, a quantity and a unit price. Type the parsed value with interfaces
+and check its shape before use. Print, with JSON.stringify, an array of { customer, total }
+records, one per customer, in alphabetical order of customer, total being the sum of quantity
+times price over all that customer's orders.
+input:
+  [{"customer":"ana","items":[{"sku":"a","qty":2,"price":1.5},{"sku":"b","qty":1,"price":4}]},{"customer":"ben","items":[{"sku":"a","qty":1,"price":1.5}]},{"customer":"ana","items":[{"sku":"c","qty":3,"price":0.5}]}]
+output:
+  [{"customer":"ana","total":8.5},{"customer":"ben","total":1.5}]
+
+## task-graph
+Model four tasks as async functions: A has no dependencies, B and C depend on A, D depends on B
+and C. Running a task first awaits all of its dependencies with Promise.all, each dependency
+running once however many tasks wait for it (keep each task's promise in a Map), and then prints
+"done <name>". Run D, then print the number of tasks that ran.
+input: none
+output:
+  done A
+  done B
+  done C
+  done D
+  total 4
+
+## expression-evaluator
+Read one arithmetic expression per line from standard input: numbers, + - * /, parentheses and
+unary minus, with the usual precedence. Tokenize and parse each line with a recursive-descent
+parser into a tree of node classes, evaluate it and print the result. A malformed line, or a
+division by zero, throws an error of your own class extending Error; catch it and print
+"error: " and its message ("unexpected end of input", "division by zero").
+input:
+  1 + 2 * 3
+  (1 + 2) * 3
+  -4 / 2 + 7
+  2 * (3 +
+  8 / 0
+output:
+  7
+  9
+  5
+  error: unexpected end of input
+  error: division by zero
+
+## bank-accounts
+Write a class Account with an id and a balance, deposit and withdraw methods (a withdrawal
+beyond the balance throws an InsufficientFunds error class of your own), and a SavingsAccount
+subclass with applyInterest(percent). Apply a list of transactions typed by an interface whose
+kind is "deposit" or "withdraw": to account checking (balance 100, an Account) deposit 50 and
+withdraw 30; to savings (balance 200, a SavingsAccount) withdraw 500 and deposit 25. Print each
+failed transaction as shown, then apply 2 percent interest to savings and print each account's
+balance with two decimals, in the order the accounts were created.
+input: none
+output:
+  withdraw savings 500 failed: insufficient funds
+  checking 120.00
+  savings 229.50
+
+## text-template
+Write render(template: string, values: Record<string, string>): string, which replaces every
+{{name}} in the template with values[name] using a regular expression and a replacement
+function, and leaves a placeholder whose name has no value as it is. Print the rendering of
+"Hello {{name}}, you have {{count}} new {{things}}." with name Ada and count 3.
+input: none
+output:
+  Hello Ada, you have 3 new {{things}}.
+
+## generic-matrix
+Write a generic class Matrix<T> holding rows of T, with map<U>(f: (value: T) => U): Matrix<U>,
+and a function multiply(a: Matrix<number>, b: Matrix<number>): Matrix<number>. Multiply
+[[1, 2], [3, 4]] by [[5, 6], [7, 8]], map the product to strings, and print each row's values
+joined by a space.
+input: none
+output:
+  19 22
+  43 50
+
+## two-file-geometry
+In a project of two files, geometry.ts exports an interface Shape with area(): number, the
+classes Circle (a radius) and Rect (a width and a height) implementing it, and a function
+totalArea(shapes: readonly Shape[]): number; main.ts imports them, prints the total area of a 2
+by 3 and a 4 by 5 rectangle, then the area of a circle of radius 1 to three decimals.
+input: none
+output:
+  26
+  3.142

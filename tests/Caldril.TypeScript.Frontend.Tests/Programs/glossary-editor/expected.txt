@@ -1,0 +1,22 @@
+menu + map: [café]
+ca*: 5 entries
+  café x3 [menu,map]
+  cacao x1 [menu]
+  caféiné x1 [notes]
+  canal x1 [map]
+  canaux x1 [map]
+ci*: 2 entries
+  citron x2 [menu,notes]
+  citronné x1 [notes]
+caffé -> café: drop f at source 3
+menu + map: []
+ca*: 2 entries
+  caféiné x1 [notes]
+  canal x1 [map]
+ci*: 2 entries
+  citron x2 [notes,menu]
+  citronné x1 [notes]
+canl -> canal: insert a after source 3
+ci*: 1 entries
+  citron x1 [menu]
+canaux -> canal: drop u at source 5; change x to l at source 6

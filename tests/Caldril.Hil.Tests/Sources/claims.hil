@@ -1,0 +1,98 @@
+module claims.ts
+  export a is @a
+  export b is @b
+  export c is @c
+  export d is @d
+  export e is @e
+  export f is @f
+  export g is @g
+  export h is @h
+  export i is @i
+  export j is @j
+  export k is @k
+  export l is @l
+
+class Shape
+  area: number
+
+class Circle extends Shape
+  r: number
+
+start @claims
+  class Shape
+  class Circle
+
+fields @Shape.fields
+  define this.area = 1
+
+fields @Circle.fields
+  define this.r = 2
+
+func @a(s: Shape) -> number
+  %1 = claim s : Circle                                 ; was Shape; written `as`, which its class tells; if the claim holds
+  %2 = read %1.r                                        ; if plain data
+  return %2
+
+func @b(s: A | B) -> number
+  %1 = claim s : A                                      ; was A | B; written `as`, which a tag tells; if the claim holds
+  %2 = read %1.x                                        ; if plain data
+  return %2
+
+func @c(s: Base) -> number
+  %1 = claim s : A                                      ; was Base; written `as`, with a tag that others may have; if the claim holds
+  %2 = read %1.x                                        ; if plain data
+  return %2
+
+func @d(s: string | A) -> number
+  %1 = claim s : A                                      ; was string | A; written `as`, which its kind tells; if the claim holds
+  %2 = read %1.x                                        ; if plain data
+  return %2
+
+func @e(s: { x: number; }) -> string | undefined
+  %1 = read s.z                                         ; if plain data
+  return %1
+
+func @f(s: unknown) -> number
+  %1 = claim s : Circle                                 ; was unknown; written `as`, which its class tells; if the claim holds
+  %2 = read %1.r                                        ; if plain data
+  return %2
+
+func @g(s: Element | null) -> number
+  %1 = claim s : HTMLCanvasElement                      ; was Element | null; written `as`, which its class tells; if the claim holds
+  %2 = read %1.width                                    ; if plain data
+  return %2
+
+func @h(s: unknown) -> number
+  %1 = claim s : A                                      ; was unknown; written `as`; if the claim holds
+  %2 = read %1.x                                        ; if plain data
+  return %2
+
+func @i(s: string) -> "a" | "b"
+  %1 = claim s : "a" | "b"                              ; was string; written `as`; if the claim holds
+  return %1
+
+func @j(s: unknown) -> Map<string, string>
+  %1 = claim s : Map<string, string>                    ; was unknown; written `as`; if the claim holds
+  return %1
+
+func @k(s: { x: number; }) -> A
+  %1 = claim s : A                                      ; was unknown; written `as`; if the claim holds
+  return %1
+
+async func @save() -> Promise<void>
+
+func @l() -> void
+  starts   fibers
+  leaves   code to run later
+  %1 = start @save()
+  %2 = start @save()
+  %3 = start @save()
+  function @l/catch
+  %4 = call %3.catch(@l/catch)                          ; Promise.catch; runs it later; if it is the declared one
+  %5 = start @save()
+  function @l/then
+  %6 = call %5.then(@l/then)                            ; Promise.then; runs it later; if it is the declared one
+
+func @l/catch() -> void
+
+func @l/then() -> void

@@ -1,0 +1,14 @@
+ok allergicTo > no allergies means not allergic
+ok allergicTo > is allergic to eggs
+ok allergicTo > allergic to eggs in addition to other stuff
+ok list > no allergies at all
+ok list > allergic to just eggs
+ok list > allergic to just peanuts
+ok list > allergic to just strawberries
+ok list > allergic to eggs and peanuts
+ok list > allergic to more than eggs but not peanuts
+ok list > allergic to lots of stuff
+ok list > allergic to everything
+ok list > ignore non allergen score parts
+ok list > ignore non allergen score parts, without highest valid score
+13 passed, 0 failed

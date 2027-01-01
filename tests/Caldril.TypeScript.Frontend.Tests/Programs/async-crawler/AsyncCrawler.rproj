@@ -1,0 +1,9 @@
+module: AsyncCrawler
+language: typescript
+main: main.ts
+files:
+  main.ts
+  url.ts
+  site.ts
+  crawler.ts
+  report.ts

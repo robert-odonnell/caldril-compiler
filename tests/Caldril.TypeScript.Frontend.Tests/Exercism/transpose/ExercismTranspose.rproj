@@ -1,0 +1,6 @@
+module: ExercismTranspose
+language: typescript
+main: main.ts
+files:
+  main.ts
+  transpose.ts

@@ -1,0 +1,12 @@
+closed --open--> open
+open --close--> closed
+closed open,lock,break false
+closed --lock--> locked
+InvalidTransitionError No transition for "unlock" in state "locked" locked unlock
+locked --unlock--> closed
+closed click, leaving locked, clack
+true true 0 1
+open,close,lock,unlock,break
+alarm click, leaving locked, ringing
+alarm broken closed locked open
+green amber red green amber 5

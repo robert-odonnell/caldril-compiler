@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Caldril Project",
+  "scopeName": "source.caldril-project",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.caldril-project",
+      "begin": "#",
+      "end": "$",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.comment.caldril-project" }
+      }
+    },
+    {
+      "match": "^(module)(:)\\s*(.*)$",
+      "captures": {
+        "1": { "name": "keyword.other.key.caldril-project" },
+        "2": { "name": "punctuation.separator.key-value.caldril-project" },
+        "3": { "name": "entity.name.namespace.caldril-project" }
+      }
+    },
+    {
+      "match": "^(language|main|modules)(:)\\s*(.*)$",
+      "captures": {
+        "1": { "name": "keyword.other.key.caldril-project" },
+        "2": { "name": "punctuation.separator.key-value.caldril-project" },
+        "3": { "name": "string.unquoted.value.caldril-project" }
+      }
+    },
+    {
+      "match": "^(files|references)(:)\\s*$",
+      "captures": {
+        "1": { "name": "keyword.other.section.caldril-project" },
+        "2": { "name": "punctuation.separator.key-value.caldril-project" }
+      }
+    },
+    {
+      "match": "^\\s+(?:(-)\\s+)?(.+?)\\s*$",
+      "captures": {
+        "1": { "name": "punctuation.definition.list.caldril-project" },
+        "2": { "name": "string.unquoted.path.caldril-project" }
+      }
+    },
+    {
+      "name": "invalid.illegal.unknown-key.caldril-project",
+      "match": "^\\S.*$"
+    }
+  ]
+}

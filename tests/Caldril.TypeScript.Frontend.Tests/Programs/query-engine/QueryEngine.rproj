@@ -1,0 +1,9 @@
+module: QueryEngine
+language: typescript
+main: main.ts
+files:
+  main.ts
+  tokens.ts
+  parser.ts
+  executor.ts
+  data.ts

@@ -1,0 +1,9 @@
+module: HindleyMilner
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  types.ts
+  syntax.ts
+  infer.ts

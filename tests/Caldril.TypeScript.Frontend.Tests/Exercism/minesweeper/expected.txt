@@ -1,0 +1,13 @@
+ok Minesweeper annotate > handles no rows
+ok Minesweeper annotate > handles no columns
+ok Minesweeper annotate > handles no mines
+ok Minesweeper annotate > handles board with only mines
+ok Minesweeper annotate > handles mine surrounded by spaces
+ok Minesweeper annotate > handles space surrounded by mines
+ok Minesweeper annotate > handles horizontal line
+ok Minesweeper annotate > handles horizontal line, mines at edges
+ok Minesweeper annotate > handles vertical line
+ok Minesweeper annotate > handles vertical line, mines at edges
+ok Minesweeper annotate > handles cross
+ok Minesweeper annotate > handles large board
+12 passed, 0 failed

@@ -1,0 +1,34 @@
+cabinet@0 [40] 40 normal
+cart@0 [35] 35 normal
+cabinet@1 [40,60] 50 normal
+cart@1 [35,10] 23 normal
+first excursion cabinet 63
+cabinet@2 [40,60,90] 63 warm
+first excursion cart 13
+cart@2 [35,10,-5] 13 cold
+cabinet@3 [60,90,85] 78 warm
+cart@3 [10,-5,0] 2 cold
+cabinet@4 [90,85,50] 75 warm
+cart@4 [-5,0,55] 17 normal
+cabinet@5 [85,50,35] 57 normal
+cart@5 [0,55,60] 38 normal
+cabinet@6 [50,35,40] 42 normal
+cart@6 [55,60,65] 60 warm
+cabinet@14 [15] 15 normal
+cart@14 [40] 40 warm
+cabinet@15 [15,5] 10 normal
+cart@15 [40,40] 40 warm
+cabinet@16 [15,5,5] 8 cold
+cart@16 [40,40,39] 40 normal
+cabinet@17 [5,5,40] 17 cold
+cart@17 [40,39,42] 40 normal
+cabinet@18 [5,40,45] 30 normal
+cart@18 [39,42,43] 41 normal
+cart cold from 2 for 2 minutes
+cabinet warm from 2 for 3 minutes
+cart warm from 6 for 10 minutes
+cabinet cold from 16 for 2 minutes
+cabinet: 5 minutes outside band, 90 tenth-degree minutes, 8 unobserved minutes
+  largest contribution 30 at 2-3
+cart: 4 minutes outside band, 45 tenth-degree minutes, 8 unobserved minutes
+  largest contribution 20 at 2-3

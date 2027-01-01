@@ -1,0 +1,9 @@
+ok Matrix > extract row from one number matrix
+ok Matrix > can extract row
+ok Matrix > extract row where numbers have different widths
+ok Matrix > can extract row from non-square matrix
+ok Matrix > extract column from one number matrix
+ok Matrix > can extract column
+ok Matrix > can extract column from non-square matrix
+ok Matrix > extract column where numbers have different widths
+8 passed, 0 failed

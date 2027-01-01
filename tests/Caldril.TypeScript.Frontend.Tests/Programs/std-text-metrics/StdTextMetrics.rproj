@@ -1,0 +1,11 @@
+module: StdTextMetrics
+language: typescript
+main: main.ts
+files:
+  main.ts
+  chars.ts
+  words.ts
+  metrics.ts
+  checksum.ts
+  list.ts
+  ascii.ts

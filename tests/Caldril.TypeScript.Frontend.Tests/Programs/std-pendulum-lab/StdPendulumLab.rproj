@@ -1,0 +1,10 @@
+module: StdPendulumLab
+language: typescript
+main: main.ts
+files:
+  main.ts
+  systems.ts
+  integrators.ts
+  trajectory.ts
+  analysis.ts
+  list.ts

@@ -1,0 +1,9 @@
+module: SagaOrchestrator
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  services.ts
+  saga.ts
+  orders.ts

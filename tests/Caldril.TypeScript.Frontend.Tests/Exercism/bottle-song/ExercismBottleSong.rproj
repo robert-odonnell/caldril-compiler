@@ -1,0 +1,6 @@
+module: ExercismBottleSong
+language: typescript
+main: main.ts
+files:
+  main.ts
+  bottle-song.ts

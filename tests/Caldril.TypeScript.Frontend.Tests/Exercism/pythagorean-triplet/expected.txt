@@ -1,0 +1,11 @@
+ok Triplet > triplets whose sum is 12
+ok Triplet > triplets whose sum is 108
+ok Triplet > triplets whose sum is 1000
+ok Triplet > no matching triplets for 1001
+ok Triplet > returns all matching triplets
+ok Triplet > several matching triplets
+ok Triplet > returns triplets with no factor smaller than minimum factor
+ok Triplet > returns triplets with no factor larger than maximum factor
+ok Triplet > returns triplets with factors in range
+ok Triplet > triplets for large number
+10 passed, 0 failed

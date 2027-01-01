@@ -1,0 +1,8 @@
+module: AhoCorasick
+language: typescript
+main: main.ts
+files:
+  main.ts
+  automaton.ts
+  kmp.ts
+  apps.ts

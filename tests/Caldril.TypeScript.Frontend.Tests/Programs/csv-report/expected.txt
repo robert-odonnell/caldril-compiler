@@ -1,0 +1,13 @@
+parsed 8 employees
+Department   | People |      Total |    Average | Top earner          
+-------------+--------+------------+------------+---------------------
+Engineering  |      3 |   $397,250 |   $132,417 | Margaret Hamilton   
+Research     |      3 |   $366,500 |   $122,167 | Barbara Liskov      
+Operations   |      2 |   $186,000 |    $93,000 | Dennis "dmr" Ritchie
+started by 2014: Grace Hopper; Katherine Johnson; Margaret Hamilton; Barbara Liskov
+payroll: $949,750
+longest serving: Margaret Hamilton (14 years)
+3 fields: [plain] [quoted, with comma] []
+3 fields: [a] [b "c" d] [e]
+error (CsvError): row 1: unterminated quoted field
+row 3 rejected: row 3: expected 2 fields but found 1

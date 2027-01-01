@@ -1,0 +1,21 @@
+closed: []
+Havn/Bar: 16 min via Havn-West-Bar, fewest legs 2
+Havn/Sand: 14 min via Havn-West-Øster-Reef-Sand, fewest legs 3
+Reef/Havn: 10 min via Reef-Øster-West-Havn, fewest legs 2
+Bar/Havn: 16 min via Bar-West-Havn, fewest legs 2
+Havn/Bar: 16 min via Havn-West-Bar, fewest legs 2
+cache 1 hits 4 misses 2 evictions
+closed: [Reef]
+Havn/Bar: 16 min via Havn-West-Bar, fewest legs 2
+Havn/Sand: 18 min via Havn-West-Bar-Sand, fewest legs 3
+Reef/Havn suspended
+Bar/Havn: 16 min via Bar-West-Havn, fewest legs 2
+Havn/Bar: 16 min via Havn-West-Bar, fewest legs 2
+cache 2 hits 8 misses 4 evictions
+closed: [West,Øster]
+Havn/Bar suspended
+Havn/Sand suspended
+Reef/Havn suspended
+Bar/Havn suspended
+Havn/Bar suspended
+cache 3 hits 12 misses 6 evictions

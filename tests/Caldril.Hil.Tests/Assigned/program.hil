@@ -1,0 +1,159 @@
+module members.ts
+  export Members is class Members
+  export Plain is class Plain
+  export Bare is class Bare
+  export Tried is class Tried
+  ; TypeScript: A computed property name in a class property declaration must have a simple literal type or a 'unique symbol' type.
+  ; TypeScript: Property 'open' has no initializer and is not definitely assigned in the constructor.
+  ; TypeScript: An 'accessor' property cannot be declared optional.
+  ; TypeScript: A 'super' call must be a root-level statement within a constructor of a derived class that contains initialized properties, parameter properties, or private identifiers.
+
+class Above
+
+class Members extends Above
+  one: any
+  readonly two: any
+  a: number
+  un: number | undefined
+  #p: number
+  #q: 1 | undefined
+  static s: number
+  static t: 1 | undefined
+  [computed]: number
+  static accessor behind: number  (after 2 of its functions)
+  accessor open: 1  (after 2 of its functions)
+  static #own: number
+
+class Plain
+  one: number
+  x: number
+  y: number | undefined
+
+class Bare
+  x: number | undefined
+
+class Only
+  x: number
+
+class Tried extends Above
+  one: any
+
+class unnamed 6
+  #p: number
+
+start @members  @1
+  and what a function it holds does
+  class Above  @1
+  %1 = global gives                                     ; if the global is intact  @3
+  %2 = call %1()  @3
+  %3 = key %2                                           ; not known  @3
+  %4 = global gives                                     ; if the global is intact  @3
+  %5 = call %4()  @3
+  %6 = key %5                                           ; not known  @3
+  %7 = global gives                                     ; if the global is intact  @3
+  %8 = call %7()  @3
+  %9 = key %8                                           ; not known  @3
+  class Members with keys %3, %6, %9                    ; runs @Members.static  @2
+  class Plain  @8
+  class Bare  @8
+  class Only  @8
+  class Tried  @9
+
+constructor @Above.new(a: any) -> void  @1
+
+method @Members.[computed]() -> void  under key 2 of class Members  @3
+
+static method @Members.[computed]~2() -> void  under key 3 of class Members  @3
+
+static method @Members.of() -> number  @4
+  %1 = read class Members.#own                          ; private to Members  @4
+  %2 = read class Members.behind                        ; if plain data  @4
+  %3 = %1 + %2 as number  @4
+  return %3  @4
+
+get @Members.get size() -> number  @4
+  %1 = read this.#p                                     ; private to Members  @4
+  return %1  @4
+
+static get @Members.get size~2() -> number  @4
+  return 1  @4
+
+method @Members.#run() -> boolean  @4
+  %1 = read this.#p                                     ; private to Members  @4
+  %2 = %1 + 1 as count  @4
+  write this.#p = %2                                    ; private to Members  @4
+  %3 = #q in this                                       ; private to Members  @4
+  return %3  @4
+
+constructor @Members.new(one: any, two: any) -> void  @5
+  and what a function it holds does
+  %1 = missing one  @5
+  %4 = if %1  @5
+  then:
+    %2 = global gives                                   ; if the global is intact  @5
+    %3 = call %2()  @5
+    give %3  @5
+  else:
+    give one  @5
+  one = %4  @5
+  %5 = missing two  @5
+  %8 = if %5  @5
+  then:
+    %6 = global gives                                   ; if the global is intact  @5
+    %7 = call %6(2)  @5
+    give %7  @5
+  else:
+    give two  @5
+  two = %8  @5
+  %9 = global gives                                     ; if the global is intact  @5
+  %10 = call %9(3)  @5
+  %11 = call super(one)                                 ; @Above.new  @5
+  write first this.one = one                            ; if plain data  @5
+  write first this.two = two                            ; if plain data  @5
+  call @Members.fields()  @5
+  %12 = this  @5
+  %13 = call %12.#run()                                 ; @Members.#run; private to Members; if it is the declared one  @5
+
+method @Members.inner() -> typeof (Anonymous class)  @6
+  %1 = class unnamed 6  @6
+  return %1  @6
+
+fields @Members.fields  @2
+  write first this.a = 1                                ; if plain data  @3
+  define this.#p = 2                                    ; private to Members  @3
+  define this.#q = undefined                            ; private to Members  @3
+  write first this[key 1 of class Members] = 3          ; if plain data  @3
+  define behind this.open = undefined  @3
+
+static @Members.static  @2
+  write first this.s = 1                                ; if plain data  @3
+  define behind this.behind = 1  @3
+  define this.#own = 1                                  ; private to Members  @4
+
+constructor @Plain.new(one: number) -> void  @8
+  and what a function it holds does
+  write first this.one = one                            ; if plain data  @8
+  call @Plain.fields()  @8
+  %1 = global gives                                     ; if the global is intact  @8
+  %2 = call %1()  @8
+
+fields @Plain.fields  @8
+  %1 = read this.one                                    ; if plain data  @8
+  write first this.x = %1                               ; if plain data  @8
+
+constructor @Tried.new(one: any) -> void  @9
+  try  @9
+  body:
+    %1 = call super()                                   ; @Above.new  @9
+    write first this.one = one                          ; if plain data  @9
+  finally:
+
+method @unnamed 6.same(o: any, m: Members) -> any  @6
+  %1 = read o.#p                                        ; not known; private to unnamed 6  @6
+  %2 = read m.#q                                        ; private to Members  @6
+  %3 = claim %2 : 1                                     ; was 1 | undefined; written `!`; if the claim holds  @6
+  %4 = %1 + %3 as whatever they are                     ; not known  @6
+  return %4  @6
+
+fields @unnamed 6.fields  @6
+  define this.#p = 1                                    ; private to unnamed 6  @6

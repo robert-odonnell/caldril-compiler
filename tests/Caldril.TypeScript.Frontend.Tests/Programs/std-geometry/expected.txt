@@ -1,0 +1,18 @@
+circle           area   12.566  perimeter  12.566  centroid (1, 1)
+square           area       16  perimeter      16  centroid (2, 2) convex=true
+triangle         area        6  perimeter      12  centroid (1.333, 1) convex=true
+arrow            area        6  perimeter  13.416  centroid (1.667, 2) convex=false
+regular 6-gon    area    2.598  perimeter       6  centroid (0, 0) convex=true
+regular 100-gon  area     3.14  perimeter   6.282  centroid (0, 0) convex=true
+total area 46.304; largest square
+|(3, 4)| = 5, angle 53.1301 degrees
+atan2(0, 1) = 0
+atan2(1, 0) = 90
+atan2(0, -1) = 180
+atan2(-1, 0) = -90
+atan2(-1, -1) = -135
+triangle angles: 90, 36.87, 53.13
+cube root of 27: 3, log10(1000): 3, log2(1024): 10
+hull of 20 points has 9 vertices, area 28.177
+farthest pair distance: 7.969
+refused: a polygon needs three points, line has 2

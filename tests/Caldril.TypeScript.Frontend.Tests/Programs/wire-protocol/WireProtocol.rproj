@@ -1,0 +1,9 @@
+module: WireProtocol
+language: typescript
+main: main.ts
+files:
+  main.ts
+  errors.ts
+  bytes.ts
+  messages.ts
+  frames.ts

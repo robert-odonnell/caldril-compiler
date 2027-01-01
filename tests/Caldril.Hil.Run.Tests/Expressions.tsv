@@ -1,0 +1,672 @@
+# Classes, private names and super. ECMA-262 15.7
+(()=>{class A { x=1 } return new A().x})()	1
+(()=>{class A {} return [A.name,A.length]})()	A,0
+(()=>{class A {constructor(a,b,c=1){}} return A.length})()	2
+(()=>{class A {} const d=Object.getOwnPropertyDescriptor(A,"prototype")!;return [d.writable,d.enumerable,d.configurable]})()	false,false,false
+(()=>{class A {m(){}} return Object.getOwnPropertyNames(A.prototype)})()	constructor,m
+(()=>{class A {m(){}} return A.prototype.propertyIsEnumerable("m")})()	false
+(()=>{class A {} return new A().constructor===A})()	true
+(()=>{class A {} class B extends A {} return Object.getPrototypeOf(B)===A})()	true
+(()=>{class A {} class B extends A {} return new B() instanceof A})()	true
+(()=>{class A {x=2; y=this.x**2} return new A().y})()	4
+(()=>{let s="";class A {x=s+="1"; constructor(){s+="2"}} new A();return s})()	12
+(()=>{let s="";class A {x=s+="A";constructor(){s+="B"}}class B extends A {y=s+="C"}new B();return s})()	ABC
+(()=>{let s="";class A {static a=s+="1";static {s+="2"}}return s})()	12
+(()=>{class A {static x=2;static y=this.x+3}return A.y})()	5
+(()=>{class A {#x=7; get x(){return this.#x}}return new A().x})()	7
+(()=>{class A {#x=0; has(o){return #x in o}} let a=new A();return [a.has({}),a.has(a)]})()	false,true
+(()=>{class A {#x=0;m(){return this.#x}}return A.prototype.m.call({})})()	throws TypeError
+(()=>{class A {#x=0;set x(n){this.#x=n}get x(){return this.#x}} let a=new A();a.x=3;return a.x})()	3
+(()=>{class A {#f(){return 7}m(){return this.#f()}}return new A().m()})()	7
+(()=>{class A {m(){return "A"}} class B extends A {m(){return super.m()+"B"}}return new B().m()})()	AB
+(()=>{class A {get y(){return this.x}} class B extends A {x=8;m(){return super.y}}return new B().m()})()	8
+(()=>{class A {set y(v){this.x=v}} class B extends A {m(){super.y=3}}let b=new B();b.m();return b.x})()	3
+(()=>{class A {constructor(){this.k=new.target.name}} class B extends A {}return new B().k})()	B
+(()=>{class A {constructor(){return {x:9}}}return new A().x})()	9
+(()=>{class A {} class B extends A {constructor(){return 1 as any}} return new B()})()	throws TypeError
+(()=>{class A {} class B extends A {constructor(){}} return new B()})()	throws ReferenceError
+(()=>{class A {}return (A as any)()})()	throws TypeError
+(()=>{class A {x=2;f=()=>this.x}let f=new A().f;return f()})()	2
+(()=>{class A {f(){return this}}const f=new A().f;return f()===undefined})()	true
+(()=>{class A {} class B extends A {} return Object.getPrototypeOf(B.prototype)===A.prototype})()	true
+(()=>{class A {}class B extends A {}return Reflect.construct(A,[],B) instanceof B})()	true
+(()=>{class A {static ["a"]=10} return A.a})()	10
+(()=>{const k="x";class A {[k](){return 3}} return new A().x()})()	3
+(()=>{class A {a=1;#x=2;b=3}return Object.keys(new A())})()	a,b
+(()=>{class A {x=10; get(){return ()=>this.x}} return new A().get()()})()	10
+# Binding, assignment and iterator close. 13.15 and 14.3
+(()=>{const [x,y]=[1,2,3];return [x,y]})()	1,2
+(()=>{const [x,,y]=[1,2,3];return [x,y]})()	1,3
+(()=>{const [x=8,y=9]=[,undefined];return [x,y]})()	8,9
+(()=>{const [x=8]=[null];return x===null})()	true
+(()=>{const [,...r]=new Set([1,2,3]);return r})()	2,3
+(()=>{const [a,[b,c]]=[1,[2,3]];return [b,c]})()	2,3
+(()=>{const {a:[,{b}]}={a:[0,{b:3}]};return b})()	3
+(()=>{const {a:x=9}={};return x})()	9
+(()=>{const {a:{x=7}={}}={};return x})()	7
+(()=>{const [x=2,y=x+3]=[];return y})()	5
+(()=>{let n=0;const [x=++n,y=++n]=[];return [x,y]})()	1,2
+(()=>{let n=0;const [x=++n]=[0];return n})()	0
+(()=>{const {x=-1}=Object.create({});return x})()	-1
+(()=>{const {x}=Object.create({x:42});return x})()	42
+(()=>{const {a,...rest}={a:1,b:2,c:3};return Object.keys(rest)})()	b,c
+(()=>{const key="a";const {[key]:a,...rest}={a:1,b:2};return rest.b})()	2
+(()=>{const s=Symbol();const {a,...rest}={a:1,[s]:4};return rest[s]})()	4
+(()=>{const s=Symbol();const {[s]:a,...rest}={[s]:1,b:2};return Reflect.ownKeys(rest)})()	b
+(()=>{let n=0;const {x,...r}={get x(){return ++n}};return n})()	1
+(()=>{let n=0;const {x,...r}={get x(){return ++n},get y(){return ++n}};return r.y})()	2
+(()=>{let a=1,b=2;[a,b]=[b,a];return [a,b]})()	2,1
+(()=>{let a=0;({x:a}={x:1});return a})()	1
+(()=>{let a;let b=[2];return ([a]=b)===b})()	true
+(()=>{let o={x:1};[o.x]=[2];return o.x})()	2
+(([a,b])=>b)([1,2])	2
+(({a:x=3}={})=>x)()	3
+((...[a,b])=>a+b)(1,2)	3
+(()=>{try{throw {x:4}}catch({x}){return x}})()	4
+(()=>{let s="";for(const [k,v] of [[0,1],[0,2]])s+=v;return s})()	12
+(()=>{const [c]="😄!";return c.length})()	2
+(()=>{const [a,...b]="a😄";return [a.length,b[0].length]})()	1,2
+(()=>{let [a]={} as any;return a})()	throws TypeError
+(()=>{let {a}=null as any;return a})()	throws TypeError
+(()=>{let s="";function* g(){try{yield 1;yield 2}finally{s="closed"}}const [x]=g();return s})()	closed
+(()=>{function* g(){yield 1;yield 2;yield 3}const [...r]=g();return r})()	1,2,3
+# Generators and yield delegation. 15.5 and 27.5
+(()=>{function* g(){yield 1}const x=g().next();return [x.value,x.done]})()	1,false
+(()=>{function* g(){return 3}const x=g().next();return [x.value,x.done]})()	3,true
+(()=>{function* g(){}return g().next().done})()	true
+(()=>{function* g(){return yield 1}const i=g();i.next(5);return i.next(2).value})()	2
+(()=>{function* g(){yield 1;yield 2;return 3}return [...g()]})()	1,2
+(()=>{function* g(){}const i=g();return i[Symbol.iterator]()===i})()	true
+(()=>{function* g(){}return g() instanceof g})()	true
+(()=>{let ran=false;function* g(){ran=true}g();return ran})()	false
+(()=>{let ran=false;function* g(){ran=true}g().return(3);return ran})()	false
+(()=>{function* g(){}return g().throw(new RangeError())})()	throws RangeError
+(()=>{function* g(){try{yield 1}catch(x){return x}}const i=g();i.next();return i.throw(7).value})()	7
+(()=>{function* g(){try{yield 1}finally{yield 2}}const i=g();i.next();return [i.return(5).value,i.next().value]})()	2,5
+(()=>{function* g(){try{yield 1}finally{return 4}}const i=g();i.next();return i.return(9).value})()	4
+(()=>{function* g(){yield 1}const i=g();i.next();i.next();return i.next().done})()	true
+(()=>{function* g(){}const i=g();i.next();return i.return(3).value})()	3
+(()=>{function* g(){yield i.next()}const i=g();return i.next()})()	throws TypeError
+(()=>{function* g(){yield* [1,2];yield 3}return [...g()]})()	1,2,3
+(()=>{function* g(){yield* "abc"}return [...g()].join("")})()	abc
+(()=>{function* inner(){return 5}function* g(){return yield* inner()}return g().next().value})()	5
+(()=>{function* f(){yield 1;return 3}function* g(){yield yield* f()}return [...g()]})()	1,3
+(()=>{function* f(){return yield 1}function* g(){return yield* f()}const i=g();i.next();return i.next(4).value})()	4
+(()=>{function* f(){try{yield 1}catch(e){yield e}}function* g(){yield* f()}const i=g();i.next();return i.throw(8).value})()	8
+(()=>{function* g(){yield* [1,2]}const i=g();i.next();return i.return(9).value})()	9
+(()=>{function* g(){yield* [1,2]}const i=g();i.next();return i.throw("x")})()	throws TypeError
+(()=>{function* g(){for(let i=1;i<=2;i++)yield i}return Array.from(g())})()	1,2
+(()=>{function* g(){yield 3}return g().next().value})()	3
+(()=>{const o={x:6,*m(){yield this.x}};return o.m().next().value})()	6
+(()=>{function* g(){}return Object.getPrototypeOf(g())===g.prototype})()	true
+(()=>{function* g(x,y=1){}return g.length})()	1
+(()=>{function* g(){let n=0;while(true)yield n++}return g().take(2).toArray()})()	0,1
+(()=>{function* g(){yield* [1,2,3]}return g().filter(x=>x%2).toArray()})()	1,3
+(()=>{function* g(){yield* [3,4]}return g().map((x,i)=>x+i).toArray()})()	3,5
+(()=>{function* g(){yield* [1,2]}return g().find(x=>x>1)})()	2
+(()=>{let s="";function* g(){try{yield 0}finally{s+="closed"}}for(let x of g())break;return s})()	closed
+(()=>{function* g(){yield 1}const i=g();try{i.throw(1)}catch{}return i.next().done})()	true
+# Jobs, await and async iteration. 27.2, 27.6 and 27.7
+(async()=>{let s="a";Promise.resolve().then(()=>s+="b");await 0;return s+"c"})()	abc
+(async()=>{let s="";const p=(async()=>{s+="a";await 0;s+="b"})();s+="c";await p;return s})()	acb
+(async()=>{let s="";queueMicrotask(()=>s+="1");Promise.resolve().then(()=>s+="2");await 0;return s+"3"})()	123
+(async()=>{let s="";queueMicrotask(()=>{s+="1";queueMicrotask(()=>s+="3")});queueMicrotask(()=>s+="2");await 0;await 0;return s+"4"})()	1234
+new Promise(resolve=>{let s="a";setTimeout(()=>resolve(s+"b"),10)})	ab
+(async()=>{let s="";setTimeout(()=>s+="b",5);setTimeout(()=>s+="a",2);await new Promise(r=>setTimeout(r,6));return s})()	ab
+(async()=>{let s="";setTimeout(()=>{s+="a";queueMicrotask(()=>s+="c")},0);setTimeout(()=>s+="b",0);await new Promise(r=>setTimeout(r,1));return s})()	acb
+Promise.resolve(1).then(x=>x+1)	2
+Promise.reject(7).catch(x=>x)	7
+Promise.resolve(8).finally(()=>1)	8
+Promise.reject(4).finally(()=>1).catch(x=>x)	4
+Promise.resolve(5).finally(()=>{throw 6}).catch(x=>x)	6
+(()=>{const p=Promise.resolve();return Promise.resolve(p)===p})()	true
+Promise.resolve({then(resolve){resolve(2);resolve(3)}})	2
+Promise.resolve({get then(){throw new TypeError()}})	throws TypeError
+Promise.all([Promise.resolve(1),2])	1,2
+Promise.any([Promise.reject(2),Promise.resolve(3)])	3
+Promise.any([Promise.reject("a"),Promise.reject("b")]).catch(e=>e.errors)	a,b
+Promise.race([Promise.resolve("a"),"b"])	a
+Promise.allSettled([1,Promise.reject(0)]).then(a=>a.map(x=>x.status))	fulfilled,rejected
+(async()=>{try{await Promise.reject(1)}catch{return "caught"}})()	caught
+(async()=>{let a=["before"];try{await Promise.reject(1)}catch{a.push("catch")}finally{a.push("finally")}return a})()	before,catch,finally
+(async()=>{let n=0;for await(const x of [Promise.resolve(1),2])n+=x;return n})()	3
+(async()=>{async function* g(){yield 1;yield 2}let s="";for await(const x of g())s+=x;return s})()	12
+(async()=>{async function* g(){yield Promise.resolve(8)}return (await g().next()).value})()	8
+(async()=>{async function* g(){return Promise.resolve(3)}return (await g().next()).value})()	3
+(async()=>{async function* g(){yield 1;yield 2}const i=g();return (await Promise.all([i.next(),i.next()])).map(x=>x.value)})()	1,2
+(async()=>{let s="";async function* g(){try{yield 1}finally{s="closed"}}for await(let x of g())break;return s})()	closed
+Array.fromAsync([2,Promise.resolve(3)],async x=>x*2)	4,6
+(async()=>{const {promise,resolve}=Promise.withResolvers();resolve(42);return promise})()	42
+# Property attributes, order and object integrity. 10.1, 10.4 and 20.1
+(()=>{const o=Object.defineProperty({},"x",{value:1});let d=Object.getOwnPropertyDescriptor(o,"x")!;return [d.writable,d.enumerable,d.configurable]})()	false,false,false
+(()=>{let d=Object.getOwnPropertyDescriptor({x:2},"x")!;return [d.writable,d.enumerable,d.configurable]})()	true,true,true
+Object.defineProperty({},"x",{value:1,get(){return 1}})	throws TypeError
+Object.defineProperty({},"x",{set:null})	throws TypeError
+Reflect.defineProperty(Object.freeze({x:0}),"x",{value:-0})	false
+Reflect.defineProperty(Object.freeze({x:NaN}),"x",{value:NaN})	true
+Reflect.deleteProperty(Object.seal({x:1}),"x")	false
+Reflect.set(Object.seal({x:1}),"x",2)	true
+Reflect.set(Object.freeze({x:1}),"x",2)	false
+Object.isFrozen(Object.preventExtensions({}))	true
+Object.isSealed(Object.preventExtensions({x:1}))	false
+Object.isFrozen(Object.seal({get x(){return 1}}))	true
+Object.isSealed(1)	true
+Reflect.setPrototypeOf(Object.preventExtensions({}),null)	false
+(()=>{let a={};return Reflect.setPrototypeOf(a,a)})()	false
+(()=>{let a={};return Reflect.setPrototypeOf(Object.preventExtensions(a),Object.prototype)})()	true
+(()=>{let a={x:1},b={};Reflect.set(a,"x",2,b);return [a.x,b.x]})()	1,2
+Reflect.get({get x(){return this.y}},"x",{y:5})	5
+(()=>{let o={};Reflect.set({set x(v){this.y=v}},"x",6,o);return o.y})()	6
+Reflect.set(Object.create(Object.freeze({x:2})),"x",1)	false
+Object.keys({b:1,10:1,a:1,2:1,"01":1})	2,10,b,a,01
+(()=>{let o={a:1,b:2};delete o.a;o.a=3;return Object.keys(o)})()	b,a
+(()=>{let o={a:1,b:2};Object.defineProperty(o,"a",{value:3});return Object.keys(o)})()	a,b
+Object.getOwnPropertyNames(Object.assign([0,,2],{x:1}))	0,2,length,x
+(()=>{let a=[1,2,3];Object.defineProperty(a,"1",{configurable:false});let ok=Reflect.defineProperty(a,"length",{value:0});return [a.length,+ok]})()	2,0
+(()=>{let a=[1];Object.defineProperty(a,"length",{writable:false});return Reflect.set(a,"1",2)})()	false
+Reflect.defineProperty([],"length",{value:2.5})	throws RangeError
+(()=>{let o={};Object.defineProperties(o,{a:{value:1},b:{value:2}});return o.a+o.b})()	3
+(()=>{const o=Object.create(null);return Object.getPrototypeOf(o)===null})()	true
+Object.hasOwn(Object.create({x:1}),"x")	false
+Object.prototype.propertyIsEnumerable.call("abc","0")	true
+Object.getOwnPropertyDescriptor(Object("abc"),"0")!.writable	false
+(()=>{let k=Symbol();return Reflect.ownKeys({[k]:0,a:1})[1]===k})()	true
+(()=>{let n=0;const o=Object.freeze({set x(v){n=v}});o.x=2;return n})()	2
+Reflect.setPrototypeOf(Object.prototype,{})	false
+# Evaluation order and primitive conversion in operators. 7.1 and 13.5 to 13.15
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) + (b as any);return s+v})()	adbd8
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) - (b as any);return s+v})()	anbn4
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) * (b as any);return s+v})()	anbn12
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) / (b as any);return s+v})()	anbn3
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) % (b as any);return s+v})()	anbn0
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) ** (b as any);return s+v})()	anbn36
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) << (b as any);return s+v})()	anbn24
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) >> (b as any);return s+v})()	anbn1
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) >>> (b as any);return s+v})()	anbn1
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) & (b as any);return s+v})()	anbn2
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) | (b as any);return s+v})()	anbn6
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) ^ (b as any);return s+v})()	anbn4
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) < (b as any);return s+v})()	anbnfalse
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) <= (b as any);return s+v})()	anbnfalse
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) > (b as any);return s+v})()	anbntrue
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) >= (b as any);return s+v})()	anbntrue
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) == (b as any);return s+v})()	false
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) != (b as any);return s+v})()	true
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) === (b as any);return s+v})()	false
+(()=>{let s="";const a={ [Symbol.toPrimitive](h){s+="a"+h[0];return 6} }, b={ [Symbol.toPrimitive](h){s+="b"+h[0];return 2} };const v=(a as any) !== (b as any);return s+v})()	true
+-({valueOf(){return "5"}} as any)	-5
++({valueOf(){return 5}} as any)	5
+~({valueOf(){return 5}} as any)	-6
+!{valueOf(){throw 1}}	false
+typeof {valueOf(){throw 1}}	object
+void {valueOf(){throw 1}}	undefined
+(()=>{let v:any={valueOf(){return "1"}};return [v++,v]})()	1,2
+(()=>{let v:any={valueOf(){return "5"}};return [--v,v]})()	4,4
+(()=>{let v:any=0n;return [v++,v]})()	0,1
+({valueOf(){return "3"}} as any)==3	true
+({valueOf(){throw 1}} as any)==null	false
+Object(2n)=="2"	true
+2n=="2.0"	false
+9007199254740993n>9007199254740992	true
+"x"<=2n	false
+1n<1.1	true
+-1.1< -1n	true
+1n+1	throws TypeError
++1n	throws TypeError
+2n**(-1n)	throws RangeError
+1n%0n	throws RangeError
+1n>>>1n	throws TypeError
+Symbol()+""	throws TypeError
+(()=>{let s=Symbol();return Object(s)==s})()	true
+({toString(){return "key"}} as any) in {key:0}	true
+(()=>{let s="";let k={[Symbol.toPrimitive](h){s=h;return "a"}};let o={[k as any]:1};return s})()	string
+(()=>{let n=0;const a={get x(){n++;return 1},set x(v){n++}};a.x+=2;return n})()	2
+(()=>{let x:any=0;x ||= 3;return x})()	3
+(()=>{let x:any=1;x &&=2;return x})()	2
+(()=>{let x:any=0;x ??=3;return x})()	0
+(()=>{let n=0;const x={get a(){return ++n}};return x.a?? ++n})()	1
+(()=>{const x:any={toString(){return "3"},valueOf(){return {}}};return x+4})()	34
+(()=>{let t:any={[Symbol.hasInstance](v){return v===7}};return (7 as any) instanceof t})()	true
+Boolean(0n)	false
+(-1)>>>33	2147483647
+# Generic array algorithms. 23.1.3
+Array.prototype.join.call({0:"a",1:"b",length:"2"},"-")	a-b
+Array.prototype.join.call({0:"a",2:"c",length:3},"-")	a--c
+Array.prototype.at.call({1:"b",length:2},-1)	b
+Array.prototype.push.call({length:"2"},1)	3
+Array.prototype.pop.call({1:"x",length:2})	x
+Array.prototype.shift.call({0:"a",1:"b",length:2})	a
+Array.prototype.unshift.call({length:1},"x","y")	3
+Array.prototype.slice.call("abcd",1,3)	b,c
+Object.keys(Array.prototype.slice.call({1:"b",3:"d",length:4}))	1,3
+Array.prototype.some.call({length:2},()=>true)	false
+Array.prototype.every.call({length:2},()=>false)	true
+Array.prototype.reduce.call({1:2,length:2},()=>0)	2
+Array.prototype.reduceRight.call({0:"a",1:"b",length:2},(a,b)=>a+b)	ba
+Array.prototype.reduce.call({length:3},()=>0)	throws TypeError
+Array.prototype.findIndex.call({0:3,length:2},x=>x===undefined)	1
+Array.prototype.findLastIndex.call({length:3},x=>x===undefined)	2
+Array.prototype.find.call({length:1},()=>true)	undefined
+Array.prototype.includes.call({length:2},undefined)	true
+Array.prototype.indexOf.call({length:2},undefined)	-1
+Array.prototype.lastIndexOf.call({1:2,length:4},2)	1
+Array.prototype.map.call({0:3,1:4,length:2},(x,i)=>x+i)	3,5
+Object.keys(Array.prototype.map.call({1:4,length:2},x=>x))	1
+Array.prototype.filter.call({1:4,length:2},x=>x>0)	4
+Array.prototype.flatMap.call({0:1,1:2,length:2},x=>[x,x+1])	1,2,2,3
+Array.prototype.flat.call({0:[1,2],1:[3],length:2})	1,2,3
+Array.prototype.concat.call({0:1,length:1,[Symbol.isConcatSpreadable]:true},[2,3])	1,2,3
+(()=>{let o={0:"a",length:1};return Array.prototype.concat.call(o,1)[0]===o})()	true
+[...Array.prototype.keys.call({length:3})]	0,1,2
+[...Array.prototype.values.call("ab")]	a,b
+[...Array.prototype.entries.call("ab")][1]	1,b
+Array.prototype.toSorted.call({0:"c",1:"a",2:"b",length:3})	a,b,c
+Array.prototype.toReversed.call({0:"a",1:"b",2:"c",length:3})	c,b,a
+Array.prototype.with.call({0:"a",1:"b",length:2},0,"x")	x,b
+Array.prototype.toSpliced.call({0:"a",1:"b",2:"c",length:3},1,1,"x")	a,x,c
+(()=>{let o={0:1,1:2,length:2};Array.prototype.splice.call(o,1,1,3);return [o[0],o[1]]})()	1,3
+(()=>{let o={0:"a",1:"b",2:"c",length:3};Array.prototype.copyWithin.call(o,1,0,2);return Array.from(o)})()	a,a,b
+(()=>{let o={0:"a",1:"b",length:2};Array.prototype.reverse.call(o);return Array.from(o)})()	b,a
+(()=>{let o={length:2};Array.prototype.fill.call(o,"z");return Array.from(o)})()	z,z
+(()=>{let o={0:2,1:1,length:2};Array.prototype.sort.call(o);return Array.from(o)})()	1,2
+Array.prototype.slice.call(Object.assign(Object.create({0:1}),{1:2,length:2}))	1,2
+(()=>{let o={0:1,length:1};return Array.prototype.every.call(o,(v,i,s)=>s===o)})()	true
+(()=>{let n=0;Array.prototype.forEach.call({1:3,length:4},()=>n++);return n})()	1
+Object.keys(Array.prototype.toReversed.call({length:2}))	0,1
+Array.prototype.pop.call("q")	throws TypeError
+Array.prototype.toString.call({join(){return "abc"}})	abc
+# Built-in subclasses and species. 7.3, 23, 24 and 27
+(()=>{class A extends Array{}return new A() instanceof A})()	true
+(()=>{class A extends Array{}return Array.isArray(new A(2))})()	true
+(()=>{class A extends Array{sum(){return this.reduce((a,b)=>a+b)}}return new A(1,2,3).sum()})()	6
+(()=>{class A extends Array{}return A.from([1,2]) instanceof A})()	true
+(()=>{class A extends Array{}return A.of(1) instanceof A})()	true
+(()=>{class A extends Array{}return new A(1,2).map(x=>x) instanceof A})()	true
+(()=>{class A extends Array{}return new A(1,2).filter(Boolean) instanceof A})()	true
+(()=>{class A extends Array{}return new A(1,2).slice() instanceof A})()	true
+(()=>{class A extends Array{}return new A(1,2).splice(0,1) instanceof A})()	true
+(()=>{class A extends Array{}return new A(1,2).concat([]) instanceof A})()	true
+(()=>{class A extends Array{}return new A(1,2).flatMap(x=>[x]) instanceof A})()	true
+(()=>{class A extends Array{}return new A(1,2).flat() instanceof A})()	true
+(()=>{class A extends Array{}return new A(1,2).toReversed() instanceof A})()	false
+(()=>{class A extends Array{}Object.defineProperty(A,Symbol.species,{value:Array});return new A(1,2).map(x=>x) instanceof A})()	false
+(()=>{class M extends Map{}return new M([[1,2]]) instanceof M})()	true
+(()=>{class M extends Map{get(k){return super.get(k)+1}}return new M([[1,4]]).get(1)})()	5
+(()=>{class S extends Set{}return new S([1,2]).add(3) instanceof S})()	true
+(()=>{class S extends Set{}return new S([1]).union(new Set([2])) instanceof S})()	false
+(()=>{class E extends TypeError{}return new E("m") instanceof E})()	true
+(()=>{class E extends Error{}return String(new E("x"))})()	Error: x
+(()=>{class D extends Date{}return new D(0) instanceof D})()	true
+(()=>{class R extends RegExp{}return new R("a") instanceof R})()	true
+(()=>{class N extends Number{}return new N(4) instanceof N})()	true
+(()=>{class S extends String{}return new S("hi") instanceof S})()	true
+(()=>{class B extends Boolean{}return new B(false) instanceof B})()	true
+(()=>{class T extends Uint8Array{}return new T([1,2]) instanceof T})()	true
+(()=>{class T extends Uint8Array{}return new T([1,2]).map(x=>x) instanceof T})()	true
+(()=>{class P extends Promise{}return new P(r=>r(2)) instanceof P})()	true
+(()=>{class P extends Promise{}return P.resolve(1) instanceof P})()	true
+(()=>{class P extends Promise{}return new P(r=>r(2)).then(x=>x) instanceof P})()	true
+# Evaluation order and GetValue, 7.1 and 13.15. Compound assignment makes the key once.
+(() => { const r: any[] = []; const o = { get a() { r.push("a"); return 1 }, get b() { r.push("b"); return 2 } }; const { b, a } = o; return r })()	["b","a"]	show
+(() => { const r: any[] = []; const f = (x: any) => { r.push(x); return x }; f(1) + f(2) * f(3); return r })()	[1,2,3]	show
+(() => { const r: any[] = []; const k = { toString() { r.push("k"); return "p" } }; const o: any = { p: 1 }; o[k as any] += (r.push("v"), 1); return [r, o.p] })()	[["k","v"],2]	show
+(() => { let x = 1; { let x = 2; { let x = 3 } } return x })()	1	show
+(() => { const a = [1, 2, 3, 4]; const it = a[Symbol.iterator](); it.next(); return [...it as any] })()	[2,3,4]	show
+(() => { const m = new Map([["a", 1]]); const it = m.entries(); m.set("b", 2); return [...it] })()	[["a",1],["b",2]]	show
+(() => { const a: any = [3, 2, 1]; a.sort((x: any, y: any) => { return x - y }); return Object.keys(a) })()	["0","1","2"]	show
+(() => { const s = [5, 25, 100, 1].sort(); return s })()	[1,100,25,5]	show
+(() => { const a = [{ k: 1, v: "a" }, { k: 0, v: "b" }, { k: 1, v: "c" }, { k: 0, v: "d" }]; return a.sort((x, y) => x.k - y.k).map(x => x.v).join("") })()	"bdac"	show
+(() => { const o = { valueOf() { return 5 }, toString() { return "s" } } as any; return [o * 2, o + 1, `${o}`, o > 4, o == 5, [o] + "", { [o]: 1 }] })()	[10,6,"s",true,true,"s",{s:1}]	show
+(() => { const d = new Date(0) as any; return [typeof (d + 1), typeof (d - 1), d == d.toString()] })()	["string","number",true]	show
+# ClassDefinitionEvaluation, private names and construction, 15.7
+(() => { class A { static #count = 0; static inc() { return ++A.#count } } A.inc(); return A.inc() })()	2	show
+(() => { class A { #x = 1; static read(o: any) { try { return o.#x } catch (e: any) { return e.name } } } return [A.read(new A()), A.read({})] })()	[1,"TypeError"]	show
+(() => { class A { get x() { return 1 } } const a: any = new A(); a.x = 2; return a.x })()	throws TypeError	show
+(() => { class A { m() { return "A" } } class B extends A { m() { const f = () => super.m(); return f() + "B" } } return new B().m() })()	"AB"	show
+(() => { class A { static create(this: any) { return new this() } } class B extends A { } return (B as any).create() instanceof B })()	true	show
+(() => { class A extends null { } try { new A() } catch (e: any) { return e.name } })()	"TypeError"	show
+(() => { const C = class Inner { static n = Inner.name }; return [C.n, C.name] })()	["Inner","Inner"]	show
+(() => { class P { constructor() { (this as any).t = new.target === P } } class Q extends P { } return [new P(), new Q()] })()	[{t:true},{t:false}]	show
+(() => { function F(this: any) { if (!new.target) return "no"; this.a = 1 } return [(F as any)(), new (F as any)()] })()	["no",{a:1}]	show
+(() => { const o: any = {}; Object.defineProperty(o, "x", { get() { return 5 }, configurable: true }); delete o.x; return "x" in o })()	false	show
+(() => { const o: any = Object.freeze([1, 2]); try { o.push(3) } catch (e: any) { return e.name + o.length } })()	"TypeError2"	show
+(() => { const o = Object.seal({ a: 1 }) as any; o.a = 2; try { o.b = 1 } catch (e: any) { return [o.a, e.name] } })()	[2,"TypeError"]	show
+(() => { const f = (...a: any[]) => a.length; return [f(...[1, 2], 3, ..."ab"), f(...new Set([1, 1]))] })()	[5,1]	show
+(() => { const f = ({ a, b: [c, ...d] = [9] }: any = {}) => [a, c, d]; return [f(), f({ a: 1, b: "xyz" })] })()	[[undefined,9,[]],[1,"x",["y","z"]]]	show
+# IteratorClose and generator resumption, 7.4 and 27.5
+(() => { let log = ""; const it = { [Symbol.iterator]: () => ({ next: () => ({ done: false, value: 1 }), return: () => { log += "r"; return {} } }) }; const [a] = it as any; try { for (const x of it as any) throw 1 } catch { } return log })()	"rr"	show
+(() => { let log = ""; const it: any = { [Symbol.iterator]: () => ({ next() { throw new Error("n") }, return() { log += "r"; return {} } }) }; try { for (const x of it) { } } catch (e: any) { log += e.message } return log })()	"n"	show
+(() => { function* g(): any { const x = yield* [1, 2]; return x } return [...g()] })()	[1,2]	show
+(() => { function* g(): any { try { yield 1; yield 2 } finally { yield 3 } } const i = g(); i.next(); return [i.return(9), i.next(), i.next()] })()	[{value:3,done:false},{value:9,done:true},{value:undefined,done:true}]	show
+(() => { const g = function* () { yield this } as any; return typeof g.call(1).next().value })()	"number"	show
+(() => { let i = 0; do { if (i === 2) continue; i++ } while (i < 2); return i })()	2	show
+(() => { const r = []; a: for (const x of [1, 2]) { for (const y of [1, 2]) { if (y === 2) continue a; r.push(x * 10 + y) } } return r })()	[11,21]	show
+(() => { const r: any[] = []; for (var i = 0, a = [1, 2]; i < a.length; i++) r.push(() => i); return r.map(f => f()) })()	[2,2]	show
+(() => { const r: any[] = []; for (const i of [1, 2]) r.push(() => i); return r.map(f => f()) })()	[1,2]	show
+(() => { const r: any[] = []; for (let i = 0; i < 2; r.push(() => i), i++); return r.map(f => f()) })()	[1,2]	show
+(() => { switch (3 as any) { case "3": return "s"; case 3: { let z = 1; return z } } })()	1	show
+(() => { try { return (() => { throw new TypeError("x") })() } catch (e: any) { return e instanceof TypeError && e.message } })()	"x"	show
+(() => { try { try { throw 1 } finally { throw 2 } } catch (e) { return e } })()	2	show
+(() => { l: try { return 1 } finally { break l } return 2 })()	2	show
+# Array methods, 23.1
+[1, 2, 3].map(parseInt as any)	[1,NaN,NaN]	show
+["1", "2", "3"].map(Number)	[1,2,3]	show
+[..."hello"].reverse().join("")	"olleh"	show
+[3, 1, 2].toSorted((a, b) => b - a)	[3,2,1]	show
+[[3, 4], [1, 2]].map(([a, b]) => a * b)	[12,2]	show
+Array.from({ length: 3 }).fill(0)	[0,0,0]	show
+Array.apply(null, Array(3)).length	3	show
+[1, 2, 3, 4, 5].findLastIndex(x => x % 2 == 0)	3	show
+[undefined, null, 0].map(x => x ?? "d")	["d","d",0]	show
+[1, [2, [3]]].toString()	"1,2,3"	show
+[0, 1, 2].filter(Boolean)	[1,2]	show
+[1, 2, 3].reduce((a, x, i, all) => a + x * i + all.length, 0)	17	show
+Array.prototype.slice.call({ 0: "a", 1: "b", length: 2 })	["a","b"]	show
+Array.prototype.push.call({ length: 1 } as any, "x")	2	show
+[1, 2, 3, 4].splice(-2, 1)	[3]	show
+[,].length	1	show
+[1, 2].concat([[3]] as any).length	3	show
+new Array("3" as any).length	1	show
+[1, 2, 3].indexOf("2" as any)	-1	show
+[NaN, -0].map(x => Object.is(x, NaN) || Object.is(x, -0))	[true,true]	show
+# Strings and regular expressions, 22.1 and 22.2
+"a,b,,c".split(",")	["a","b","","c"]	show
+"abc".replace(/(b)/, (m, g, i, s) => `[${m}${g}${i}${s}]`)	"a[bb1abc]c"	show
+"aaa".replace("a", () => "$1")	"$1aa"	show
+"x".codePointAt(5)	undefined	show
+"abcdef".slice(2, -1)	"cde"	show
+"tEST".charAt(0).toUpperCase() + "tEST".slice(1).toLowerCase()	"Test"	show
+"%s".concat("a")	"%sa"	show
+"a\tb\\n".length	5	show
+"abc" < "abd"	true	show
+"Z" < "a"	true	show
+"é" > "z"	true	show
+"1,234.50".replace(/[^\d.]/g, "")	"1234.50"	show
+"camelCaseString".replace(/([A-Z])/g, " $1").toLowerCase()	"camel case string"	show
+"2024-01-15".match(/(\d+)-(\d+)/)!.slice(1)	["2024","01"]	show
+"aBC".split(/(?=[A-Z])/)	["a","B","C"]	show
+"foo.bar.baz".split(".").reduceRight((a: any, k) => ({ [k]: a }), 1)	{foo:{bar:{baz:1}}}	show
+/^[\w.+-]+@\w+\.\w{2,}$/.test("foo.bar@example.com")	true	show
+/(\w+)\s\1/.exec("hello hello")!.index	0	show
+/a(?!b)/.exec("abac")!.index	2	show
+/(?<!a)b/.exec("abcb")!.index	3	show
+/[\b]/.test("\b")	true	show
+/\cJ/.test("\n")	true	show
+/a|/.exec("b")![0] === ""	true	show
+/(?:)/.source	"(?:)"	show
+/[a-z]+?$/.exec("abc")![0]	"abc"	show
+"aXbxc".split(/x/i)	["a","b","c"]	show
+"\u{1F600}x".replace(/./u, "")	"x"	show
+"\u{1F600}x".replace(/./, "").length	2	show
+# Number formatting, arithmetic and conversions, 21.1, 6.1.6 and 7.1
+(1e21 + 1).toString()	"1e+21"	show
+(123.456).toFixed(1)	"123.5"	show
+(0.5).toFixed(0)	"1"	show
+(1.45).toFixed(1)	"1.4"	show
+(-0).toFixed(2)	"0.00"	show
+(1e-10).toFixed(2)	"0.00"	show
+(12345.6789).toExponential()	"1.23456789e+4"	show
+(0).toPrecision(3)	"0.00"	show
+(1e5).toPrecision(2)	"1.0e+5"	show
+0.1 + 0.7	0.7999999999999999	show
+1.1 * 1.1	1.2100000000000002	show
+4.35 * 100	434.99999999999994	show
+1 / 0 - 1 / 0	NaN	show
+Number.MIN_VALUE / 2	0	show
+0xff + 0b11 + 0o17	273	show
+1_000_000	1000000	show
+~~-5.7	-5	show
+-7 >> 1	-4	show
+-7 >>> 28	15	show
+5 & 6 ^ 3 | 8	15	show
+2 ** 3 ** 2	512	show
+(-2) ** 2	4	show
+"5" * ("2" as any)	10	show
+"5" + 2 - 1	51	show
++[] + +{}	NaN	show
+true + true	2	show
+[] == ![]	true	show
+null == false	false	show
+"" == 0	true	show
+"0" == false	true	show
+NaN != NaN	true	show
+null + 1	1	show
+undefined + 1	NaN	show
+"b" + "a" + +"a" + "a"	"baNaNa"	show
+typeof typeof 1	"string"	show
+!!"false" == !!"true"	true	show
+[1, 2, 3] == "1,2,3"	true	show
+{} + ""	"[object Object]"	show
+# JSON serialization and internalization, 25.5
+JSON.stringify({ a: [1, , 3], u: undefined, n: null, d: -0, s: new String("x"), b: Object(false) })	"{\"a\":[1,null,3],\"n\":null,\"d\":0,\"s\":\"x\",\"b\":false}"	show
+JSON.stringify({ a: { b: { c: 1 } } }, (k, v) => k === "c" ? undefined : v)	"{\"a\":{\"b\":{}}}"	show
+JSON.stringify([new Error("x"), /a/, new Set([1])])	"[{},{},{}]"	show
+JSON.stringify("\b\f\n\r\t\"\\\u0001/")	"\"\\b\\f\\n\\r\\t\\\"\\\\\\u0001/\""	show
+JSON.stringify({ a: 1, toJSON(k: string) { return k + "!" } })	"\"!\""	show
+JSON.stringify({ x: { toJSON(k: string) { return k + "!" } } })	"{\"x\":\"x!\"}"	show
+JSON.stringify([], null, 2) + JSON.stringify({}, null, 2)	"[]{}"	show
+JSON.stringify({ a: 1 }, null, 20).length	20	show
+JSON.parse('{"__proto__":{"a":1}}').a	undefined	show
+JSON.parse("1e3")	1000	show
+JSON.parse('{"a":[{"b":1}]}', function (k, v) { return typeof v === "number" ? v + 1 : v })	{a:[{b:2}]}	show
+JSON.parse("")	throws SyntaxError	show
+JSON.parse("[1,]")	throws SyntaxError	show
+# OrdinaryOwnPropertyKeys, iterators, reflection and proxies, 10, 27 and 28
+Object.entries({ b: 1, a: 2, 1: 3 }).map(([k, v]) => k + v)	["13","b1","a2"]	show
+Object.getOwnPropertyNames(class { static a = 1; static b() { } })	["length","name","prototype","b","a"]	show
+Object.getOwnPropertyNames(function f(a: any) { })	["length","name","prototype"]	show
+Object.getOwnPropertyDescriptor({ get a() { return 1 } }, "a")!.set	undefined	show
+Object.getOwnPropertyDescriptor(class { get a() { return 1 } }.prototype, "a")!.enumerable	false	show
+Object.keys("abc")	["0","1","2"]	show
+Object.assign({ a: 1 }, { get a() { return 7 } })	{a:7}	show
+Object.is(Object.assign([1], [2]).length, 1)	true	show
+Object.entries(new Map([[1, 2]]))	[]	show
+Object.getPrototypeOf(Object.getPrototypeOf([][Symbol.iterator]())) === Iterator.prototype	true	show
+Object.groupBy("abca", c => c)	{a:["a","a"],b:["b"],c:["c"]}	show
+Reflect.has([1], 0 as any)	true	show
+Reflect.get({ get x() { return this } }, "x", 5 as any)	5	show
+Reflect.construct(function (this: any) { this.a = 1 } as any, [], Array) instanceof Array	true	show
+Reflect.ownKeys(class { static [Symbol.iterator]() { } }).length	4	show
+new Proxy({ a: 1 }, { deleteProperty: () => true, get: (t, k, r) => Reflect.get(t, k, r) }).a	1	show
+(() => { const l: any[] = []; const p: any = new Proxy({}, { set(t: any, k, v) { l.push(k); t[k] = v; return true } }); p.a = 1; p.b = 2; return l })()	["a","b"]	show
+(() => { const p: any = new Proxy({}, { set: () => false }); try { p.a = 1 } catch (e: any) { return e.name } })()	"TypeError"	show
+(() => { const l: any[] = []; const p: any = new Proxy({ a: 1, b: 2 }, { ownKeys(t) { l.push("keys"); return Reflect.ownKeys(t) }, getOwnPropertyDescriptor(t, k) { l.push(k); return Reflect.getOwnPropertyDescriptor(t, k) } }); ({ ...p }); return l })()	["keys","a","b"]	show
+# Keyed collections, 24
+new Set([3, 1, 3]).size	2	show
+[...new Set("hello")].join("")	"helo"	show
+new Map([[{}, 1]]).get({})	undefined	show
+[...new Map([[1, "a"], [2, "b"]]).keys()]	[1,2]	show
+new Map(Object.entries({ a: 1 })).get("a")	1	show
+(() => { const m = new Map(); m.set("a", 1).set("b", 2); let s = ""; m.forEach((v, k) => s += k + v); return s })()	"a1b2"	show
+# Date (UTC), Math and BigInt, 21. The host uses the VM's math results.
+new Date(2024, 0, 31, 12).getMonth()	0	show
+new Date("2024-06-15T12:00:00Z").toISOString().slice(0, 10)	"2024-06-15"	show
+new Date(Date.UTC(2024, 0, 1)).getUTCDay()	1	show
+new Date("invalid").getTime()	NaN	show
++new Date("1970-01-01T00:00:01.5Z")	1500	show
+new Date(0).toJSON()	"1970-01-01T00:00:00.000Z"	show
+Date.UTC(2024, 12, 1) === Date.UTC(2025, 0, 1)	true	show
+new Date(Date.UTC(2020, 1, 30)).getUTCDate()	1	show
+Math.max(...[1, 5, 3])	5	show
+Math.max("3" as any, 2)	3	show
+Math.round(1.4999999999999999)	2	show
+Math.round(0.49999999999999994)	0	show
+Math.round(4503599627370495.5)	4503599627370496	show
+Math.sign(-0)	-0	show
+Math.trunc("7.8" as any)	7	show
+Math.min(0, -0)	-0	show
+Math.atan(1) * 4	3.141592653589793	show
+Math.log(10)	2.302585092994046	show
+Math.pow(NaN, 0)	1	show
+10n ** 30n	1000000000000000000000000000000n	show
+-(2n ** 64n)	-18446744073709551616n	show
+BigInt(Number.MAX_SAFE_INTEGER) + 2n	9007199254740993n	show
+5n / 2n * 2n + 5n % 2n	5n	show
+0n == ("" as any)	true	show
+1n < 1.5	true	show
+2n > "1"	true	show
+BigInt("  12  ")	12n	show
+BigInt("")	0n	show
+typeof (1n + 2n)	"bigint"	show
+Number(2n ** 64n)	18446744073709552000	show
+parseInt("9007199254740993")	9007199254740992	show
+isNaN(undefined as any)	true	show
+Number.isNaN("x" as any)	false	show
+Number.isSafeInteger(2 ** 53)	false	show
+# Symbols, URI encoding and string methods, 20.4, 19.2 and 22.1
+Symbol.iterator.toString()	"Symbol(Symbol.iterator)"	show
+Symbol().description	undefined	show
+Symbol("a").toString() + String(Symbol("b"))	"Symbol(a)Symbol(b)"	show
+Object(Symbol("x")).description	"x"	show
+[Symbol.iterator].length	1	show
+(() => { const s = Symbol("k"); const o = { [s]: 1, a: 2 }; return [Object.keys(o), o[s], JSON.stringify(o)] })()	[["a"],1,"{\"a\":2}"]	show
+(() => { const o = { *[Symbol.iterator]() { yield 1; yield 2 } }; return [...o, Math.max(...o)] })()	[1,2,2]	show
+(() => { class R { static [Symbol.hasInstance](x: any) { return x === 1 } } return (1 as any) instanceof R })()	true	show
+(() => { const o = { [Symbol.toPrimitive]: () => ({}) } as any; return +o })()	throws TypeError	show
+(() => { const a: any = [1, 2]; a[Symbol.isConcatSpreadable] = false; return [0].concat(a).length })()	2	show
+(() => { const o: any = { length: 1, 0: "x", [Symbol.isConcatSpreadable]: true }; return ([] as any[]).concat(o) })()	["x"]	show
+encodeURIComponent("\ud800")	throws URIError	show
+encodeURIComponent("-_.!~*'()")	"-_.!~*'()"	show
+decodeURI("%41%2F")	"A%2F"	show
+[..."👨‍👩‍👧"].length	5	show
+"A\x42\x43".length	3	show
+"İstanbul".toLowerCase().length	9	show
+"ǆ".toUpperCase()	"Ǆ"	show
+"straße".toUpperCase()	"STRASSE"	show
+" \n\t x ".trimStart().length	2	show
+"abc".localeCompare("abd")	-1	show
+"a-b_c".split(/[-_]/)	["a","b","c"]	show
+"x".padStart(3, "")	"x"	show
+"abc".substring(NaN, 2)	"ab"	show
+"abcabc".replaceAll("b", "$&$&")	"abbcabbc"	show
+"aa".replaceAll(/a/ as any, "b")	throws TypeError	show
+"abc".at(NaN)	"a"	show
+String([1, null, [undefined, 2]])	"1,,,2"	show
+String({ toString: null, valueOf: () => 3 } as any)	"3"	show
+String(Object.create(null))	throws TypeError	show
+# Typed arrays and DataView, 23.2 and 25.3
+new Uint8Array([1, 2, 3]).reduce((a, b) => a + b)	6	show
+new Int8Array([200])[0]	-56	show
+new Uint32Array([-1])[0]	4294967295	show
+new Float64Array([1, 2]).toString()	"1,2"	show
+new Uint8Array(new Set([1, 2])).length	2	show
+(() => { const b = new ArrayBuffer(4); new Uint8Array(b).set([1, 2, 3, 4]); return new DataView(b).getUint32(0, true) })()	67305985	show
+(() => { const a = new Uint8Array([5, 1, 4]); return [a.indexOf(4), a.slice(1).length, a.includes(9), Array.from(a.entries()).length] })()	[2,2,false,3]	show
+# Reference resolution, strict assignment and abrupt completions
+globalThis.undefinedThing	undefined	show
+(undefinedThing2 as any)	throws ReferenceError	show
+typeof undefinedThing3	"undefined"	show
+(() => { "use strict"; undeclared = 1 })()	throws ReferenceError	show
+(null as any).foo	throws TypeError	show
+(undefined as any)["x"]	throws TypeError	show
+(() => { const x: any = 1; return x.foo.bar })()	throws TypeError	show
+(1 as any)()	throws TypeError	show
+new (1 as any)()	throws TypeError	show
+({} as any).f()	throws TypeError	show
+(() => { const c = 1; (c as any) = 2 })()	throws TypeError	show
+1 in ("a" as any)	throws TypeError	show
+({}) instanceof ({} as any)	throws TypeError	show
+Object.defineProperty(1 as any, "a", {})	throws TypeError	show
+new Array(1.5)	throws RangeError	show
+"a".repeat(Infinity)	throws RangeError	show
+(1).toString(1)	throws RangeError	show
+(1).toFixed(101)	throws RangeError	show
+null instanceof Object	false	show
+[1, 2, 3].includes(2, 2)	false	show
+isFinite(null as any)	true	show
+[10, 1, 3].sort(undefined)	[1,10,3]	show
+[1, 2, 3].sort(1 as any)	throws TypeError	show
+# Parameters, SetFunctionName, patterns, optional chains and holes
+(function () { return arguments.length })(...[1, 2, 3] as [])	3	show
+(function (a: any) { a = 2; return arguments[0] })(1)	1	show
+(function (a: any, a2 = a) { return a2 })(1)	1	show
+((a: any, { b } = { b: a }) => b)(3)	3	show
+(() => { var f = function () { return f.name }; return f() })()	"f"	show
+(() => { const o = { f() { }, g: () => { }, h: function () { }, ["i" + 1]: () => { }, get j() { return 1 } }; return [o.f.name, o.g.name, o.h.name, o.i1.name, Object.getOwnPropertyDescriptor(o, "j")!.get!.name] })()	["f","g","h","i1","get j"]	show
+(() => { let r = 0; const o = { set x(v: number) { r = v } }; const y = o.x = 5; return [r, y] })()	[5,5]	show
+(() => { let a = 1, b = 2, c = 3;[a, b, c] = [b, c, a]; return [a, b, c] })()	[2,3,1]	show
+(() => { const o: any = {};[o.a, o["b"], ...o.c] = [1, 2, 3, 4]; ({ x: o.d, ...o.e } = { x: 5, y: 6 } as any); return o })()	{a:1,b:2,c:[3,4],d:5,e:{y:6}}	show
+(() => { let n = 0; const f = () => { n++; return null }; f()?.x; (f() as any)?.[n++]; return n })()	2	show
+(() => { const o: any = { a: { f() { return this.v }, v: 3 } }; return [o?.a?.f(), o.a?.["f"](), (o?.a).f()] })()	[3,3,3]	show
+(() => { const a = [1, 2, 3]; delete a[1]; return [a.length, 1 in a, a.indexOf(undefined as any)] })()	[3,false,-1]	show
+(() => { const a = [1, 2, 3]; a.length = 5; return a.map(() => 1) })()	[1,1,1,undefined,undefined]	show
+(() => { const a: any = []; a[3] = 1; return [a.length, a.findIndex((x: any) => x === undefined), a.every((x: any) => x === 1)] })()	[4,0,true]	show
+(() => { const a: any = []; a["5"] = 1; a["05"] = 2; a[-1] = 3; return [a.length, Object.keys(a)] })()	[6,["5","05","-1"]]	show
+(() => { var x = 1; function f() { return x; var x = 2 } return f() })()	undefined	show
+(() => { return typeof g; function g() { } })()	"function"	show
+# Structured clone and error objects
+(() => { const d = structuredClone(new Map([["a", { b: [1n] }]])); return d.get("a") })()	{b:[1n]}	show
+(() => { const o: any = { a: 1 }; o.self = o; const c = structuredClone(o); return c.self === c && c !== o })()	true	show
+(() => { const e = new Error("m", { cause: new TypeError("c") }); return [(e.cause as any).name, Object.keys(e), e.toString()] })()	["TypeError",[],"Error: m"]	show
+(() => { class E extends Error { constructor() { super("z") } } const e = new E(); return [e.name, e.constructor.name, String(e), Object.prototype.toString.call(e)] })()	["Error","E","Error: z","[object Error]"]	show
+# RegExp RepeatMatcher, RegExpBuiltinExec and GetSubstitution. ECMA-262 22.2.2, 22.2.7, 22.1.3
+/^([🍒a]+)🍒$/u.exec("a🍒🍒")![1]	a🍒
+/(?<=b([a-c]{1,4}?))x/.exec("bacx")![1]	ac
+"qq".replace(/(q)/,"$00-$01")	$00-qq
+/\p{Sc}/u.test("\u20c1")	true
+# ArrayBuffer, DataView and integer-indexed exotic objects. ECMA-262 25.1, 25.3, 10.4.5 and 23.2
+(()=>{let b=new ArrayBuffer(6,{maxByteLength:10}),v=new Uint16Array(b,2),w=new Uint16Array(b,2,2);w[1]=0x9909;b.resize(5);let a=[v.length,w.length,w.byteOffset];b.resize(8);return [...a,v.length,w[1]]})()	1,0,0,3,9
+(()=>{let b=new ArrayBuffer(1,{maxByteLength:8});new Uint8Array(b)[0]=42;let c=b.transfer(2);return [b.detached,b.byteLength,c.maxByteLength,...new Uint8Array(c)]})()	true,0,8,42,0
+(()=>{let b=new ArrayBuffer(4),v=new DataView(b);v.setUint16(0,{valueOf(){b.transfer();return 3}} as any)})()	throws TypeError
+(()=>{let b=new ArrayBuffer(1,{maxByteLength:3}),v=new Uint8Array(b);v[2]={valueOf(){b.resize(3);return 17}} as any;return v})()	0,0,17
+(()=>{let v=new Uint8Array([9,3,1]);Object.defineProperty(v,"length",{value:0});v.set(v.subarray(0,2),1);return v.join("-")})()	9-9-3
+(()=>{let v=new Uint8Array(1);return [Reflect.set(v,"-0",2),Reflect.defineProperty(v,"-0",{value:1}),Reflect.defineProperty(v,"01",{value:4}),Object.getOwnPropertyNames(v)]})()	true,false,true,0,01
+# Iterator helpers and IteratorZip. ECMA-262 27.1.3
+(()=>{let n=0;let it={return(){n++;return {}},next(){return {done:true}}};try{Iterator.prototype.map.call(it,3)}catch{}return n})()	1
+Iterator.zip([[1],[2,3]],{mode:"longest",padding:[7]}).toArray()	[[1,2],[7,3]]	show
+Iterator.from([8,9,10]).windows(2).toArray()	[[8,9],[9,10]]	show
+# DisposableStack and AsyncDisposableStack. ECMA-262 27.3 and 27.4
+(()=>{let s=new DisposableStack(),r="";s.adopt("a",x=>r+=x);s.defer(()=>r+="b");s.move().dispose();return [s.disposed,r]})()	true,ba
+(async()=>{let s=new AsyncDisposableStack(),r="";s.defer(()=>{r+="a"});s.defer(async()=>{await 0;r+="b"});await s.disposeAsync();return r})()	ba
+# Uint8Array text conversions. ECMA-262 23.3
+Uint8Array.fromBase64("_w",{alphabet:"base64url"}).toHex()	ff
+Uint8Array.fromBase64("Qf==",{lastChunkHandling:"strict"})	throws SyntaxError
+(()=>{let a=new Uint8Array(2);try{a.setFromHex("abz0")}catch{}return a.toHex()})()	ab00
+# Function objects and generators. ECMA-262 10.2.4, 20.2 and 27.6–27.10
+(()=>{let d=Object.getOwnPropertyDescriptor(Function.prototype,"caller")!;return [d.get===d.set,d.get===Object.getOwnPropertyDescriptor(arguments,"callee")!.get,Object.isFrozen(d.get)]})()	true,true,true
+(()=>{function* a(){yield 4}function* b(){yield 9}return a().next.call(b()).value})()	9
+(()=>{let g=async function*(){};return [g.constructor.name,Object.getPrototypeOf(g.prototype).constructor===Object.getPrototypeOf(g)]})()	AsyncGeneratorFunction,true
+Object.getPrototypeOf(async()=>{}).constructor("return 0")	throws EvalError
+Function.prototype.call(null)	undefined
+# Generator delegation. ECMA-262 15.5.5
+(()=>{let r={done:false,get value(){throw 2}};function* pass(){yield* {[Symbol.iterator](){return {next(){return r}}}} as any}return pass().next()===r})()	true
+# Array and Promise creation. ECMA-262 23.1.2 and 27.5.4, Await Dictionary 27.2.4
+(async()=>{let r=await Array.fromAsync.call(class Result{},[Promise.resolve(3)]) as any;return [r.constructor.name,r[0],r.length]})()	Result,3,1
+(async()=>{let r=await Promise.allKeyed({b:Promise.resolve(1),a:2});return [Object.getPrototypeOf(r)===null,Object.keys(r)]})()	true,b,a
+(()=>{const p=Promise.resolve(3);return Promise.try(()=>p)===p})()	true
+# Objects, errors and primitive conversions. ECMA-262 20.1, 20.5 and B.2.2
+(()=>{let x:any={};x.__defineGetter__("n",()=>4);return [x.n,x.__lookupGetter__("n").name]})()	4,
+(()=>{let e=new Error("note");e.stack="hidden";return [Error.isError(e),Error.isError(Object.create(e)),e.stack]})()	true,false,hidden
+# JSON and keyed collections. ECMA-262 25.5, 24.1 and 24.3
+JSON.stringify({x:JSON.rawJSON("4e+2")})	{"x":4e+2}
+(()=>{const m=new Map();m.getOrInsertComputed(-0,k=>{m.set(k,2);return 7});return [m.size,m.get(0)]})()	1,7
+# Date and Math. ECMA-262 21.4 and 21.3
+(()=>{let d=new Date(NaN);let r=d.setMonth({valueOf(){return d.setTime(7)}} as any);return [r,d.getTime()]})()	NaN,7
+Math.sumPrecise([1e90,1,2,-1e90])	3
+Math.f16round(2049)	2048
+# Array sorting and the intrinsic Object string conversion. ECMA-262 23.1.3.30 and 23.1.3.36
+(()=>{let o={length:1,get 0(){throw 17}};return Array.prototype.sort.call(o)===o})()	true
+(()=>{delete (Object.prototype as any).toString;return Array.prototype.toString.call({})})()	[object Object]
+# GetPrototypeFromConstructor and GetFunctionRealm. ECMA-262 10.1.14 and 7.3.24
+(()=>{const r=Proxy.revocable(function(){},{get(){r.revoke();return 7}});return Reflect.construct(Array,[],r.proxy)})()	throws TypeError
+# Legacy RegExp and Date methods. ECMA-262 B.2.3 and B.2.4
+(()=>{let r=/a/g;r.lastIndex=2;r.compile("b","y");return [r.lastIndex,r.test("bc")]})()	0,true
+(()=>{let d=new Date(0);d.setYear(77);return d.getUTCFullYear()})()	1977
+# EvaluateImportCall and super property references. ECMA-262 13.3.10.2 and 13.3.7
+(async()=>{let seen="";try{await import("./absent",{with:{get mode(){seen+="m";return 3},get other(){seen+="o";return "x"}}} as any)}catch(e){return [seen,e instanceof TypeError].join()}})()	mo,true
+(()=>{const o={__proto__:{x:5},get(k:any){return super[k]}};return o.get({toString(){Object.setPrototypeOf(o,{x:8});return "x"}})})()	5
+# Tail position and protected calls. ECMA-262 15.10
+(()=>{function down(n:number):number{return n===0?3:down(n-1)}return down(15000)})()	3
+(()=>{function bad(){throw 9}function caught(){try{return bad()}catch(e){return e}}return caught()})()	9
+# Async generator delegation. ECMA-262 15.5.5
+(async()=>{let token=Promise.resolve(6);async function* pass(){yield* {[Symbol.asyncIterator](){return {next(){return {value:token,done:false}}}}} as any}return (await pass().next()).value===token})()	true
+# PrivateMethodOrAccessorAdd and PrivateGet. ECMA-262 7.3.28 and 7.3.30
+(()=>{class A{set #v(x:number){}get(){return this.#v}}return new A().get()})()	throws TypeError
+(()=>{const shared={};class A{constructor(){return shared}}class B extends A{#read(){return 2}}new B();new B()})()	throws TypeError
+# CreatePerIterationEnvironment. ECMA-262 14.7.4.4
+(()=>{let peek=()=>0;for(let n=1,f=peek=()=>n;++n<3;){}return peek()})()	1
+# PropertyDefinitionEvaluation and ClassDefinitionEvaluation. ECMA-262 13.2.5 and 15.7.14
+Object.getPrototypeOf({__proto__:function(){}}).name===""	true
+(()=>{const k=Symbol("slot");const o={[k]:class{static seen=this.name}};return o[k].seen})()	[slot]
+# Object initializers. ECMA-262 13.2.5.1
+({__proto__:null,["__proto__"]:12}).__proto__	12

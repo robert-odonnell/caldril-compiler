@@ -1,0 +1,9 @@
+ok Game of Life > empty matrix
+ok Game of Life > live cells with zero live neighbors die
+ok Game of Life > live cells with only one live neighbor die
+ok Game of Life > live cells with two live neighbors stay alive
+ok Game of Life > live cells with three live neighbors stay alive
+ok Game of Life > dead cells with three live neighbors become alive
+ok Game of Life > live cells with four or more neighbors die
+ok Game of Life > bigger matrix
+8 passed, 0 failed

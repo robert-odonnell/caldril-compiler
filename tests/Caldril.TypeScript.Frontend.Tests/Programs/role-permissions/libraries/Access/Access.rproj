@@ -1,0 +1,4 @@
+module: Access
+language: typescript
+files:
+  permissions.ts

@@ -1,0 +1,8 @@
+ok Bottle Song > verse > single verse > first generic verse
+ok Bottle Song > verse > single verse > last generic verse
+ok Bottle Song > verse > single verse > verse with 2 bottles
+ok Bottle Song > verse > single verse > verse with 1 bottle
+ok Bottle Song > lyrics > multiple verses > first two verses
+ok Bottle Song > lyrics > multiple verses > last three verses
+ok Bottle Song > lyrics > multiple verses > all verses
+7 passed, 0 failed

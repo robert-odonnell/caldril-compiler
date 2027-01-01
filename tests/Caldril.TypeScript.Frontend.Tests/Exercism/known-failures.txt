@@ -1,0 +1,5 @@
+# Exercism TypeScript projects that fail to compile or print expected.txt on the native VM.
+# Each line records the first cause as <exercise>: <cause>. Re-record with RILL_TEST_TIER=all RILL_TS_EXERCISM_RECORD=1.
+nth-prime: budget: instruction budget 1000000000 exhausted
+palindrome-products: budget: instruction budget 1000000000 exhausted
+pythagorean-triplet: budget: instruction budget 1000000000 exhausted

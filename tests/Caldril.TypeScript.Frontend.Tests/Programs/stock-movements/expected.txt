@@ -1,0 +1,28 @@
+ink receive 15: posted
+  hand 0->15, held 0->0
+ink reserve 12: posted
+  hand 15->15, held 0->12
+paper receive 25: posted
+  hand 0->25, held 0->0
+ink reserve 5: short stock
+  hand 15->15, held 12->12
+ink release 4: posted
+  hand 15->15, held 12->8
+ink ship 8: posted
+  hand 15->7, held 8->0
+ink ship 1: short reservation
+  hand 7->7, held 0->0
+paper reserve 20: posted
+  hand 25->25, held 0->20
+paper release 21: short reservation
+  hand 25->25, held 20->20
+tape receive -2: invalid quantity
+  hand 0->0, held 0->0
+paper release 5: posted
+  hand 25->25, held 20->15
+paper ship 15: posted
+  hand 25->10, held 15->0
+ink available 7
+paper available 10
+tape available 0
+available units 17

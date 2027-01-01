@@ -1,0 +1,10 @@
+module: PokerHands
+language: typescript
+main: main.ts
+files:
+  main.ts
+  cards.ts
+  combinatorics.ts
+  evaluate.ts
+  showdown.ts
+  census.ts

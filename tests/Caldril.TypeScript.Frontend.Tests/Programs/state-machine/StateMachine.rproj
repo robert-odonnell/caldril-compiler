@@ -1,0 +1,7 @@
+module: StateMachine
+language: typescript
+main: main.ts
+files:
+  main.ts
+  order.ts
+  machine.ts

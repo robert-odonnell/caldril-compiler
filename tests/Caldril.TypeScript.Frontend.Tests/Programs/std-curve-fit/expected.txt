@@ -1,0 +1,40 @@
+-- linear systems
+three equations: x = 2.000000 3.000000 -1.000000; A x = b within 1e-9: true
+zero in the corner: x = 1.000000 2.000000 3.000000; A x = b within 1e-9: true
+Hilbert matrix of 4: x = 1.000000 1.000000 1.000000 1.000000; A x = b within 1e-9: true
+third row = first + second: SingularSystemError: singular system: no pivot in column 3 of 3
+-- a cubic recovered from eight exact points
+given  2.000000 x^3 - 3.000000 x^2 + 0.500000 x + 7.000000
+fitted 2.000000 x^3 - 3.000000 x^2 + 0.500000 x + 7.000000
+R^2 1.000000, standard error 0.0000; largest residual below 1e-9: true
+a line through the same points: 17.5000 x - 2.0000; R^2 0.844079, standard error 19.8997
+-- a noisy line, against the closed form
+fitted 1.967358 x + 3.187375; R^2 0.997837, standard error 0.3464
+closed form: slope 1.967358, intercept 3.187375; agrees within 1e-9: true
+residuals sum to zero within 1e-9: true
+-- a thrown ball: height in metres every quarter second
+fitted -4.9068 x^2 + 12.0050 x + 1.4975; R^2 0.999998, standard error 0.0035
+launched from 1.50 m at 12.01 m/s; g = 9.81 m/s^2
+apex 8.84 m at 1.223 s, where the slope is 0.000000
+residuals in cm: 0.3 -0.2 -0.3 -0.1 0.4 0.3 -0.5 0.1 0.0
+-- exponential growth and decay
+exact data from 3 e^(0.4 x): fitted 3.000000 e^(0.400000 x); R^2 1.000000, standard error 0.0000
+counts every 10 minutes: fitted 999.99192 e^(-0.02304 x); R^2 1.000000, standard error 0.1405
+half-life 30.09 minutes; after an hour 251.0 counts, after two 63.0
+-- a power law: orbital period in years against distance in au
+fitted 1.0003 x^1.4997; R^2 1.000000, standard error 0.0117
+Kepler's exponent is 1.5: off by 0.0003
+largest miss: Neptune, by 0.020 years
+Ceres at 2.77 au: 4.61 years; Pluto at 39.48 au: 247.9
+-- which model for the decay counts?
+line        : R^2 0.962621, standard error 57.2234
+parabola    : R^2 0.999446, standard error 7.7919
+cubic       : R^2 0.999995, standard error 0.8545
+exponential : R^2 1.000000, standard error 0.1405
+power law   : FitError: decay: x of point 1 is not positive, so it has no logarithm
+-- fits that are refused
+a line through two columns of points: 2.0000 x + 0.5000
+a parabola through them: SingularSystemError: singular system: no pivot in column 3 of 3
+a cubic through the ball's first three points: FitError: three points: degree 3 needs 4 points, there are 3
+an exponential through a zero: FitError: dip: y of point 3 is not positive, so it has no logarithm
+a degree of 1.5: FitError: ball: a degree of 1.5 is not possible

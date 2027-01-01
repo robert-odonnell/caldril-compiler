@@ -1,0 +1,7 @@
+module: PreferenceCount
+language: typescript
+main: main.ts
+files:
+  main.ts
+  ballots.ts
+  table.ts

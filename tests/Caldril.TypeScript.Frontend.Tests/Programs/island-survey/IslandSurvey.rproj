@@ -1,0 +1,7 @@
+module: IslandSurvey
+language: typescript
+main: main.ts
+files:
+  main.ts
+  groups.ts
+  inlets.ts

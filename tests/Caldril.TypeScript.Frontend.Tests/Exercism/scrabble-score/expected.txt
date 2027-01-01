@@ -1,0 +1,7 @@
+ok Scrabble > scores an empty word as zero
+ok Scrabble > scores a null as zero
+ok Scrabble > scores a very short word
+ok Scrabble > scores the word by the number of letters
+ok Scrabble > scores more complicated words with more
+ok Scrabble > scores case insensitive words
+6 passed, 0 failed

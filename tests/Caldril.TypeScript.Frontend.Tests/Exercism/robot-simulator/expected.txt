@@ -1,0 +1,23 @@
+ok Robot > Create robot > facing north by default
+ok Robot > Create robot > facing east
+ok Robot > Create robot > facing west, at origin
+ok Robot > Create robot > at negative position facing south
+ok Robot > Create robot > invalid robot bearing
+ok Robot > Rotating clockwise > changes north to east
+ok Robot > Rotating clockwise > changes east to south
+ok Robot > Rotating clockwise > changes south to west
+ok Robot > Rotating clockwise > changes west to north
+ok Robot > Rotating counter-clockwise > changes north to west
+ok Robot > Rotating counter-clockwise > changes west to south
+ok Robot > Rotating counter-clockwise > changes south to east
+ok Robot > Rotating counter-clockwise > changes east to north
+ok Robot > Moving forward one > advance when facing north
+ok Robot > Moving forward one > advance when facing south
+ok Robot > Moving forward one > advance when facing east
+ok Robot > Moving forward one > advance when facing west
+ok Robot > Follow series of instructions > moving east and north from README
+ok Robot > Follow series of instructions > moving west and north
+ok Robot > Follow series of instructions > moving west and south
+ok Robot > Follow series of instructions > moving east and north
+ok Robot > Follow series of instructions > instruct many robots
+22 passed, 0 failed

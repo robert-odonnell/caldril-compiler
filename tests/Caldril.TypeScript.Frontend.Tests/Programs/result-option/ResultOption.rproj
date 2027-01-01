@@ -1,0 +1,8 @@
+module: ResultOption
+language: typescript
+main: main.ts
+files:
+  main.ts
+  option.ts
+  result.ts
+  parsing.ts

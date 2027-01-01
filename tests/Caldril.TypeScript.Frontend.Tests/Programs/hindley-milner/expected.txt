@@ -1,0 +1,44 @@
+-- principal types
+fun x -> x                                                  : 'a -> 'a
+fun x y -> x                                                : 'a -> 'b -> 'a
+fun f g x -> f (g x)                                        : ('a -> 'b) -> ('c -> 'a) -> 'c -> 'b
+fun f x y -> f y x                                          : ('a -> 'b -> 'c) -> 'b -> 'a -> 'c
+fun x y z -> x z (y z)                                      : ('a -> 'b -> 'c) -> ('a -> 'b) -> 'a -> 'c
+fun f x y -> f (x, y)                                       : ('a * 'b -> 'c) -> 'a -> 'b -> 'c
+fun f p -> f (fst p) (snd p)                                : ('a -> 'b -> 'c) -> 'a * 'b -> 'c
+fun p -> (snd p, fst p)                                     : 'a * 'b -> 'b * 'a
+fun x y -> x = y                                            : 'a -> 'a -> bool
+[1; 2; 3]                                                   : int list
+[]                                                          : 'a list
+[fun x -> x + 1; fun y -> y * 2]                            : (int -> int) list
+fun x -> [[x]]                                              : 'a -> 'a list list
+fun x -> (x, (x, [x]))                                      : 'a -> 'a * ('a * 'a list)
+let id = fun x -> x in (id 1, id true)                      : int * bool
+let pair x y = (x, y) in pair 1                             : 'a -> int * 'a
+let twice f x = f (f x) in twice                            : ('a -> 'a) -> 'a -> 'a
+let twice f x = f (f x) in twice (fun n -> n + 1) 0         : int
+let compose f g x = f (g x) in compose not (fun n -> n < 3) : int -> bool
+let rec fact                                                : int
+let rec map                                                 : ('a -> 'b) -> 'a list -> 'b list
+let rec fold                                                : ('a -> 'b -> 'a) -> 'a -> 'b list -> 'a
+let rec filter                                              : ('a -> bool) -> 'a list -> 'a list
+let rec zip                                                 : 'a list -> 'b list -> ('a * 'b) list
+length, used at two types                                   : int * int
+-- rejected
+1 + true                   MismatchError: application: expected bool -> 'a, found int -> int
+if 1 then 2 else 3         MismatchError: condition of if: expected bool, found int
+if true then 1 else false  MismatchError: branches of if: expected int, found bool
+[1; true]                  MismatchError: application: expected bool list -> 'a, found int list -> int list
+1 2                        MismatchError: application: expected int -> 'a, found int
+fun f -> (f 1, f true)     MismatchError: application: expected bool -> 'a, found int -> 'b
+fun x -> x x               InfiniteTypeError: application: 'a would have to equal 'a -> 'b
+let rec f x = f in f       InfiniteTypeError: recursive definition of f: 'a would have to equal 'b -> 'a
+let x = 5 in y + x         UnboundVariableError: 'y' at column 14 is not bound
+if true then [] else 1     MismatchError: branches of if: expected 'a list, found int
+fun -> x                   ParseError: expected a name but found '->' at column 5
+let x = in x               ParseError: expected an expression but found 'in' at column 9
+(1, 2                      ParseError: expected ')' but found end of input at column 6
+if x then 1                ParseError: expected 'else' but found end of input at column 12
+3 $ 4                      ParseError: unexpected character '$' at column 3
+12ab + 1                   ParseError: malformed number '12ab' at column 1
+25 typed; 16 rejected, 6 of them by the parser; 253 type variables created

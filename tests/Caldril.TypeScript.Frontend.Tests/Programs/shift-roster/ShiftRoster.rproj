@@ -1,0 +1,9 @@
+module: ShiftRoster
+language: typescript
+main: main.ts
+files:
+  main.ts
+  model.ts
+  rules.ts
+  assigner.ts
+  swaps.ts

@@ -1,0 +1,7 @@
+module: BitFields
+language: typescript
+main: main.ts
+files:
+  main.ts
+  bitset.ts
+  checksum.ts

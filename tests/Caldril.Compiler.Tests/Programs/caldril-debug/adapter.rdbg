@@ -1,0 +1,10 @@
+rdbg 3
+module adapter
+bytes a278f6cef57abdc8db0545fa72dcafcb2f5f68162168be817228b03838c565f9
+fn 0 add
+  arg 0 a
+  arg 1 b
+  let 2 sum
+fn 1 main
+  mut 0 total
+  mut 1 index

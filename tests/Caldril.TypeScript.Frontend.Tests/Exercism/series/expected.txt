@@ -1,0 +1,12 @@
+ok Series > slices of one from one
+ok Series > slices of one from two
+ok Series > slices of two
+ok Series > slices of two overlap
+ok Series > slices can include duplicates
+ok Series > slices of long series
+ok Series > slice length is too large
+ok Series > slice length is way too large
+ok Series > slice length cannot be zero
+ok Series > slice length cannot be negative
+ok Series > empty series is invalid
+11 passed, 0 failed

@@ -1,0 +1,6 @@
+ok Sieve > no primes under two
+ok Sieve > find first prime
+ok Sieve > find primes up to 10
+ok Sieve > limit is prime
+ok Sieve > find primes up to 1000
+5 passed, 0 failed

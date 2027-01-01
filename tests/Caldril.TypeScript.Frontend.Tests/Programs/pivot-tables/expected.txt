@@ -1,0 +1,57 @@
+40 sales read into columns of string date, region, rep, product; number units, price; boolean returned
+the first rows, with revenue and quarter derived:
+  date        region  rep    product  units   price  returned   revenue  quarter
+  ----------  ------  -----  -------  -----  ------  --------  --------  -------
+  2026-01-09  West    Novak  HS-04       30   55.00  yes       1,650.00  Q1
+  2026-01-11  West    Novak  HS-04        5   55.00  no          275.00  Q1
+  2026-01-20  South   Varga  MN-03        4  189.00  yes         756.00  Q1
+kept sales of 40 units or more, by region and then falling revenue (7 rows):
+  region  rep     product  units   revenue
+  ------  ------  -------  -----  --------
+  East    Brandt  CB-05      180  1,350.00
+  East    Brandt  MS-02       75  1,312.50
+  South   Varga   CB-05       90    675.00
+  South   Santos  CB-05       60    450.00
+  South   Santos  CB-05       60    450.00
+  West    Novak   CB-05       90    562.50
+  West    Novak   CB-05       45    337.50
+by region:
+  region  sales  units    revenue  mean price  least  most  median sale  reps
+  ------  -----  -----  ---------  ----------  -----  ----  -----------  ----
+  East        9    411  10,080.50       53.86      6   180     1,195.00     2
+  North       8    160   6,503.50       57.13      4    60       379.50     2
+  South      11    296   9,628.50       89.36      4    90       756.00     2
+  West       12    264   8,737.75       57.10      5    90       594.00     2
+joined to the product list (3 sales of unlisted products), by category:
+  category    products    revenue    margin  margin %
+  ----------  --------  ---------  --------  --------
+  Input              2  11,480.50  3,936.50      34.3
+  Display            1   9,279.00  2,179.00      23.5
+  Audio              1   8,198.75  2,843.75      34.7
+  Cables             1   4,200.00  2,737.50      65.2
+  (unlisted)         1   1,792.00  1,792.00     100.0
+sum(revenue) by region and category:
+         (unlisted)     Audio    Cables   Display      Input        all
+  -----  ----------  --------  --------  --------  ---------  ---------
+  East            -  1,195.00  1,350.00  1,134.00   6,401.50  10,080.50
+  North      640.00  1,792.50    375.00  2,154.00   1,542.00   6,503.50
+  South           -  1,792.50  1,575.00  4,857.00   1,404.00   9,628.50
+  West     1,152.00  3,418.75    900.00  1,134.00   2,133.00   8,737.75
+  all      1,792.00  8,198.75  4,200.00  9,279.00  11,480.50  34,950.25
+count(units) by quarter and returned:
+       false  true  all
+  ---  -----  ----  ---
+  Q1      17     4   21
+  Q2      18     1   19
+  all     35     5   40
+revenue 34950.25 over all rows, 34950.25 by region, 34950.25 by category
+the pivot has 34950.25 in its corner, 34950.25 over its rows, 34950.25 over its columns; all six equal: true
+sales counted by region, and twice in the count pivot: 40, 40, 40
+median sale 661.25; margin 13488.75, by category 13488.75, on listed products 11696.75
+a missing sort column: UnknownColumnError: there is no column "reigon" among category, products, revenue, margin
+the sum of a text column: ColumnTypeError: sum cannot use column "rep": it holds strings, not numbers
+a flag read as a number: ColumnTypeError: numbers() cannot use column "returned": it holds booleans, not numbers
+a short row: RowFormatError at line 4: 1 fields where the header has 2
+a bad number: RowFormatError at line 3: "1o" in column "qty" is not a number
+a bad flag: RowFormatError at line 3: "maybe" in column "sold" is neither true nor false
+the count of a text column: no error

@@ -1,0 +1,8 @@
+module: TermEmulator
+language: typescript
+main: main.ts
+files:
+  main.ts
+  cells.ts
+  parser.ts
+  screen.ts

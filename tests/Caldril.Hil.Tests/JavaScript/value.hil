@@ -1,0 +1,12 @@
+module value.js  (a script)
+
+start @value  (not strict)  @1
+  statement value 1  @1
+  statement value undefined  @2
+  if true  @2
+    scope  @2
+      function @later  @2
+      statement value 2  @2
+      publish @later  @2
+
+func @later() -> void  (not strict)  @2

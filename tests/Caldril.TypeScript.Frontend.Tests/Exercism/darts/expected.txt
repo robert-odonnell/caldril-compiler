@@ -1,0 +1,14 @@
+ok Darts > Missed target
+ok Darts > On the outer circle
+ok Darts > On the middle circle
+ok Darts > On the inner circle
+ok Darts > Exactly on centre
+ok Darts > Near the centre
+ok Darts > Just within the inner circle
+ok Darts > Just outside the inner circle
+ok Darts > Just within the middle circle
+ok Darts > Just outside the middle circle
+ok Darts > Just within the outer circle
+ok Darts > Just outside the outer circle
+ok Darts > Asymmetric position between the inner and middle circles
+13 passed, 0 failed

@@ -1,0 +1,8 @@
+module: EventLedger
+language: typescript
+main: main.ts
+files:
+  main.ts
+  events.ts
+  account.ts
+  store.ts

@@ -1,0 +1,23 @@
+query title:"red kite" (tag:birds)
+1 word [title]
+6 separator [:]
+7 phrase [red kite]
+18 separator [(]
+19 word [tag]
+22 separator [:]
+23 word [birds]
+28 separator [)]
+search terms: 4
+query   "say \"hello\"" OR ""
+3 phrase [say "hello"]
+19 word [OR]
+22 phrase []
+search terms: 3
+query north-east	2026
+1 word [north-east]
+12 word [2026]
+search terms: 2
+query "open phrase
+unfinished phrase at 1
+query "last slash\
+unfinished escape at 12

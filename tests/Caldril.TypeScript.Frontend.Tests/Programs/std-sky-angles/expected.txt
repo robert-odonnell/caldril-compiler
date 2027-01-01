@@ -1,0 +1,56 @@
+-- arcs of known length on a sphere of radius 6371 km
+a quarter of the equator: 10007.543 km; pi R / 2 = 10007.543
+pole to pole: 20015.087 km; pi R = 20015.087
+10N 20E to its antipode 10S 160W: 20015.087 km
+one minute of latitude: 1.8532 km; a nautical mile is 1.852 km
+the pole named by two longitudes: 0.000 km apart
+-- routes
+from       to              km     nmi  leave      arrive     back
+London     New York    5540.0  2991.4  287.9 WNW  231.4 SW   051.4 NE
+London     Tokyo       9591.6  5179.0  031.4 NNE  156.5 SSE  336.5 NNW
+Sydney     Singapore   6294.3  3398.6  298.6 WNW  313.2 NW   133.2 SE
+Nairobi    Singapore   7462.4  4029.4  088.0 E    088.0 E    268.0 W
+Reykjavik  Tokyo       8839.1  4772.7  014.5 NNE  172.2 S    352.2 N
+New York   Sydney     16013.5  8646.6  266.0 W    245.8 WSW  065.8 ENE
+the same length both ways: true; the law of cosines agrees within a metre: true
+-- a route symmetric about the Greenwich meridian: 40N 30W to 40N 30E
+leave on 069.6 ENE, arrive on 110.4 ESE; the two bearings sum to 180.000000
+midpoint 44d05.7'N 000d00.0'E, at latitude 44.0953; the circle's vertex is at 44.0953
+great circle 5008.4 km; along the parallel 5110.8 km
+-- sailing the great circle from London to Tokyo
+51d28.2'N 000d27.3'W to 35d33.0'N 139d46.8'E: 9591.6 km
+  1/4  67d21.0'N 029d23.9'E  2397.9 km out, 7193.7 km to go on 057.5 ENE
+  2/4  69d06.7'N 089d49.1'E  4795.8 km out, 4795.8 km to go on 114.3 ESE
+  3/4  54d34.5'N 125d06.8'E  7193.7 km out, 2397.9 km to go on 145.9 SE
+landfall within a metre of Tokyo: true; the midpoint formula agrees with 2/4: true
+-- off the track
+equator eastwards, 30N 45E: 3335.848 km to the left, 5003.772 km along
+equator eastwards, 20S 10E: 2223.899 km to the right, 1111.949 km along
+London to New York, Reykjavik: 1148.531 km to the right, 1516.003 km along
+London to New York, its midpoint: 0.000 km on it, 2770.006 km along
+-- positions as text
+written and read back unchanged: true
+33d56.4'S 151d10.5'E is -33.9400 151.1750
+CoordinateError: '91d00.0'N': out of range: at most 90 degrees, and minutes below 60
+CoordinateError: '000d27.7'X': the letter is E or W
+CoordinateError: '51d2x.6'N': degrees are whole digits and minutes are digits with at most one point
+CoordinateError: '51d60.0'N': out of range: at most 90 degrees, and minutes below 60
+CoordinateError: '51d28.6'N': expected a latitude, a space and a longitude
+CoordinateError: '51.28d6'N': degrees are whole digits and minutes are digits with at most one point
+-- the sun at noon, and the length of the day
+latitude   December solstice   equinox             June solstice
+   0.00    66.56  12.00 h      90.00  12.00 h      66.56  12.00 h
+  23.44    43.12  10.56 h      66.56  12.00 h      90.00  13.44 h
+  51.47    15.09   7.60 h      38.53  12.00 h      61.97  16.40 h
+  60.00     6.56   5.51 h      30.00  12.00 h      53.44  18.49 h
+  70.00    -3.44   no day      20.00  12.00 h      43.44  all day
+ -33.94    79.50  14.26 h      56.06  12.00 h      32.62   9.74 h
+the noon rule agrees with the general formula: true
+-- London on the June solstice
+00:00  -15.09  000.0 N
+04:00    1.46  052.6 NE
+08:00   36.65  098.0 E
+12:00   61.97  180.0 S
+16:00   36.65  262.0 W
+20:00    1.46  307.4 NW
+sunrise on 050.3 NE, sunset on 309.7 NW, 16.40 hours apart

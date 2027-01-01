@@ -1,0 +1,8 @@
+module: GraphSearch
+language: typescript
+main: main.ts
+files:
+  main.ts
+  graph.ts
+  search.ts
+  paths.ts

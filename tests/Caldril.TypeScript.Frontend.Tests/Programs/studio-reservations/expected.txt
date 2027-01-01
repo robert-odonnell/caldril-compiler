@@ -1,0 +1,14 @@
+Keel booked blue 9-12 (#1)
+Björk booked red 9-13 (#2)
+Harbour booked blue 12-14 (#3)
+Silt waitlisted
+9-12 blue: Keel
+9-13 red: Björk
+12-14 blue: Harbour
+release #1 true
+Silt booked blue 10-12 (#4)
+Oar booked red 13-15 (#5)
+9-13 red: Björk
+10-12 blue: Silt
+12-14 blue: Harbour
+13-15 red: Oar

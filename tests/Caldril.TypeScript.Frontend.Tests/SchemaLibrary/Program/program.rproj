@@ -1,0 +1,6 @@
+# A program that uses the schema library beside it.
+module: SchemaProgram
+language: typescript
+main: main.ts
+files:
+  main.ts

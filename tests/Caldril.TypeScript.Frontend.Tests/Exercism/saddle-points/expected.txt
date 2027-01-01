@@ -1,0 +1,10 @@
+ok Saddle Points > Can identify single saddle point
+ok Saddle Points > Can identify that empty matrix has no saddle points
+ok Saddle Points > Can identify lack of saddle points when there are none
+ok Saddle Points > Can identify multiple saddle points in a column
+ok Saddle Points > Can identify multiple saddle points in a row
+ok Saddle Points > Can identify saddle point in bottom right corner
+ok Saddle Points > Can identify saddle points in a non square matrix
+ok Saddle Points > Can identify that saddle points in a single column matrix are those with the minimum value
+ok Saddle Points > Can identify that saddle points in a single row matrix are those with the maximum value
+9 passed, 0 failed

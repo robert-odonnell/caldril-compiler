@@ -1,0 +1,6 @@
+module: ExercismPrism
+language: typescript
+main: main.ts
+files:
+  main.ts
+  prism.ts

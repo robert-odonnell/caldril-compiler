@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Caldril.Backend\Caldril.Backend.csproj" />
+    <ProjectReference Include="..\Caldril.Hil\Caldril.Hil.csproj" />
+    <ProjectReference Include="$(RdpgRoot)\Rdpg.Runtime\Rdpg.Runtime.csproj" />
+    <ProjectReference Include="$(RillShapesRoot)\Caldril.Shapes\Caldril.Shapes.csproj" />
+    <!-- rdpg completes TypeScriptParser and TypeScriptLexer from the grammar on
+         every build (RDPG-SOURCEGEN). -->
+    <ProjectReference Include="$(RdpgRoot)\Rdpg.SourceGenerator\Rdpg.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+    <AdditionalFiles Include="..\..\..\grammar\TypeScript.ebnf" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RdpgParserInspector.TypeScript" />
+    <InternalsVisibleTo Include="Caldril.TypeScript.Frontend.Tests" />
+    <InternalsVisibleTo Include="Caldril.Hil.Tests" />
+    <InternalsVisibleTo Include="Caldril.Hil.Combine" />
+    <InternalsVisibleTo Include="productions" />
+    <InternalsVisibleTo Include="caldril-compile" />
+    <InternalsVisibleTo Include="caldril-index" />
+    <InternalsVisibleTo Include="hil" />
+    <InternalsVisibleTo Include="Caldril.DeclarationWriter" />
+    <InternalsVisibleTo Include="UpgradeCheck" />
+  </ItemGroup>
+
+  <!-- The default compiler verifies this declaration set before checking a project. -->
+  <ItemGroup>
+    <Content Include="../tools/caldril-compile/typescript/*.d.ts" Link="typescript/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+             Pack="true" PackagePath="contentFiles/any/any/typescript/" PackageCopyToOutput="true" />
+  </ItemGroup>
+
+  <!-- The profile's own library declarations, which the checker loads in place of
+       upstream's lib files (Library/ProfileLibrary.cs). Written for this compiler; no
+       upstream lib file is part of it. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\Caldril.TypeScript.Runtime\Library\*.ts"
+                      LogicalName="Caldril.TypeScript.Runtime.Library.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Library\lib.profile.d.ts" LogicalName="Caldril.TypeScript.Frontend.Library.lib.profile.d.ts" />
+  </ItemGroup>
+
+  <!-- Ast/ and Binding/ hold C# translations of the upstream TypeScript compiler
+       (Apache-2.0); the licence text and the pertinent NOTICE entries ship with the
+       assembly and the package. -->
+  <ItemGroup>
+    <None Include="THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="docs/typescript-subset.md" Pack="true" PackagePath="docs" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

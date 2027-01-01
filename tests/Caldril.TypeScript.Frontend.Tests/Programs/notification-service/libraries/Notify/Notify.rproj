@@ -1,0 +1,4 @@
+module: Notify
+language: typescript
+files:
+  dispatch.ts

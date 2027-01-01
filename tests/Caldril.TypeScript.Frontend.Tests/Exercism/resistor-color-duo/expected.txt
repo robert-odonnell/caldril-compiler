@@ -1,0 +1,8 @@
+ok Resistor Colors > Brown and black
+ok Resistor Colors > Blue and grey
+ok Resistor Colors > White and red
+ok Resistor Colors > Yellow and violet
+ok Resistor Colors > Orange and orange
+ok Resistor Colors > Ignore additional colors
+ok Resistor Colors > Black and brown, one-digit
+7 passed, 0 failed

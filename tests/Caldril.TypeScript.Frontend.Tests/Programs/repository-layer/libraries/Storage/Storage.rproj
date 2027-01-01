@@ -1,0 +1,4 @@
+module: Storage
+language: typescript
+files:
+  index.ts

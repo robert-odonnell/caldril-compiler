@@ -1,0 +1,84 @@
+# The coverage baseline's summary (CoverageBaseline.cs), from outcomes.tsv, histogram.tsv, hooks.tsv and view-differences.tsv.
+
+## Per group
+
+group	entries	checker-clean	accepted	ran	exit-0	matching	limits	exceptions	unclassified	defects	not-neutral
+exercism	113	110	109	109	104	104	5	9	0	0	0
+exercism-original	52	37	8	8	3	3	0	49	0	0	0
+programs	186	186	186	186	186	186	0	0	0	0	0
+upstream	200	142	47	47	47	0	0	0	0	0	0
+usage	8	0	0	0	0	0	0	0	0	0	0
+
+## Histogram, top 40 error rows over every group
+
+findings	programs	branch	template
+178	61	rule:var	'{}' is not in the profile: a '{}' belongs to its whole function, is hoisted to its start and may be declared twice. Declare the variable wi...
+92	42	rule:declare-on-value	The modifier '{}' is not in the profile here: a program'{}'s modules export, and nothing else provides one. Define the value in source or im...
+90	10	TS7010 (language)	'{}', which lacks return-type annotation, implicitly has an '{}' return type.
+56	18	TS7006 (language)	Parameter '{}' implicitly has an '{}' type.
+44	18	TS2339 (language)	Property '{}' does not exist on type '{}'.
+29	10	TS2304 (language)	Cannot find name '{}'.
+21	4	TS2454 (language)	Variable '{}' is used before being assigned.
+20	7	TS2564 (language)	Property '{}' has no initializer and is not definitely assigned in the constructor.
+17	9	rule:type-without-representation	The new TypeScript compiler does not support storing a value of type '{}' yet.
+16	6	rule:computed-member-key	A computed member key in a fixed layout requires a string or number literal, a constant enum member, or a const initialized with one.
+16	9	rule:type-without-representation	The new TypeScript compiler does not support a variable of type '{}' yet.
+13	5	rule:any	This value is '{}', which says nothing about what it is, and this use needs to know. Give it a type first: '{}' tests it there when the prog...
+12	3	TS18048 (language)	'{}' is possibly '{}'.
+11	5	TS7027 (language)	Unreachable code detected.
+10	6	TS2348 (language)	Value of type '{}' is not callable. Did you mean to include '{}'?
+10	5	rule:function-property-bag	Functions as property bags are outside the profile. Store the function and its data in a fixed-shape object with a function-typed property.
+10	7	rule:namespace-member-binding	A class, enum or import alias inside a namespace has no namespace member layout.
+9	8	TS2345 (language)	Argument of type '{}' is not assignable to parameter of type '{}'.
+9	6	rule:type-without-representation	The new TypeScript compiler does not support the parameter '{}' of type '{}' yet.
+8	2	TS4114 (language)	This member must have an '{}' modifier because it overrides a member in the base class '{}'.
+8	6	TS7008 (language)	Member '{}' implicitly has an '{}' type.
+8	4	rule:profile-assignability	Profile rule: writable arrays are invariant in their element type. Build a fresh array at the destination element type.
+7	3	TS2322 (language)	Type '{}' is not assignable to type '{}'.
+7	3	TS7032 (language)	Property '{}' implicitly has type '{}', because its set accessor lacks a parameter type annotation.
+7	4	rule:symbol-outside-declaration	'{}' has no represented protocol hook.
+6	1	rule:boolean-operands	A value of type '{}' is not a condition: it can be "{}", which JavaScript treats like an absent value. For JavaScript'{}'x !== undefined && ...
+6	4	rule:boolean-operands	A value of type '{}' is not a condition: it can be {n} or NaN, which JavaScript treats like an absent value. For JavaScript'{}'x !== {n} && ...
+6	4	rule:dictionary-key	Dictionary keys are strings in this profile and are never coerced: use Map<K, V> for other keys.
+6	1	rule:unchecked-assertion	The new TypeScript compiler does not support '{}' from '{}' to '{}' yet.
+5	2	rule:accessor-types	The accessor '{}' reads a '{}' and is written a '{}': a property with two types is not supported yet. Give them the same type.
+5	1	rule:evolving-let-flow-type	The evolving '{}' has no represented flow type for '{}' here.
+5	3	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because '{}' passes its argument {n} as a '{}', which the function takes as a '{}' only...
+5	4	rule:math-random	Math.random is outside the profile: the program has no deterministic entropy source.
+5	2	rule:namespace-member-binding	A namespace binding needs a named, initialized module field.
+5	3	rule:object-literal-accessor	An accessor in an object literal is not supported yet: its members are values, laid out as a fixed-shape object. Declare a class with the ac...
+5	2	rule:sort-without-comparator	'{}' without a comparator requires string elements, ordered by code point. Pass a comparator that orders the elements explicitly, such as '{...
+4	1	TS7005 (language)	Variable '{}' implicitly has an '{}' type.
+4	2	rule:function-value-conversion	A function value of type '{}' cannot be used as '{}' because it returns a '{}', which '{}' gives as a '{}' only through a conversion. A func...
+4	3	rule:mapped-utility-keys	'{}' computes '{}' here, but a mapped object needs fixed identifier properties or the string index of Record<string, T>.
+4	2	rule:readonly-to-writable	Value '{}': '{}' is readonly in '{}' and writable in '{}': the profile never converts a readonly member to a writable one.
+
+## Branches, every group
+
+findings	programs	branch
+644	170	rule (catalogue)
+365	76	TypeScript (language checker)
+2	2	TypeScript code (profile checks only)
+1	1	caldril:TooManyErrors
+
+## Profile view against the language checker, per refinement slot (design 1.6)
+
+A difference counts once for each slot it is attributed to. "unexplained" is every class but "wider".
+"matching programs refused": programs that print their expected output today and have an unexplained difference attributed to the slot.
+
+slot	calls	effective	programs-fired	differences	node	function	wider	unexplained	programs-unexplained	matching-programs-refused
+RefineInference	949	0	149	99	58	41	14	85	22	19
+(unattributed)	0	0	0	206	0	0	140	66	26	22
+
+Differences in all: 305 in 53 programs; programs printing their expected output with any unexplained difference: 24.
+
+By kind and class:
+
+contextual error	1
+contextual other	66
+contextual wider	15
+signature instantiation	27
+signature overload	1
+type error	3
+type other	53
+type wider	139

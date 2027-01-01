@@ -1,0 +1,6 @@
+module: ExercismIsbnVerifier
+language: typescript
+main: main.ts
+files:
+  main.ts
+  isbn-verifier.ts

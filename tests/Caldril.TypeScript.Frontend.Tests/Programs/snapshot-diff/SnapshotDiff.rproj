@@ -1,0 +1,5 @@
+module: SnapshotDiff
+language: typescript
+main: main.ts
+files:
+  main.ts

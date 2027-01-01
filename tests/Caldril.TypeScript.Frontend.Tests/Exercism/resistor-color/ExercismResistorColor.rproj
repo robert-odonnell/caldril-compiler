@@ -1,0 +1,6 @@
+module: ExercismResistorColor
+language: typescript
+main: main.ts
+files:
+  main.ts
+  resistor-color.ts

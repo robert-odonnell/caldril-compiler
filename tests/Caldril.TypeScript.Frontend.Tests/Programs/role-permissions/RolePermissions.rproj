@@ -1,0 +1,10 @@
+module: RolePermissions
+language: typescript
+main: main.ts
+files:
+  main.ts
+  blog.ts
+  guard.ts
+  policy.ts
+references:
+  libraries/Access/Access.rhil

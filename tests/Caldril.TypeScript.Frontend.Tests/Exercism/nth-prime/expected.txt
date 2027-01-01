@@ -1,0 +1,6 @@
+ok Prime > first
+ok Prime > second
+ok Prime > sixth
+ok Prime > big prime
+ok Prime > weird case
+5 passed, 0 failed

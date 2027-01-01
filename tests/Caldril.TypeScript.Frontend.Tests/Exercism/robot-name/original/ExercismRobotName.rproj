@@ -1,0 +1,6 @@
+module: ExercismRobotName
+language: typescript
+main: main.ts
+files:
+  main.ts
+  robot-name.ts

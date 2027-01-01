@@ -1,0 +1,11 @@
+ok Flatten Array > empty
+ok Flatten Array > no nesting
+ok Flatten Array > flattens a nested array
+ok Flatten Array > flattens array with just integers present
+ok Flatten Array > 5 level nesting
+ok Flatten Array > 6 level nesting
+ok Flatten Array > consecutive null values at the front of the array are omitted from the final result
+ok Flatten Array > consecutive null values in the middle of the array are omitted from the final result
+ok Flatten Array > 6 level nest array with null values
+ok Flatten Array > all values in nested array are null
+10 passed, 0 failed

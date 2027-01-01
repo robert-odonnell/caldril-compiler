@@ -1,0 +1,24 @@
+regular shift
+0-2 small: flyers, setup 0, late 0
+0-4 wide: postcards, setup 0, late 0
+2-5 small: covers, setup 1, late 0
+4-7 wide: tickets, setup 0, late 0
+5-11 small: guide, setup 1, late 0
+8-11 wide: inserts, setup 1, late 0
+11-16 small: menu, setup 1, late 0
+17-19 small: proof, setup 1, late 0
+small: 5 jobs, 14 printing, 4 setup, 1 idle
+wide: 3 jobs, 9 printing, 1 setup, 9 idle
+last sheet 19, total late 0
+service shift
+0-2 small: flyers, setup 0, late 0
+0-4 wide: postcards, setup 0, late 0
+4-6 wide: covers, setup 0, late 0
+6-10 small: tickets, setup 1, late 1
+10-13 small: inserts, setup 1, late 2
+13-18 small: guide, setup 0, late 6
+13-17 wide: menu, setup 0, late 0
+17-19 wide: proof, setup 1, late 0
+small: 4 jobs, 12 printing, 2 setup, 5 idle
+wide: 4 jobs, 11 printing, 1 setup, 7 idle
+last sheet 19, total late 9

@@ -1,0 +1,7 @@
+module: JobRunner
+language: typescript
+main: main.ts
+files:
+  main.ts
+  runner.ts
+  jobs.ts

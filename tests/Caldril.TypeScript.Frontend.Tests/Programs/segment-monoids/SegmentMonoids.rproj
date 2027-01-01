@@ -1,0 +1,9 @@
+module: SegmentMonoids
+language: typescript
+main: main.ts
+files:
+  main.ts
+  monoid.ts
+  segment-tree.ts
+  lazy-tree.ts
+  tables.ts

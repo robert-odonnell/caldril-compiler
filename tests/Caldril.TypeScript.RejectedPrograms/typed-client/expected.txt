@@ -1,0 +1,23 @@
+added #2 second (2024-06-07) true
+list #1 first (2024-01-02), #2 second (2024-06-07)
+one #1 first (2024-01-02)
+left 1
+get ApiError: getNote failed with 404: no note 99 
+nothing
+plain 0 ApiError: listNotes failed with 503: try again (retryable)
+plain 1 1
+plain 2 1
+remove ApiError: removeNote failed with 503: try again (retryable)
+listNotes getNote addNote removeNote
+1 POST /notes Bearer t1
+2 GET /notes Bearer t2
+3 GET /notes/1 Bearer t3
+4 GET /notes/1 Bearer t3
+5 DELETE /notes/1 Bearer t4
+6 GET /notes Bearer t5
+7 GET /notes Bearer t5
+8 GET /notes/99 Bearer t6
+9 GET /notes anonymous
+10 GET /notes anonymous
+11 GET /notes anonymous
+12 DELETE /notes/5 anonymous

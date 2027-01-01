@@ -1,0 +1,9 @@
+module: LazySeq
+language: typescript
+main: main.ts
+files:
+  main.ts
+  seq.ts
+  sources.ts
+  apps.ts
+  logs.ts

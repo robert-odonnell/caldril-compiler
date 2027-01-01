@@ -1,0 +1,7 @@
+module: JobQueue
+language: typescript
+main: main.ts
+files:
+  main.ts
+references:
+  libraries/Queue/Queue.rhil

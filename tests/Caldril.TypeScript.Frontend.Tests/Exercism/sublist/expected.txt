@@ -1,0 +1,19 @@
+ok Sublist > empty lists
+ok Sublist > empty list within non empty list
+ok Sublist > non empty list contains empty list
+ok Sublist > list equals itself
+ok Sublist > different lists
+ok Sublist > false start
+ok Sublist > consecutive
+ok Sublist > sublist at start
+ok Sublist > sublist in middle
+ok Sublist > sublist at end
+ok Sublist > at start of superlist
+ok Sublist > in middle of superlist
+ok Sublist > at end of superlist
+ok Sublist > first list missing element from second list
+ok Sublist > second list missing element from first list
+ok Sublist > first list missing additional digits from second list
+ok Sublist > order matters to a list
+ok Sublist > same digits but different numbers
+18 passed, 0 failed

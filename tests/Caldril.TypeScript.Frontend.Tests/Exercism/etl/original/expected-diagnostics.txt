@@ -1,0 +1,2 @@
+main.ts:23:75: RILL0400 OutOfProfile A lookup that assumes the key exists is not in Caldril at level 4. Check key in object before reading object[key], or handle undefined at the read.
+etl.ts:6:3: RILL0400 OutOfProfile A `for...in` loop is not in Caldril at level 4. Iterate over Object.keys with for of.

@@ -1,0 +1,8 @@
+4 hits, 1 skipped
+ok            /search, /search
+client error  /missing
+server error  /orders
+09:15 5120
+09:16 1111
+q=tide tables; page=2; q=café
+orderTotalCents

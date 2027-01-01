@@ -1,0 +1,10 @@
+module: IrOptimizer
+language: typescript
+main: main.ts
+files:
+  main.ts
+  ir.ts
+  parser.ts
+  cfg.ts
+  passes.ts
+  interp.ts

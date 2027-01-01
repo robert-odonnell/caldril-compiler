@@ -1,0 +1,7 @@
+module: Money
+language: typescript
+main: main.ts
+files:
+  calendar.ts
+  main.ts
+  money.ts
