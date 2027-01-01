@@ -41,6 +41,17 @@ public sealed partial class ProgramLowering
                 case OpKind.View when op is { Operands: [var seen, ..], Result: { } view }:
                     ShareErasedTable(seen, view.Type.Shape?.Value);
                     break;
+                case OpKind.Call when op is { Target: Target.Library, Name: "set" or "add" or "push" or "unshift", Operands: [var holder, ..] }:
+                    var entry = Single(holder.TypeOf.Shape?.Value ?? Ty.Never) switch
+                    {
+                        HilShapes.Builtin { Name: "Map", Arguments: [_, var held] } when op.Name == "set" => held,
+                        HilShapes.Builtin { Name: "Set", Arguments: [var held] } when op.Name == "add" => held,
+                        Sequence held when op.Name is "push" or "unshift" => held.Item,
+                        _ => null,
+                    };
+                    for (var i = op.Name == "set" ? 1 : 0; i < op.Parts.Count; i++)
+                        if (op.Parts[i].Kind == PartKind.Item) ShareErasedTable(op.Parts[i].Value, entry);
+                    break;
                 case OpKind.Call or OpKind.New when op.Target is not (Target.Library or Target.Package):
                     if (op.Target is Target.One { Function: var callee })
                         for (var i = 0; i < op.Parts.Count && i < callee.Parameters.Count && op.Parts[i].Kind == PartKind.Item && !callee.Parameters[i].IsRest; i++)
@@ -105,8 +116,27 @@ public sealed partial class ProgramLowering
         private void ShareErasedTable(Operand value, Ty? place)
         {
             if (place == null) return;
+            ShareChosenLists(value.TypeOf.Shape?.Value, place);
             if (OneTable(place) is not { } table) ShareMembers(value.TypeOf.Shape?.Value, place, 3);
             else if (Held(value) is { } source) ShareErasedTable(source, table);
+        }
+
+        // A value that is one of several lists is held as any value, and each list was made with its own slots. A place
+        // that takes them all as one writable list needs them to be the same. A readonly place reads through a view.
+        // spec: CMP-HIL-009(3)
+        private void ShareChosenLists(Ty? from, Ty place)
+        {
+            if (from == null || from == place || Single(place) is not Sequence { Readonly: false } wanted) return;
+            var lists = from.Arms.OfType<Sequence>().ToArray();
+            if (lists.Length < 2) return;
+            var storage = owner.TypeOf(wanted);
+            foreach (var list in lists)
+            {
+                var made = owner.TypeOf(list);
+                if (!made.IsArray || !storage.IsArray || made.NonNull() == storage.NonNull()) continue;
+                owner.ShareSlots(made, storage);
+                owner.sharedOutcome = true;
+            }
         }
 
         // A record keeps its tables when it is read at a wider type, and so does a list of records.

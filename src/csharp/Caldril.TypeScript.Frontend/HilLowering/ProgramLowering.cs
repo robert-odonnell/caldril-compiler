@@ -104,6 +104,7 @@ public sealed partial class ProgramLowering
             // another pass. Bound work even for growing generic types.
             HashSet<Caldril.Shapes.Ty> items = [];
             var callbacks = new CallbackSlots();
+            var checkedForm = made;
             Dictionary<Caldril.Shapes.Ty, TableSlots> tables = [];
             for (int pass = 0; pass < 4 && (made == null || lowering.sharedOutcome); pass++)
             {
@@ -123,15 +124,17 @@ public sealed partial class ProgramLowering
                     next.itemViews.UnionWith(callbacks.Records);
                 };
                 lowering = Begin();
-                var next = Run();
-                if (next != null) recording?.Accept(lowering.recording!);
-                // Keep the original checked task view if replanning fails.
-                if (next == null && made != null)
-                {
-                    TypeScriptCompiler.KeepConflict(program.Name);
-                    return (made, new Dictionary<string, int>());
-                }
-                made = next;
+                made = Run();
+                if (made == null) continue;
+                recording?.Accept(lowering.recording!);
+                checkedForm = made;
+            }
+            // A pass can fail because shared slots reach one more list. The next pass shares that one too.
+            // Keep the last form that checks its values at run time if no pass settles them all.
+            if (made == null && checkedForm != null)
+            {
+                TypeScriptCompiler.KeepConflict(program.Name);
+                return (checkedForm, new Dictionary<string, int>());
             }
             if (made != null && lowering.sharedOutcome) TypeScriptCompiler.KeepConflict(program.Name);
         }
