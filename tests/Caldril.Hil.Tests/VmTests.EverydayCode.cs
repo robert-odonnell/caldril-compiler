@@ -42,6 +42,12 @@ public sealed partial class VmTests
     [InlineData("const l: { id: number; o: { d: { n: number; s?: string }[] } }[] = ns.map(q => ({ id: q, o: { d: q > 1 ? [{ n: q }] : [{ n: 0, s: \"t\" }] } })); l[1].o.d.push({ n: 9, s: \"u\" }); result.emit(l[1]);", "{\"id\":2,\"o\":{\"d\":[{\"n\":2},{\"n\":9,\"s\":\"u\"}]}}")]
     [InlineData("const o: { v: [string, number] | { a: number }[] } = { v: [\"p\", 1] }; const next: [string, number] | { a: number }[] = [{ a: 2 }, { a: 3 }]; o.v = next; result.emit(o);", "{\"v\":[{\"a\":2},{\"a\":3}]}")]
     [InlineData("const l = []; for (const q of ns) l.push([{ a: q }]); result.emit(Object.keys(l[1][0]).join()); result.emit(l[1]);", "\"a\"|[{\"a\":2}]")]
+    [InlineData("const make = async (q: number) => ({ d: { n: q } }); const o = await make(2); result.emit(o.d.n); result.emit(o);", "2|{\"d\":{\"n\":2}}")]
+    [InlineData("const make = async (q: number) => ({ id: q, o: { d: [q] } }); const o = await make(2); result.emit(o.o.d); result.emit(o);", "[2]|{\"id\":2,\"o\":{\"d\":[2]}}")]
+    [InlineData("async function make(q: number) { return { d: { n: q } }; } const o = await make(2); o.d = { n: 9 }; result.emit(o);", "{\"d\":{\"n\":9}}")]
+    [InlineData("const o = ns.map(q => ({ id: q, o: { d: { n: q } } })).find((z, k) => k === 1)!; result.emit(o.o.d.n); result.emit(o);", "2|{\"id\":2,\"o\":{\"d\":{\"n\":2}}}")]
+    [InlineData("const o = ns.map(q => ({ d: [q] })).find((z, k) => k === 1)!; result.emit(o.d.length); result.emit(o);", "1|{\"d\":[2]}")]
+    [InlineData("const make = async (q: number) => [{ i: { n: q } }, { i: { n: q } }]; const o = await make(2); result.emit(o[0].i.n); result.emit(o);", "2|[{\"i\":{\"n\":2}},{\"i\":{\"n\":2}}]")]
     public async Task AValueIsReadAndChangedFarFromWhereItWasMade(string program, string expected)
     {
         foreach (var level in (int[])[2, 3])

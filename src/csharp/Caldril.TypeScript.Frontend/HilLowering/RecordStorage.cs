@@ -291,6 +291,12 @@ public sealed partial class ProgramLowering
         var place = op.Kind == OpKind.Return ? scope.Result : op.Variable?.Type ?? op.Result?.Type;
         if (place?.Shape?.Value is not { } type) return;
         PlanWritableFields(value.TypeOf, place);
+        // spec: TS-ARRAY-015(16). A result type can describe the records inside a literal by a type of their own.
+        if (op.Kind == OpKind.Return && value.TypeOf.Shape?.Value.Arms.ToArray() is [View { ClassName: null, Tail.Kind: TailKind.Exact } madeHere] &&
+            (scope.IsAsync && type.Arms.ToArray() is [Hil.HilShapes.Builtin { Name: "Promise", Arguments: [var settled] }] ? settled : type).Arms.ToArray() is
+                [View { ClassName: null, Tail.Kind: TailKind.Exact } declaredResult] && madeHere != declaredResult &&
+            madeHere.Ordered.Any(m => RecordField(m) && declaredResult.Ordered.FirstOrDefault(other => other.Key == m.Key) is { } other && RecordField(other) && m.Type != other.Type))
+            ReadByView(declaredResult);
         if (value is Caldril.Hil.Operand.Code { Function.Result.Shape: { } result } &&
             type.Arms.ToArray() is [Hil.HilShapes.Callable expected])
             PlanResultFields(result.Value, expected.Result);
