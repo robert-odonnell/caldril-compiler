@@ -25,6 +25,14 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- -p:NativeTool=true publishes a native program. PublishAot itself on the command line would reach the
+       referenced projects, and the source generators among them can't take it. The declaration writer is a
+       program of the build machine, so it need not be self-contained with this one. -->
+  <PropertyGroup Condition="'$(NativeTool)' == 'true'">
+    <PublishAot>true</PublishAot>
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+
   <!-- Use this build's parser. The installed declaration files are
        checked on every invocation, including their reference order. -->
   <PropertyGroup>
@@ -33,7 +41,7 @@
   <ItemGroup>
     <!-- The writer runs under dotnet on the build machine. -->
     <ProjectReference Include="..\Caldril.DeclarationWriter\Caldril.DeclarationWriter.csproj"
-                      GlobalPropertiesToRemove="SelfContained;PublishSingleFile;PublishReadyToRun;RuntimeIdentifier"
+                      GlobalPropertiesToRemove="SelfContained;PublishSingleFile;PublishReadyToRun;RuntimeIdentifier;NativeTool"
                       ReferenceOutputAssembly="false" PrivateAssets="all" OutputItemType="DeclarationWriter" />
     <EmbeddedResource Include="$(DeclarationImage)" LogicalName="caldril-compile.declarations" />
   </ItemGroup>
