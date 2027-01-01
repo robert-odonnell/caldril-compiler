@@ -117,7 +117,7 @@ public sealed partial class ProgramLowering
         {
             before = done.Count;
             ProjectAll();
-            foreach (var ((from, to), site) in conversions.ToArray())
+            foreach (var ((from, to), site) in Ordered(conversions))
                 for (int i = 1; i < classes.Count; i++)
                     if ((from.IsShape ? done.Contains((i, from.Index)) : Derives(i, from.Index)) && done.Add((i, to))) Witness(i, to, site);
             ConformTables(Witness);

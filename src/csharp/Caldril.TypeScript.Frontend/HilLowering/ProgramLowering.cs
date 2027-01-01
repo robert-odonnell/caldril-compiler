@@ -90,7 +90,7 @@ public sealed partial class ProgramLowering
         ArgumentNullException.ThrowIfNull(program);
         var lowering = new ProgramLowering(program, runtime) { project = project };
         if (recording != null) lowering.RecordPass(recording);
-        var made = lowering.Whole(entry);
+        var made = lowering.Timed(entry);
         if (made != null) recording?.Accept(lowering.recording!);
         if ((made == null || lowering.sharedOutcome) && (lowering.sharedSlots != null || lowering.comparedSlots != null || lowering.sharedTables != null))
         {
@@ -115,28 +115,67 @@ public sealed partial class ProgramLowering
                 lowering.tableSlots = tables;
                 lowering.itemViews.UnionWith(callbacks.Records);
                 if (recording != null) lowering.RecordPass(recording);
-                var next = lowering.Whole(entry);
+                var next = lowering.Timed(entry);
                 if (next != null) recording?.Accept(lowering.recording!);
                 // Keep the original checked task view if replanning fails.
-                if (next == null && made != null) return (made, new Dictionary<string, int>());
+                if (next == null && made != null)
+                {
+                    TypeScriptCompiler.KeepConflict(program.Name);
+                    return (made, new Dictionary<string, int>());
+                }
                 made = next;
             }
+            if (made != null && lowering.sharedOutcome) TypeScriptCompiler.KeepConflict(program.Name);
         }
         if (project != null && lowering.locations != null)
             foreach (var (key, op) in lowering.locations) project.Missing.TryAdd(key, op);
         return (made, lowering.notYet);
     }
 
+    private readonly LoweringTimes? times = TypeScriptCompiler.TimesLowering ? new() : null;
+    private readonly Random? order = TypeScriptCompiler.DiscoveryOrder.Value is { } seed ? new(seed) : null;
+
+    private ExecutableProgram? Timed(string? entry)
+    {
+        if (times == null) return Whole(entry);
+        var from = System.Diagnostics.Stopwatch.GetTimestamp();
+        try { return Whole(entry); }
+        finally
+        {
+            times.Whole = System.Diagnostics.Stopwatch.GetElapsedTime(from);
+            times.Functions = program.Functions.Count();
+            times.Lowered = indexOf.Count;
+            TypeScriptCompiler.TimeLowering(program.Name, times);
+        }
+    }
+
+    // The next piece of work. Every order has to make a program that does the same.
+    private bool Next<T>(Queue<T> work, [System.Diagnostics.CodeAnalysis.MaybeNullWhen(false)] out T item)
+    {
+        if (order != null)
+            for (var skipped = work.Count == 0 ? 0 : order.Next(work.Count); skipped > 0; skipped--) work.Enqueue(work.Dequeue());
+        return work.TryDequeue(out item);
+    }
+
+    private T[] Ordered<T>(IEnumerable<T> found)
+    {
+        T[] all = [.. found];
+        order?.Shuffle(all);
+        return all;
+    }
+
     // spec: CMP-HIL-007(5)
     // spec: CMP-HIL-024(1)
     private ExecutableProgram? Whole(string? entry)
     {
+        var from = System.Diagnostics.Stopwatch.GetTimestamp();
         try { PlanContainers(); }
         catch (Caldril.Shapes.Pause) { Lacks("a type that keeps growing"); return null; }
         FindClassAliases();
         FindNamespaces();
         FindClosures();
         FindLibraryAliases();
+        if (times != null) times.Plan = System.Diagnostics.Stopwatch.GetElapsedTime(from);
         PrepareTemplates();
         var main = Reserve();
         var state = classes.Count;
@@ -177,16 +216,17 @@ public sealed partial class ProgramLowering
         IrExports? exports;
         do
         {
+            from = System.Diagnostics.Stopwatch.GetTimestamp();
             while (pending.Count > 0 || classWork.Count > 0 || notYet.Count == 0 && NeedsKeys())
                 try
                 {
                     current = default;
-                    if (pending.TryDequeue(out var item))
+                    if (Next(pending, out var item))
                     {
                         current = (item.Function.At, null);
                         functions[indexOf[item]] = new FunctionLowering(this, item.Function, item.Through, item.OptionalResult).Lower();
                     }
-                    else if (classWork.TryDequeue(out var request))
+                    else if (Next(classWork, out var request))
                         InstallClassEntry(request.Class, request.Request, request.View);
                     else CompleteKeys();
                 }
@@ -194,6 +234,8 @@ public sealed partial class ProgramLowering
                 catch (NotYetException missing) { Lacks(missing.Message); if (classes.Skip(1).Contains(null!)) return null; }
                 // An export of the runtime that takes something else than it is given here is a fault of this lowering.
                 catch (Exception fault) when (fault is ArgumentException or InvalidOperationException) { Lacks("fault: " + fault.Message.Split('\n')[0]); }
+            if (times != null) (times.Bodies, times.Rounds) = (times.Bodies + System.Diagnostics.Stopwatch.GetElapsedTime(from), times.Rounds + 1);
+            from = System.Diagnostics.Stopwatch.GetTimestamp();
             if (notYet.Count > 0) return null;
             try
             {
@@ -216,6 +258,7 @@ public sealed partial class ProgramLowering
             }
             catch (Caldril.Shapes.Pause) { Lacks("a type that keeps growing"); return null; }
             catch (NotYetException missing) { Lacks(missing.Message); return null; }
+            if (times != null) times.Complete += System.Diagnostics.Stopwatch.GetElapsedTime(from);
         } while (pending.Count != 0 || classWork.Count != 0 || NeedsKeys() || HasUnmatched || HasUntested);
         try
         {

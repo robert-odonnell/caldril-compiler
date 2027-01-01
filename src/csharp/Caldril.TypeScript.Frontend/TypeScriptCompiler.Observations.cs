@@ -13,6 +13,14 @@ internal readonly record struct CompilationObservation(
 
 internal sealed record CompilationObserver(Action<string, string> Enter, Action<CompilationObservation> Completed);
 
+// Plan reads the whole program before anything is built, Bodies builds the functions found so far, and Complete
+// builds what depends on all of them: views, tests, readers and witnesses.
+internal sealed record LoweringTimes
+{
+    internal TimeSpan Plan, Bodies, Complete, Whole;
+    internal int Functions, Lowered, Rounds;
+}
+
 public static partial class TypeScriptCompiler
 {
     internal static void ObserveErrors(IEnumerable<Checking.CheckerDiagnostic> errors) =>
@@ -33,5 +41,16 @@ public static partial class TypeScriptCompiler
     internal static event Action<string>? LoweringRepeated;
     internal static void RepeatLowering(string module) => LoweringRepeated?.Invoke(module);
     internal static event Action<CompilationObservation>? PassCompleted;
+    // Raised for each pass of the lowering, with how long each of its parts took.
+    internal static event Action<string, LoweringTimes>? LoweringTimed;
+    internal static bool TimesLowering => LoweringTimed != null;
+    internal static void TimeLowering(string module, LoweringTimes times) => LoweringTimed?.Invoke(module, times);
+    // Raised when the program keeps a storage conflict that no further pass resolved. Its reads are checked.
+    internal static event Action<string>? ConflictKept;
+    internal static void KeepConflict(string module) => ConflictKept?.Invoke(module);
+
+    // Takes what the lowering still has to do in another order, the same one for the same number. What a program does may
+    // not depend on it. Tests set it for the compilations that they start.
+    internal static AsyncLocal<int?> DiscoveryOrder { get; } = new();
 
 }

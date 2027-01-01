@@ -35,8 +35,8 @@ public sealed partial class ProgramLowering
     {
         if (!HasUnmatched) return;
         matchedCounts = (projections.Count, literals.Count + indices.Count);
-        int[] layouts = [.. literals.Concat(indices.Values)];
-        foreach (var (id, at) in projections)
+        var layouts = Ordered(literals.Concat(indices.Values));
+        foreach (var (id, at) in Ordered(projections))
         {
             var shape = views[id];
             foreach (var i in layouts)

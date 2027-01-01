@@ -19,6 +19,8 @@ using Caldril.TypeScript.Frontend.Hil;
 //   --behaviour                                 or what differs in output, outcome and run-time checks, whatever the instructions
 //   --ignore <gc or checks>                     leaves out when the VM collects, or the checks
 //                                               0 is a pass, 1 a finding, 2 a failure to look, and 3 (INCOMPLETE) no finding in a recording that stops early. A batch names those and does not fail
+// hil timings <directory or project.rproj>...   how long the parts of the lowering take, and how often it starts again
+//   --times <n>, --called-only                  compiles each so often (9), or without the methods that are never called
 // hil core <directory> [--vm <bin>]           run what is written for the VM here and say at which level it stands, or by way of the HIL on the VM of a build
 // hil standard <test262>                       run the conformance tests of the standard, those that `--only` names
 // hil emit <directory> --out <directory>        the high-level IL of each file of the project
@@ -45,7 +47,7 @@ for (var i = 1; i < args.Length; i++)
     else
     {
         if (!options.TryGetValue(args[i], out var values)) options[args[i]] = values = [];
-        if (args[i] is not ("--each" or "--lines" or "--javascript" or "--eval" or "--behaviour"))
+        if (args[i] is not ("--each" or "--lines" or "--javascript" or "--eval" or "--behaviour" or "--called-only"))
         {
             if (i + 1 == args.Length)
             {
@@ -66,9 +68,9 @@ if (args is ["bans"])
     }));
     return 0;
 }
-if (args.Length < 2 || args[0] is not ("run" or "visualize" or "emit" or "check" or "report" or "places" or "cases" or "repository" or "files" or "together" or "standard" or "core" or "audit"))
+if (args.Length < 2 || args[0] is not ("run" or "visualize" or "emit" or "check" or "report" or "places" or "cases" or "repository" or "files" or "together" or "standard" or "core" or "audit" or "timings"))
 {
-    Console.Error.WriteLine("hil bans, or hil run|visualize|emit|check|report|places|cases|repository|files|together|standard|core|audit <directory>... [--each] [--lines] [--javascript] [--out <directory>] [--packages <node_modules>] [--library <directory>] [--without <text>] [--only <text>] [--ban <name>]");
+    Console.Error.WriteLine("hil bans, or hil run|visualize|emit|check|report|places|cases|repository|files|together|standard|core|audit|timings <directory>... [--each] [--lines] [--javascript] [--out <directory>] [--packages <node_modules>] [--library <directory>] [--without <text>] [--only <text>] [--ban <name>]");
     return 2;
 }
 
@@ -140,6 +142,9 @@ if (args[0] is "run" or "visualize")
     Console.Error.WriteLine($"{result.At}: {result.Error}");
     return 1;
 }
+if (args[0] == "timings")
+    return Level() is not { } timed ? 2 : Visualization.Timings(given, options.GetValueOrDefault("--reference") ?? [], library, Option("--runtime"), timed,
+        int.Parse(Option("--times") ?? "9", CultureInfo.InvariantCulture), options.ContainsKey("--called-only"));
 if (args[0] == "audit")
 {
     var programs = given.Skip(1).ToArray();

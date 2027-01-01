@@ -12,7 +12,7 @@ const here = path => fileURLToPath(new URL(path, import.meta.url));
 const { values: given } = parseArgs({ options: {
   sets: { type: "string", default: SETS.join() }, count: { type: "string", default: "6000" }, all: { type: "boolean", default: false },
   from: { type: "string", default: "0" }, only: { type: "string", default: "" }, level: { type: "string", default: "3" },
-  bin: { type: "string", default: here("../../../../bin") }, out: { type: "string" }, against: { type: "string" },
+  bin: { type: "string", default: here("../../../../bin") }, out: { type: "string" }, order: { type: "string" }, against: { type: "string" },
   "at-once": { type: "string", default: String(Math.ceil(availableParallelism() / 2)) },
 } });
 const tool = here("../Caldril.Hil.Combine/bin/Release/net10.0/Caldril.Hil.Combine") + (process.platform === "win32" ? ".exe" : "");
@@ -38,7 +38,7 @@ const chosen = given.all || given.only !== "" ? programs : selected(programs, Nu
 if (chosen.length === 0) { console.error("No program begins with " + given.only); process.exit(2); }
 const asked = join(out, "programs.json"), answered = join(out, "answers.jsonl");
 writeFileSync(asked, JSON.stringify(chosen));
-await call(tool, [resolve(given.bin), resolve(given.bin, "std/Caldril.TypeScript.Runtime.rhil"), "--node", asked, answered, given.level, given["at-once"]]);
+await call(tool, [resolve(given.bin), resolve(given.bin, "std/Caldril.TypeScript.Runtime.rhil"), "--node", asked, answered, given.level, given["at-once"], ...(given.order === undefined ? [] : [given.order])]);
 
 const read = file => readFileSync(file, "utf8").trimEnd().split("\n").map(line => JSON.parse(line));
 const answers = read(answered), sources = new Map(chosen.map(p => [p.id, p]));

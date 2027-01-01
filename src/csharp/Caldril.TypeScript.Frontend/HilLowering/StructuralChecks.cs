@@ -45,7 +45,7 @@ public sealed partial class ProgramLowering
                 completedTests.Add(test);
             }
             testedCounts = (completedTests.Count, literals.Count + indices.Count);
-            int[] layouts = [.. literals.Concat(indices.Values)];
+            var layouts = Ordered(literals.Concat(indices.Values));
             foreach (var (view, id) in completedTests)
                 foreach (var index in layouts)
                 {
