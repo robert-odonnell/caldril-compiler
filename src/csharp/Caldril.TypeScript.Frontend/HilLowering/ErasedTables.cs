@@ -184,6 +184,12 @@ public sealed partial class ProgramLowering
                 if (Single(chosen.Item) is View { ClassName: null })
                     foreach (var choice in to.Arms.OfType<Sequence>())
                         if (Single(choice.Item) is View { ClassName: null }) ShareInner(chosen, choice, Math.Min(deep, Outside - 1));
+                // Several tuples that share their slots are one kind of list, and each has to be made as that one.
+                if (owner.TypeOf(to) is { IsArray: true } common && owner.TypeOf(chosen) is { IsArray: true } own && own.NonNull() != common.NonNull())
+                {
+                    owner.ShareSlots(own, common);
+                    owner.sharedOutcome = true;
+                }
             }
             else if (Single(to) is View { ClassName: null } wanted && Single(from) is View { ClassName: null } made)
                 foreach (var member in wanted.Ordered)

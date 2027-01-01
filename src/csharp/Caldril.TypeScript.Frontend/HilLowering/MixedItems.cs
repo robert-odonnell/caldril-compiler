@@ -25,6 +25,9 @@ public sealed partial class ProgramLowering
             joinedRecords.Add(rowWithList);
             mixedItems.Add(rowWithList);
         }
+        // A copy of a list that is one of several tuples has the slots that all of them share.
+        if (op.Kind == OpKind.Array && op.Result?.Type.Shape?.Value is { } choice && choice.Arms.Skip(1).Any() && choice.Arms.All(t => t is Sequence))
+            Box(choice);
         // spec: TS-ASSIGN-016(5). Evolving arrays retain their
         // original item slots when gathered into a nested list.
         if (op.Kind == OpKind.Array && op.Result?.Type.Shape?.Value.Arms.ToArray() is [Sequence nested] &&

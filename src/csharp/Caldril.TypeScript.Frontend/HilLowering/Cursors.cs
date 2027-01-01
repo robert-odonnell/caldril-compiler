@@ -19,9 +19,11 @@ public sealed partial class ProgramLowering
             // spec: TS-ITERATION-006(22). Only the present arm creates a cursor.
             if (op.Result?.Type.Shape?.Value.Arms
                 .Where(t => t != Caldril.Shapes.Ty.Null && t != Caldril.Shapes.Ty.Undefined).ToArray()
-                is not [HilShapes.Builtin { Arguments: [var yielded, ..] }])
+                is not [HilShapes.Builtin { Arguments: [var yielded, ..] } first, .. var others] ||
+                others.Any(t => t is not HilShapes.Builtin { Arguments.Length: > 0 } other || other.Name != first.Name))
                 throw new NotYetException("an iterator without an item type");
-            return Cursor(source, mode, owner.TypeOf(yielded));
+            // The list can be one of several tuples. Its iterator gives an item of any of them.
+            return Cursor(source, mode, owner.TypeOf(Caldril.Shapes.Ty.Or([yielded, .. others.Cast<HilShapes.Builtin>().Select(t => t.Arguments[0])])));
         }
 
         private IrExpression.New Cursor(IrExpression source, string mode, IrType item)

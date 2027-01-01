@@ -48,6 +48,20 @@ public sealed partial class VmTests
     [InlineData("const o = ns.map(q => ({ id: q, o: { d: { n: q } } })).find((z, k) => k === 1)!; result.emit(o.o.d.n); result.emit(o);", "2|{\"id\":2,\"o\":{\"d\":{\"n\":2}}}")]
     [InlineData("const o = ns.map(q => ({ d: [q] })).find((z, k) => k === 1)!; result.emit(o.d.length); result.emit(o);", "1|{\"d\":[2]}")]
     [InlineData("const make = async (q: number) => [{ i: { n: q } }, { i: { n: q } }]; const o = await make(2); result.emit(o[0].i.n); result.emit(o);", "2|[{\"i\":{\"n\":2}},{\"i\":{\"n\":2}}]")]
+    [InlineData("const make = async (n: number) => { const from = { id: 1 }; if (n === 0) return from; const more = { ...from, n }; return more; }; result.emit(await make(0).then(x => String(\"n\" in x))); result.emit(await make(3));", "\"false\"|{\"id\":1,\"n\":3}")]
+    [InlineData("const make = async (q: number) => ({ l: [{ n: ns[0] }, { n: q }] }); const o = await make(2); result.emit(o.l[1].n); result.emit(o);", "2|{\"l\":[{\"n\":1},{\"n\":2}]}")]
+    [InlineData("const o = { k: \"K\", b: { n: 1 }, ...{}, a: 3 }; result.emit(o.b.n); result.emit(o);", "1|{\"k\":\"K\",\"b\":{\"n\":1},\"a\":3}")]
+    [InlineData("type Y = { a?: number; b?: { n: number } }; const y: Y = ns.length > 1 ? { b: { n: 5 } } : {}; const o = { k: \"K\", b: { n: 1 }, ...{ ...{ ...y } }, a: 3 }; result.emit(o.b.n); result.emit(o);", "5|{\"k\":\"K\",\"b\":{\"n\":5},\"a\":3}")]
+    [InlineData("type T = { a?: number; k: string; b: string }; const c = ns.length > 1; const d = ns.length > 9; const o = { k: \"K\", b: \"q\", ...(c ? { b: \"r\" } : undefined), ...(d ? { a: 9 } : {}) } satisfies T; result.emit(o.b); result.emit(o.a ?? -1); result.emit(o);", "\"r\"|-1|{\"k\":\"K\",\"b\":\"r\"}")]
+    [InlineData("type T = [string] | [string, number]; let t: T = [\"a\", 4]; if (ns.length > 1) t = [\"b\"]; const c: T = [...t]; result.emit(`${c.length}${c[0]}`); result.emit(c);", "\"1b\"|[\"b\"]")]
+    [InlineData("type T = [\"n\", number] | [\"s\", string]; const same = (t: T): T => t; const t = same([\"s\", \"t\"]); const c: T = [...t]; result.emit(`${c.length}${c[0]}`); if (c[0] === \"s\") result.emit(c[1].length);", "\"2s\"|1")]
+    [InlineData("type T = [\"n\", number] | [\"s\", string]; const l: T[] = [[\"n\", 4], [\"s\", \"t\"]]; const t = l[1]!; for (const [i, one] of t.entries()) result.emit(`${i}${typeof one}`);", "\"0string\"|\"1string\"")]
+    [InlineData("function make(n: number) { const from = { id: 1 }; if (n === 0) return from; const more = { ...from, n }; return more; } const same = <A,>(a: A): A => a; const o = same(make(3)); result.emit(\"n\" in o ? o.n : 0); result.emit(make(0));", "3|{\"id\":1}")]
+    [InlineData("type T = [\"n\", number] | [\"s\", string]; const m = new Map<string, T>([[\"x\", [\"n\", 4]], [\"y\", [\"s\", \"t\"]]]); const t = m.get(\"y\")!; const c: T = [...t]; result.emit(`${c.length}${c[0]}`); result.emit(c);", "\"2s\"|[\"s\",\"t\"]")]
+    [InlineData("const c = ns.length > 1; const o = { k: \"K\", b: \"q\", ...(c ? undefined : { b: \"r\" }) }; result.emit(o.b); result.emit(o);", "\"q\"|{\"k\":\"K\",\"b\":\"q\"}")]
+    [InlineData("const a = []; const b = []; a.push({ id: 1, a: 1 }); b.push({ id: 2, b: 2 }); b.push({ id: 3, c: \"t3\" }); a.push(...b); const n = a; result.emit(n.map(x => `${x.b ?? \"-\"}${x.c ?? \"-\"}`)); result.emit(n);", "[\"--\",\"2-\",\"-t3\"]|[{\"id\":1,\"a\":1},{\"id\":2,\"b\":2},{\"id\":3,\"c\":\"t3\"}]")]
+    [InlineData("const a = []; const b = []; a.push({ id: 1, a: 1 }); b.push({ id: 2, b: 2 }); a.push({ id: 3, c: \"t3\" }); const z = [...a, ...b]; const n = z; for (const x of n) result.emit(`${x.b ?? \"-\"}${x.c ?? \"-\"}`);", "\"--\"|\"-t3\"|\"2-\"")]
+    [InlineData("const l = []; l.push({ a: 1 }, { a: 1 }); l[1] = { b: \"t\" }; result.emit(\"a\" in l[1] && l[1].a === 1); result.emit(l);", "false|[{\"a\":1},{\"b\":\"t\"}]")]
     public async Task AValueIsReadAndChangedFarFromWhereItWasMade(string program, string expected)
     {
         foreach (var level in (int[])[2, 3])

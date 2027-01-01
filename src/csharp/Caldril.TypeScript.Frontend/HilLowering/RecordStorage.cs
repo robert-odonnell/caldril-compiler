@@ -167,6 +167,8 @@ public sealed partial class ProgramLowering
         });
     }
 
+    private readonly HashSet<(Function, int)> spreadLiterals = [];
+
     private HashSet<string>? writtenNames;
 
     private HashSet<string> WrittenNames => writtenNames ??=
@@ -286,17 +288,28 @@ public sealed partial class ProgramLowering
                         m.Kind == MemberKind.Data && m.Key.Kind == KeyKind.Text))
                     itemViews.Add(joined);
             }
+        if (op is { Kind: OpKind.Object, Result: { } spread } && op.Parts.Any(p => p.Kind == PartKind.Spread)) spreadLiterals.Add((scope, spread.Id));
         if (op.Kind is not (OpKind.Return or OpKind.Store or OpKind.View) ||
             op.Operands is not [var value]) return;
+        // The variable of a literal with a spread can say less of a member: that it is there, or what record it holds.
+        if (op is { Kind: OpKind.Store, Variable: { } holder } && value is Caldril.Hil.Operand.Temp literalTemp && spreadLiterals.Contains((scope, literalTemp.Id)) &&
+            value.TypeOf.Shape?.Value.Arms.ToArray() is [View { ClassName: null, Tail.Kind: TailKind.Exact } whole] &&
+            holder.Type.Shape?.Value.Arms.ToArray() is [View { ClassName: null, Tail.Kind: TailKind.Exact } held] && whole != held &&
+            held.Ordered.Any(m => whole.Ordered.FirstOrDefault(other => other.Key == m.Key) is not { } other || other.Optional != m.Optional ||
+                other.Type != m.Type && (RecordField(m) || m.Type.Arms.Any(t => t is Sequence))))
+            ReadByView(held);
         var place = op.Kind == OpKind.Return ? scope.Result : op.Variable?.Type ?? op.Result?.Type;
         if (place?.Shape?.Value is not { } type) return;
         PlanWritableFields(value.TypeOf, place);
-        // spec: TS-ARRAY-015(16). A result type can describe the records inside a literal by a type of their own.
-        if (op.Kind == OpKind.Return && value.TypeOf.Shape?.Value.Arms.ToArray() is [View { ClassName: null, Tail.Kind: TailKind.Exact } madeHere] &&
-            (scope.IsAsync && type.Arms.ToArray() is [Hil.HilShapes.Builtin { Name: "Promise", Arguments: [var settled] }] ? settled : type).Arms.ToArray() is
-                [View { ClassName: null, Tail.Kind: TailKind.Exact } declaredResult] && madeHere != declaredResult &&
-            madeHere.Ordered.Any(m => RecordField(m) && declaredResult.Ordered.FirstOrDefault(other => other.Key == m.Key) is { } other && RecordField(other) && m.Type != other.Type))
-            ReadByView(declaredResult);
+        // spec: TS-ARRAY-015(16). A result type can describe what a literal holds by types of its own, and add the members
+        // of the other records that are returned.
+        if (op.Kind == OpKind.Return && value.TypeOf.Shape?.Value.Arms.ToArray() is [View { ClassName: null, Tail.Kind: TailKind.Exact } madeHere])
+        {
+            var declaredResults = (scope.IsAsync && type.Arms.ToArray() is [Hil.HilShapes.Builtin { Name: "Promise", Arguments: [var settled] }] ? settled : type).Arms.ToArray();
+            if (declaredResults.All(t => t is View { ClassName: null, Tail.Kind: TailKind.Exact }) && !declaredResults.Contains(madeHere) &&
+                declaredResults.Cast<View>().Any(v => v.Ordered.Length != madeHere.Ordered.Length || !v.Ordered.SequenceEqual(madeHere.Ordered)))
+                foreach (var declaredResult in declaredResults.Cast<View>()) ReadByView(declaredResult);
+        }
         if (value is Caldril.Hil.Operand.Code { Function.Result.Shape: { } result } &&
             type.Arms.ToArray() is [Hil.HilShapes.Callable expected])
             PlanResultFields(result.Value, expected.Result);

@@ -880,7 +880,7 @@ internal sealed partial class Checker
             }
             else if (openLiterals.TryGetValue(t, out var closed))
             {
-                result = closed;
+                result = context is null ? closed : WithSiblings(closed, context);
             }
             else if (IsObjectLiteralType(t))
             {
@@ -964,7 +964,7 @@ internal sealed partial class Checker
             var order = new List<string>();
             foreach (var t in GetSiblingsOfContext(context))
             {
-                if (IsObjectLiteralType(t) && (t.ObjectFlags & ObjectFlags.ContainsSpread) == 0)
+                if ((IsObjectLiteralType(t) || IsOpenLiteral(t)) && (t.ObjectFlags & ObjectFlags.ContainsSpread) == 0)
                 {
                     foreach (var prop in GetPropertiesOfType(t))
                     {
@@ -987,7 +987,7 @@ internal sealed partial class Checker
             var siblings = new List<Type>();
             foreach (var t in GetSiblingsOfContext(context.Parent!))
             {
-                if (IsObjectLiteralType(t) && GetPropertyOfObjectType(t, context.PropertyName) is { } prop)
+                if ((IsObjectLiteralType(t) || IsOpenLiteral(t)) && GetPropertyOfObjectType(t, context.PropertyName) is { } prop)
                     siblings.AddRange(GetTypeOfSymbol(prop).Distributed());
             }
             context.Siblings = siblings;

@@ -154,6 +154,25 @@ internal sealed partial class Checker
         return openedLiterals[type] = opened;
     }
 
+    private readonly Dictionary<(Type, WideningContext), Type> withSiblings = [];
+
+    // spec: TS-ASSIGN-016(5)
+    // `a.push(...b)`: the items of `b` were given the members of each other, and get those of the items of `a` in the same way
+    // when a declaration takes the list of both.
+    private Type WithSiblings(Type closed, WideningContext context)
+    {
+        if (withSiblings.TryGetValue((closed, context), out var known)) return known;
+        var missing = GetPropertiesOfContext(context).Where(member => GetPropertyOfType(closed, member.Name) is null).ToList();
+        if (missing.Count == 0) return withSiblings[(closed, context)] = closed;
+        var members = new SymbolTable();
+        foreach (var member in GetPropertiesOfObjectType(closed)) members.Set(member.Name, member);
+        foreach (var member in missing) members.Set(member.Name, GetUndefinedProperty(member));
+        var result = NewAnonymousType(closed.Symbol, members, null, null, [.. GetIndexInfosOfType(closed)]);
+        result.ObjectFlags |= closed.ObjectFlags & (ObjectFlags.JSLiteral | ObjectFlags.NonInferrableType);
+        literalOf[result] = literalOf[closed];
+        return withSiblings[(closed, context)] = result;
+    }
+
     // The members of the literals that each assignment of the variable is read together with.
     private Dictionary<Node, WideningContext> LiteralContexts(Symbol variable)
     {

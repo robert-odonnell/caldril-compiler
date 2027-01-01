@@ -74,6 +74,8 @@ public sealed partial class ProgramLowering
                 if (step.Kind != OpKind.Object || !step.Parts.Any(p => p.Kind == PartKind.Spread)) continue;
                 HashSet<Key> absent = [];
                 HashSet<Key> overwritten = [];
+                // What a member before the spread supplies is there, whatever the spread adds.
+                HashSet<Key> definite = [];
                 foreach (var part in step.Parts)
                 {
                     // spec: TS-PATTERN-013(9). A nullish operand
@@ -91,9 +93,11 @@ public sealed partial class ProgramLowering
                             if (field.Type.Arms.Contains(Ty.Undefined) &&
                                 wanted.Ordered.Any(m => m.Key == field.Key && m.Type.Arms.ToArray() is [View]))
                                 overwritten.Add(field.Key);
-                    if (part.Kind == PartKind.Spread && missing.TryGetValue(part.Value, out var fields)) absent.UnionWith(fields);
+                    if (part.Kind == PartKind.Spread && missing.TryGetValue(part.Value, out var fields))
+                        absent.UnionWith(fields.Where(key => !definite.Contains(key)));
                     if (part.Kind == PartKind.Member && part.Name != null)
                     {
+                        definite.Add(new Key(part.Name));
                         absent.Remove(new Key(part.Name));
                         overwritten.Remove(new Key(part.Name));
                     }
@@ -113,6 +117,10 @@ public sealed partial class ProgramLowering
                     foreach (var key in overwritten)
                     {
                         unionFields.Add((wanted, key.Name));
+                        // The variable describes the same record.
+                        if (Consumers(scope, result) is [{ Kind: OpKind.Store, Variable: { IsInferred: true } own }] &&
+                            own.Type.Shape?.Value.Arms.ToArray() is [View { ClassName: null, Tail.Kind: TailKind.Exact } held])
+                            unionFields.Add((held, key.Name));
                         if (destination?.Shape?.Value.Arms.ToArray() is [View declared] &&
                             declared.Ordered.Any(m => m.Key == key && !m.Optional && m.Type.Arms.ToArray() is [View]))
                             requiredCopyFields.Add((step, key.Name));

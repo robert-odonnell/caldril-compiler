@@ -1123,12 +1123,12 @@ internal sealed partial class Checker
     private Type NarrowTypeByInKeyword(FlowState f, Type t, Type nameType, bool assumeTrue)
     {
         var name = GetPropertyNameFromType(nameType);
-        var isKnownProperty = SomeType(t, u => IsTypePresencePossible(u, name, true));
+        var isOpen = assumeTrue && ReadsOpenLiterals(f.Reference!);   // Profile/Checker.EvolvingLets.cs
+        var isKnownProperty = SomeType(t, u => IsTypePresencePossible(u, name, true) && !(isOpen && IsAddedByWidening(u, name)));
         if (isKnownProperty)
         {
             // If the check is for a known property (i.e. a property declared in some constituent of
             // the target type), we filter the target type by presence of absence of the property.
-            var isOpen = assumeTrue && ReadsOpenLiterals(f.Reference!);   // Profile/Checker.EvolvingLets.cs
             return FilterType(t, u => IsTypePresencePossible(u, name, assumeTrue) && !(isOpen && IsAddedByWidening(u, name)));
         }
         if (assumeTrue)
@@ -1682,7 +1682,7 @@ internal sealed partial class Checker
             return autoArrayType;
         // The objects of one array share a layout, as the elements of a literal do (Profile/Checker.EvolvingLets.cs).
         if ((elementType.Flags & TypeFlags.Union) != 0)
-            return CreateArrayType(GetWidenedType(GetUnionTypeEx(elementType.Types(), UnionReduction.Subtype, null, null)));
+            return CreateArrayType(Opened(GetWidenedType(GetUnionTypeEx(elementType.Types(), UnionReduction.Subtype, null, null))));
         return CreateArrayType(elementType);
     }
 
