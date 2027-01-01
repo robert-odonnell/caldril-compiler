@@ -17,6 +17,9 @@ public sealed class NotYetException(string what) : Exception(what);
 public sealed partial class ProgramLowering
 {
     private readonly Program program;
+    private readonly ReachableModules reachable;
+    // What the lowering makes by itself, such as a reader of any object, belongs to no function of the source.
+    private readonly Function helpers;
     private Hil.HilProject? project;
     private readonly Dictionary<Function, IrType> resultsOf = [];
     private readonly List<IrExportedClass> publishedClasses = [];
@@ -29,11 +32,13 @@ public sealed partial class ProgramLowering
     private readonly ImmutableArray<ModuleTypeReference>.Builder authority = ImmutableArray.CreateBuilder<ModuleTypeReference>();
     private readonly SortedDictionary<string, int> notYet = new(StringComparer.Ordinal);
 
-    private ProgramLowering(Program program, Hil.HilUnit runtimeUnit)
+    private ProgramLowering(Program whole, ReachableModules reachable, Hil.HilUnit runtimeUnit)
     {
-        this.program = program;
+        program = reachable.Program;
+        this.reachable = reachable;
         this.runtimeUnit = runtimeUnit;
-        foreach (var c in program.Modules.SelectMany(m => m.Classes)) byName.Add(c.Name, c);
+        helpers = whole.Modules[0].Start;
+        foreach (var c in whole.Modules.SelectMany(m => m.Classes)) byName.Add(c.Name, c);
         library = new RuntimeLibrary(Reserve, (index, made) => functions[index] = made)
         {
             HelperUsed = RecordHelperSource,
@@ -88,9 +93,10 @@ public sealed partial class ProgramLowering
         Hil.HilUnit runtime, Hil.HilProject? project, StorageRecording? recording = null)
     {
         ArgumentNullException.ThrowIfNull(program);
-        var lowering = new ProgramLowering(program, runtime) { project = project };
-        if (recording != null) lowering.RecordPass(recording);
-        var made = lowering.Timed(entry);
+        var reachable = new ReachableModules(program, runtime.Files);
+        Action<ProgramLowering>? shared = null;
+        var lowering = Begin();
+        var made = Run();
         if (made != null) recording?.Accept(lowering.recording!);
         if ((made == null || lowering.sharedOutcome) && (lowering.sharedSlots != null || lowering.comparedSlots != null || lowering.sharedTables != null))
         {
@@ -108,14 +114,16 @@ public sealed partial class ProgramLowering
                 if (listsChanged) lowering.recording?.Changes.Add("List elements");
                 if (callbacksChanged) lowering.recording?.Changes.Add("Callback signatures");
                 TypeScriptCompiler.RepeatLowering(program.Name);
-                lowering = new ProgramLowering(program, runtime) { project = project };
-                lowering.boxedItems.UnionWith(items);
-                lowering.checkedInputs.UnionWith(callbacks.Inputs);
-                lowering.callbackSlots = callbacks;
-                lowering.tableSlots = tables;
-                lowering.itemViews.UnionWith(callbacks.Records);
-                if (recording != null) lowering.RecordPass(recording);
-                var next = lowering.Timed(entry);
+                shared = next =>
+                {
+                    next.boxedItems.UnionWith(items);
+                    next.checkedInputs.UnionWith(callbacks.Inputs);
+                    next.callbackSlots = callbacks;
+                    next.tableSlots = tables;
+                    next.itemViews.UnionWith(callbacks.Records);
+                };
+                lowering = Begin();
+                var next = Run();
                 if (next != null) recording?.Accept(lowering.recording!);
                 // Keep the original checked task view if replanning fails.
                 if (next == null && made != null)
@@ -130,6 +138,28 @@ public sealed partial class ProgramLowering
         if (project != null && lowering.locations != null)
             foreach (var (key, op) in lowering.locations) project.Missing.TryAdd(key, op);
         return (made, lowering.notYet);
+
+        ProgramLowering Begin()
+        {
+            var next = new ProgramLowering(program, reachable, runtime) { project = project };
+            shared?.Invoke(next);
+            if (recording != null) next.RecordPass(recording);
+            return next;
+        }
+
+        // Each start includes at least one more file, so this ends.
+        ExecutableProgram? Run()
+        {
+            while (true)
+                try { return lowering.Timed(entry); }
+                catch (UnplannedModuleException missed)
+                {
+                    TypeScriptCompiler.PlanAgain(program.Name, missed.File, lowering.current.Op);
+                    recording?.Discard(lowering.recording!);
+                    reachable.Include(missed.File);
+                    lowering = Begin();
+                }
+        }
     }
 
     private readonly LoweringTimes? times = TypeScriptCompiler.TimesLowering ? new() : null;
@@ -241,9 +271,9 @@ public sealed partial class ProgramLowering
             {
                 current = default;
                 foreach (var (use, id) in iteratorReaders)
-                    functions[id] = new FunctionLowering(this, program.Modules[0].Start).OpenSourceReader(use);
+                    functions[id] = new FunctionLowering(this, helpers).OpenSourceReader(use);
                 if (openJoin is { } join)
-                    functions[join] = new FunctionLowering(this, program.Modules[0].Start).JoinReader();
+                    functions[join] = new FunctionLowering(this, helpers).JoinReader();
                 OpenReaders();
                 CountReaders();
                 CompleteNativeMaps();
@@ -352,6 +382,7 @@ public sealed partial class ProgramLowering
     {
         var key = new Entry(function, through, optionalResult);
         if (indexOf.TryGetValue(key, out var known)) return known;
+        reachable.Reach(function.File);
         pending.Enqueue(key);
         recording?.Reached.Add((function, current.Op));
         return indexOf[key] = Reserve();

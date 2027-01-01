@@ -25,7 +25,7 @@ public sealed partial class ProgramLowering
         {
             var (id, (index, factory)) = nativeMapCopies.ElementAt(generated++);
             var target = project!.Handle(id);
-            var code = new FunctionLowering(this, program.Modules[0].Start);
+            var code = new FunctionLowering(this, helpers);
             functions[index] = code.NativeMapBody(factory, index, target);
         }
     }
@@ -42,7 +42,7 @@ public sealed partial class ProgramLowering
             if (!owner.nativeSnapshots.TryGetValue((id, table.Type), out var index))
             {
                 index = owner.nativeSnapshots[(id, table.Type)] = owner.Reserve();
-                var code = new FunctionLowering(owner, owner.program.Modules[0].Start) { here = here };
+                var code = new FunctionLowering(owner, owner.helpers) { here = here };
                 owner.functions[index] = code.SnapshotBody(id, table, index);
             }
             return IrCode.Call(index, table.Type, Fit(value, IrType.Object));

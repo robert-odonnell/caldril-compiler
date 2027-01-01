@@ -68,6 +68,7 @@ public sealed partial class ProgramLowering
             if (origin.File == Caldril.TypeScript.Runtime.RuntimeModule.Identity + "/regexp.ts")
                 return c.Called == "RegexIndicesValue" ? IndicesClass().Index : RegexClass(c.Called == "RegexMatchValue").Index;
         }
+        reachable.Reach(c.File);
         if (!bases.Add(c)) throw new NotYetException("a cycle of base classes");
         // spec: CMP-HIL-001(2). A rejected base must not look like a cycle at the next use.
         int? parent;

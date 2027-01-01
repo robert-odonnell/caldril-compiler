@@ -35,7 +35,7 @@ public sealed partial class ProgramLowering
                 var id = owner.Reserve();
                 env = owner.classes.Count;
                 owner.classes.Add(new($"<>advance{id}", null, [new("state", IrType.Of(frame))], [], ClosureBody: id));
-                var code = new FunctionLowering(owner, owner.program.Modules[0].Start) { here = here };
+                var code = new FunctionLowering(owner, owner.helpers) { here = here };
                 owner.functions[id] = code.Advance(env, source.Type, mode, item);
                 owner.cursors[key] = env;
             }

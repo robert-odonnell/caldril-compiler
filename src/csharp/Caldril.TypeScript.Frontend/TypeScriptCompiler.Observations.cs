@@ -21,6 +21,15 @@ internal sealed record LoweringTimes
     internal int Functions, Lowered, Rounds;
 }
 
+// What a test gives the plan of the lowering to start with, and what the lowering reached then. Without files it reads the whole
+// runtime. Types are the files that gave only the layout of a class, whose code nothing read.
+internal sealed class RuntimePlan(IEnumerable<string>? files)
+{
+    internal IEnumerable<string>? Files => files;
+    internal HashSet<string> Reached { get; } = new(StringComparer.Ordinal);
+    internal HashSet<string> Types { get; } = new(StringComparer.Ordinal);
+}
+
 public static partial class TypeScriptCompiler
 {
     internal static void ObserveErrors(IEnumerable<Checking.CheckerDiagnostic> errors) =>
@@ -45,6 +54,9 @@ public static partial class TypeScriptCompiler
     internal static event Action<string, LoweringTimes>? LoweringTimed;
     internal static bool TimesLowering => LoweringTimed != null;
     internal static void TimeLowering(string module, LoweringTimes times) => LoweringTimed?.Invoke(module, times);
+    // Raised when the lowering reaches a file of the runtime that it had not planned and starts again with it.
+    internal static event Action<string, string, Caldril.Hil.Op?>? PlannedAgain;
+    internal static void PlanAgain(string module, string file, Caldril.Hil.Op? by) => PlannedAgain?.Invoke(module, file, by);
     // Raised when the program keeps a storage conflict that no further pass resolved. Its reads are checked.
     internal static event Action<string>? ConflictKept;
     internal static void KeepConflict(string module) => ConflictKept?.Invoke(module);
@@ -52,5 +64,9 @@ public static partial class TypeScriptCompiler
     // Takes what the lowering still has to do in another order, the same one for the same number. What a program does may
     // not depend on it. Tests set it for the compilations that they start.
     internal static AsyncLocal<int?> DiscoveryOrder { get; } = new();
+    // What JSON.stringify of any value reaches.
+    internal static ImmutableArray<string> RuntimeOfJson { get; } = [.. "errors json key-order math number regexp string".Split(' ')
+        .Select(static file => Caldril.TypeScript.Runtime.RuntimeModule.Identity + "/" + file + ".ts")];
+    internal static AsyncLocal<RuntimePlan?> RuntimePlan { get; } = new();
 
 }

@@ -50,7 +50,7 @@ public sealed partial class ProgramLowering
                 foreach (var index in layouts)
                 {
                     if (!tested.Add((id, index))) continue;
-                    var code = new FunctionLowering(this, program.Modules[0].Start);
+                    var code = new FunctionLowering(this, helpers);
                     if (code.TestFields(view, id, index) is not { } check) continue;
                     InstallEntry(index, id, check);
                 }

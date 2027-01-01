@@ -44,9 +44,9 @@ public sealed partial class ProgramLowering
     private void OpenReaders()
     {
         if (jsonReader is { } reader)
-            functions[reader.Body] = new FunctionLowering(this, program.Modules[0].Start).JsonReader(reader.Env);
+            functions[reader.Body] = new FunctionLowering(this, helpers).JsonReader(reader.Env);
         foreach (var (depth, id) in displays.ToArray())
-            functions[id] = new FunctionLowering(this, program.Modules[0].Start).DisplayReader(depth);
+            functions[id] = new FunctionLowering(this, helpers).DisplayReader(depth);
     }
 
     private IEnumerable<(IrField Field, int Slot)> DataFields(int id)

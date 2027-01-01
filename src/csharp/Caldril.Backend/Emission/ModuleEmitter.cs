@@ -43,9 +43,12 @@ public static class ModuleEmitter
     {
         // A program the verifier refuses is a defect of its frontend, never of the
         // program it was lowered from (CMP-IR-002).
+        Caldril.Core.CompilationParts.Start("check ir");
         IrVerifier.Require(program);
         var declared = program;
+        Caldril.Core.CompilationParts.Start("async");
         program = AsyncLowering.Lower(program);
+        Caldril.Core.CompilationParts.Start("write");
         var builder = new ModuleBuilder(program.Identity);
         for (var index = 0; index < program.References.Length; index++)
             builder.AddReference(new ModuleReference(new ModuleOrdinal((uint)index), program.References[index].Identity));
@@ -62,6 +65,7 @@ public static class ModuleEmitter
         // A declared error code is entered before any function; any other on first use (CMP-IR-026).
         if (program.ErrorCode.Declare)
             _ = context.ErrorCode;
+        Caldril.Core.CompilationParts.Start("code");
         for (var index = 0; index < program.Functions.Length; index++)
         {
             Caldril.Core.CompilationBudget.Checkpoint();
@@ -74,6 +78,7 @@ public static class ModuleEmitter
             if (added != new FunctionIndex((uint)index))
                 throw new InvalidOperationException("Functions must be added in program order: calls name them by index.");
         }
+        Caldril.Core.CompilationParts.Start("tables");
         context.AddTemplates();
         context.AddClassMetadata();
         context.AddNativeWitnesses();
@@ -89,6 +94,7 @@ public static class ModuleEmitter
         context.PrepareReExports();
         context.PrepareShapeObligations();
         context.AddCheckSites();
+        Caldril.Core.CompilationParts.Start("image");
         var image = builder.BuildWithDebugDocuments() with { Origins = program.Origins };
         ModuleTypeBudget.Validate(image.Types.Values);
         GenericExpansion.Check(image);
@@ -99,6 +105,7 @@ public static class ModuleEmitter
             reference => reference.Digest.ToArray(),
             StringComparer.Ordinal);
         ImmutableArray<ModuleImage> providers = [.. program.References.Select(static reference => reference.Image)];
+        Caldril.Core.CompilationParts.Start("finish");
         image = ModuleFinalizer.Finalize(image, new ModuleFinalization
         {
             StampFingerprints = context.HasContract,

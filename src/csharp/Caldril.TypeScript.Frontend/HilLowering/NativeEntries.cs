@@ -139,7 +139,7 @@ public sealed partial class ProgramLowering
             if (!owner.nativeEntryCopies.TryGetValue(key, out var index))
             {
                 index = owner.nativeEntryCopies[key] = owner.Reserve();
-                var code = new FunctionLowering(owner, owner.program.Modules[0].Start) { here = here };
+                var code = new FunctionLowering(owner, owner.helpers) { here = here };
                 var table = owner.TableOf(source.Type) ?? throw new NotYetException("a native conversion without a table");
                 owner.functions[index] = code.NativeEntriesBody(operation, table, target, index);
             }

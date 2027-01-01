@@ -63,6 +63,8 @@ internal sealed class StorageRecording(IEnumerable<Op> operations)
         return pass;
     }
 
+    internal void Discard(Pass pass) => Passes.Remove(pass);
+
     internal void Accept(Pass pass)
     {
         pass.Complete = true;

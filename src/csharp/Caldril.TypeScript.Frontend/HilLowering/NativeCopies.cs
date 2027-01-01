@@ -126,7 +126,7 @@ public sealed partial class ProgramLowering
             if (!owner.nativeCopies.TryGetValue(key, out var index))
             {
                 index = owner.nativeCopies[key] = owner.Reserve();
-                var code = new FunctionLowering(owner, owner.program.Modules[0].Start) { here = here };
+                var code = new FunctionLowering(owner, owner.helpers) { here = here };
                 var source = Get(code.Local("value", value.Type));
                 var inner = repeats ? new NativePath(path.Whose, Get(code.Local("ancestor", Any)),
                     Get(code.Local("left", IrType.Number)), Get(code.Local("span", IrType.Number))) : path;

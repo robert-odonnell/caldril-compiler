@@ -25,7 +25,7 @@ public sealed partial class ProgramLowering
     private void PublishThen()
     {
         if (checkThen is { } check)
-            functions[check] = new FunctionLowering(this, program.Modules[0].Start).ChecksThen();
+            functions[check] = new FunctionLowering(this, helpers).ChecksThen();
         foreach (var index in DataClasses())
         {
             var type = classes[index];
@@ -33,12 +33,12 @@ public sealed partial class ProgramLowering
             var method = slots.GetValueOrDefault(index)?.Find(f =>
                 f.Member == "then" && f.Kind is FunctionKind.Method or FunctionKind.Getter);
             if (method == null && field < 0) continue;
-            var code = new FunctionLowering(this, program.Modules[0].Start);
+            var code = new FunctionLowering(this, helpers);
             var view = ThenView();
             if (!type.Conformances.Any(c => c.Shape == view))
                 InstallEntry(index, view, code.ThenEntry(index, field, method));
             if (bindThen is { } reader && thenables.Contains(index) && !type.Conformances.Any(c => c.Shape == reader))
-                InstallEntry(index, reader, new FunctionLowering(this, program.Modules[0].Start).ThenEntry(index, field, method, bind: true));
+                InstallEntry(index, reader, new FunctionLowering(this, helpers).ThenEntry(index, field, method, bind: true));
         }
     }
 

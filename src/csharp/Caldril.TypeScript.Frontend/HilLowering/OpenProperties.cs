@@ -21,9 +21,9 @@ public sealed partial class ProgramLowering
     private void PropertyReaders()
     {
         foreach (var (name, (id, at)) in namedReaders)
-            functions[id] = new FunctionLowering(this, program.Modules[0].Start).NamedReader(name, at);
+            functions[id] = new FunctionLowering(this, helpers).NamedReader(name, at);
         foreach (var (action, (id, site)) in propertyReaders)
-            functions[id] = new FunctionLowering(this, program.Modules[0].Start).Properties(action, site);
+            functions[id] = new FunctionLowering(this, helpers).Properties(action, site);
     }
 
     private sealed partial class FunctionLowering

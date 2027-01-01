@@ -18,7 +18,7 @@ public sealed partial class ProgramLowering
 
     private void InstallErrorEntry(string name, int env, Place at, ClassRequest request, int view)
     {
-        var worker = new FunctionLowering(this, program.Modules[0].Start);
+        var worker = new FunctionLowering(this, helpers);
         if (worker.ErrorOperation(name, env, at, request, views[view]) is { } entry)
             InstallEntry(env, view, entry);
     }

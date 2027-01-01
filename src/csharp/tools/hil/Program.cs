@@ -21,6 +21,7 @@ using Caldril.TypeScript.Frontend.Hil;
 //                                               0 is a pass, 1 a finding, 2 a failure to look, and 3 (INCOMPLETE) no finding in a recording that stops early. A batch names those and does not fail
 // hil timings <directory or project.rproj>...   how long the parts of the lowering take, and how often it starts again
 //   --times <n>, --called-only                  compiles each so often (9), or without the methods that are never called
+//   --planned <all, recorded, json or found>          reads the whole runtime first, or the files that such a compilation reached (found)
 // hil core <directory> [--vm <bin>]           run what is written for the VM here and say at which level it stands, or by way of the HIL on the VM of a build
 // hil standard <test262>                       run the conformance tests of the standard, those that `--only` names
 // hil emit <directory> --out <directory>        the high-level IL of each file of the project
@@ -144,7 +145,7 @@ if (args[0] is "run" or "visualize")
 }
 if (args[0] == "timings")
     return Level() is not { } timed ? 2 : Visualization.Timings(given, options.GetValueOrDefault("--reference") ?? [], library, Option("--runtime"), timed,
-        int.Parse(Option("--times") ?? "9", CultureInfo.InvariantCulture), options.ContainsKey("--called-only"));
+        int.Parse(Option("--times") ?? "9", CultureInfo.InvariantCulture), options.ContainsKey("--called-only"), Option("--planned") ?? "found");
 if (args[0] == "audit")
 {
     var programs = given.Skip(1).ToArray();

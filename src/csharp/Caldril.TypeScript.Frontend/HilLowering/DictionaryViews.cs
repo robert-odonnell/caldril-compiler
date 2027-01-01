@@ -92,7 +92,7 @@ public sealed partial class ProgramLowering
     private void TableEntries()
     {
         foreach (var (access, id) in tableAccess)
-            functions[id] = new FunctionLowering(this, program.Modules[0].Start).TableEntry(access);
+            functions[id] = new FunctionLowering(this, helpers).TableEntry(access);
     }
 
     // The table is generic and its view is not. The slot passes the table
@@ -114,7 +114,7 @@ public sealed partial class ProgramLowering
     {
         if (!tableViews.Contains(view)) return;
         var table = library.MapOf(IrType.String, Any).Class;
-        AttachEntry(table, id, TableTemplate(views[id].DebugName, new FunctionLowering(this, program.Modules[0].Start).TestTable(view, views[id].DebugName)));
+        AttachEntry(table, id, TableTemplate(views[id].DebugName, new FunctionLowering(this, helpers).TestTable(view, views[id].DebugName)));
     }
 
     private sealed partial class FunctionLowering
@@ -204,7 +204,7 @@ public sealed partial class ProgramLowering
             if (!owner.itemTests.TryGetValue(key, out var test))
             {
                 owner.itemTests.Add(key, test = owner.Reserve());
-                var code = new FunctionLowering(owner, owner.program.Modules[0].Start);
+                var code = new FunctionLowering(owner, owner.helpers);
                 owner.functions[test] = positions == null ? code.TestItems(item, "<>items" + test) : code.TestPositions(positions, "<>items" + test);
             }
             return IrCode.Call(test, IrType.Boolean, Fit(list, Any));

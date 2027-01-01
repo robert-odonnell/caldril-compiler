@@ -102,6 +102,7 @@ public static partial class TypeScriptCompiler
             using var budget = new CompilationBudget(project.AllocationLimit, cancellation);
             try
             {
+                Caldril.Core.CompilationParts.Start("link");
                 project = project with
                 {
                     Link = runtime ? new HilLink() : HilLink.Create(project.RuntimeLibrary!, project.References, project.Host == null ? project.ModuleName : null),
@@ -132,6 +133,7 @@ public static partial class TypeScriptCompiler
             } : HilCompiler.Ordinary;
             observer?.Enter(stage, construct);
             prepareLibrary?.Invoke();
+            Caldril.Core.CompilationParts.Start("check");
             var analysis = runtime
                 ? Analyze(sources, new TypeScriptAnalysisOptions(DiagnosticErrorLimit: project.DiagnosticErrorLimit,
                     QueryAllocationLimit: project.AllocationLimit, SourceAllocationLimit: project.AllocationLimit) { Project = links }, cancellation)
@@ -146,6 +148,7 @@ public static partial class TypeScriptCompiler
                     Sources = metadata && !analysis.LimitExceeded ? links.Inspect(analysis) : [],
                 };
             CompilationBudget.Checkpoint();
+            Caldril.Core.CompilationParts.Start("build");
             var errors = new DiagnosticBag(project.DiagnosticErrorLimit);
             var ids = sources.Select((source, index) => (source.Path, Id: new SourceId(index + 1)))
                 .ToDictionary(pair => pair.Path, pair => pair.Id, StringComparer.Ordinal);
@@ -179,6 +182,7 @@ public static partial class TypeScriptCompiler
                 // A declaration can be refused before layout returns its diagnostics.
                 return DeclarationFailure(missing) with { Sources = links.Inspect(analysis) };
             }
+            Caldril.Core.CompilationParts.Start("refuse");
             var own = program with { Modules = program.Modules.TakeLast(sources.Length).ToArray() };
             if (Verifier.Check(own, project.Link.VerifiedFunctions) is [var invalid, ..]) throw new InvalidOperationException(invalid);
             links.CheckStarts(own, Span, errors);
@@ -330,6 +334,7 @@ public static partial class TypeScriptCompiler
         stage = "HilBodies";
         construct = "executable program";
         observer?.Enter(stage, construct);
+        Caldril.Core.CompilationParts.Start("lower");
         LoweringStarted?.Invoke(project.ModuleName, !errors.HasErrors && links.Missing.Count == 0);
         var typed = ProgramLowering.Lower(program, project.MainFile, links, project.Recording?.Lowering()).Program;
         if (typed == null)
@@ -361,15 +366,18 @@ public static partial class TypeScriptCompiler
         construct = "module image";
         observer?.Enter(stage, construct);
         beforeWrite?.Invoke();
+        Caldril.Core.CompilationParts.Start("write");
         var compiled = project.Debug ? ModuleEmitter.Compile(executable) :
             project.ReleaseNames ? ModuleEmitter.EmitNamed(executable) : null;
         var image = compiled?.Image ?? ModuleEmitter.Emit(executable);
         links.EmissionStage = "module verification";
+        Caldril.Core.CompilationParts.Start("verify");
         var check = ModuleVerifier.Verify(image);
         if (!check.IsValid) throw new InvalidOperationException(string.Join("\n", check.Errors));
         if (ModuleVerifier.VerifySymbolLinks(image, executable.References.Select(reference => reference.Image)) is { } mismatch)
             throw new InvalidOperationException(mismatch);
         CompilationBudget.Checkpoint();
+        Caldril.Core.CompilationParts.Start("end");
         return new(image, diagnostics)
         {
             SourcePaths = paths, DebugNames = compiled?.DebugNames,

@@ -138,7 +138,7 @@ public sealed partial class ProgramLowering
                     keySlots[(index, id)] = (-1, null);
                     continue;
                 }
-                var code = new FunctionLowering(this, program.Modules[0].Start);
+                var code = new FunctionLowering(this, helpers);
                 var reader = action switch
                 {
                     KeyAction.Keys => code.KeyList(index, views[id]),

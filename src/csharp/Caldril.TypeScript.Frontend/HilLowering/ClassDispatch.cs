@@ -40,7 +40,7 @@ public sealed partial class ProgramLowering
     private void InstallClassEntry(Class c, ClassRequest request, int view)
     {
         var env = environmentsOfClasses[c];
-        var code = new FunctionLowering(this, program.Modules[0].Start);
+        var code = new FunctionLowering(this, helpers);
         if (code.ClassOperation(c, env, request, views[view]) is not { } entry) return;
         InstallEntry(env, view, entry);
     }

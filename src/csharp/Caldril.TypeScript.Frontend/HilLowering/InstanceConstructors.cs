@@ -12,7 +12,7 @@ public sealed partial class ProgramLowering
     // The classes with instances are known once everything else is made.
     private void InstanceConstructors()
     {
-        if (instanceConstructor is { } id) functions[id] = new FunctionLowering(this, program.Modules[0].Start).ClassOfInstance();
+        if (instanceConstructor is { } id) functions[id] = new FunctionLowering(this, helpers).ClassOfInstance();
     }
 
     private sealed partial class FunctionLowering

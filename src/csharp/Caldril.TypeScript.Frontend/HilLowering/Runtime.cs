@@ -26,6 +26,7 @@ public sealed partial class ProgramLowering
     // helper is discovered after lowering the program entry.
     private void ReachRuntime(Module module)
     {
+        reachable.Reach(module.File);
         if (!reachedRuntime.Add(module)) return;
         foreach (var request in module.Requests)
         {
@@ -86,6 +87,7 @@ public sealed partial class ProgramLowering
         if (RuntimeDefinition(file, layout.Name) is not Operand.Made(var code))
             throw new NotYetException($"the runtime class '{file}:{layout.Name}'");
         runtimeTypeFiles.Add(code.File);
+        reachable.ReachType(code.File);
         if (runtimeLayouts.TryGetValue(code, out var known)) return known;
         var index = classes.Count;
         runtimeLayouts.Add(code, index);

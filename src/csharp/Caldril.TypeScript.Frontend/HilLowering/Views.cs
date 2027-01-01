@@ -138,9 +138,9 @@ public sealed partial class ProgramLowering
             }
             // A slot of the table can only be filled from its entries.
             var isTable = i == tableClass;
-            var witness = new FunctionLowering(this, program.Modules[0].Start);
+            var witness = new FunctionLowering(this, helpers);
             var mapped = new IrConformance(to, [.. views[to].Slots.Select(s =>
-                isTable ? new FunctionLowering(this, program.Modules[0].Start).TableSlot(to, s, site) : witness.Slot(i, to, s, site))]) { Views = [to] };
+                isTable ? new FunctionLowering(this, helpers).TableSlot(to, s, site) : witness.Slot(i, to, s, site))]) { Views = [to] };
             classes[i] = classes[i] with { Conformances = classes[i].Conformances.Add(mapped) };
         }
     }

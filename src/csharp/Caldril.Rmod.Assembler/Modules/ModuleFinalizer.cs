@@ -56,6 +56,7 @@ public static class ModuleFinalizer
         image = ModuleContentDigest.Pin(image, finalization.Digests);
         if (!finalization.Verify)
             return image;
+        Caldril.Core.CompilationParts.Start("verify");
         var verification = ModuleVerifier.Verify(image);
         if (!verification.IsValid)
             throw new Caldril.Core.CompilerInvariantException(
