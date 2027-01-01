@@ -6,12 +6,13 @@ import { scripts } from "./programs.mjs";
 import { shapes } from "./shapes.mjs";
 import { joins, joinsNext } from "./joins.mjs";
 import { made } from "./made.mjs";
+import { everyday } from "./everyday.mjs";
 
 const sets = {
   "spreads": () => [...broad(), ...targeted(), ...rewrites()], "spreads-broad": broad, "spreads-targeted": targeted, "spreads-rewrites": rewrites,
   "closures": () => [...closures(), ...closureForms()], "closure-forms": closureForms,
   "shapes": shapes,
-  "joins": joins, "joins-next": joinsNext, "made": made,
+  "joins": joins, "joins-next": joinsNext, "made": made, "everyday": everyday,
   // SEED=n gives other programs, COUNT=n that many of each piece.
   "programs": () => scripts(Number(process.env.COUNT ?? 60), Number(process.env.SEED ?? 1)),
 };

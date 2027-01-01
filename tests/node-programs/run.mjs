@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-const SETS = ["spreads", "closures", "programs", "shapes", "joins", "made"];
+const SETS = ["spreads", "closures", "programs", "shapes", "joins", "made", "everyday"];
 const here = path => fileURLToPath(new URL(path, import.meta.url));
 const { values: given } = parseArgs({ options: {
   sets: { type: "string", default: SETS.join() }, count: { type: "string", default: "6000" }, all: { type: "boolean", default: false },
