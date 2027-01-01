@@ -50,6 +50,10 @@ public sealed partial class ProgramLowering
         }
     }
 
+    private static bool VisitsOpenItems(Op op) =>
+        op is { Kind: OpKind.Call, Target: Target.Library, Operands: [var source, ..] } &&
+        source.TypeOf.Shape?.Value.Arms.ToArray() is [Sequence { Item: var item }] && item == Ty.Unknown;
+
     // spec: TS-PATTERN-006(36). A structural method sees its
     // arguments through erased slots. Take a checked view in the
     // reader instead of requiring a mutable array at the call.
@@ -73,6 +77,25 @@ public sealed partial class ProgramLowering
                 visit.Parameters is [var item, ..] && item.Type.Shape?.Value.Arms.ToArray() is [Sequence] &&
                 source.TypeOf.Shape?.Value.Arms.ToArray() is [Sequence list] && Boxed(list))
                 LocalReader(item);
+
+        // spec: TS-ASSIGN-016(5). The same for a list that began empty and holds lists. A callback that changes the lists
+        // needs them made with open slots.
+        var changes = false;
+        foreach (var (_, call) in AllOps)
+            if (VisitsOpenItems(call))
+                foreach (var part in call.Parts)
+                    if (part.Value is Operand.Code { Function: var visitor })
+                        foreach (var p in visitor.Parameters)
+                            if (p.Type.Shape?.Value.Arms.ToArray() is [Sequence rows] && rows.Item != Ty.Unknown && !LocalReader(p))
+                            {
+                                boxedItems.Add(rows.Item);
+                                changes = true;
+                            }
+        if (changes)
+            foreach (var (_, call) in AllOps)
+                if (call.Target is Target.Library { Name: "Array.push" or "Array.unshift" } && VisitsOpenItems(call))
+                    foreach (var part in call.Parts)
+                        if (part.Value.TypeOf.Shape?.Value.Arms.ToArray() is [Sequence made]) boxedItems.Add(made.Item);
 
         bool LocalReader(Variable p)
         {

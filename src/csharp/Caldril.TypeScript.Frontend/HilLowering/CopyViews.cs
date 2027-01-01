@@ -54,6 +54,12 @@ public sealed partial class ProgramLowering
                 op.Result is { } refined)
                 ViewOf(refined.Type);
             if (op.Kind == OpKind.ForEach && op.Item is { } item) ViewOf(item.Type);
+            // spec: TS-ASSIGN-016(5). The items of a list that began empty keep the layouts they were made with. The
+            // callback that visits them has their final type, whose inner records can be views.
+            if (VisitsOpenItems(op))
+                foreach (var part in op.Parts)
+                    if (part.Value is Caldril.Hil.Operand.Code { Function: var visit })
+                        foreach (var p in visit.Parameters) ViewOf(p.Type);
             // spec: TS-PATTERN-021(3). The empty default can gain
             // keys through the optional fields of the chosen view.
             if (op.Kind == OpKind.If && op.Result?.Type.Shape?.Value.Arms.ToArray() is
