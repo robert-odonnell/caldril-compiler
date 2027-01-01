@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Caldril.Backend.Emission;
 using Caldril.Hosting;
@@ -23,14 +24,16 @@ internal static class NodePrograms
         var samples = JsonSerializer.Deserialize<Sample[]>(File.ReadAllText(programs), JsonSerializerOptions.Web)!;
         int repeated = 0, conflicts = 0;
         TypeScriptCompiler.LoweringRepeated += _ => Interlocked.Increment(ref repeated);
-        TypeScriptCompiler.ConflictKept += name => Interlocked.Increment(ref conflicts);
+        var kept = new AsyncLocal<StrongBox<bool>>();
+        TypeScriptCompiler.ConflictKept += _ => { Interlocked.Increment(ref conflicts); kept.Value!.Value = true; };
         using var output = new StreamWriter(answers);
         var timer = Stopwatch.StartNew();
         Parallel.ForEach(samples, new ParallelOptions { MaxDegreeOfParallelism = atOnce }, sample =>
         {
             TypeScriptCompiler.DiscoveryOrder.Value = order;
+            kept.Value = new(false);
             var (kind, reason, printed) = Answer(sample, library, linked, level);
-            var line = JsonSerializer.Serialize(new { id = sample.Id, kind, reason, printed }, JsonSerializerOptions.Web);
+            var line = JsonSerializer.Serialize(new { id = sample.Id, kind, reason, printed, conflict = kept.Value.Value }, JsonSerializerOptions.Web);
             lock (output) output.WriteLine(line);
         });
         Console.WriteLine($"{samples.Length} programs at level {level} in {timer.Elapsed.TotalSeconds:F0} s. {repeated} more passes, {conflicts} conflicts kept");

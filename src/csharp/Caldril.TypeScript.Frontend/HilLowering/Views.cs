@@ -25,7 +25,7 @@ public sealed partial class ProgramLowering
     // spec: RMOD-IDENTITY-005(1). The logical view keeps its declared
     // member types even when several views can use one dispatch table.
     private readonly Dictionary<View, int> viewIds = [];
-    private readonly Dictionary<(int View, string Member), Ty> readOnlyMaps = [];
+    private readonly Dictionary<(int View, string Member), Ty> tableMembers = [];
 
     // spec: CMP-HIL-011(1)
     private IrType Interface(View view)
@@ -51,8 +51,9 @@ public sealed partial class ProgramLowering
                 throw new NotYetException("a view with an unknown key");
             // spec: CMP-HIL-009(8). The dispatch slot is erased. Retain the
             // reader's table type until the concrete field is known.
-            if (m.Type.Arms.ToArray() is [Hil.HilShapes.Builtin { Name: "ReadonlyMap" }])
-                readOnlyMaps[(id, m.Key.Name)] = m.Type;
+            if (m.Type.Arms.Where(t => t is not Atom).ToArray() is
+                [Hil.HilShapes.Builtin { Name: "Map" or "ReadonlyMap" or "Set" or "ReadonlySet" } or View { Tail.Kind: TailKind.Dictionary }])
+                tableMembers[(id, m.Key.Name)] = m.Type;
             var type = m.Kind == MemberKind.Method ? TypeOf(m.Type) :
                 m.Type.Arms.All(t => t is Atom || t is View { Tail.Kind: not TailKind.Exact } ||
                 t is Caldril.TypeScript.Frontend.Hil.HilShapes.Callable) ? TypeOf(m.Type) : Any;
@@ -175,7 +176,7 @@ public sealed partial class ProgramLowering
             field.Kind != IrTypeKind.Function && !liveFields.ContainsKey((id, at)) && !autoFields.Contains((id, at));
         return new(id, at, field, isMissing && slot.Kind == IrShapeSlotKind.Get ? "" : slot.Member, slot.Kind,
             slot.Kind == IrShapeSlotKind.Get ? slot.Result : slot.Parameters[0], isMissing ? null : member?.Declared,
-            member?.IsOptional == true, readOnlyMaps.GetValueOrDefault((view, slot.Member)), copies,
+            member?.IsOptional == true, tableMembers.GetValueOrDefault((view, slot.Member)), copies,
             field.Kind == IrTypeKind.Function && rest.Contains(field.Index), isPlain ? default : site);
     }
 
@@ -308,12 +309,7 @@ public sealed partial class ProgramLowering
             else if (slot.Kind == IrShapeSlotKind.Get)
             {
                 // spec: CMP-HIL-009(8). Plan a single table for both aliases.
-                if (owner.readOnlyMaps.TryGetValue((view, slot.Member), out var map) &&
-                    owner.TypeOf(map) is var expected && fields[index].Type is var actual && expected != actual)
-                {
-                    owner.ShareTableSlots(actual.NonNull(), expected.NonNull());
-                    owner.sharedOutcome = true;
-                }
+                if (owner.tableMembers.TryGetValue((view, slot.Member), out var map)) ShareErasedTable(fields[index].Type, map);
                 body.Add(Return(Fit(FieldRead(target, index, fields[index], site.ToString()), slot.Result)));
             }
             else if (fields[index].Type.Kind == IrTypeKind.Function && owner.rest.Contains(fields[index].Type.Index))

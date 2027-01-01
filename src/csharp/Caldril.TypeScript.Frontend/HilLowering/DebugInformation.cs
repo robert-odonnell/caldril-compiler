@@ -110,6 +110,7 @@ public sealed partial class ProgramLowering
             if (op.At.File != null) owner.current = (op.At, op);
             var start = body.Count;
             EmitStep(op);
+            ShareErasedTables(op);
             // Restore only on success. A refusal belongs to the inner step.
             owner.current = enclosing;
             Locate(op, start);
