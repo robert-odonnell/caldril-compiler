@@ -44,12 +44,13 @@ const read = file => readFileSync(file, "utf8").trimEnd().split("\n").map(line =
 const answers = read(answered), sources = new Map(chosen.map(p => [p.id, p]));
 const accepted = JSON.parse(readFileSync(here("accepted.json"), "utf8")).flatMap(a => a.programs);
 const before = given.against ? new Map(read(given.against).map(a => [a.id, a.kind])) : null;
-const KINDS = ["same", "refused", "trap", "different", "compiler"];
+const expected = JSON.parse(readFileSync(here("expected.json"), "utf8"));
+const listed = (list, id) => { const at = id.indexOf("|"); return expected[list][at < 0 ? id : id.slice(0, at)]?.includes(at < 0 ? "" : id.slice(at + 1)) === true; };
+/** Whether the answer is as it should be: the same as Node, a refusal by a rule of the level, or an error or stop that expected.json lists. */
+const passes = a => a.kind === "same" || a.kind === "refused" && (/ is not in Caldril at level /.test(a.reason) || listed("typeErrors", a.id)) || a.kind === "trap" && listed("stops", a.id);
 for (const a of answers) if (a.kind === "different" && accepted.some(id => a.id.startsWith(id))) a.kind = "same";
-console.table(Object.fromEntries(sets.map(set => {
-  const own = answers.filter(a => a.id.startsWith(set + "/"));
-  return [set, { programs: own.length, ...Object.fromEntries(KINDS.map(kind => [kind, own.filter(a => a.kind === kind).length])) }];
-})));
+const counted = own => ({ Programs: own.length, Pass: own.filter(passes).length, Fail: own.filter(a => !passes(a)).length });
+console.table({ ...Object.fromEntries(sets.map(set => [set, counted(answers.filter(a => a.id.startsWith(set + "/")))])), total: counted(answers) });
 
 /** Programs by message, each with the shortest to look at. */
 function show(title, list) {
@@ -61,8 +62,7 @@ function show(title, list) {
     if (least.a.kind === "different") console.log(`  Node    ${least.p.expect}\n  Caldril [${least.a.printed.split("\n").join(",")}]`);
   }
 }
-const bad = answers.filter(a => !["same", "refused"].includes(a.kind));
-show("Stops, or prints something else", bad);
+show("Fail", answers.filter(a => !passes(a)));
 const worse = before === null ? [] : answers.filter(a => before.get(a.id) === "same" && a.kind !== "same");
 if (before !== null) show("The same as Node before, and not now", worse);
 console.log(`\nAnswers: ${answered}`);

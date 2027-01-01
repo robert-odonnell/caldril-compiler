@@ -83,9 +83,13 @@ answers of an earlier run and lists what matched Node then and does not now.
 | `joins` | 9,128 | Two forms on one value, carried through a third, in 12 places |
 | `joins-next` | 6,594 | The same with forms that were refused when the set was made |
 | `made` | 12,189 | A value made at another type than its own, then asked what it has |
+| `everyday` | 17,133 | Values made in one place and read or changed in another: results, lists that begin empty, changed fields, guards |
 
-A refusal is counted and is not a failure. A program that prints something else, or that
-breaks the compiler, makes the exit code 1. Judge a difference by the specification:
+The result is a table of Pass and Fail. A program passes when it prints what it prints on
+Node, when a rule of the level refuses it, or when `expected.json` lists its type error or
+its stop. Everything else fails: another output, "cannot yet compile", a type error or a
+stop that is not listed. The exit code is 1 when a program prints something else, breaks
+the compiler, or is worse than in the run given with `--against`. Judge a difference by the specification:
 Node only finds candidates. List an intended difference in `accepted.json` with its rule
 and the start of the programs' ids.
 
