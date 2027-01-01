@@ -82,10 +82,32 @@ public sealed partial class ProgramLowering
                         member.Type.Arms.Any(t => t is Hil.HilShapes.Callable && t != held) &&
                         !member.Type.Arms.Any(t => t is Hil.HilShapes.Callable { Rest: true }) && WrittenNames.Contains(member.Key.Name))
                         accessorLiterals.Add((literal, member.Key.Name));
+                    else if (!member.Readonly && TakesOthers(field.Type, member.Type) && WrittenNames.Contains(member.Key.Name))
+                        accessorLiterals.Add((literal, member.Key.Name));
                     PlanReplacedCallbacks(field.Type, member.Type, depth + 1);
                 }
             }
         }
+    }
+
+    // Whether a field of the declared type can be given a value that the slot of its first value does not hold: a list
+    // where it began with a text, another record, or one of several lists.
+    // spec: TS-ASSIGN-011(16)
+    private static bool TakesOthers(Ty held, Ty declared)
+    {
+        if (held == declared) return false;
+        int lists = 0, records = 0;
+        foreach (var arm in declared.Arms)
+            if (arm == Ty.Null || arm == Ty.Undefined) continue;
+            else if (arm is Sequence && ++lists > 1 || arm is View && ++records > 1 || !held.Arms.Any(t => IsAlike(t, arm))) return true;
+        return false;
+
+        static bool IsAlike(Ty a, Ty b) => (a, b) switch
+        {
+            (Atom x, Atom y) => x.Tag == y.Tag,
+            (Hil.HilShapes.Builtin x, Hil.HilShapes.Builtin y) => x.Name == y.Name,
+            _ => a.GetType() == b.GetType(),
+        };
     }
 
     // The same for a value that goes into a list, a collection or a field.
