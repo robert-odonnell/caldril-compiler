@@ -217,7 +217,7 @@ internal sealed partial class HilBuilder
         // spec: CMP-HIL-005(3). A skipped operand can invalidate a
         // refinement even of an immutable parameter. Do not cache this use.
         // A name for a null that may have changed since proves no more than the null did.
-        if (isNarrower && (SkippedTest(node, type) || !variable.Changes && Named(node) is { } held && Checker.MayKeep(TypeOf(held))))
+        if (isNarrower && (SkippedTest(node, type) || !variable.Changes && Named(node) is { } held && (Checker.MayKeep(TypeOf(held)) || checker.ReliesOnDoubt(held, node, type))))
             return Emit(new Op(variable.Changes ? OpKind.Load : OpKind.Narrow)
             {
                 Variable = variable.Changes ? variable : null, Operands = variable.Changes ? [] : [named],

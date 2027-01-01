@@ -12,12 +12,25 @@ internal sealed partial class Checker
 {
     private readonly Dictionary<Node, Type> carriedTypes = [];
     private readonly Dictionary<Symbol, Type> carriedVariables = [];
+    // The variables with a type of their own that may have started with another literal, or another object, than TypeScript says.
+    private readonly Dictionary<Symbol, Type> doubtfulCopies = [];
     private bool carries;
 
     // The type of an expression, or of a variable, with what its reads may carry.
     internal Type CarriedTypeAt(Node node) => carriedTypes.TryGetValue(node, out var type) ? type : GetTypeAtLocation(node);
     internal Type CarriedTypeOf(Symbol symbol) => carriedVariables.TryGetValue(symbol, out var type) ? type : GetTypeOfSymbol(symbol);
 
+    // Whether a read of the variable relies on a type that what it was given may not have. Another variable would take it
+    // for the same, so a read that goes to one does.
+    // spec: CMP-HIL-005(3)
+    internal bool ReliesOnDoubt(Symbol variable, Node read, Type type)
+    {
+        if (!doubtfulCopies.TryGetValue(variable, out var held) || IsTypeAssignableTo(held, type)) return false;
+        if (Outermost(read).Parent is { Kind: Kind.VariableDeclaration } or { Kind: Kind.BinaryExpression, OperatorTokenSlot.Kind: Kind.EqualsToken }) return true;
+        (carries, takesInferredPlaces) = (true, false);
+        try { return !Fits(read, held, type); }
+        finally { (carries, takesInferredPlaces) = (false, true); }
+    }
     internal bool IsCarried(Node node) => carriedTypes.ContainsKey(node);
 
     // Asked once the program is checked, before it is lowered.
@@ -60,11 +73,15 @@ internal sealed partial class Checker
         try
         {
             // The default can already have the type of all that it may hold: `x ?? 0`.
-            if (IsTypeAssignableTo(Anew(() => GetTypeAtLocation(place)), narrowed) || !Takes(place, narrowed)) return;
+            var held = Anew(() => GetTypeAtLocation(place));
+            if (IsTypeAssignableTo(held, narrowed)) return;
+            if (place.Parent is { Kind: Kind.VariableDeclaration } given && given.Type() is not null && given.Name()!.Kind == Kind.Identifier && !IsSeenLater(place, held, narrowed))
+                doubtfulCopies[GetSymbolOfDeclaration(given)!] = held;
+            if (!Takes(place, narrowed)) return;
             foreach (var read in supposed)
                 for (var at = read; at is not null; at = Carrier(at))
                     if (!carriedTypes.ContainsKey(at)) carriedTypes[at] = at == read ? supposedReads[read] : Anew(() => GetTypeAtLocation(at));
-            foreach (var (variable, held) in variables) carriedVariables[variable] = held;
+            foreach (var (variable, type) in variables) carriedVariables[variable] = type;
             copied = Anew(() => GetTypeAtLocation(place));
         }
         finally

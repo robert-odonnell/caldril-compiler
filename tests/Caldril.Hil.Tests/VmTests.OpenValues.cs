@@ -577,4 +577,26 @@ public sealed partial class VmTests
             """));
         await CheckLinkedOutput(app, "", "expected String");
     }
+
+    // TypeScript takes the variable for the literal that its value had before the callback ran.
+    // spec: CMP-HIL-005(3)
+    [Theory]
+    [InlineData("const y: \"a\" | \"b\" = x ?? \"b\"; console.log(take(y));", "")]
+    [InlineData("const y: \"a\" | \"b\" | null = x; console.log(take(y));", "")]
+    [InlineData("const y: \"a\" | \"b\" = x ?? \"b\"; const z: \"a\" = y; console.log(z);", "")]
+    [InlineData("const y: \"a\" | \"b\" = x ?? \"b\"; console.log(y, y === \"a\", JSON.stringify([y]));", "b false [\"b\"]\n")]
+    [InlineData("const y: \"a\" | \"b\" = x ?? \"b\"; switch (y) { case \"a\": console.log(1); break; default: console.log(2); }", "2\n")]
+    public async Task AChangedLiteralIsCheckedWhereItIsUsed(string use, string printed)
+    {
+        foreach (var level in (int[])[2, 3])
+        {
+            var app = ImageOf(AtLevel(level, $$"""
+                let x: "a" | "b" | null = "a";
+                [1].forEach(() => { x = "b"; });
+                const take = (v: "a"): string => v;
+                {{use}}
+                """));
+            await CheckLinkedOutput(app, printed, printed.Length == 0 ? "Unchanged for \"a\"" : null);
+        }
+    }
 }
