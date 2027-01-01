@@ -545,6 +545,9 @@ public sealed partial class VmTests
     [InlineData("number | undefined", "undefined", "2", "let w: number | undefined = undefined; emit(w ?? x ?? \"none\");", "2")]
     [InlineData("{ a: number } | null", "{ a: 1 }", "null", "emit(x ?? \"none\");", "\"none\"")]
     [InlineData("{ a: number } | null", "null", "{ a: 2 }", "emit([x ?? \"none\", x && \"some\"]);", "[{\"a\":2},\"some\"]")]
+    [InlineData("number | undefined", "1", "undefined", "const y = x; emit([y ?? null]);", "[null]")]
+    [InlineData("string | null", "\"a\"", "null", "const y: string | null = x; emit([y ?? null]);", "[null]")]
+    [InlineData("number | undefined", "undefined", "2", "const s: string | number = x ?? \"none\"; emit([s]);", "[2]")]
     public async Task DefaultAfterCallbackWrite(string type, string first, string later, string use, string expected)
     {
         foreach (var level in (int[])[2, 3])
@@ -564,6 +567,7 @@ public sealed partial class VmTests
     [Theory]
     [InlineData("const s: string = x ?? \"none\"; console.log(s.length);")]
     [InlineData("const s = x ?? \"none\"; console.log(s.length);")]
+    [InlineData("const s: string | number = x ?? \"none\"; console.log(s.length);")]
     public async Task DefaultOfOneTypeTraps(string use)
     {
         var app = ImageOf(AtLevel(3, $$"""

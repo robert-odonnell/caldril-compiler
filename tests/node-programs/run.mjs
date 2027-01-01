@@ -35,6 +35,7 @@ function selected(all, count) {
   return [...forms].flatMap(([form, ps]) => Array.from({ length: share.get(form) }, (_, i) => ps[(Math.floor(i * ps.length / share.get(form)) + Number(given.from)) % ps.length]));
 }
 const chosen = given.all || given.only !== "" ? programs : selected(programs, Number(given.count));
+if (chosen.length === 0) { console.error("No program begins with " + given.only); process.exit(2); }
 const asked = join(out, "programs.json"), answered = join(out, "answers.jsonl");
 writeFileSync(asked, JSON.stringify(chosen));
 await call(tool, [resolve(given.bin), resolve(given.bin, "std/Caldril.TypeScript.Runtime.rhil"), "--node", asked, answered, given.level, given["at-once"]]);

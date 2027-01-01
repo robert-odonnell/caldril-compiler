@@ -28,7 +28,7 @@ internal sealed partial class Checker
         Dictionary<Node, List<(Node Read, Type Held)>> places = [];
         foreach (var (read, asked) in narrowedReads.ToArray())
         {
-            if (read.Parent is null || PatternPart(read) is not null || Carrier(read) is null ||
+            if (read.Parent is null || PatternPart(read) is not null || Carrier(read) is null && !IsCopied(read) ||
                 GetSourceFileOfNode(read) is not { } file || !isOwn(file) || carriedTypes.ContainsKey(read)) continue;
             if (UnprovenRead(read) is not { } held || IsTypeAssignableTo(held, asked.Narrowed) && !IsKept(asked.Narrowed)) continue;
             var place = Outermost(read);
@@ -53,7 +53,9 @@ internal sealed partial class Checker
     {
         HashSet<Node> supposed = [];
         Dictionary<Symbol, Type> variables = [];
+        List<(Symbol Variable, Node Declaration)> typedCopies = [];
         var narrowed = GetTypeAtLocation(place);
+        Type? copied = null;
         foreach (var (read, held) in reads) Suppose(read, held);
         try
         {
@@ -63,11 +65,18 @@ internal sealed partial class Checker
                 for (var at = read; at is not null; at = Carrier(at))
                     if (!carriedTypes.ContainsKey(at)) carriedTypes[at] = at == read ? supposedReads[read] : Anew(() => GetTypeAtLocation(at));
             foreach (var (variable, held) in variables) carriedVariables[variable] = held;
+            copied = Anew(() => GetTypeAtLocation(place));
         }
         finally
         {
             foreach (var read in supposed) supposedReads.Remove(read);
         }
+        // `const y: T = x; emit([y ?? null])`: to TypeScript y is now what x was taken for. Each place its reads go to is asked by itself.
+        foreach (var (variable, declaration) in typedCopies)
+            foreach (var uses in UsesOf(declaration, variable).GroupBy(Outermost))
+                if (!IsTypeIdenticalTo(GetTypeOfExpression(uses.First()), GetTypeOfSymbol(variable)) && !carriedTypes.ContainsKey(uses.Key) &&
+                    uses.Any(static use => Carrier(use) is not null))
+                    Carry(uses.Key, [.. uses.Select(use => (use, copied!))], isWritten);
 
         void Suppose(Node read, Type held)
         {
@@ -80,23 +89,27 @@ internal sealed partial class Checker
             RuntimeHelpers.EnsureSufficientExecutionStack();
             var parent = at.Parent!;
             if (parent is { Kind: Kind.VariableDeclaration } declaration && declaration.Type() is null)
-                return TakesVariable(declaration);
+                return TakesVariable(declaration, Carrier(at) is null && supposed.Contains(at));
+            var given = Anew(() => GetTypeAtLocation(at));
+            if (parent.Kind == Kind.VariableDeclaration && parent.Name()!.Kind == Kind.Identifier && GetSymbolOfDeclaration(parent) is { Declarations.Count: 1 } typedCopy && !isWritten(typedCopy))
+                typedCopies.Add((typedCopy, parent));
             return parent.Kind switch
             {
                 // The value of an assignment has the type of what it assigns.
-                Kind.BinaryExpression when parent.OperatorTokenSlot!.Kind is Kind.EqualsToken => parent.Parent!.Kind == Kind.ExpressionStatement,
+                Kind.BinaryExpression when parent.OperatorTokenSlot!.Kind is Kind.EqualsToken => parent.Parent!.Kind == Kind.ExpressionStatement && IsSeenLater(at, given, typed),
                 Kind.BinaryExpression => parent.OperatorTokenSlot!.Kind is not (Kind.CommaToken or Kind.QuestionQuestionEqualsToken or Kind.BarBarEqualsToken or Kind.AmpersandAmpersandEqualsToken),
                 Kind.ExpressionStatement or Kind.VoidExpression or Kind.TypeOfExpression or Kind.ThrowStatement or Kind.IfStatement or Kind.WhileStatement or
                     Kind.DoStatement or Kind.SwitchStatement or Kind.ForStatement or Kind.CaseClause or Kind.TemplateSpan or Kind.PrefixUnaryExpression or
-                    Kind.ConditionalExpression or Kind.VariableDeclaration or Kind.AsExpression or Kind.TypeAssertionExpression or Kind.ReturnStatement or
+                    Kind.ConditionalExpression or Kind.AsExpression or Kind.TypeAssertionExpression or Kind.ReturnStatement or
                     Kind.ArrowFunction or Kind.PropertyDeclaration => true,
+                Kind.VariableDeclaration => IsSeenLater(at, given, typed),
                 Kind.CallExpression or Kind.NewExpression => parent.Expression() != at,
                 _ => false,
-            } && Fits(at, Anew(() => GetTypeAtLocation(at)), typed);
+            } && Fits(at, given, typed);
         }
 
         // A variable without a type, written once, is stored as what it is given. Every use has to take that.
-        bool TakesVariable(Node declaration)
+        bool TakesVariable(Node declaration, bool isCopy)
         {
             if (declaration.Name() is not { Kind: Kind.Identifier } name || IsExportedVariable(declaration)) return false;
             var variable = GetSymbolOfDeclaration(declaration);
@@ -104,22 +117,46 @@ internal sealed partial class Checker
             var typed = GetTypeOfSymbol(variable);
             var held = InferredWith(declaration);
             variables[variable] = held;
-            List<Node> uses = [];
-            if (!Find(FindAncestor(declaration, IsFunctionOrSourceFile)!)) return false;
+            var uses = UsesOf(declaration, variable);
+            if (uses.Exists(use => use.Parent is { Kind: Kind.TypeQuery or Kind.QualifiedName } || !IsTypeIdenticalTo(GetTypeOfExpression(use), typed))) return false;
+            // The lowering checks a plain copy where it is used.
+            if (isCopy && !uses.Exists(static use => Carrier(use) is not null)) return false;
             var places = uses.Select(Outermost).Distinct().Select(at => (Place: at, Typed: GetTypeAtLocation(at))).ToList();
             foreach (var use in uses) Suppose(use, held);
             return places.TrueForAll(at => Takes(at.Place, at.Typed));
+        }
+    }
 
-            bool Find(Node node)
-            {
-                RuntimeHelpers.EnsureSufficientExecutionStack();
-                if (node.Kind != Kind.Identifier) return !ForEachChildAny(node, child => !Find(child));
-                if (node == name || node.Text != name.Text) return true;
-                if (node.Parent is { Kind: Kind.TypeQuery or Kind.QualifiedName }) return GetResolvedSymbol(node) != variable;
-                if (!IsExpressionNode(node) && node.Parent is not { Kind: Kind.ShorthandPropertyAssignment } || GetResolvedSymbol(node) != variable) return true;
-                uses.Add(node);
-                return IsTypeIdenticalTo(GetTypeOfExpression(node), typed);
-            }
+    // A variable or a member declared with a union has, to TypeScript, the type of what it is given from there on. A read that
+    // finds another kind of value stops. One of the same kind, another literal or another object, would pass unseen.
+    private bool IsSeenLater(Node value, Type held, Type typed) =>
+        GetContextualTypeOf(value) is not { } place || (place.Flags & TypeFlags.Union) == 0 ||
+        held.Distributed().All(arm => IsTypeAssignableTo(arm, typed) || !typed.Distributed().Any(one => KindOf(one) == KindOf(arm)));
+
+    private static TypeFlags KindOf(Type type)
+    {
+        foreach (var kind in (TypeFlags[])[TypeFlags.StringLike, TypeFlags.NumberLike, TypeFlags.BooleanLike, TypeFlags.BigIntLike, TypeFlags.ESSymbolLike, TypeFlags.Undefined | TypeFlags.Void, TypeFlags.Null])
+            if ((type.Flags & kind) != 0) return kind;
+        return TypeFlags.Object;
+    }
+
+    private static bool IsCopied(Node read) => read.Parent is { Kind: Kind.VariableDeclaration } copy && copy.Initializer() == read && copy.Name()!.Kind == Kind.Identifier;
+
+    // The names that stand for the variable in the function or file that declares it, types included.
+    private List<Node> UsesOf(Node declaration, Symbol variable)
+    {
+        var name = declaration.Name()!;
+        List<Node> uses = [];
+        Find(FindAncestor(declaration, IsFunctionOrSourceFile)!);
+        return uses;
+
+        bool Find(Node node)
+        {
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+            if (node.Kind != Kind.Identifier) return ForEachChildAny(node, Find);
+            if (node != name && node.Text == name.Text && (IsExpressionNode(node) || node.Parent is { Kind: Kind.ShorthandPropertyAssignment or Kind.TypeQuery or Kind.QualifiedName }) &&
+                GetResolvedSymbol(node) == variable) uses.Add(node);
+            return false;
         }
     }
 

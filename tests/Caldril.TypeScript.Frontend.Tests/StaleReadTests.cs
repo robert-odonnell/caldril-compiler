@@ -76,6 +76,7 @@ public sealed class StaleReadTests
     [InlineData("type T = { k: \"a\"; n: number } | { k: \"b\"; s: string }; let t: T = { k: \"a\", n: 1 }; const go = (): void => { t = { k: \"b\", s: \"z\" }; }; go(); const y = t; if (y.k === \"a\") console.log(y.n); else console.log(\"b\"); console.log(y.k);")]
     [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = (): void => { m = \"b\"; }; flip(); const y = m; for (const c of y) console.log(c); console.log([...y].length, y === \"a\", { y }.y);")]
     [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = (): void => { m = \"b\"; }; flip(); const y = m; console.log(\"on\"); const take = (x: \"a\"): string => x; console.log(take(y));")]
+    [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = (): void => { m = \"b\"; }; flip(); const take = (x: \"a\"): string => x; const y: \"a\" | \"b\" = m || \"b\"; console.log(take(y));")]
     public async Task AChangedFactCannotBeUsedOrCopied(string source) => await AssertStaleCheckRefused(source);
 
     // The default takes all that the variable may hold, so nothing relies on the earlier test.
