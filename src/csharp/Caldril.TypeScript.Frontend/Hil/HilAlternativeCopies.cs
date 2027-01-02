@@ -66,20 +66,20 @@ internal sealed partial class HilAlternatives
         var arms = ShapeArms(op.Result.Type);
         if (arms is [View { ClassName: null, Tail.Kind: TailKind.Open or TailKind.Exact } expected])
         {
-            if (!CopyFits(parts, sources, expected, omitted) || !DestinationsFit(op, sources, expected, omitted)) return;
+            if (!CanCopy(op.Result, parts, sources, expected, omitted, proposed)) return;
         }
         else if (op.Kind != OpKind.Call || arms is not [var arm] || arm != Ty.Never || !OnlyKeys(op.Result)) return;
 
         // If every input has one layout we can keep subsequent private
         // edits on a map, including deletes through another local name.
-        if (op.Kind == OpKind.Object && sources.Values.All(inputs =>
+        if (op.Kind == OpKind.Object && proposed.Count == 0 && sources.Values.All(inputs =>
                 inputs.Skip(1).All(v => v.Ordered.SequenceEqual(inputs[0].Ordered))))
         {
             MappedCopy(op, sources);
             if (changes.ContainsKey(op)) return;
         }
-        // Below level 4 the copy itself is allowed. Only a later delete needs a map.
-        if (level < 4 && op.Kind == OpKind.Object) return;
+        // Below level 4 the copy itself is allowed. A view can still need proof.
+        if (level < 4 && op.Kind == OpKind.Object && proposed.Count == 0) return;
 
         // A dictionary shows every key, including those left out of the
         // parameter's type. Build a real record for callers of this helper.
@@ -95,95 +95,139 @@ internal sealed partial class HilAlternatives
         Commit(proposed);
     }
 
-    // spec: CMP-HIL-006(47). The copy has the type of its expression, which
-    // names no hidden key. A fresh object may go to a place with further
-    // optional members, and a hidden key can be one of those with another type.
-    private bool DestinationsFit(Op op, Dictionary<Operand, List<View>> sources, View expected, HashSet<string> omitted)
+    // spec: CMP-HIL-006(47,48). Collect the types a copy reaches. A
+    // destination can expose an optional key omitted by the expression.
+    // A view can be replaced only on a private chain ending in a return.
+    private bool CheckCopyUses(Operand root, Ty copy, Dictionary<Op, Op[]> proposed)
     {
-        var hidden = sources.Values.SelectMany(static inputs => inputs).SelectMany(static input => input.Ordered)
-            .Where(field => !omitted.Contains(field.Key.Name) && !expected.Facts.Members.ContainsKey(field.Key)).ToArray();
-        if (hidden.Length == 0 || !uses.TryGetValue(op.Result!, out var readers)) return true;
-        foreach (var use in readers)
+        Queue<Operand> pending = [];
+        HashSet<Operand> seen = [];
+        pending.Enqueue(root);
+        var privateChain = true;
+        Op? view = null;
+        while (pending.TryDequeue(out var value))
         {
-            if (ReadsData(use, op.Result!) || use is { Kind: OpKind.Call, Relies: Relies.FixedGlobal,
-                    Target: Target.Library { Name: "Console.log" or "JSON.stringify" } }) continue;
-            switch (use)
+            if (!seen.Add(value)) return false;
+            if (!uses.TryGetValue(value, out var readers)) continue;
+            privateChain &= readers.Count == 1;
+            foreach (var use in readers.Distinct())
             {
-                case { Kind: OpKind.Return } when !function.IsAsync && !function.IsGenerator:
-                    if (!Takes(function.Result)) return false;
-                    break;
-                case { Kind: OpKind.Store, Variable: { } local }:
-                    if (!Takes(local.Type)) return false;
-                    break;
-                case { Kind: OpKind.Call, Target: Target.One { Function: var callee } } when use.Parts.All(static p => p.Kind == PartKind.Item):
-                    for (var i = 0; i < use.Parts.Count; ++i)
-                        if (use.Parts[i].Value == op.Result && (i >= callee.Parameters.Count || callee.Parameters[i].IsRest ||
-                            !Takes(callee.Parameters[i].Type))) return false;
-                    break;
-                default: return false;
+                CompilationBudget.Checkpoint();
+                if (ReadsData(use, value) || use is { Kind: OpKind.Call, Relies: Relies.FixedGlobal,
+                        Target: Target.Library { Name: "Console.log" or "JSON.stringify" } }) continue;
+                switch (use)
+                {
+                    case { Kind: OpKind.Return } when !function.IsAsync && !function.IsGenerator:
+                        if (!Takes(function.Result)) return false;
+                        break;
+                    case { Kind: OpKind.Store, Variable: { } local }:
+                        if (!Takes(local.Type)) return false;
+                        if (Private(local)) pending.Enqueue(new Operand.Named(local));
+                        else privateChain = false;
+                        break;
+                    case { Kind: OpKind.View, Result: { } target, Operands: [var source] } when CopyView(use):
+                        if (view != null || source != value || !Takes(target.Type) ||
+                            uses.GetValueOrDefault(target) is not [{ Kind: OpKind.Return } exit] ||
+                            function.Body.LastOrDefault() != exit || function.IsAsync || function.IsGenerator) return false;
+                        view = use;
+                        pending.Enqueue(target);
+                        break;
+                    case { Kind: OpKind.Call, Target: Target.One { Function: var callee } }
+                        when use.Parts.All(static p => p.Kind == PartKind.Item):
+                        privateChain = false;
+                        for (var i = 0; i < use.Parts.Count; ++i)
+                            if (use.Parts[i].Value == value && (i >= callee.Parameters.Count || callee.Parameters[i].IsRest ||
+                                !Takes(callee.Parameters[i].Type))) return false;
+                        break;
+                    case { Kind: OpKind.Delete or OpKind.Write or OpKind.WriteAt or OpKind.ReadAt,
+                        Operands: [var receiver, ..] } when receiver == value && use.Operands.Skip(1).All(v => v != value):
+                    case { Kind: OpKind.Has, Operands: [_, var owner] } when owner == value:
+                    case { Kind: OpKind.ForEach } when keyLoops.Contains(use):
+                        privateChain = false;
+                        break;
+                    default: return false;
+                }
             }
         }
+        if (view == null) return true;
+        if (!privateChain) return false;
+        proposed.Add(view, [new(OpKind.Narrow) { Operands = view.Operands, From = view.Operands[0].TypeOf,
+            Result = view.Result, At = view.At }]);
         return true;
 
-        bool Takes(TypeRef place) => ShapeArms(place) is { } arms && arms.All(arm => arm is Atom ||
-            arm is View { ClassName: null, Tail.Kind: TailKind.Open or TailKind.Exact } view && hidden.All(field =>
-                !view.Facts.Members.TryGetValue(field.Key, out var slot) ||
-                Safety.Assign(field.Type, slot.Type, Ownership.Shared).Status == Status.Proven));
+        bool Takes(TypeRef type) => ShapeArms(type) is { Length: > 0 } arms &&
+            arms.All(arm => arm is Atom or View { ClassName: null, Tail.Kind: TailKind.Open or TailKind.Exact }) &&
+            Proven(Evidence.Initializes(copy, Ty.Or(arms.Select(Visible))));
     }
 
-    // Whether the program deletes a member of this object, under this or another private name.
-    private bool IsDeletedFrom(Op copy, List<Op> deletes) => deletes.Exists(delete =>
-    {
-        var at = delete.Operands[0];
-        for (var remaining = definitions.Count; remaining-- > 0 && definitions.TryGetValue(at, out var source);)
-        {
-            if (source == copy) return true;
-            if (source is not { Kind: OpKind.Store, Operands: [var input] }) return false;
-            at = input;
-        }
-        return false;
-    });
+    // An inferred literal type describes the visible fields here. The
+    // actual set of keys comes from the sources of the copy.
+    private static Ty Visible(Ty type) => type is View { Tail.Kind: TailKind.Exact } row
+        ? new View(row.Ordered, Tail.Open, row.Facts.Exclusions) : type;
 
-    // spec: CMP-HIL-006(47). Work backwards over possible last writes.
-    // A later source masks an earlier field only if every caller supplies
-    // that key. This avoids multiplying the alternatives of several inputs.
-    private static bool CopyFits(IReadOnlyList<Part> parts, Dictionary<Operand, List<View>> sources,
-        View expected, HashSet<string> omitted)
+    private bool CopyView(Op op) => op is { Kind: OpKind.View, Result.Type.Kinds: Kinds.Object,
+        Relies: Relies.ViewHolds, Operands: [{ TypeOf.Kinds: Kinds.Object }], IsOpen: false } &&
+        Bans.Refusals(op, level).Any(b => b.Name is "a view that can stop being true" or
+            "an optional member the source does not mention");
+
+    // Below level four only a deletion or a refused view needs the copy.
+    private void IndexCopiedUse(Op use)
+    {
+        var value = use.Operands[0];
+        for (var remaining = definitions.Count; remaining-- > 0 && definitions.TryGetValue(value, out var source);)
+        {
+            if (source.Kind == OpKind.Object)
+            {
+                if (source is { Relies: Relies.AllShown or Relies.None, Detail: null, IsOpen: false } &&
+                    source.Parts.Any(p => p.Kind == PartKind.Spread)) copied.Add(source);
+                return;
+            }
+            if (source is not { Kind: OpKind.Store, Operands: [var input] }) return;
+            value = input;
+        }
+    }
+
+    // spec: CMP-HIL-006(47,48). Preserve the spread grouping. The
+    // algebra decides presence, possible last writes and their fitness
+    // for each destination. Deferred questions cannot prove a copy.
+    private bool CanCopy(Operand result, IReadOnlyList<Part> parts, Dictionary<Operand, List<View>> sources,
+        View expected, HashSet<string> omitted, Dictionary<Op, Op[]> proposed)
     {
         if (expected.Ordered.Any(m => m.Kind != MemberKind.Data || m.Key.Kind != KeyKind.Text) ||
             expected.Facts.Exclusions.Keys.Any(k => !omitted.Contains(k.Name))) return false;
-        HashSet<string> covered = new(StringComparer.Ordinal);
-        for (var i = parts.Count - 1; i >= 0; --i)
+        HashSet<Key> keys = [.. expected.Keys];
+        Dictionary<Operand, Ty> inputs = [];
+        foreach (var (value, records) in sources)
         {
-            var part = parts[i];
+            foreach (var key in records.SelectMany(row => row.Keys))
+                if (!omitted.Contains(key.Name) && keys.Add(key) && !OwnName(key.Name)) return false;
+            inputs.Add(value, Ty.Or(records));
+        }
+        Ty? expression = null;
+        Dictionary<string, Member> fields = new(StringComparer.Ordinal);
+        foreach (var part in parts)
+        {
             if (part.Name is { } name)
             {
-                if (covered.Add(name) && (!expected.Facts.Members.TryGetValue(new(name), out var slot) ||
-                    !HoldsKinds(slot.Type, part.Value.TypeOf.Kinds))) return false;
+                fields[name] = new(name, HilShapes.StoredType(part.Value));
                 continue;
             }
-            var inputs = sources[part.Value];
-            Dictionary<string, int> count = new(StringComparer.Ordinal);
-            foreach (var input in inputs)
-            {
-                CompilationBudget.Checkpoint();
-                foreach (var field in input.Ordered)
-                {
-                    var key = field.Key.Name;
-                    if (omitted.Contains(key) || covered.Contains(key)) continue;
-                    if (!expected.Facts.Members.TryGetValue(field.Key, out var slot))
-                    {
-                        if (!OwnName(key)) return false;
-                        continue;
-                    }
-                    if (Safety.Assign(field.Type, slot.Type, Ownership.Shared).Status != Status.Proven) return false;
-                    count[key] = count.GetValueOrDefault(key) + 1;
-                }
-            }
-            foreach (var (key, n) in count)
-                if (n == inputs.Count) covered.Add(key);
+            Flush();
+            Join(inputs[part.Value]);
         }
-        return expected.Ordered.All(m => m.Optional || covered.Contains(m.Key.Name));
+        Flush();
+        if (expression == null) return false;
+        if (omitted.Count != 0) expression = Symbolic.Remove(expression, [.. omitted.Select(key => new Key(key))]);
+        return Proven(Evidence.Initializes(expression, Visible(expected))) &&
+            (keys.Count == expected.Ordered.Length || CheckCopyUses(result, expression, proposed));
+
+        void Join(Ty next) => expression = expression == null ? next : Symbolic.Join(expression, next);
+        void Flush()
+        {
+            if (fields.Count == 0) return;
+            Join(new View(fields.Values, Tail.Exact));
+            fields.Clear();
+        }
     }
 
     private void MappedCopy(Op op, Dictionary<Operand, List<View>> sources)
@@ -197,18 +241,23 @@ internal sealed partial class HilAlternatives
                 fields[name] = part;
                 continue;
             }
-            foreach (var field in sources[part.Value][0].Ordered)
-            {
-                var type = field.Type == Ty.Number ? Number : field.Type == Ty.String ? TypeRef.Textual :
-                    field.Type == Ty.Boolean ? TypeRef.Boolean : null;
-                if (type == null) return;
-                var item = Temp(type);
-                steps.Add(new(OpKind.ReadAt) { Operands = [part.Value, Key(field.Key.Name)], Result = item,
-                    Relies = Relies.PlainMember, At = op.At });
-                fields[field.Key.Name] = new(PartKind.Member, field.Key.Name, item);
-            }
+            if (!LoadFields(part.Value, sources[part.Value][0], op.At, steps, fields)) return;
         }
         var literal = new Op(OpKind.Object) { Parts = [.. fields.Values], Result = op.Result, At = op.At };
         if (Literal(literal)) TryObject(literal, op, steps);
+    }
+    private bool LoadFields(Operand input, View view, Place at, List<Op> steps, Dictionary<string, Part> fields)
+    {
+        foreach (var field in view.Ordered)
+        {
+            var type = field.Type == Ty.Number ? Number : field.Type == Ty.String ? TypeRef.Textual :
+                field.Type == Ty.Boolean ? TypeRef.Boolean : null;
+            if (type == null) return false;
+            var item = Temp(type);
+            steps.Add(new(OpKind.ReadAt) { Operands = [input, Key(field.Key.Name)], Result = item,
+                Relies = Relies.PlainMember, At = at });
+            fields[field.Key.Name] = new(PartKind.Member, field.Key.Name, item);
+        }
+        return true;
     }
 }

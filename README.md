@@ -76,6 +76,13 @@ A private helper can return the copy even when its callers supply different hidd
 This also works for a fresh `Object.assign({}, input)` target. After a local deletion, an ordinary
 object can be returned when its required fields remain present and no other alias can escape.
 For `Object.values` and `Object.entries`, all the values, including hidden ones, must fit the result array.
+For `shape as Named`, a read of a single field only needs evidence for that field. A write through
+a wider view can use the original field when every possible receiver accepts the value. The compiler
+follows private aliases and calls in both directions. The shape algebra checks saved reads, individual
+writes and the results of spreads. Another reference to the same object always sees its updates.
+An inferred private copy may reach a declared return type through local constants. The compiler checks
+hidden fields against that return type and keeps nested references shared. A caller-side assertion still
+needs its own proof.
 The compiler checks the resulting HIL at the requested level and reports remaining refusals at their original
 locations. Source files stay unchanged. Use the same flag with `--metadata` to check without writing a module,
 or set `TypeScriptProject.RewriteHil` in the .NET API.

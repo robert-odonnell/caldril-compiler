@@ -7,12 +7,10 @@ internal sealed partial class HilAlternatives
 {
     private static readonly TypeRef Unknown = new("unknown", Kinds.Unknown) { Shape = new(() => Caldril.Shapes.Ty.Unknown) };
 
-    // spec: CMP-HIL-006(25). Preserve the actual value, including undefined.
-    // Only uses which inspect the value as-is can discard a claimed type.
-    // A local name in this chain is a binding of the saved value, not an
-    // instruction to evaluate its source again.
-    private bool Observe(Operand original, Operand saved, Dictionary<Op, Op[]> proposed,
-        Dictionary<Op, Op[]>? observed = null)
+    // Keep each binding in its original region. Both the observations of
+    // a field and the aliases of its receiver may outlive a temporary.
+    private bool FollowBindings(Operand original, Operand saved, Dictionary<Op, Op[]> proposed,
+        Func<Operand, Operand, Op, bool> consume)
     {
         Queue<(Operand Original, Operand Replacement)> pending = new();
         pending.Enqueue((original, saved));
@@ -46,36 +44,54 @@ internal sealed partial class HilAlternatives
                     pending.Enqueue((new Operand.Named(local), new Operand.Named(binding)));
                     continue;
                 }
-                var previous = proposed.GetValueOrDefault(op) ?? observed?.GetValueOrDefault(op);
-                if (previous is { Length: not 1 }) return false;
-                var use = previous?[0] ?? op;
-                if (use is { Kind: OpKind.Truth, Operands: [var tested], Result: { } flag, Relies: Relies.None,
-                        IsOpen: false, Detail: null } && tested == value)
-                {
-                    proposed[op] = [Convert("Boolean", replacement, flag, use.At)];
-                    continue;
-                }
-                if (use is { Kind: OpKind.Give, Operands: [var given], Detail: null } && given == value &&
-                    optionalJoins?.GetValueOrDefault(op) == replacement.TypeOf)
-                {
-                    proposed[op] = [Give(replacement, use.At)];
-                    continue;
-                }
-                if (use.IsOpen || use.Detail != null || use.Regions.Count != 0 ||
-                    use is not ({ Kind: OpKind.TypeOf or OpKind.Same or OpKind.Absent or OpKind.Missing, Relies: Relies.None }
-                        or { Kind: OpKind.Call, Target: Target.Library { Name: "Console.log" }, Relies: Relies.FixedGlobal }) ||
-                    use.Held == value || use.Parts.Any(p => p.Kind != PartKind.Item)) return false;
-                proposed[op] = [new(use.Kind)
-                {
-                    Name = use.Name, Target = use.Target, Held = use.Held, Relies = use.Relies,
-                    Operands = [.. use.Operands.Select(Replace)],
-                    Parts = [.. use.Parts.Select(p => p with { Value = Replace(p.Value) })],
-                    Result = use.Result, At = use.At,
-                }];
-                Operand Replace(Operand operand) => operand == value ? replacement : operand;
+                if (!consume(value, replacement, op)) return false;
             }
         }
         return true;
+    }
+
+    // spec: CMP-HIL-006(25). Preserve the actual value, including undefined.
+    // Only uses which inspect the value as-is can discard a claimed type.
+    // A local name in this chain is a binding of the saved value, not an
+    // instruction to evaluate its source again.
+    private bool Observe(Operand original, Operand saved, Dictionary<Op, Op[]> proposed,
+        Dictionary<Op, Op[]>? observed = null)
+    {
+        return FollowBindings(original, saved, proposed, (value, replacement, op) =>
+            ObserveUse(value, replacement, op, proposed, observed));
+    }
+
+    private bool ObserveUse(Operand value, Operand replacement, Op op, Dictionary<Op, Op[]> proposed,
+        Dictionary<Op, Op[]>? observed = null)
+    {
+        var previous = proposed.GetValueOrDefault(op) ?? observed?.GetValueOrDefault(op);
+        if (previous is { Length: not 1 }) return false;
+        var use = previous?[0] ?? op;
+        if (use is { Kind: OpKind.Truth, Operands: [var tested], Result: { } flag, Relies: Relies.None,
+                IsOpen: false, Detail: null } && tested == value)
+        {
+            proposed[op] = [Convert("Boolean", replacement, flag, use.At)];
+            return true;
+        }
+        if (use is { Kind: OpKind.Give, Operands: [var given], Detail: null } && given == value &&
+            optionalJoins?.GetValueOrDefault(op) == replacement.TypeOf)
+        {
+            proposed[op] = [Give(replacement, use.At)];
+            return true;
+        }
+        if (use.IsOpen || use.Detail != null || use.Regions.Count != 0 ||
+            use is not ({ Kind: OpKind.TypeOf or OpKind.Same or OpKind.Absent or OpKind.Missing, Relies: Relies.None }
+                or { Kind: OpKind.Call, Target: Target.Library { Name: "Console.log" }, Relies: Relies.FixedGlobal }) ||
+            use.Held == value || use.Parts.Any(p => p.Kind != PartKind.Item)) return false;
+        proposed[op] = [new(use.Kind)
+        {
+            Name = use.Name, Target = use.Target, Held = use.Held, Relies = use.Relies,
+            Operands = [.. use.Operands.Select(Replace)],
+            Parts = [.. use.Parts.Select(p => p with { Value = Replace(p.Value) })],
+            Result = use.Result, At = use.At,
+        }];
+        return true;
+        Operand Replace(Operand operand) => operand == value ? replacement : operand;
     }
 
     private List<Op>? observationCandidates;

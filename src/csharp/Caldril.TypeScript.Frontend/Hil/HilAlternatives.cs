@@ -99,6 +99,7 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
     }
 
     private readonly HashSet<Op> guardedReads = [];
+    private bool usesArguments;
 
     private void Expose(Operand? value)
     {
@@ -124,6 +125,7 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 flag == test && receiver == target.Value && index == key.Value)
                 guardedReads.Add(read);
             previous = op;
+            if (op is { Kind: OpKind.Global, Name: "arguments" }) usesArguments = true;
             if (op.Kind == OpKind.ForEach) IndexKeyLoop(op);
             if (op is { Kind: OpKind.If, Result.Type: { } join } && join.Only(Kinds.Primitive) && join.May(Kinds.Undefined))
                 foreach (var region in op.Regions)
@@ -147,7 +149,7 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
             if (DataAlias(op))
             {
                 candidates.Add(op.Operands[0]);
-                if (op.Operands[0].TypeOf.IsOpen) recordUses.Add(op);
+                if (op.Operands[0].TypeOf.IsOpen || TypedAlias(op)) recordUses.Add(op);
             }
             if (op is { Kind: OpKind.Object, Relies: Relies.AllShown, Detail: null, IsOpen: false } &&
                 Bans.Refusals(op, level).Any(b => b.Name == "copying what the type does not show"))
@@ -168,12 +170,11 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 candidates.Add(op.Parts[0].Value);
                 recordUses.Add(op);
             }
-            if (level < 4 && op is { Kind: OpKind.Object, Relies: Relies.AllShown or Relies.None, Detail: null, IsOpen: false } &&
-                op.Parts.Any(p => p.Kind == PartKind.Spread)) copied.Add(op);
+            if (level < 4 && CopyView(op)) IndexCopiedUse(op);
             if (op.Kind == OpKind.Delete && Bans.Refusals(op, level).Any(b => b.Name == "`delete`"))
             {
                 candidates.Add(op.Operands[0]);
-                deletes.Add(op);
+                if (level < 4) IndexCopiedUse(op);
             }
             if (op.Detail == "added field" && Assign(op) && Bans.Refusals(op, level).Any(b => b.Name == "adding an undeclared field"))
                 candidates.Add(op.Parts[0].Value);

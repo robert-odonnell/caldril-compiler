@@ -64,13 +64,13 @@ internal sealed partial class HilAlternatives
         { Kind: OpKind.Call, Target: Target.Library { Name: "Object.assign" }, Detail: null or "added field",
           Relies: Relies.FixedGlobal, Parts: [{ Kind: PartKind.Item }, { Kind: PartKind.Item }], Result: not null };
 
-    private static bool Literal(Op op, bool computed = false) =>
+    private static bool Literal(Op op, bool computed = false, bool references = false) =>
         op is { Kind: OpKind.Object, Result: not null, Relies: Relies.None, Detail: null } &&
-        op.Parts.All(p => p.Value.TypeOf.Only(Kinds.Primitive) &&
+        op.Parts.All(p => p.Value.TypeOf.Only(references ? Kinds.Primitive | Kinds.Object | Kinds.Array : Kinds.Primitive) &&
             (p is { Kind: PartKind.Member, Name: not null and not "__proto__" } ||
              computed && p is { Kind: PartKind.Computed, Key.TypeOf.Kinds: Kinds.String }));
 
-    private void TryObject(Op literal, Op? original = null, List<Op>? before = null)
+    private void TryObject(Op literal, Op? original = null, List<Op>? before = null, Operand? parameter = null)
     {
         Dictionary<Op, Op[]> proposed = [];
         Queue<(Operand Original, Operand Map)> pending = [];
@@ -79,7 +79,7 @@ internal sealed partial class HilAlternatives
         Dictionary<string, Kinds> written = new(StringComparer.Ordinal);
         var computed = Kinds.None;
         var table = new Operand.Temp(literal.Result!.Id, Map);
-        pending.Enqueue((literal.Result, table));
+        pending.Enqueue((parameter ?? literal.Result, table));
         List<(Op Use, Operand Map)> enumerations = [];
         (Op Exit, Operand Map)? returned = null;
         var retyped = false;
@@ -94,7 +94,7 @@ internal sealed partial class HilAlternatives
         create.Add(new(OpKind.New) { Target = new Target.Library("Map"), Result = table,
             Relies = Relies.FixedGlobal, At = literal.At });
         foreach (var part in literal.Parts) create.Add(Set(table, part.Name!, part.Value, literal.At));
-        proposed.Add(original ?? literal, [.. create]);
+        if (parameter == null) proposed.Add(original ?? literal, [.. create]);
 
         while (pending.TryDequeue(out var pair))
         {
@@ -312,6 +312,14 @@ internal sealed partial class HilAlternatives
                 { Parts = [new(PartKind.Spread, null, entries)], Result = record, At = at });
             publish.Add(new(OpKind.Return) { Operands = [record], At = at });
             proposed.Add(output.Exit, [.. publish]);
+        }
+        if (parameter != null)
+        {
+            // Initialize once, on the first use. A conditional first
+            // use could leave the table undefined on another path.
+            var first = Program.Walk(function.Body).First(uses[parameter].Contains);
+            if (!function.Body.Contains(first) || !proposed.TryGetValue(first, out var steps)) return;
+            proposed[first] = [.. create, .. steps];
         }
         Commit(proposed);
 

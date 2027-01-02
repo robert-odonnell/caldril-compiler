@@ -70,16 +70,20 @@ internal sealed partial class HilShapes
         void Store(Operand receiver, Operand input, bool spread = false)
         {
             if (receiver.TypeOf.Shape?.Value is not { } shape) return;
-            var value = input.TypeOf.Shape?.Value ?? input.TypeOf.Kinds switch
-            {
-                Kinds.Number => Ty.Number, Kinds.String => Ty.String, Kinds.Boolean => Ty.Boolean,
-                Kinds.BigInt => Ty.BigInt, Kinds.Null => Ty.Null, Kinds.Undefined => Ty.Undefined,
-                _ => Ty.Unknown,
-            };
+            var value = StoredType(input);
             if (spread) value = value.Arms.ToArray() is [Sequence elements] ? elements.Item : Ty.Unknown;
             foreach (var list in shape.Arms.OfType<Sequence>()) linkedItems.Add((list.Item, value));
         }
     }
+
+    // spec: CMP-HIL-006(49). Linked writes and local alternatives ask
+    // about the same value. A constant has a kind but no attached shape.
+    internal static Ty StoredType(Operand input) => input.TypeOf.Shape?.Value ?? input.TypeOf.Kinds switch
+    {
+        Kinds.Number => Ty.Number, Kinds.String => Ty.String, Kinds.Boolean => Ty.Boolean,
+        Kinds.BigInt => Ty.BigInt, Kinds.Null => Ty.Null, Kinds.Undefined => Ty.Undefined,
+        _ => Ty.Unknown,
+    };
 
     // spec: CMP-HIL-008(4). Two arms can have the same keys but
     // different declarations and property storage.
