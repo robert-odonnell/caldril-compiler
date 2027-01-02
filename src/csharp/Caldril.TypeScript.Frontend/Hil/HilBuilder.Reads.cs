@@ -2,6 +2,7 @@ using Caldril.TypeScript.Frontend.Ast;
 using Caldril.TypeScript.Frontend.Checking;
 using static Caldril.TypeScript.Frontend.Ast.Utilities;
 using Kind = Caldril.TypeScript.Frontend.Ast.Kind;
+using Type = Caldril.TypeScript.Frontend.Checking.Type;
 
 namespace Caldril.TypeScript.Frontend.Hil;
 
@@ -74,18 +75,58 @@ internal sealed partial class HilBuilder
         var before = supposed.Count;
         reading[declaration] = true;
         supposed.Add(declaration);
-        var todo = new Stack<Node>([scope]);
-        while (todo.TryPop(out var node))
+        if (!EveryUse(scope, symbol, name, node => IsOnlyRead(node)))
         {
-            if (node.Kind == Kind.Identifier && node.Text == name && node.Parent is { } parent && (parent.Kind == Kind.ExportSpecifier || IsUse(node, parent)) && Named(node) == symbol && (parent.Kind is Kind.ShorthandPropertyAssignment or Kind.ExportSpecifier || IsTarget(node) || !IsOnlyRead(node)))
-            {
-                foreach (var one in supposed.Skip(before)) reading.Remove(one);
-                supposed.RemoveRange(before, supposed.Count - before);
-                return reading[declaration] = false;
-            }
-            foreach (var child in node.Children) todo.Push(child);
+            foreach (var one in supposed.Skip(before)) reading.Remove(one);
+            supposed.RemoveRange(before, supposed.Count - before);
+            return reading[declaration] = false;
         }
         if (before == 0) supposed.Clear();
         return true;
+    }
+
+    private bool EveryUse(Node scope, Symbol symbol, string name, Func<Node, bool> allowed)
+    {
+        var todo = new Stack<Node>([scope]);
+        while (todo.TryPop(out var node))
+        {
+            if (node.Kind == Kind.Identifier && node.Text == name && node.Parent is { } parent &&
+                (parent.Kind == Kind.ExportSpecifier || IsUse(node, parent)) && Named(node) == symbol &&
+                (parent.Kind is Kind.ShorthandPropertyAssignment or Kind.ExportSpecifier || IsTarget(node) || !allowed(node)))
+                return false;
+            foreach (var child in node.Children) todo.Push(child);
+        }
+        return true;
+    }
+
+    // spec: CMP-HIL-004(5). The constraint at a write can hide the
+    // value's original T. Recover it only within this invocation. A
+    // retained alias could receive a different T on the next call.
+    private bool WritesBack(Node use, Type source)
+    {
+        if (use.Parent is not { Kind: Kind.VariableDeclaration, NameSlot: { Kind: Kind.Identifier } name } declaration ||
+            declaration.InitializerSlot != use || (GetCombinedNodeFlags(declaration) & NodeFlags.Const) == 0 ||
+            declaration.Symbol() is not { } binding || Holder(declaration) is not { Kind: not Kind.SourceFile } scope ||
+            captured.Contains(Declared(binding))) return false;
+        return EveryUse(scope, Declared(binding), name.Text, node => IsOnlyRead(node) || Preserves(node));
+
+        bool Preserves(Node receiver)
+        {
+            if (receiver.Parent is not { Kind: Kind.PropertyAccessExpression, NameSlot: { } field } access ||
+                access.ExpressionSlot != receiver) return false;
+            if (access.Parent is { Kind: Kind.BinaryExpression, OperatorTokenSlot.Kind: Kind.EqualsToken,
+                    RightSlot: { } value } write && write.LeftSlot == access &&
+                checker.GetPropertyOfType(source, field.Text) is { } slot && !checker.IsReadonlySymbol(slot))
+                return Fits(value, checker.GetWriteTypeOfSymbol(slot));
+            return field.Text is "push" or "unshift" && SymbolOf(access) is { } method && IsLibrary(method) &&
+                access.Parent is { Kind: Kind.CallExpression, ArgumentsList: { } arguments } call && call.ExpressionSlot == access &&
+                checker.IsArrayType(source) && !checker.IsReadonlyArrayType(source) &&
+                checker.GetTypeArguments(source) is [var item] && arguments.TrueForAll(argument => Fits(argument, item));
+        }
+
+        bool Fits(Node expression, Type slot) =>
+            slot is TypeParameter { IsThisType: false } && SkipParentheses(expression) is { Kind: Kind.Identifier } value &&
+            !checker.IsCarried(value) && Named(value) is { } symbol && TypeOf(symbol) is TypeParameter actual &&
+            checker.IsTypeAssignableTo(actual, slot);
     }
 }

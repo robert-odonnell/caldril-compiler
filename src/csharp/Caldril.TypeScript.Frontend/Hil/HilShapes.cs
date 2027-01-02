@@ -98,12 +98,14 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
     // separate cache so one question cannot change another's types.
     private HilShapes? contracts;
     private bool KeepContracts { get; init; }
-    internal HilShapes Contracts => contracts ??= new(checker, isLibrary, typeAt, needsObject) { KeepContracts = true };
+    internal HilShapes Contracts => contracts ??= new(checker, isLibrary, typeAt, needsObject)
+        { KeepContracts = true, WritesByName = WritesByName, LinkedItems = LinkedItems };
 
     // Equal only when both sides were built from the very same TS type.
     // No ordinary scalar can prove a write to this slot.
     private sealed class Contract(Type type) : Ty
     {
+        internal bool IsParameter => type is TypeParameter { IsThisType: false };
         protected override int Hash() => type.GetHashCode();
     }
 
@@ -624,7 +626,8 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
 
     // Null where the value fits the place for good, and otherwise what is in doubt.
     // spec: CMP-HIL-004(5)
-    internal (string Reason, string? Path)? Doubt(Type source, Type target, Ownership ownership, Func<bool> isOnlyRead)
+    internal (string Reason, string? Path)? Doubt(Type source, Type target, Ownership ownership, Func<bool> isOnlyRead,
+        Func<bool>? writesBack = null)
     {
         try
         {
@@ -637,6 +640,9 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
             if (isRead) shape = Asked(source, target, ownership, CanBeWritten, isRead);
             if (shape?.Reason is CanWrite or CanTakeAway && Asked(source, target, ownership, IsWritten, isRead) is var (reason, path))
                 return (reason switch { CanWrite => IsWrittenSo, CanTakeAway => "is taken away", _ => reason }, path);
+            if (shape?.Reason is null or CanWrite or CanTakeAway && ownership != Ownership.Whole &&
+                (WritesByName.Count != 0 || LinkedItems.Count != 0) && checker.CouldContainTypeVariables(source) &&
+                ParameterWrite(source, target, ownership, isOnlyRead, writesBack) is { } conflict) return conflict;
             // What could go wrong and does not is said only where nothing does.
             return shape is null || method?.Reason == IsGiven && shape.Value.Reason is CanWrite or CanTakeAway ? method : shape;
         }

@@ -15,13 +15,13 @@ internal sealed partial class HilShapes
     // An item of an array, an entry of a dictionary, and any member at all.
     internal const string Items = "[]", Entries = "[*]", Any = "*";
 
-    private readonly Dictionary<string, HashSet<(Type Owner, Type Value, bool IsOwn, string? Key)>> writes = new(StringComparer.Ordinal);
+    private Dictionary<string, HashSet<(Type Owner, Type Value, bool IsOwn, string? Key)>> WritesByName { get; init; } = new(StringComparer.Ordinal);
     private readonly Dictionary<Ty, Type> made = new(ReferenceEqualityComparer.Instance);
 
     // spec: CMP-HIL-009(3), TS-LINK-007(3). Record the linked stores in
     // the same terms as local ones. Only shapes cross a checker boundary.
     private readonly HashSet<Function> surveyed = [];
-    private readonly HashSet<(Ty Receiver, Ty Item)> linkedItems = [];
+    private HashSet<(Ty Receiver, Ty Item)> LinkedItems { get; init; } = [];
     private readonly ParameterWrites linkedCalls = new();
 
     internal void IncludeWrites(Operand imported)
@@ -73,7 +73,7 @@ internal sealed partial class HilShapes
             if (receiver.TypeOf.Shape?.Value is not { } shape) return;
             var value = StoredType(input, keepLiterals: false);
             if (spread) value = value.Arms.ToArray() is [Sequence elements] ? elements.Item : Ty.Unknown;
-            foreach (var list in shape.Arms.OfType<Sequence>()) linkedItems.Add((list.Item, value));
+            foreach (var list in shape.Arms.OfType<Sequence>()) LinkedItems.Add((list.Item, value));
         }
     }
 
@@ -108,7 +108,39 @@ internal sealed partial class HilShapes
     internal Type? Origin(Ty shape) => made.GetValueOrDefault(shape) ?? intersections.GetValueOrDefault(shape);
 
     internal void Writes(string name, Type owner, Type value, string? key = null) =>
-        (writes.TryGetValue(name, out var known) ? known : writes[name] = []).Add((owner, value, checker.GetPropertyOfType(owner, name) is { } member && IsOfItsClass(checker.GetTypeOfSymbol(member)), key));
+        (WritesByName.TryGetValue(name, out var known) ? known : WritesByName[name] = []).Add((owner, value, checker.GetPropertyOfType(owner, name) is { } member && IsOfItsClass(checker.GetTypeOfSymbol(member)), key));
+
+    // spec: CMP-HIL-004(5), CMP-HIL-006(12). A constraint describes what
+    // can be read. Writing back must also preserve the caller's T, even if
+    // erasing it made the two layouts identical. Use the same ownership
+    // and write evidence, including for items removed from a shared list.
+    private (string Reason, string? Path)? ParameterWrite(Type source, Type target, Ownership ownership, Func<bool> isOnlyRead,
+        Func<bool>? writesBack)
+    {
+        if (source is TypeParameter { IsThisType: true }) source = checker.GetBaseConstraintOfType(source) ?? source;
+        var exact = Contracts;
+        try
+        {
+            var risk = exact.Asked(source, target, ownership, BreaksParameter);
+            if (risk?.Reason == CanWrite && (isOnlyRead() || writesBack?.Invoke() == true))
+                risk = exact.Asked(source, target, ownership, BreaksParameter, true);
+            return risk?.Reason == CanWrite ? (IsWrittenSo, risk.Value.Path) : null;
+        }
+        catch (Exception error) when (exact.IsUndecided(error)) { return ("cannot be decided", null); }
+
+        bool BreaksParameter(Ty from, Ty to, Member? member)
+        {
+            var held = from switch
+            {
+                View row when member != null => row.Facts.Named(member.Key)?.Type,
+                View row => row.Tail.Value,
+                Sequence list => list.Item,
+                _ => null,
+            };
+            return held?.Arms.Any(a => a is Contract { IsParameter: true }) == true &&
+                exact.IsWritten(from, to, member);
+        }
+    }
 
     // Whether the second type lets something be written there that the first does not take. `element.textContent = null` is
     // taken, and leaves an empty text.
@@ -128,10 +160,10 @@ internal sealed partial class HilShapes
         var had = from is null || member is null ? null : checker.GetPropertyOfType(from, name);
         var isSame = had is not null && to is not null && checker.GetPropertyOfType(to, name) is { } shown && checker.GetDistinctRootSymbols(had).Intersect(checker.GetDistinctRootSymbols(shown)).Any();
         var held = had is not null ? Of(checker.GetWriteTypeOfSymbol(had)) : source is Sequence list ? list.Item : (source as View)?.Tail.Value;
-        if (held != null && target is Sequence into && linkedItems.Any(write =>
+        if (held != null && target is Sequence into && LinkedItems.Any(write =>
             !Safety.Subset(write.Item, held) &&
             (Safety.Subset(into.Item, write.Receiver) || Safety.Subset(write.Receiver, into.Item)))) return true;
-        return new[] { name, Any }.Any(under => writes.TryGetValue(under, out var all) && all.Any(one => !(one.IsOwn && isSame) && !Fits(one.Value) && !FitsNamed(one.Key, one.Value) && (to is null || Reaches(to, one.Owner))));
+        return new[] { name, Any }.Any(under => WritesByName.TryGetValue(under, out var all) && all.Any(one => !(one.IsOwn && isSame) && !Fits(one.Value) && !FitsNamed(one.Key, one.Value) && (to is null || Reaches(to, one.Owner))));
 
         // spec: CMP-HIL-006(12). A record behind a dictionary takes an entry written by the name of one of its fields, where the
         // value belongs in that field. Any other name would add a field to it.
@@ -139,7 +171,10 @@ internal sealed partial class HilShapes
             checker.GetPropertyOfType(from, key) is { } field && !checker.IsReadonlySymbol(field) && (value.Flags & TypeFlags.Any) == 0 &&
             Safety.Subset(Of(value), Of(checker.GetWriteTypeOfSymbol(field)));
 
-        bool Fits(Type value) => held is not null && (value.Flags & TypeFlags.Any) == 0 && Safety.Subset(Of(value), held);
+        // Different calls may instantiate the same T differently. Only
+        // the local use walk can prove that this write has the same T.
+        bool Fits(Type value) => held != null && (value.Flags & TypeFlags.Any) == 0 &&
+            !(KeepContracts && value is TypeParameter) && Safety.Subset(Of(value), held);
     }
 
     // Whether an object of one type can be in the hands of code that has it as the other.

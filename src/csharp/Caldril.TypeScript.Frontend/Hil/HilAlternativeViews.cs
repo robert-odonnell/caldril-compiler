@@ -38,9 +38,6 @@ internal sealed partial class HilAlternatives
             return;
         }
 
-        if (alias.Kind == OpKind.View && Bans.Refusals(alias, level).Any(b => b.Name == "one object, written as another type"))
-            PrivateParameter(source);
-
         // If the object itself leaves the function, every member of the
         // requested view must be valid, including its writable positions.
         if (alias.Kind == OpKind.Claim && (actual ?? LiteralInputs(source, alias)) is { } inputs &&

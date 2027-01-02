@@ -22,7 +22,7 @@ internal sealed partial class HilShapes
     // spec: CMP-HIL-006(51). The outer list can lose or rearrange items.
     // An item obtained from it is still shared and has every obligation of
     // an ordinary assignment, including the signatures of its methods.
-    internal bool SharedItems(Type source, Type target)
+    internal bool SharedItems(Type source, Type target, bool exposesItems)
     {
         try
         {
@@ -30,7 +30,8 @@ internal sealed partial class HilShapes
                 !checker.IsReadonlyArrayType(source) &&
                 checker.GetTypeArguments(source) is [var from] && checker.GetTypeArguments(target) is [var to] &&
                 Hides(from, to) == null && Takes(from, to, false) == null &&
-                Asked(from, to, Ownership.Shared, CanBeWritten) == null;
+                (!exposesItems && checker.IsTypeAssignableTo(from, to) ||
+                    Asked(from, to, Ownership.Shared, CanBeWritten) == null);
         }
         catch (Exception error) when (IsUndecided(error)) { return false; }
     }
@@ -38,16 +39,15 @@ internal sealed partial class HilShapes
     // spec: CMP-HIL-006(52). The use walk checks each write against its
     // actual receiver. Keep all other assignment obligations, including
     // the presence of members, method signatures and hidden accessors.
-    internal bool SharedFields(Type source, Type target, Func<Ty, bool> uses)
+    internal bool SharedFields(Type source, Type target, Func<Ty, bool> uses) =>
+        Proves(source, original => original.Arms.All(a => a is View { Tail.Kind: TailKind.Open or TailKind.Exact }) &&
+            uses(original) && Hides(source, target) == null && Takes(source, target, false) == null &&
+            Asked(source, target, Ownership.Shared, static (_, _, _) => false) == null);
+
+    internal bool Proves(Type source, Func<Ty, bool> check)
     {
-        try
-        {
-            asked = 0;
-            var original = Of(source);
-            return original.Arms.All(a => a is View { Tail.Kind: TailKind.Open or TailKind.Exact }) &&
-                uses(original) && Hides(source, target) == null && Takes(source, target, false) == null &&
-                Asked(source, target, Ownership.Shared, static (_, _, _) => false) == null;
-        }
+        asked = 0;
+        try { return check(Of(source)); }
         catch (Exception error) when (IsUndecided(error)) { return false; }
     }
 }
@@ -68,9 +68,16 @@ internal sealed partial class HilAlternatives
             var graph = new ViewUses(plans, exposed);
             if (alias.Type.Kinds == Kinds.Array)
             {
-                if (!graph.Allows(this, alias) || !check.Shapes.SharedItems(check.Source, check.Target)) return;
+                if (!graph.Allows(this, alias) || !check.Shapes.SharedItems(check.Source, check.Target, graph.ExposesItems)) return;
             }
-            else if (!check.Shapes.SharedFields(check.Source, check.Target, type => graph.Allows(this, alias, type))) return;
+            else if (!check.Shapes.SharedFields(check.Source, check.Target, type => graph.Allows(this, alias, type)))
+            {
+                // A private handoff can use a map only for a concrete
+                // data contract. Its erased layout cannot stand in for T.
+                if (view.Detail == HilShapes.IsWrittenSo && check.Shapes.Proves(check.Source, DataType))
+                    PrivateParameter(source);
+                return;
+            }
             changes.Add(view, [new(OpKind.Narrow) { Operands = [source], From = source.TypeOf, Result = alias, At = view.At }]);
         }
         catch (Pause) { /* An unfinished proof leaves the original refusal. */ }
@@ -89,6 +96,7 @@ internal sealed partial class HilAlternatives
         private readonly Queue<Edge> pending = new();
         private readonly HashSet<Edge> seen = [];
         private int remaining = 1024;
+        internal bool ExposesItems { get; private set; }
 
         internal bool Allows(HilAlternatives owner, Operand root, Ty? original = null)
         {
@@ -210,8 +218,10 @@ internal sealed partial class HilAlternatives
             switch (use)
             {
                 case { Kind: OpKind.Read, Name: "length", Relies: Relies.None, Detail: null }:
+                    return true;
                 case { Kind: OpKind.ReadAt, Operands: [_, var key] } when key.TypeOf.Only(Kinds.Number):
                 case { Kind: OpKind.ForEach, Name: "of" }:
+                    ExposesItems = true;
                     return true;
                 case { Kind: OpKind.Read, Name: { } name, Result: { } method, Relies: Relies.None }:
                     // A method saved before an argument is evaluated must
@@ -222,6 +232,11 @@ internal sealed partial class HilAlternatives
                 case { Kind: OpKind.Call, Target: Target.Library library, Relies: Relies.DeclaredMember,
                     Detail: null, Operands: [_] } when use.Parts.Count <= 2 &&
                         use.Parts.All(p => p.Kind == PartKind.Item && p.Value != value):
+                    // Discarding the removed value gives nobody a new
+                    // view of that item. A module can also export a result.
+                    if (library.Name is "Array.pop" or "Array.shift" or "Array.at" or "Array.splice" or "Array.slice")
+                        ExposesItems |= plan.Owner.Kind == FunctionKind.Module ||
+                            use.Result != null && plan.uses.ContainsKey(use.Result);
                     switch (library.Name)
                     {
                         case "Array.pop" or "Array.shift": return use.Parts.Count == 0;
@@ -231,6 +246,7 @@ internal sealed partial class HilAlternatives
                             return true;
                         case "Array.reverse" when use.Parts.Count == 0:
                         case "Array.sort" when use.Parts.Count <= 1:
+                            ExposesItems |= library.Name == "Array.sort";
                             // Both methods return the same object.
                             if (use.Result != null) pending.Enqueue(new(plan, use.Result));
                             return true;

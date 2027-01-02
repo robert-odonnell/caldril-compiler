@@ -21,14 +21,17 @@ internal sealed partial class ProfileWrites(Checker checker, int level, Func<Sym
             Evolving(variable).Uses.Add(node);
 
         if (node.Kind == Kind.CallExpression && node.ArgumentsList is { Count: > 0 } given &&
-            SkipParentheses(node.ExpressionSlot!).Kind == Kind.Identifier &&
-            checker.GetResolvedSignatureAt(node)?.Declaration is { Kind: Kind.FunctionDeclaration, BodySlot: not null } called)
+            checker.GetResolvedSignatureAt(node)?.Declaration is { BodySlot: not null } called && IsFunctionLikeDeclaration(called))
         {
-            var parameters = called.Parameters();
-            for (var i = 0; i < Math.Min(parameters.Count, given.Count) && given[i].Kind != Kind.SpreadElement; i++)
-                if (parameters[i].DotDotDotTokenSlot == null && SkipParentheses(given[i]) is { Kind: Kind.Identifier } argument &&
-                    checker.IsArrayType(Present(argument)) && Origin(argument) is { Kind: Kind.Parameter } origin)
-                    forwarded.Add((parameters[i], origin, argument));
+            fieldCalls.Add((called, node));
+            if (called.Kind == Kind.FunctionDeclaration && SkipParentheses(node.ExpressionSlot!).Kind == Kind.Identifier)
+            {
+                var parameters = called.Parameters();
+                for (var i = 0; i < Math.Min(parameters.Count, given.Count) && given[i].Kind != Kind.SpreadElement; i++)
+                    if (parameters[i].DotDotDotTokenSlot == null && SkipParentheses(given[i]) is { Kind: Kind.Identifier } argument &&
+                        checker.IsArrayType(Present(argument)) && Origin(argument) is { Kind: Kind.Parameter } origin)
+                        forwarded.Add((parameters[i], origin, argument));
+            }
         }
 
         if (node.Kind == Kind.CallExpression && SkipParentheses(node.ExpressionSlot!) is
@@ -107,12 +110,15 @@ internal sealed partial class ProfileWrites(Checker checker, int level, Func<Sym
             }
         }
         var index = node.Kind == Kind.ElementAccessExpression ? node.ArgumentExpression() : null;
+        var assigned = !inPattern && assignment is { Kind: Kind.BinaryExpression, OperatorTokenSlot.Kind: Kind.EqualsToken }
+            ? assignment.RightSlot : null;
         if ((GenericReceiver(At(owner)) ||
             index != null && checker.IsGenericIndexType(At(index))) &&
             FindAncestor(node.Parent, IsFunctionLikeDeclaration) is { } body && !IsOwnRest(owner, body))
             genericWrites.Add(new(body, At(owner), index == null ? checker.GetStringLiteralType(node.NameSlot!.Text) : At(index),
-                value, index, !inPattern && assignment is { Kind: Kind.BinaryExpression, OperatorTokenSlot.Kind: Kind.EqualsToken }
-                    ? assignment.RightSlot : null));
+                value, index, assigned));
+        else if (Key(node) is { } nameOfField && !checker.IsArrayOrTupleType(typeOfOwner))
+            RecordField(owner, new(nameOfField), value, assigned);
         if (index != null && checker.IsArrayOrTupleType(typeOfOwner))
         {
             if (assignment is { Kind: Kind.BinaryExpression, RightSlot: { } input } && assignment.LeftSlot == target)
@@ -238,6 +244,7 @@ internal sealed partial class ProfileWrites(Checker checker, int level, Func<Sym
 
     internal void Finish(IEnumerable<Node> files)
     {
+        CheckFieldAliases();
         if (genericWrites.Count != 0) CheckInstantiations(files);
         CheckEvolvingArrays();
         var callers = forwarded.ToLookup(edge => edge.Parameter);

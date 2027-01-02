@@ -1396,7 +1396,7 @@ internal sealed partial class HilBuilder
             return Emit(new Op(OpKind.View) { Operands = [value], Name = wanted.Text, From = T(source), Detail = HilShapes.IsWrittenSo, Relies = Relies.ViewHolds, At = At(node) }, wanted);
         if (ownership == Ownership.Shared && FreshRecordResult(written, source, place)) ownership = Ownership.Whole;
         if (Recording != null) shapes.Comparisons = [];
-        var doubt = shapes.Doubt(source, place, ownership, () => IsOnlyRead(node));
+        var doubt = shapes.Doubt(source, place, ownership, () => IsOnlyRead(node), () => WritesBack(node, source));
         if (Recording != null)
         {
             if (shapes.Comparisons is { Count: > 0 } checks)
