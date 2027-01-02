@@ -231,10 +231,11 @@ internal sealed partial class HilBuilder
             var stale = isNarrower && variable.IsCaptured && (variable.Owner != function ||
                 variable.Kind != VariableKind.Let || variable.Type.Kinds != Kinds.Any ||
                 Named(node) is not { } binding || writtenByCapture.Contains(binding));
-            if (stale && Named(node) is { } changing && TakesDeclared(node, TypeOf(changing))) (stale, isNarrower) = (false, false);
+            var whole = stale && Named(node) is { } changing && TakesDeclared(node, TypeOf(changing));
+            if (whole) (stale, isNarrower) = (false, false);
             var load = new Op(OpKind.Load) { Variable = variable, From = isNarrower ? variable.Type : null, Relies = (stale ? Relies.Unchanged : Relies.None) | Unassigned(variable, node), At = At(node) };
             var value = Emit(load, isNarrower ? seen : variable.Type);
-            Tested(load, node);
+            Tested(load, node, whole);
             return value;
         }
         if (!isNarrower && Unassigned(variable, node) != Relies.None)
@@ -312,7 +313,7 @@ internal sealed partial class HilBuilder
     }
 
     // What is used is what an earlier test found; what is tested now is what a later use has.
-    private void Tested(Op op, Node path)
+    private void Tested(Op op, Node path, bool whole = false)
     {
         if (op.Relies.HasFlag(Relies.Unchanged))
         {
@@ -320,7 +321,11 @@ internal sealed partial class HilBuilder
             else Doubted(op, path);
         }
         if (testing > 0)
-            tests[SourceText(SkipParentheses(path))] = past;
+        {
+            var name = SourceText(SkipParentheses(path));
+            if (whole) wholeTests[name] = (past, wholeTests.TryGetValue(name, out var last) && last.At == tests.GetValueOrDefault(name) ? last.Before : tests.GetValueOrDefault(name));
+            tests[name] = past;
+        }
     }
 
     // ---- members -----------------------------------------------------------------------------
@@ -420,15 +425,15 @@ internal sealed partial class HilBuilder
         if (relies == Relies.Unchanged && IsMethod(symbol) && FixedMethod(node, symbol) is { } method &&
             checker.IsTypeAssignableTo(checker.GetTypeOfSymbol(method.Member), type))
             relies = Relies.None;
-        if (relies == Relies.Unchanged && !IsMethod(symbol) && !SkippedTest(node, type) && TakesDeclared(node, declared))
-            (relies, isNarrower, type) = (Relies.None, false, declared);
+        var whole = relies == Relies.Unchanged && !IsMethod(symbol) && !SkippedTest(node, type) && TakesDeclared(node, declared);
+        if (whole) (relies, isNarrower, type) = (Relies.None, false, declared);
         var read = new Op(OpKind.Read)
         {
             Operands = [receiver], Name = name, Class = node.NameSlot is { } said ? PrivateTo(said) : null, From = isNarrower ? T(declared) : null, Relies = relies | Taken(node, symbol) | TooEarly(node, symbol), At = At(node),
             Detail = OnSuper(node) ?? (IsMethod(symbol) ? "method" : null),
         };
         var value = Emit(HostMember(read, symbol), T(type));
-        Tested(read, node);
+        Tested(read, node, whole);
         return value;
     }
 

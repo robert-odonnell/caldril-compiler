@@ -43,6 +43,8 @@ internal sealed partial class HilBuilder
     private int temps, labels, testing;
     private Past past = Past.Start;
     private Dictionary<string, Past> tests = [];
+    // The tests made of all that is declared, and what was known before. TypeScript still adds that to what they find.
+    private Dictionary<string, (Past At, Past? Before)> wholeTests = [];
     private Dictionary<(Variable, Type), Operand.Temp> narrowed = [];
     private readonly Stack<(string Label, Node Statement, bool IsLoop)> leaving = new();
 
@@ -116,7 +118,7 @@ internal sealed partial class HilBuilder
     private void Lower(Function next, Action body)
     {
         (function, ops, temps, labels, testing, past) = (next, next.Body, 0, 0, 0, new([]));
-        (tests, asked, narrowed) = ([], [], []);
+        (tests, wholeTests, asked, narrowed) = ([], [], [], []);
         leaving.Clear();
         body();
     }

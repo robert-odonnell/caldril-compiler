@@ -61,6 +61,14 @@ public sealed partial class VmTests
         Assert.Contains(AtLevel(3, "type D = { v: number | string }; const a: D = { v: 'z' }; const b: D = a; b.v = 3; a.v = 'w'; " + use).Diagnostics.Items,
             d => d.Message.Contains("previous type check", StringComparison.Ordinal));
 
+    // spec: CMP-HIL-005(3). The test itself works for every value. What TypeScript makes of it still counts the text from before the call.
+    [Theory]
+    [InlineData("let x: number | string = ''; ns.forEach(v => { x = v; }); if (typeof x === 'number') console.log(x + 1);")]
+    [InlineData("type D = { v: number | string }; const a: D = { v: 'z' }; const b: D = a; b.v = ''; a.v = 5; if (typeof b.v === 'number') console.log(b.v + 1);")]
+    [InlineData("let x: number | string | boolean = ''; ns.forEach(v => { x = v; }); if (typeof x !== 'boolean') { const s: string = x; console.log(s.length); }")]
+    public void ATestKeepsWhatWasKnownBeforeTheChangeInDoubt(string source) =>
+        Assert.Contains(AtLevel(3, "const ns = [1, 2]; " + source).Diagnostics.Items, d => d.Message.Contains("previous type check", StringComparison.Ordinal));
+
     // spec: CMP-HIL-006(12), CMP-HIL-009(3)
     [Fact]
     public async Task AListThatALibraryBuildsForItselfIsNoSecondName()

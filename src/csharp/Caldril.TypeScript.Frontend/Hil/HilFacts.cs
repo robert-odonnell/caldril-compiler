@@ -45,7 +45,13 @@ internal sealed partial class HilBuilder
                 members.Add(at.Kind == Kind.PropertyAccessExpression ? at.NameSlot!.Text : "[]");
         if (at.Kind == Kind.Identifier && Named(at) is { } symbol && VariableOf(symbol) is { Changes: true, IsCaptured: true } variable)
             used.Add(variable);
-        facts.Add((op, past, tests.GetValueOrDefault(SourceText(path)), members, used));
+        var test = tests.GetValueOrDefault(SourceText(path));
+        // spec: CMP-HIL-005(3). `let x: number | string = ""`, a call that writes it, `typeof x === "number"`: x has no type left there,
+        // and that comes from the text before the call and not from the test.
+        if (test != null && wholeTests.TryGetValue(SourceText(path), out var whole) && whole.At == test &&
+            checker.UnprovenRead(SkipParentheses(path)) is { } held && !checker.IsTypeAssignableTo(held, TypeAt(path)))
+            test = whole.Before;
+        facts.Add((op, past, test, members, used));
     }
 
     // Takes back every doubt that nothing in the program can bring about. The effects have been worked out.
