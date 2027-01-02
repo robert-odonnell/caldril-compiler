@@ -93,6 +93,20 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
     internal static Ty[]? FixedTuple(Ty? type) =>
         type != null && positions.TryGetValue(type, out var items) ? items.Value : null;
 
+    // spec: CMP-HIL-006(52). Storage can erase a type parameter to its
+    // constraint. A proof about what can be put back cannot. Use a
+    // separate cache so one question cannot change another's types.
+    private HilShapes? contracts;
+    private bool KeepContracts { get; init; }
+    internal HilShapes Contracts => contracts ??= new(checker, isLibrary, typeAt, needsObject) { KeepContracts = true };
+
+    // Equal only when both sides were built from the very same TS type.
+    // No ordinary scalar can prove a write to this slot.
+    private sealed class Contract(Type type) : Ty
+    {
+        protected override int Hash() => type.GetHashCode();
+    }
+
     private readonly Dictionary<Type, Ty> known = [];
     private readonly Dictionary<Type, Ty> erasedInterfaces = [];
     private readonly Dictionary<Symbol, Ty> erasedAliases = [];
@@ -122,6 +136,8 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
             throw new Pause(Pending.Budget, "The types keep growing.");
         var flags = type.Flags;
         if ((flags & TypeFlags.Never) != 0) return Ty.Never;
+        if (KeepContracts && (flags & (TypeFlags.Instantiable | TypeFlags.UniqueESSymbol |
+            TypeFlags.Intersection | TypeFlags.Enum)) != 0) return new Contract(type);
         if ((flags & TypeFlags.AnyOrUnknown) != 0) return Ty.Unknown;
         if ((flags & (TypeFlags.Undefined | TypeFlags.Void)) != 0) return Ty.Undefined;
         if ((flags & TypeFlags.Null) != 0) return Ty.Null;
@@ -654,7 +670,7 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
     internal const string ReadonlySource = "is readonly where it comes from, and can be written here";
     private const string UnstatedWrite = "can be written here, which its source does not say";
     internal const string CanWrite = "can be written as another type here";
-    private const string CanTakeAway = "can be taken away here";
+    internal const string CanTakeAway = "can be taken away here";
 
     // Only propagate the shared storage and hidden optional member refusals.
     internal (string Reason, string? Path)? SharedView(Type from, Type to, bool read)

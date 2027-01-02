@@ -86,6 +86,11 @@ writes and the results of spreads. Another reference to the same object always s
 An inferred private copy may reach a declared return type through local constants. The compiler checks
 hidden fields against that return type and keeps nested references shared. A caller-side assertion still
 needs its own proof.
+A helper can receive a wider view of an object if each write fits the original field. For instance,
+a helper taking `Box<any>` can store `"x"` in a `Box<string>`. Passing a separate `Box<number>`
+to a reader doesn't send it to the writer. This proof can follow nested data fields and a fresh
+event object into known callbacks. If the callback can change, or the event is kept, the proof stops.
+
 An array can be passed to a wider element type for reading, removal or reordering when every use
 of that reference is known. The compiler follows private aliases, helper calls and the arrays
 returned by `reverse` and `sort`. Elements remain shared. For example, a helper can pop and dispose

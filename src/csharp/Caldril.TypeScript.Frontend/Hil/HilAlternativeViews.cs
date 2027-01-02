@@ -67,8 +67,10 @@ internal sealed partial class HilAlternatives
                     return proposed.TryAdd(use, [new(OpKind.ReadAt) { Operands = [receiver, Key(name)],
                         Relies = Relies.PlainMember, Result = result, At = use.At }]);
 
+                // A shared view must use its original contract. The storage
+                // type alone can have lost a type parameter or refinement.
                 case { Kind: OpKind.Write, Operands: [var target, var item], Name: { } name,
-                    Relies: Relies.PlainMember } when target == value && OwnName(name) &&
+                    Relies: Relies.PlainMember } when alias.Kind == OpKind.Claim && target == value && OwnName(name) &&
                     item.TypeOf.Only(Kinds.Primitive) && Proven(Evidence.Writable(original, name, HilShapes.StoredType(item))):
                     return proposed.TryAdd(use, [new(OpKind.Write) { Operands = [receiver, item], Name = name,
                         Relies = Relies.PlainMember, At = use.At }]);
