@@ -106,7 +106,7 @@ internal sealed partial class HilAlternatives
                 usesOfName.Any(s => s.Target is not Target.Value v || v.Held != alias)) return;
             // Keep a live binding at an application export, but give it the
             // implementation's signature. Libraries have no closed call set.
-            if (binding.Type.Shape?.Value.Arms.ToArray() is not [HilShapes.Callable signature]) return;
+            if (ShapeArms(binding.Type) is not [HilShapes.Callable signature]) return;
             var callable = new TypeRef("(" + string.Join(", ", function.Parameters.Select(p => p.Type.Text)) + ") => " + actual.Text,
                 Kinds.Function) { Shape = new(() => new HilShapes.Callable(signature.Parameters, actual.Shape.Value, signature.Rest)
                     { Generic = signature.Generic }) };

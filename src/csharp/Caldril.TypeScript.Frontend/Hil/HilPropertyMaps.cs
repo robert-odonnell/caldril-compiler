@@ -30,7 +30,11 @@ internal sealed partial class HilAlternatives
                 else if (Copy(definition)) value = definition.Parts.First(p => p.Kind == PartKind.Spread).Value;
                 else
                 {
-                    if (Literal(definition)) TryObject(definition);
+                    if (Literal(definition))
+                    {
+                        try { TryObject(definition); }
+                        catch (Caldril.Shapes.Pause) { /* Keep the original operations together. */ }
+                    }
                     break;
                 }
             }
@@ -105,7 +109,8 @@ internal sealed partial class HilAlternatives
                     continue;
                 }
                 if (proposed.ContainsKey(op) || op.IsOpen || !Direct(op) ||
-                    !DataAlias(op) && !Copy(op) && !RestCopy(op) && !keyLoops.Contains(op) && !keyReads.Contains(op) && !StaleRead(op) &&
+                    !DataAlias(op) && !Copy(op) && !RestCopy(op) && !DataEnumeration(op) &&
+                    !keyLoops.Contains(op) && !keyReads.Contains(op) && !StaleRead(op) &&
                     Bans.Refusals(op, level).Any(b => b.Name is not ("`delete`" or "adding an undeclared field"))) return;
                 // The fixed library method was saved solely for this call. Leaving
                 // its load would turn it into a separate first-class method use.
@@ -159,7 +164,7 @@ internal sealed partial class HilAlternatives
                         op.Parts[1].Value is Operand.Temp source && uses[source].Count == 1 &&
                         definitions.TryGetValue(source, out var from) && Literal(from, computed: true) &&
                         from.Parts.Any(p => p.Kind == PartKind.Member) &&
-                        op.Parts[0].Value.TypeOf.Shape?.Value.Arms.ToArray() is [Caldril.Shapes.View destination] &&
+                        ShapeArms(op.Parts[0].Value.TypeOf) is [Caldril.Shapes.View destination] &&
                         !destination.Ordered.Any(m => m.Readonly):
                         // The source is a fresh literal. Its values are already evaluated, in order.
                         proposed.Add(from, []);
@@ -230,6 +235,7 @@ internal sealed partial class HilAlternatives
                         break;
                     case { Kind: OpKind.ForEach } when keyLoops.Contains(op):
                     case { Kind: OpKind.Call, Target: Target.Library { Name: "Object.keys" }, Parts: [{ Kind: PartKind.Item }] }:
+                    case { Kind: OpKind.Call } when DataEnumeration(op) && op.Parts[0].Value == pair.Original:
                         // Another alias may add an index. Choose the snapshot
                         // only after seeing every possible write to the object.
                         enumerations.Add((op, map));
@@ -254,8 +260,8 @@ internal sealed partial class HilAlternatives
                 var missing = names != null && (deletesAny || deleted.Overlaps(names));
                 if (!retyped && (!missing || read.Detail != null || read.Result!.Type.May(Kinds.Undefined))) continue;
                 if (!missing && names != null && !excluded.Overlaps(names) &&
-                    read.Result!.Type is { Kinds: var kind, Shape: { } type } && Scalar(kind) &&
-                    type.Value.Arms.All(a => a is Caldril.Shapes.Atom { Literal: null }) &&
+                    read.Result!.Type is { Kinds: var kind } && Scalar(kind) &&
+                    ShapeArms(read.Result.Type) is [Caldril.Shapes.Atom { Literal: null }] &&
                     names.All(name => literal.Parts.Any(p => p.Name == name) && (written[name] | computed) == kind)) continue;
                 var raw = Temp(Unknown);
                 if (!Observe(read.Result!, raw, proposed)) return;
@@ -263,7 +269,11 @@ internal sealed partial class HilAlternatives
             }
         }
         if (computedCopy && fieldKinds is not (Kinds.Number or Kinds.Boolean or Kinds.String or Kinds.BigInt)) return;
-        foreach (var (use, map) in enumerations) EnumerateKeys(proposed, use, map, mayHaveIndex);
+        foreach (var (use, map) in enumerations)
+        {
+            if (DataEnumeration(use) && !HoldsValues(use, fieldKinds)) return;
+            EnumerateProperties(proposed, use, map, mayHaveIndex);
+        }
         Commit(proposed);
 
         Op Set(Operand map, string key, Operand item, Place at)
@@ -292,16 +302,16 @@ internal sealed partial class HilAlternatives
     // spec: CMP-HIL-006(22,43). A map preserves insertion order. If a key
     // could be an array index, let the dictionary's own-key operation put
     // indices first. Subsequent membership tests still use the live map.
-    private void EnumerateKeys(Dictionary<Op, Op[]> proposed, Op use, Operand map, bool mayHaveIndex)
+    private void EnumerateProperties(Dictionary<Op, Op[]> proposed, Op use, Operand map, bool mayHaveIndex)
     {
         var at = use.At;
         var snapshot = use.Result ?? Temp(Strings);
         List<Op> steps = [];
-        if (mayHaveIndex)
+        if (mayHaveIndex || DataEnumeration(use))
         {
             var dictionary = Temp(Properties);
             steps.Add(ObjectCall("fromEntries", map, dictionary, at));
-            steps.Add(ObjectCall("keys", dictionary, snapshot, at));
+            steps.Add(ObjectCall(EnumerationName(use), dictionary, snapshot, at));
         }
         else
         {
@@ -359,9 +369,9 @@ internal sealed partial class HilAlternatives
     {
         if (key is Operand.Constant { Kinds: Kinds.String } text && !text.Text.Contains('\\'))
             return [text.Text[1..^1]];
-        if (key.TypeOf.Shape?.Value is not { } shape) return null;
+        if (ShapeArms(key.TypeOf) is not { } arms) return null;
         List<string> names = [];
-        foreach (var arm in shape.Arms)
+        foreach (var arm in arms)
             if (arm is Caldril.Shapes.Atom { Literal: string name }) names.Add(name);
             else return null;
         return names.Count == 0 ? null : [.. names];

@@ -359,6 +359,63 @@ public sealed partial class VmTests
         await CheckRewrite(4, source, "actual hidden,x,end\n");
     }
 
+    // spec: CMP-HIL-003(4), CMP-HIL-006(44)
+    [Theory]
+    [InlineData("function f(xs: string[]): boolean { const [flag] = xs; return flag === \"true\"; } console.log(f([\"true\"]), f([]));", "true false\n")]
+    [InlineData("export {}; function f(input: string): string { const [name, flag] = input.split(\";\"); return flag === \"true\" ? name : \"no\"; } console.log(f(\"a;true\"), f(\"a;x\"));", "a no\n")]
+    [InlineData("function f(input: string): string { for (const c of input.split(\",\")) { const [a, b, o] = c.split(\"-\"); console.log(a, b === \"true\", o === \"undefined\" ? undefined : o); } return \"\"; } f(\"x-true-undefined,y-no-z\");", "x true undefined\ny false z\n")]
+    [InlineData("const o = (input: string): boolean => { const [, flag] = input.split(\";\"); return !flag || flag === \"undefined\"; }; console.log(o(\"a;undefined\"), o(\"a\"), o(\"a;b\"));", "true true false\n")]
+    [InlineData("function f(input: string): boolean { const [name, flag] = input.split(\";\"); return flag === \"true\"; } console.log(f(\"a;true\"), f(\"a\"));", "true false\n")]
+    public async Task HilAlternativesNewDestructuringKeepsBindingsInScope(string source, string expected) =>
+        await CheckRewrite(4, source, expected);
+
+    // spec: CMP-HIL-006(46,47)
+    [Fact]
+    public async Task HilAlternativesNewPrivateEnumerationsUseActualKeys()
+    {
+        const string source = """
+            interface Shown { p: number }
+            function list(value: Shown) {
+                console.log(Object.values(value).join(), Object.entries(value).length);
+            }
+            const a = { p: 1, more: 3 };
+            const b = { extra: 2, p: 4, another: 5 };
+            list(a); list(b);
+            """;
+        await CheckRewrite(4, source, "1,3 2\n2,4,5 3\n");
+    }
+
+    // spec: CMP-HIL-006(21,47)
+    [Fact]
+    public void HilAlternativesNewShapeBudgetKeepsOnlyTheUnprovedCopies()
+    {
+        const string source = """
+            interface Visible { id: number }
+            export function external(x: Visible) { return { ...x }; }
+            function local(x: Visible) { return { ...x }; }
+            const data = { id: 1, hidden: 2 };
+            local(data);
+            console.log("a" == "a");
+            """;
+        var (program, analysis) = HilCompiler.Analyzed("App", [new("main.ts", source)], HilTests.Library.Value,
+            null!, HilCompiler.Ordinary, static _ => true, TestContext.Current.CancellationToken);
+        List<string> forced = [];
+        foreach (var (function, op) in program.Ops)
+        {
+            if (op is not { Kind: OpKind.Object, Relies: Relies.AllShown, Result: { } result }) continue;
+            op.Result = result with { Type = result.Type with { Shape = new(() =>
+            {
+                forced.Add(function.Name);
+                throw new Caldril.Shapes.Pause(Caldril.Shapes.Pending.Budget, "The types keep growing.");
+            }) } };
+        }
+        HilAlternatives.Rewrite(program, 4, "main.ts", analysis.Language, null, false);
+        Assert.Equal(["local"], forced);
+        Assert.Empty(Verifier.Check(program));
+        Assert.Equal(2, program.Ops.Count(step => Bans.Refusals(step.Op, 4).Any(b => b.Name == "copying what the type does not show")));
+        Assert.Contains(program.Ops, step => step.Op is { Kind: OpKind.Same, Name: "===" });
+    }
+
     private static async Task CheckRewrite(int level, string source, string expected)
     {
         Assert.Null(AtLevel(level, source).Image);

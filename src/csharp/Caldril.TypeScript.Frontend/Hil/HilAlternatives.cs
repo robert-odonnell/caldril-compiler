@@ -125,6 +125,9 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 guardedReads.Add(read);
             previous = op;
             if (op.Kind == OpKind.ForEach) IndexKeyLoop(op);
+            if (op is { Kind: OpKind.If, Result.Type: { } join } && join.Only(Kinds.Primitive) && join.May(Kinds.Undefined))
+                foreach (var region in op.Regions)
+                    if (region.Body is [.., { Kind: OpKind.Give } give]) (optionalJoins ??= [])[give] = join;
             if (op.Target is Target.One or Target.OneOf) IndexCall(op);
             if (op.Space is { } space)
                 foreach (var export in space.Exports) Expose(export.Value);
@@ -154,6 +157,12 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
             }
             if (op.Kind == OpKind.Rest && RestCopy(op) && Bans.Refusals(op, level).Any())
                 candidates.Add(op.Operands[0]);
+            if (op.Kind == OpKind.Call && DataEnumeration(op) && op.Relies.HasFlag(Relies.AllShown) &&
+                Bans.Refusals(op, level).Any(b => b.Name == "copying what the type does not show"))
+            {
+                candidates.Add(op.Parts[0].Value);
+                recordUses.Add(op);
+            }
             if (op.Kind == OpKind.Delete && Bans.Refusals(op, level).Any(b => b.Name == "`delete`"))
                 candidates.Add(op.Operands[0]);
             if (op.Detail == "added field" && Assign(op) && Bans.Refusals(op, level).Any(b => b.Name == "adding an undeclared field"))
@@ -240,10 +249,10 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
     private Op? GuardWrite(Op op)
     {
         if (op.Operands is not [var view, var index, var value] || !index.TypeOf.Only(Kinds.Number) ||
-            view.TypeOf.Shape?.Value.Arms.ToArray() is not [HilShapes.Builtin type] ||
+            (op.Relies & ~(Relies.InRange | Relies.PlainMember)) != 0 ||
+            ShapeArms(view.TypeOf) is not [HilShapes.Builtin type] ||
             !Enum.TryParse<ByteViewKind>(type.Name, out var kind) || !kind.IsTypedArray() ||
-            !value.TypeOf.Only(kind.IsBigInt() ? Kinds.BigInt : Kinds.Number) ||
-            (op.Relies & ~(Relies.InRange | Relies.PlainMember)) != 0) return null;
+            !value.TypeOf.Only(kind.IsBigInt() ? Kinds.BigInt : Kinds.Number)) return null;
 
         var length = Temp(Number);
         var whole = Temp(TypeRef.Boolean);

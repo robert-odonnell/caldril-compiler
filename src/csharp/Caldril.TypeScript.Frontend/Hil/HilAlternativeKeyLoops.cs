@@ -11,16 +11,14 @@ internal sealed partial class HilAlternatives
     private readonly HashSet<Op> keyLoops = [];
     private readonly HashSet<Op> keyReads = [];
 
-    // spec: CMP-HIL-006(43). There is no enumerable inherited data on
-    // ordinary records, dictionaries or arrays in this profile. Explicit
-    // prototypes have a separate proof, and dynamic hooks remain refusals.
+    // spec: CMP-HIL-006(43). Object.assign can give an alias an intersection
+    // with no single record shape. Index the loop first. A private property
+    // map can establish its keys independently of that declared type.
     private void IndexKeyLoop(Op loop)
     {
         if (loop is not { Name: "in", IsOpen: false, Relies: Relies.AllShown, Item: { } item,
                 Operands: [var source], Regions: [{ Body: [_, ..] body }] } ||
-            !source.TypeOf.Only(Kinds.Object | Kinds.Array) || !item.Type.Only(Kinds.String) ||
-            source.TypeOf.Shape?.Value.Arms.All(t => t is View or Sequence) != true ||
-            !Bans.Refusals(loop, level).Any()) return;
+            !item.Type.Only(Kinds.String) || !Bans.Refusals(loop, level).Any()) return;
         keyLoops.Add(loop);
 
         // The entry test proves just this receiver and this iteration's key.
@@ -51,6 +49,12 @@ internal sealed partial class HilAlternatives
         }
     }
 
+    // Outside a proved map, require an ordinary record, dictionary or
+    // array with no enumerable inherited names. Never assume this for an
+    // opaque intersection, even for a read of the iteration key.
+    private static bool OrdinaryKeys(Operand source) => source.TypeOf.Only(Kinds.Object | Kinds.Array) &&
+        ShapeArms(source.TypeOf) is { Length: > 0 } arms && arms.All(t => t is View or Sequence);
+
     // The input has already been evaluated once. Take the key snapshot
     // before entering the loop and skip keys removed before their turn.
     private void KeyLoops()
@@ -59,6 +63,7 @@ internal sealed partial class HilAlternatives
         {
             if (changes.ContainsKey(loop)) continue;
             var source = loop.Operands[0];
+            if (!OrdinaryKeys(source)) continue;
             var keys = Temp(Strings);
             changes.Add(loop, [ObjectCall("keys", source, keys, loop.At), EachKey(loop, keys)]);
             var present = Temp(TypeRef.Boolean);
@@ -73,6 +78,7 @@ internal sealed partial class HilAlternatives
         {
             if (changes.ContainsKey(read)) continue;
             var receiver = read.Operands[0];
+            if (!OrdinaryKeys(receiver)) continue;
             var key = read.Operands[1];
             List<Op> steps = [];
             if (receiver.TypeOf.Only(Kinds.Array))

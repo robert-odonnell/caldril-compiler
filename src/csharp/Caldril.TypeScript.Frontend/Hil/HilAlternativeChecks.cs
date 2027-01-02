@@ -167,8 +167,8 @@ internal sealed partial class HilAlternatives
             { Kind: OpKind.Declare, Variable: { Kind: VariableKind.Catch, Changes: false } caught }, ..] ||
             uses.GetValueOrDefault(new Operand.Named(caught)) is not
             [{ Kind: OpKind.Claim, Result: { Type.Text: "Error" } error, Operands: [var value] } claim] ||
-            error.Type.Shape?.Value.Arms.ToArray() is not [HilShapes.Builtin { Name: "Error" }] ||
-            !Bans.Refusals(claim, level).Any() || !OnlyErrors(body.Body, [])) return;
+            !Bans.Refusals(claim, level).Any() || !OnlyErrors(body.Body, []) ||
+            ShapeArms(error.Type) is not [HilShapes.Builtin { Name: "Error" }]) return;
         var isError = Temp(TypeRef.Boolean);
         var at = claim.At;
         changes.Add(claim, [

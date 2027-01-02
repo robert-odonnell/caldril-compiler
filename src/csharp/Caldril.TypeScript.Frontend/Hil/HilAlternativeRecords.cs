@@ -19,8 +19,9 @@ internal sealed partial class HilAlternatives
                 IsCaptured: false, Changes: false } parameter })
         {
             var index = function.Parameters.IndexOf(parameter);
-            if (index < 0 || function.ParameterSteps != 0 || uses.GetValueOrDefault(value) is not [var only] ||
-                only != use || DirectCalls() is not { } calls) return null;
+            if (index < 0 || function.ParameterSteps != 0 || uses.GetValueOrDefault(value) is not { } readers ||
+                readers.Any(reader => reader != use && !(DataEnumeration(use) && DataEnumeration(reader) &&
+                    reader.Parts[0].Value == value && Direct(reader))) || DirectCalls() is not { } calls) return null;
             foreach (var (plan, call) in calls)
                 if (call.Parts.Count <= index || !Add(plan, call.Parts[index].Value, call)) return null;
         }
@@ -39,7 +40,7 @@ internal sealed partial class HilAlternatives
                     consumer = source;
                     continue;
                 }
-                if (!Literal(source) || current.TypeOf.Shape?.Value.Arms.ToArray() is not
+                if (!Literal(source) || ShapeArms(current.TypeOf) is not
                         [View { Tail.Kind: TailKind.Exact, ClassName: null } shape] ||
                     !source.Parts.Select(p => p.Name).SequenceEqual(shape.Ordered.Select(m => m.Key.Name)) ||
                     shape.Ordered.Any(m => m.Optional || m.Key.Kind != KeyKind.Text)) return false;
@@ -55,17 +56,35 @@ internal sealed partial class HilAlternatives
         foreach (var op in recordUses)
         {
             CompilationBudget.Checkpoint();
-            if (changes.ContainsKey(op) || op.Result?.Type.Shape?.Value.Arms.ToArray() is not
-                [View { ClassName: null } expected]) continue;
-            if (op.Kind == OpKind.Object) CopyFields(op, expected);
-            else if (op.Operands is [var source] && source.TypeOf.IsOpen &&
-                LiteralInputs(source, op) is { } inputs &&
-                inputs.All(actual => Safety.Assign(actual, expected, Ownership.Shared).Status == Status.Proven))
+            if (changes.ContainsKey(op)) continue;
+            // A shape query may also pause while opening a nested member.
+            // Each plan is committed only after all its evidence is known.
+            try
             {
-                changes.Add(op, [new(OpKind.Narrow) { Operands = [source], From = source.TypeOf,
-                    Result = op.Result, At = op.At }]);
+                if (op.Kind == OpKind.Object) CopyFields(op);
+                else if (DataEnumeration(op)) EnumerateInput(op);
+                else if (op.Operands is [var source] && source.TypeOf.IsOpen &&
+                    LiteralInputs(source, op) is { } inputs &&
+                    ShapeArms(op.Result!.Type) is [View { ClassName: null } expected] &&
+                    inputs.All(actual => Safety.Assign(actual, expected, Ownership.Shared).Status == Status.Proven))
+                {
+                    changes.Add(op, [new(OpKind.Narrow) { Operands = [source], From = source.TypeOf,
+                        Result = op.Result, At = op.At }]);
+                }
+            }
+            catch (Pause)
+            {
+                // An undecided shape supplies no proof. Retain this refusal.
             }
         }
+    }
+
+    // spec: CMP-HIL-006(21). Shape discovery is optional evidence. Do
+    // not turn the shape algebra's work limit into a compilation failure.
+    private static Ty[]? ShapeArms(TypeRef type)
+    {
+        try { return type.Shape?.Value.Arms.ToArray(); }
+        catch (Pause) { return null; }
     }
 
     private readonly List<Op> recordUses = [];
@@ -73,9 +92,23 @@ internal sealed partial class HilAlternatives
     // Expand a proved spread into explicit reads at the original copy site.
     // Carry every own key through the fresh literal, including keys omitted
     // from a parameter's declared view. A later value keeps the first position.
-    private void CopyFields(Op op, View expected)
+    private void CopyFields(Op op)
     {
-        if (expected.Tail.Kind == TailKind.Dictionary) return;
+        // Reject a non-local source before forcing the type of the result.
+        // An open input often has an arbitrarily large generic result.
+        if (op.Result?.Type.Shape == null || op.Parts.Any(part => part.Kind != PartKind.Spread &&
+            (part is not { Kind: PartKind.Member, Name: not null and not "__proto__" } ||
+            !part.Value.TypeOf.Only(Kinds.Primitive)))) return;
+        Dictionary<Operand, View> sources = [];
+        foreach (var part in op.Parts)
+        {
+            if (part.Kind != PartKind.Spread) continue;
+            if (LiteralInputs(part.Value, op) is not [var first, ..] inputs ||
+                !inputs.All(v => v.Ordered.SequenceEqual(first.Ordered))) return;
+            sources[part.Value] = first;
+        }
+        if (sources.Count == 0 || ShapeArms(op.Result.Type) is not
+            [View { ClassName: null, Tail.Kind: not TailKind.Dictionary } expected]) return;
         List<Op> steps = [];
         Dictionary<string, (Part Part, Member Member)> fields = new(StringComparer.Ordinal);
         foreach (var part in op.Parts)
@@ -86,9 +119,8 @@ internal sealed partial class HilAlternatives
                 fields[name] = (part, member);
                 continue;
             }
-            if (part.Kind != PartKind.Spread || LiteralInputs(part.Value, op) is not { } inputs ||
-                !inputs.All(v => v.Ordered.SequenceEqual(inputs[0].Ordered))) return;
-            foreach (var field in inputs[0].Ordered)
+            if (part.Kind != PartKind.Spread) return;
+            foreach (var field in sources[part.Value].Ordered)
             {
                 var type = field.Type == Ty.Number ? Number : field.Type == Ty.String ? TypeRef.Textual :
                     field.Type == Ty.Boolean ? TypeRef.Boolean : null;

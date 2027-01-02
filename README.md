@@ -70,6 +70,7 @@ The compiler can follow the actual fields of local data objects through `any`, `
 writable type. An alias sees writes to the original. An object spread makes a fresh copy, including fields
 hidden by an interface, when the compiler can account for the keys and their order. Object rest
 destructuring keeps those hidden fields too and excludes the keys already taken by the pattern.
+For `Object.values` and `Object.entries`, all the values, including hidden ones, must fit the result array.
 The compiler checks the resulting HIL at the requested level and reports remaining refusals at their original
 locations. Source files stay unchanged. Use the same flag with `--metadata` to check without writing a module,
 or set `TypeScriptProject.RewriteHil` in the .NET API.
