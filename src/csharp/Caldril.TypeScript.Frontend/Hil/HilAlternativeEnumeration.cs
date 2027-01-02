@@ -28,26 +28,10 @@ internal sealed partial class HilAlternatives
         return HilShapes.FixedTuple(list.Item) is [var key, var item] && key == Ty.String ? item : null;
     }
 
-    // Every field and every possible writer must fit the returned array.
-    // A literal type alone cannot cover all values of the same kind.
-    private static bool HoldsValues(Op op, Kinds written) =>
-        ValueSlot(op) is { } value && HoldsKinds(value, written);
-
-    private static bool HoldsKinds(Ty value, Kinds written)
-    {
-        foreach (var arm in value.Arms)
-        {
-            if (arm == Ty.Unknown) return true;
-            if (arm == Ty.String) written &= ~Kinds.String;
-            if (arm == Ty.Boolean) written &= ~Kinds.Boolean;
-            if (arm == Ty.Number) written &= ~Kinds.Number;
-            if (arm == Ty.BigInt) written &= ~Kinds.BigInt;
-            if (arm == Ty.Symbol) written &= ~Kinds.Symbol;
-            if (arm == Ty.Null) written &= ~Kinds.Null;
-            if (arm == Ty.Undefined) written &= ~Kinds.Undefined;
-        }
-        return written == Kinds.None;
-    }
+    // A dictionary snapshot and a plain input have the same element
+    // constraint. Neither a deferred decision nor a guard is a proof.
+    private static bool FitsValue(Ty written, Ty place) => place == Ty.Unknown ||
+        Proven(Evidence.Assignable(written, place));
 
     // spec: CMP-HIL-006(46,47). Different callers can supply different
     // hidden fields. The argument is private plain data at every call.
@@ -57,8 +41,7 @@ internal sealed partial class HilAlternatives
         var source = op.Parts[0].Value;
         if (!Direct(op) || !source.TypeOf.Only(Kinds.Object) || LiteralInputs(source, op) is not { } inputs ||
             ValueSlot(op) is not { } item ||
-            inputs.Any(view => view.Ordered.Any(field => item != Ty.Unknown &&
-                Safety.Assign(field.Type, item, Ownership.Shared).Status != Status.Proven))) return;
+            inputs.Any(view => view.Ordered.Any(field => !FitsValue(field.Type, item)))) return;
         List<Op> steps = [];
         var values = Snapshot(source, op.At, steps);
         steps.Add(ObjectCall(EnumerationName(op), values, op.Result!, op.At));

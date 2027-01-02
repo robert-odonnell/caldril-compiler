@@ -1,3 +1,4 @@
+using System.Globalization;
 using Caldril.Hil;
 using Caldril.Shapes;
 using Caldril.TypeScript.Frontend.Ast;
@@ -70,7 +71,7 @@ internal sealed partial class HilShapes
         void Store(Operand receiver, Operand input, bool spread = false)
         {
             if (receiver.TypeOf.Shape?.Value is not { } shape) return;
-            var value = StoredType(input);
+            var value = StoredType(input, keepLiterals: false);
             if (spread) value = value.Arms.ToArray() is [Sequence elements] ? elements.Item : Ty.Unknown;
             foreach (var list in shape.Arms.OfType<Sequence>()) linkedItems.Add((list.Item, value));
         }
@@ -78,12 +79,28 @@ internal sealed partial class HilShapes
 
     // spec: CMP-HIL-006(49). Linked writes and local alternatives ask
     // about the same value. A constant has a kind but no attached shape.
-    internal static Ty StoredType(Operand input) => input.TypeOf.Shape?.Value ?? input.TypeOf.Kinds switch
+    internal static Ty StoredType(Operand input, bool keepLiterals = true)
     {
-        Kinds.Number => Ty.Number, Kinds.String => Ty.String, Kinds.Boolean => Ty.Boolean,
-        Kinds.BigInt => Ty.BigInt, Kinds.Null => Ty.Null, Kinds.Undefined => Ty.Undefined,
-        _ => Ty.Unknown,
-    };
+        if (keepLiterals && input is Operand.Constant constant)
+        {
+            var text = constant.Text;
+            switch (constant.Kinds)
+            {
+                case Kinds.String when text is ['"', .., '"']: return Ty.Lit(HilBuilder.Unescaped(text));
+                case Kinds.Boolean when text is "true" or "false": return Ty.Lit(text == "true");
+                case Kinds.Number when double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var number):
+                    return Ty.Lit(number);
+                case Kinds.BigInt when text.EndsWith('n') && System.Numerics.BigInteger.TryParse(text.AsSpan(0, text.Length - 1),
+                    NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer): return Ty.Lit(integer);
+            }
+        }
+        return input.TypeOf.Shape?.Value ?? input.TypeOf.Kinds switch
+        {
+            Kinds.Number => Ty.Number, Kinds.String => Ty.String, Kinds.Boolean => Ty.Boolean,
+            Kinds.BigInt => Ty.BigInt, Kinds.Null => Ty.Null, Kinds.Undefined => Ty.Undefined,
+            _ => Ty.Unknown,
+        };
+    }
 
     // spec: CMP-HIL-008(4). Two arms can have the same keys but
     // different declarations and property storage.

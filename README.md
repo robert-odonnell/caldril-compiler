@@ -76,6 +76,9 @@ A private helper can return the copy even when its callers supply different hidd
 This also works for a fresh `Object.assign({}, input)` target. After a local deletion, an ordinary
 object can be returned when its required fields remain present and no other alias can escape.
 For `Object.values` and `Object.entries`, all the values, including hidden ones, must fit the result array.
+The compiler checks the values actually written. For example, writes of `1` and `2` can supply a
+field typed `1 | 2`. Incrementing that field produces a general `number` and loses this proof.
+Computed writes count for every key they can name.
 For `shape as Named`, a read of a single field only needs evidence for that field. A write through
 a wider view can use the original field when every possible receiver accepts the value. The compiler
 follows private aliases and calls in both directions. The shape algebra checks saved reads, individual

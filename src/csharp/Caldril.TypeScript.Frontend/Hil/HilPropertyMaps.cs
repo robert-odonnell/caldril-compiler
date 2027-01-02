@@ -76,8 +76,7 @@ internal sealed partial class HilAlternatives
         Queue<(Operand Original, Operand Map)> pending = [];
         Dictionary<Operand, Operand> aliases = [];
         HashSet<Op> comparisons = [];
-        Dictionary<string, Kinds> written = new(StringComparer.Ordinal);
-        var computed = Kinds.None;
+        var written = new Caldril.Shapes.ScalarWrites();
         var table = new Operand.Temp(literal.Result!.Id, Map);
         pending.Enqueue((parameter ?? literal.Result, table));
         List<(Op Use, Operand Map)> enumerations = [];
@@ -89,7 +88,6 @@ internal sealed partial class HilAlternatives
         var deletesAny = false;
         HashSet<string> added = new(StringComparer.Ordinal);
         var computedCopy = false;
-        var fieldKinds = Kinds.None;
         List<Op> create = before ?? [];
         create.Add(new(OpKind.New) { Target = new Target.Library("Map"), Result = table,
             Relies = Relies.FixedGlobal, At = literal.At });
@@ -176,7 +174,7 @@ internal sealed partial class HilAlternatives
                         {
                             if (part.Key is { } keyToCopy)
                             {
-                                computedCopy = true;
+                                computedCopy = retyped = true;
                                 sets.AddRange(SetAt(map, keyToCopy, part.Value, at));
                                 continue;
                             }
@@ -267,19 +265,21 @@ internal sealed partial class HilAlternatives
                 // after a possible deletion must allow the actual absence.
                 var missing = names != null && (deletesAny || deleted.Overlaps(names));
                 if (!retyped && (!missing || read.Detail != null || read.Result!.Type.May(Kinds.Undefined))) continue;
-                if (!missing && names != null && !excluded.Overlaps(names) &&
-                    read.Result!.Type is { Kinds: var kind } && Scalar(kind) &&
-                    ShapeArms(read.Result.Type) is [Caldril.Shapes.Atom { Literal: null }] &&
-                    names.All(name => literal.Parts.Any(p => p.Name == name) && (written[name] | computed) == kind)) continue;
+                if (!missing && read.Result!.Type.Only(Kinds.Primitive) &&
+                    read.Result.Type.Shape?.Value is { } expected &&
+                    (names == null ? FitsValue(written.Values, expected) :
+                        !excluded.Overlaps(names) && names.All(name => literal.Parts.Any(p => p.Name == name) &&
+                            FitsValue(written.At(name), expected)))) continue;
                 var raw = Temp(Unknown);
                 if (!Observe(read.Result!, raw, proposed)) return;
                 proposed[read][0].Result = raw;
             }
         }
-        if (computedCopy && fieldKinds is not (Kinds.Number or Kinds.Boolean or Kinds.String or Kinds.BigInt)) return;
+        if (computedCopy && !new[] { Ty.Number, Ty.Boolean, Ty.String, Ty.BigInt }
+            .Any(kind => FitsValue(written.Values, kind))) return;
         foreach (var (use, map) in enumerations)
         {
-            if (DataEnumeration(use) && !HoldsValues(use, fieldKinds)) return;
+            if (DataEnumeration(use) && (ValueSlot(use) is not { } place || !FitsValue(written.Values, place))) return;
             EnumerateProperties(proposed, use, map, mayHaveIndex);
         }
         if (returned is { } output)
@@ -292,17 +292,27 @@ internal sealed partial class HilAlternatives
             var dictionary = view.Tail.Kind == Caldril.Shapes.TailKind.Dictionary;
             if (dictionary)
             {
-                if (view.Ordered.Length != 0 || !HoldsKinds(view.Tail.Value!, fieldKinds)) return;
+                if (view.Ordered.Length != 0 || !FitsValue(written.Values, view.Tail.Value!)) return;
             }
-            else if (computed != Kinds.None || view.Tail.Kind is not
-                (Caldril.Shapes.TailKind.Open or Caldril.Shapes.TailKind.Exact)) return;
-            foreach (var field in view.Ordered)
+            else
             {
-                var key = field.Key.Name;
-                if (field.Kind != Caldril.Shapes.MemberKind.Data || field.Key.Kind != Caldril.Shapes.KeyKind.Text ||
-                    !OwnName(key) || !HoldsKinds(field.Type, written.GetValueOrDefault(key))) return;
-                if (!field.Optional && (deletesAny || deleted.Contains(key) || excluded.Contains(key) ||
-                    !literal.Parts.Any(part => part.Name == key))) return;
+                if (view.Tail.Kind is not (Caldril.Shapes.TailKind.Open or Caldril.Shapes.TailKind.Exact)) return;
+                // Project every key the destination can name. Uncertain writes
+                // can change any such value, but cannot guarantee its presence.
+                List<Caldril.Shapes.Member> fields = [];
+                foreach (var field in view.Ordered)
+                {
+                    var key = field.Key.Name;
+                    if (field.Kind != Caldril.Shapes.MemberKind.Data || field.Key.Kind != Caldril.Shapes.KeyKind.Text ||
+                        !OwnName(key)) return;
+                    var values = written.At(key);
+                    if (values == Ty.Never) continue;
+                    var optional = deletesAny || deleted.Contains(key) || excluded.Contains(key) ||
+                        !literal.Parts.Any(part => part.Name == key);
+                    fields.Add(new(key, values, optional));
+                }
+                var row = new Caldril.Shapes.View(fields, Caldril.Shapes.Tail.Exact);
+                if (!Proven(Evidence.Initializes(row, Visible(view)))) return;
             }
             var at = output.Exit.At;
             var record = Temp(function.Result);
@@ -325,18 +335,18 @@ internal sealed partial class HilAlternatives
 
         Op Set(Operand map, string key, Operand item, Place at)
         {
-            written[key] = written.GetValueOrDefault(key) | item.TypeOf.Kinds;
-            fieldKinds |= item.TypeOf.Kinds;
+            written.Include(key, HilShapes.StoredType(item));
             mayHaveIndex |= IsIndex(key);
             return Call(map, "set", new(++next, Map), at, Key(key), item);
         }
 
         Op[] SetAt(Operand map, Operand index, Operand item, Place at)
         {
-            computed |= item.TypeOf.Kinds;
-            fieldKinds |= item.TypeOf.Kinds;
             var store = Call(map, "set", new(++next, Map), at, index, item);
             var possible = KnownKeys(index);
+            var value = HilShapes.StoredType(item);
+            if (possible == null) written.IncludeUnknownKey(value);
+            else foreach (var key in possible) written.Include(key, value);
             if (possible == null || possible.Any(IsIndex)) mayHaveIndex = true;
             if (possible != null && !possible.Contains("__proto__", StringComparer.Ordinal)) return [store];
             // The inherited setter ignores primitive values other than null.
