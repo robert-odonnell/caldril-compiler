@@ -584,6 +584,25 @@ public sealed partial class ProgramLowering
                 Cond(ArrayTest(Get(item)), read, ArrayOf(Any, Get(item))));
         }
 
+        // spec: TS-ARRAY-015(7). A `number[] | string[]` is reversed in the storage it has. Nothing goes from one list to the other.
+        private IrExpression? ReverseEither(Op op, IrExpression list)
+        {
+            if (list.Type is not { Kind: IrTypeKind.Object, IsNullable: false } || op.Operands[0].TypeOf.Shape?.Value is not { } shape ||
+                !shape.Arms.All(static arm => arm is Caldril.Shapes.Sequence)) return null;
+            var types = shape.Arms.Select(arm => owner.TypeOf(arm).NonNull()).Append(IrType.ArrayOf(Any)).Distinct().ToArray();
+            if (!types.All(static type => type.IsArray)) return null;
+            var held = Local("list", list.Type);
+            body.Add(Set(held, list));
+            IrStatement next = new IrStatement.Trap(TrapCode.TypeMismatch, $"{here}: expected an array");
+            foreach (var type in types.Reverse())
+            {
+                var typed = new IrExpression.Narrow(Get(held), type);
+                next = IfElse(new IrExpression.HasType(Get(held), type), [Do(MoveHoles("reverse", typed, owner.library.ArrayReverse(typed)))], [next]);
+            }
+            body.Add(next);
+            return Get(held);
+        }
+
         private bool SortsAsText(Caldril.Shapes.Ty item) =>
             item.Arms.All(arm => arm == Caldril.Shapes.Ty.Never || owner.TypeOf(arm) is
                 { IsNullable: false, Kind: IrTypeKind.String or IrTypeKind.Number or IrTypeKind.Boolean or IrTypeKind.BigInt });
@@ -634,6 +653,7 @@ public sealed partial class ProgramLowering
                 else if (name is "push" or "unshift" && AssignedList(op.Operands[0]) is { } assigned)
                     list = Fit(list, assigned);
             }
+            if (!list.Type.IsArray && name == "reverse" && ReverseEither(op, list) is { } reversed) return reversed;
             if (!list.Type.IsArray) throw new NotYetException("an array operation on a different receiver");
             var lib = owner.library;
             var element = list.Type.ElementType();

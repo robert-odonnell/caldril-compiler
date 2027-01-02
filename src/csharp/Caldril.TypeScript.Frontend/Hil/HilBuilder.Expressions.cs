@@ -231,6 +231,7 @@ internal sealed partial class HilBuilder
             var stale = isNarrower && variable.IsCaptured && (variable.Owner != function ||
                 variable.Kind != VariableKind.Let || variable.Type.Kinds != Kinds.Any ||
                 Named(node) is not { } binding || writtenByCapture.Contains(binding));
+            if (stale && Named(node) is { } changing && TakesDeclared(node, TypeOf(changing))) (stale, isNarrower) = (false, false);
             var load = new Op(OpKind.Load) { Variable = variable, From = isNarrower ? variable.Type : null, Relies = (stale ? Relies.Unchanged : Relies.None) | Unassigned(variable, node), At = At(node) };
             var value = Emit(load, isNarrower ? seen : variable.Type);
             Tested(load, node);
@@ -253,6 +254,28 @@ internal sealed partial class HilBuilder
     private bool Same(Type type, Node node) => Checker.IsKept(type) || Named(node) is { } symbol && TypeOf(symbol) is var declared &&
         (declared == type || ((declared.Flags & TypeFlags.Any) != 0
             ? (type.Flags & TypeFlags.Any) != 0 : checker.IsTypeAssignableTo(declared, type)));
+
+    // spec: CMP-HIL-005(4). Whether the use works for all that the variable or field is declared to hold. Nothing then relies
+    // on an earlier test. A variable, a join or a literal passes the narrower type on, so its later uses would rely on it.
+    private bool TakesDeclared(Node read, Type declared)
+    {
+        if ((declared.Flags & (TypeFlags.Any | TypeFlags.TypeParameter)) != 0) return false;
+        var use = SkipOuterParentheses(read);
+        var parent = use.Parent!;
+        var endsHere = parent.Kind switch
+        {
+            Kind.TemplateSpan or Kind.TypeOfExpression or Kind.VoidExpression or Kind.ExpressionStatement or Kind.ReturnStatement or
+                Kind.IfStatement or Kind.WhileStatement or Kind.DoStatement or Kind.ForStatement or Kind.PrefixUnaryExpression => true,
+            Kind.CallExpression or Kind.NewExpression => parent.ExpressionSlot != use,
+            Kind.ConditionalExpression => parent.ConditionSlot == use,
+            Kind.BinaryExpression => parent.OperatorTokenSlot!.Kind is Kind.EqualsEqualsEqualsToken or Kind.ExclamationEqualsEqualsToken or
+                Kind.EqualsEqualsToken or Kind.ExclamationEqualsToken or Kind.LessThanToken or Kind.LessThanEqualsToken or
+                Kind.GreaterThanToken or Kind.GreaterThanEqualsToken or Kind.PlusToken or Kind.MinusToken or Kind.AsteriskToken or
+                Kind.SlashToken or Kind.PercentToken,
+            _ => false,
+        };
+        return endsHere && checker.SuitsItsUse(use, declared);
+    }
 
     private bool SkippedTest(Node read, Type type) =>
         GetSourceFileOfNode(read)!.HasSkippedOperands &&
@@ -397,6 +420,8 @@ internal sealed partial class HilBuilder
         if (relies == Relies.Unchanged && IsMethod(symbol) && FixedMethod(node, symbol) is { } method &&
             checker.IsTypeAssignableTo(checker.GetTypeOfSymbol(method.Member), type))
             relies = Relies.None;
+        if (relies == Relies.Unchanged && !IsMethod(symbol) && !SkippedTest(node, type) && TakesDeclared(node, declared))
+            (relies, isNarrower, type) = (Relies.None, false, declared);
         var read = new Op(OpKind.Read)
         {
             Operands = [receiver], Name = name, Class = node.NameSlot is { } said ? PrivateTo(said) : null, From = isNarrower ? T(declared) : null, Relies = relies | Taken(node, symbol) | TooEarly(node, symbol), At = At(node),

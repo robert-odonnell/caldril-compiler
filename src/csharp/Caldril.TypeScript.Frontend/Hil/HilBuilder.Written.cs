@@ -48,7 +48,7 @@ internal sealed partial class HilBuilder
         void Named(string name)
         {
             shapes.Writes(name, type, value);
-            if (checker.GetPropertyOfType(type, name) is null) shapes.Writes(HilShapes.Entries, type, value);
+            if (checker.GetPropertyOfType(type, name) is null) shapes.Writes(HilShapes.Entries, type, value, isDeleted ? null : name);
         }
     }
 

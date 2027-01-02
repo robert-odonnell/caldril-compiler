@@ -14,7 +14,7 @@ internal sealed partial class HilShapes
     // An item of an array, an entry of a dictionary, and any member at all.
     internal const string Items = "[]", Entries = "[*]", Any = "*";
 
-    private readonly Dictionary<string, HashSet<(Type Owner, Type Value, bool IsOwn)>> writes = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, HashSet<(Type Owner, Type Value, bool IsOwn, string? Key)>> writes = new(StringComparer.Ordinal);
     private readonly Dictionary<Ty, Type> made = new(ReferenceEqualityComparer.Instance);
 
     // spec: CMP-HIL-009(3), TS-LINK-007(3). Record the linked stores in
@@ -86,8 +86,8 @@ internal sealed partial class HilShapes
     private readonly Dictionary<Ty, Type> intersections = new(ReferenceEqualityComparer.Instance);
     internal Type? Origin(Ty shape) => made.GetValueOrDefault(shape) ?? intersections.GetValueOrDefault(shape);
 
-    internal void Writes(string name, Type owner, Type value) =>
-        (writes.TryGetValue(name, out var known) ? known : writes[name] = []).Add((owner, value, checker.GetPropertyOfType(owner, name) is { } member && IsOfItsClass(checker.GetTypeOfSymbol(member))));
+    internal void Writes(string name, Type owner, Type value, string? key = null) =>
+        (writes.TryGetValue(name, out var known) ? known : writes[name] = []).Add((owner, value, checker.GetPropertyOfType(owner, name) is { } member && IsOfItsClass(checker.GetTypeOfSymbol(member)), key));
 
     // Whether the second type lets something be written there that the first does not take. `element.textContent = null` is
     // taken, and leaves an empty text.
@@ -110,7 +110,13 @@ internal sealed partial class HilShapes
         if (held != null && target is Sequence into && linkedItems.Any(write =>
             !Safety.Subset(write.Item, held) &&
             (Safety.Subset(into.Item, write.Receiver) || Safety.Subset(write.Receiver, into.Item)))) return true;
-        return new[] { name, Any }.Any(under => writes.TryGetValue(under, out var all) && all.Any(one => !(one.IsOwn && isSame) && !Fits(one.Value) && (to is null || Reaches(to, one.Owner))));
+        return new[] { name, Any }.Any(under => writes.TryGetValue(under, out var all) && all.Any(one => !(one.IsOwn && isSame) && !Fits(one.Value) && !FitsNamed(one.Key, one.Value) && (to is null || Reaches(to, one.Owner))));
+
+        // spec: CMP-HIL-006(12). A record behind a dictionary takes an entry written by the name of one of its fields, where the
+        // value belongs in that field. Any other name would add a field to it.
+        bool FitsNamed(string? key, Type value) => key is not null && member is null && source is View { Tail.Value: null } && from is not null &&
+            checker.GetPropertyOfType(from, key) is { } field && !checker.IsReadonlySymbol(field) && (value.Flags & TypeFlags.Any) == 0 &&
+            Safety.Subset(Of(value), Of(checker.GetWriteTypeOfSymbol(field)));
 
         bool Fits(Type value) => held is not null && (value.Flags & TypeFlags.Any) == 0 && Safety.Subset(Of(value), held);
     }

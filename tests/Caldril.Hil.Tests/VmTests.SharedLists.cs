@@ -33,6 +33,34 @@ public sealed partial class VmTests
             Assert.Contains(AtLevel(level, source).Diagnostics.Items, d => d.Message.Contains("through an incompatible type", StringComparison.Ordinal));
     }
 
+    // spec: CMP-HIL-006(12). A wrong value, a new field, a removed one and a name that is only known at run time.
+    [Theory]
+    [InlineData("b['y'] = 's';")]
+    [InlineData("b['z'] = 2;")]
+    [InlineData("delete b['y'];")]
+    [InlineData("const k = String('y'); b[k] = 2;")]
+    public void AnEntryThatIsNoFieldOfTheRecordBehindItIsRefused(string write)
+    {
+        foreach (var level in (int[])[2, 3])
+            Assert.Contains(AtLevel(level, "const a = { x: 1, y: 0 }; const b: Record<string, number | string> = a; " + write).Diagnostics.Items,
+                d => d.Message.Contains("through an incompatible type", StringComparison.Ordinal));
+    }
+
+    // spec: CMP-HIL-005(4). The use takes only what an earlier test or write found, and other code wrote since.
+    [Theory]
+    [InlineData("const n: number = b.v; console.log(n + 1);")]
+    [InlineData("function f(x: number): number { return x * 2; } console.log(f(b.v));")]
+    [InlineData("console.log(b.v * 2);")]
+    [InlineData("const c = b.v; console.log(c);")]
+    [InlineData("function id<T>(x: T): T { return x; } console.log(id(b.v) + 1);")]
+    [InlineData("console.log(b.v.toFixed(1));")]
+    [InlineData("const r = (() => { b.v = 3; a.v = 's'; return b.v; })(); console.log(r * 2);")]
+    [InlineData("console.log([b.v].map(x => x * 2));")]
+    [InlineData("const o = { v: b.v }; console.log(o.v * 2);")]
+    public void AUseThatNeedsAnEarlierTestIsRefused(string use) =>
+        Assert.Contains(AtLevel(3, "type D = { v: number | string }; const a: D = { v: 'z' }; const b: D = a; b.v = 3; a.v = 'w'; " + use).Diagnostics.Items,
+            d => d.Message.Contains("previous type check", StringComparison.Ordinal));
+
     // spec: CMP-HIL-006(12), CMP-HIL-009(3)
     [Fact]
     public async Task AListThatALibraryBuildsForItselfIsNoSecondName()
