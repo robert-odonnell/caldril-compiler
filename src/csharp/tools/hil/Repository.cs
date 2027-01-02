@@ -53,6 +53,9 @@ internal static class Repository
         var rewritten = rewrites ? new SortedDictionary<int, Report> { [2] = new(), [3] = new(), [4] = new() } : [];
         if (only is not null) Directory.CreateDirectory(output);
         using var steps = new Steps(only is null ? Path.ChangeExtension(output, ".steps") : Path.Combine(output, name + ".steps"));
+        // What a level still refuses is told by form of the grammar too, as what is written is.
+        string PlaceOf(int level) => Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(output))!, $"level-{level}")).FullName;
+        var stepsAt = rewritten.Keys.Where(_ => only is null).ToDictionary(static level => level, level => new Steps(Path.Combine(PlaceOf(level), Path.ChangeExtension(Path.GetFileName(output), ".steps"))));
         var gate = new Lock();
         var (failed, operations, unsupported, wrongs, refused) = (0, 0L, new Dictionary<string, int>(), 0, 0);
         Parallel.ForEach(programs, new ParallelOptions { MaxDegreeOfParallelism = atOnce }, group =>
@@ -92,7 +95,11 @@ internal static class Repository
                         var (other, _) = HilCompiler.Build(analysis, name, options, sources.IsOwn, null, limit.Token, rewriteLevel: level);
                         HilAlternatives.Rewrite(other, level, null, analysis.Language, null, false);
                         wrong = [.. wrong, .. Verifier.Check(other).Select(problem => $"level {level}, rewritten: {problem}")];
-                        lock (gate) counted.Add(other, static file => !IsTest(file));
+                        lock (gate)
+                        {
+                            counted.Add(other, static file => !IsTest(file));
+                            stepsAt.GetValueOrDefault(level)?.Add(other, static file => !IsTest(file));
+                        }
                     }
                     lock (gate) wrongs += wrong.Count;
                     if (only is not null)
@@ -113,11 +120,10 @@ internal static class Repository
             }
         });
         if (only is null) report.Save(output);
+        foreach (var at in stepsAt.Values) at.Dispose();
         foreach (var (level, counted) in rewritten)
         {
-            var place = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(output))!, $"level-{level}");
-            Directory.CreateDirectory(place);
-            counted.Save(Path.Combine(place, Path.GetFileName(output)));
+            counted.Save(Path.Combine(PlaceOf(level), Path.GetFileName(output)));
         }
         Console.WriteLine($"== {name}: {programs.Count} packages, {programs.Sum(static group => group.Count())} files, {operations} operations, {unsupported.Values.Sum()} unsupported, {wrongs} wrong, {failed} failed, {watch.Elapsed.TotalSeconds:F0} s, {packaged.Count - programs.Count} examples and the like left out, {refused} sources refused by the parser{string.Concat(unsupported.OrderByDescending(static one => one.Value).Select(static one => $"; {one.Value} {one.Key}"))}");
         return failed + wrongs + unsupported.Values.Sum() == 0 ? 0 : 1;
