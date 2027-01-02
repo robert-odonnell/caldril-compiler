@@ -17,7 +17,8 @@ internal sealed partial class HilAlternatives
         if (quoted.Length > 65536) return;
         try
         {
-            if (JsonSerializer.Deserialize<string>(quoted) is not { } json) return;
+            using var text = JsonDocument.Parse(quoted);
+            if (text.RootElement is not { ValueKind: JsonValueKind.String } literal || literal.GetString() is not { } json) return;
             using var document = JsonDocument.Parse(json);
             var root = document.RootElement;
             if (root.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object)) return;
@@ -105,9 +106,9 @@ internal sealed partial class HilAlternatives
                 });
             }
         }
-        catch (JsonException)
+        catch (Exception error) when (error is JsonException or InvalidOperationException)
         {
-            // Invalid or deeply nested JSON gives no evidence about a read.
+            // Invalid or deeply nested JSON gives no evidence about a read, and neither does half a surrogate pair.
         }
     }
 
