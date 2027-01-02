@@ -86,6 +86,11 @@ writes and the results of spreads. Another reference to the same object always s
 An inferred private copy may reach a declared return type through local constants. The compiler checks
 hidden fields against that return type and keeps nested references shared. A caller-side assertion still
 needs its own proof.
+An array can be passed to a wider element type for reading, removal or reordering when every use
+of that reference is known. The compiler follows private aliases, helper calls and the arrays
+returned by `reverse` and `sort`. Elements remain shared. For example, a helper can pop and dispose
+of listeners. It cannot keep the list or insert a disposable that is missing listener fields.
+
 With `--rewrite-hil`, a program or project can include `.tsx` files using a known classic JSX factory.
 For example, `/** @jsxRuntime classic */` and `/** @jsx h */` select a local function named `h`.
 Use typed parameters and a scalar result. Declare intrinsic tags in `h.JSX.IntrinsicElements`.

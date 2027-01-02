@@ -180,6 +180,7 @@ public static partial class TypeScriptCompiler
             // the level diagnostic. Check decorators first.
             foreach (var op in links.DecoratorUses()) CheckUse(op);
             Program program;
+            List<HilShapes.ViewCheck>? viewChecks = links.RewriteLevel >= 2 ? [] : null;
             try
             {
                 links.CheckTokenUses(analysis.Language, errors);
@@ -189,7 +190,8 @@ public static partial class TypeScriptCompiler
                 // Provider declarations can also be refused while building the HIL.
                 // Preserve the checked dependency closure for those diagnostics.
                 Action compare;
-                (program, compare) = HilCompiler.Build(analysis, project.ModuleName, options, null, null, cancellation, links, project.Recording);
+                (program, compare) = HilCompiler.Build(analysis, project.ModuleName, options, null, null, cancellation,
+                    links, project.Recording, viewChecks: viewChecks);
                 compare();
             }
             catch (NotSupportedException missing) when (metadata && ResourceFailure(missing) == null)
@@ -202,7 +204,7 @@ public static partial class TypeScriptCompiler
             // spec: CMP-HIL-006(21). The source comparison sees the original operations.
             // Check the actual replacement bodies before lowering or publishing them.
             if (links.RewriteLevel is { } selected)
-                HilAlternatives.Rewrite(own, selected, project.MainFile, analysis.Language, project.Recording, project.Debug);
+                HilAlternatives.Rewrite(own, selected, project.MainFile, analysis.Language, project.Recording, project.Debug, viewChecks);
             project.Recording?.Linked(program, project.Link!);
             if (Verifier.Check(own, project.Link.VerifiedFunctions) is [var invalid, ..]) throw new InvalidOperationException(invalid);
             links.CheckStarts(own, Span, errors);

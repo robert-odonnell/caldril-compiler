@@ -1408,7 +1408,12 @@ internal sealed partial class HilBuilder
             function.ProvenViews++;
             return value;
         }
-        return Emit(new Op(OpKind.View) { Operands = [value], Name = wanted.Text, From = T(source), Detail = Explained(), Path = path, Relies = Relies.ViewHolds, At = At(node) }, wanted);
+        var view = new Op(OpKind.View) { Operands = [value], Name = wanted.Text, From = T(source),
+            Detail = Explained(), Path = path, Relies = Relies.ViewHolds, At = At(node) };
+        if (ViewChecks != null && view.Detail is HilShapes.CanWrite or HilShapes.IsWrittenSo &&
+            ReferenceEquals(view.From, value.TypeOf) && wanted.Kinds == Kinds.Array)
+            ViewChecks.Add(new(function, view, shapes, source, place));
+        return Emit(view, wanted);
 
         string Explained() => written.Kind == Kind.NewExpression && source.Symbol is { Flags: var made } symbol && (made & SymbolFlags.Class) != 0 &&
             SymbolOf(written.ExpressionSlot!) == symbol && shapes.LacksOptional(source, place)

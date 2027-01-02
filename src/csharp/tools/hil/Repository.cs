@@ -92,8 +92,10 @@ internal static class Repository
                     }
                     foreach (var (level, counted) in rewritten)
                     {
-                        var (other, _) = HilCompiler.Build(analysis, name, options, sources.IsOwn, null, limit.Token, rewriteLevel: level);
-                        HilAlternatives.Rewrite(other, level, null, analysis.Language, null, false);
+                        List<HilShapes.ViewCheck> views = [];
+                        var (other, _) = HilCompiler.Build(analysis, name, options, sources.IsOwn, null, limit.Token,
+                            rewriteLevel: level, viewChecks: views);
+                        HilAlternatives.Rewrite(other, level, null, analysis.Language, null, false, views);
                         wrong = [.. wrong, .. Verifier.Check(other).Select(problem => $"level {level}, rewritten: {problem}")];
                         lock (gate)
                         {

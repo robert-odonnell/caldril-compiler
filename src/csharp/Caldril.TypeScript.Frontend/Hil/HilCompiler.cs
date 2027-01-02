@@ -83,13 +83,13 @@ public static class HilCompiler
     // spec: CMP-HIL-003(1)
     internal static (Program Program, Action Compare) Build(TypeScriptAnalysis analysis, string name, CompilerOptions options,
         Func<string, bool>? isOwn, ScriptContext? script, CancellationToken cancellation, HilProject? project = null,
-        HilRecording? recording = null, int? rewriteLevel = null)
+        HilRecording? recording = null, int? rewriteLevel = null, List<HilShapes.ViewCheck>? viewChecks = null)
     {
         // A declaration file says what is there, and has no code.
         SourceFile[] given = [.. analysis.ProjectFiles];
         var builder = new HilBuilder(analysis.Language, [.. given.Where(file => !file.IsDeclarationFile && isOwn?.Invoke(file.FileName) != false)], options, script, cancellation)
         {
-            Project = project, Recording = recording,
+            Project = project, Recording = recording, ViewChecks = viewChecks,
             LocalRewrites = (project?.RewriteLevel ?? rewriteLevel) >= 3 ? analysis.NewVariableRepairs() : null,
         };
         builder.DeclaredIntrinsics();

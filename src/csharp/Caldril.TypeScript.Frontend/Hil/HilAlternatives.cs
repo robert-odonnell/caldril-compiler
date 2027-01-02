@@ -38,7 +38,8 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
     }
 
     // spec: CMP-HIL-006(21,22)
-    internal static void Rewrite(Program own, int level, string? mainFile, Checking.Checker checker, HilRecording? recording, bool debug)
+    internal static void Rewrite(Program own, int level, string? mainFile, Checking.Checker checker, HilRecording? recording, bool debug,
+        IReadOnlyList<HilShapes.ViewCheck>? viewChecks = null)
     {
         Dictionary<Op, Op[]>? replacements = recording == null ? null : [];
         HashSet<Variable> exposed = [];
@@ -55,6 +56,9 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
         foreach (var (function, plan) in plans)
             if (!function.HasDirectEval && !function.IsGenerator) plan.Build(debug);
         foreach (var plan in plans.Values) plan.FixedArguments();
+        if (viewChecks != null)
+            foreach (var view in viewChecks)
+                if (plans.TryGetValue(view.Owner, out var owner)) owner.SharedView(view);
         foreach (var (function, plan) in plans)
         {
             if (function.HasDirectEval || function.IsGenerator) continue;

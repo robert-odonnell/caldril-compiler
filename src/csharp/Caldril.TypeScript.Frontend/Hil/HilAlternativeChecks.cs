@@ -29,7 +29,7 @@ internal sealed partial class HilAlternatives
         switch (op)
         {
             case { Kind: OpKind.Claim, Detail: "!", Relies: Relies.ClaimHolds, Operands: [var value], Result: { } result }
-                when Bans.Refusals(op, level).Any() && value.TypeOf.May(Kinds.Absent) &&
+                when value.TypeOf.May(Kinds.Absent) &&
                     (value.TypeOf.Kinds & ~Kinds.Absent) == result.Type.Kinds:
                 CheckedReads(op, value, result);
                 break;
@@ -103,6 +103,20 @@ internal sealed partial class HilAlternatives
     // the saved value inside each branch or handler that actually reads it.
     private void CheckedReads(Op claim, Operand saved, Operand.Temp asserted)
     {
+        // A saved method has two uses of its receiver. Establish the
+        // receiver when the method is read, before evaluating any argument.
+        // Lower levels can otherwise trap at the assertion before the catch.
+        if (saved is Operand.Temp && uses.GetValueOrDefault(asserted) is
+            [{ Kind: OpKind.Read, Name: { } name, Result: { } method, Operands: [var receiver],
+                Relies: Relies.PlainMember, IsOpen: false, Detail: "method" or null, From: null, Class: null } read,
+             { Kind: OpKind.Call, Held: { } held, Operands: [var self] } call] &&
+            receiver == asserted && self == asserted && held == method &&
+            uses.GetValueOrDefault(method) is [var consumer] && consumer == call && !changes.ContainsKey(call))
+        {
+            Commit(new() { [claim] = [], [read] = [.. Require(saved, asserted, read.At, name), read] });
+            return;
+        }
+        if (!Bans.Refusals(claim, level).Any()) return;
         Dictionary<Op, Op[]> proposed = new() { [claim] = [] };
         if (AllUses(asserted, proposed, (input, read) =>
         {
@@ -117,13 +131,15 @@ internal sealed partial class HilAlternatives
         })) Commit(proposed);
     }
 
-    private Op[] Require(Operand value, Operand.Temp result, Place at)
+    private Op[] Require(Operand value, Operand.Temp result, Place at, string? member = null)
     {
+        string Message(string kind) => member == null ? $"Cannot convert {kind} to object" :
+            $"Cannot read properties of {kind} (reading '{member}')";
         var absent = Temp(TypeRef.Boolean);
-        var failure = ThrowTypeError("Cannot convert undefined to object", at);
+        var failure = ThrowTypeError(Message("undefined"), at);
         if (value.TypeOf.May(Kinds.Null))
         {
-            var other = ThrowTypeError("Cannot convert null to object", at);
+            var other = ThrowTypeError(Message("null"), at);
             var missing = Temp(TypeRef.Boolean);
             failure = value.TypeOf.May(Kinds.Undefined) ?
                 [new(OpKind.Missing) { Operands = [value], Result = missing, At = at },
