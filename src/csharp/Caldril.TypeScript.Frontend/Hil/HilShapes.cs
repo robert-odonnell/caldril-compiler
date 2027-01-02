@@ -88,10 +88,46 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
     // which argument is the number and which one is the text.
     // Unfolding a recursive item can rebuild the sequence. Its
     // definition keeps the same identity through that operation.
-    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Ty, Lazy<Ty[]>> positions = new();
+    private sealed record ArrayPositions(Lazy<Ty[]>? Items, int Minimum, int Prefix, ElementFlags Flags)
+    {
+        internal static readonly ArrayPositions Uniform = new(null, 0, 0, ElementFlags.Rest);
+
+        // The library format carries positions only for fixed tuples.
+        internal ArrayPositions(Ty[] items) : this(new(items), items.Length, items.Length, ElementFlags.Required) { }
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Ty, ArrayPositions> positions = new();
 
     internal static Ty[]? FixedTuple(Ty? type) =>
-        type != null && positions.TryGetValue(type, out var items) ? items.Value : null;
+        type != null && positions.TryGetValue(type, out var tuple) &&
+        (tuple.Flags & ElementFlags.NonRequired) == 0 ? tuple.Items?.Value : null;
+
+    // spec: TS-FUNCTION-012(26), CMP-HIL-006(50). A rest parameter can
+    // require individual positions. Match a suffix from the end of the
+    // supplied arguments, including when the repeated middle is empty.
+    internal static bool RestFits(Ty type, int count, Func<int, Ty, bool> accepts)
+    {
+        // An intersection can have array storage while requiring a
+        // particular element or length. Only a declared array is uniform.
+        if (!positions.TryGetValue(type, out var tuple)) return false;
+        if (tuple.Items == null)
+        {
+            if (type.Arms.ToArray() is not [Sequence array]) return false;
+            for (int i = 0; i < count; ++i)
+                if (!accepts(i, array.Item)) return false;
+            return true;
+        }
+        if ((tuple.Flags & ElementFlags.Variadic) != 0 || count < tuple.Minimum ||
+            count > tuple.Prefix && (tuple.Flags & ElementFlags.Rest) == 0) return false;
+        if (count == 0) return true;
+        var items = tuple.Items.Value;
+        for (int i = 0; i < count; ++i)
+        {
+            int slot = i < tuple.Prefix ? i : Math.Max(tuple.Prefix, items.Length - (count - i));
+            if (slot >= items.Length || !accepts(i, items[slot])) return false;
+        }
+        return true;
+    }
 
     // spec: CMP-HIL-006(52). Storage can erase a type parameter to its
     // constraint. A proof about what can be put back cannot. Use a
@@ -225,9 +261,11 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
                     made[list] = type;
                     return list;
                 });
-                if (type is TypeReference { TargetType: TupleType tuple } &&
-                    (tuple.CombinedFlags & ElementFlags.NonRequired) == 0)
-                    positions.Add(array, new(() => [.. checker.GetTypeArguments(type).Select(Of)]));
+                if (type is TypeReference { TargetType: TupleType tuple })
+                    positions.Add(array, new(new(() => [.. checker.GetTypeArguments(type).Select(Of)]),
+                        tuple.MinLength, tuple.FixedLength, tuple.CombinedFlags));
+                else if (checker.IsArrayType(type))
+                    positions.Add(array, ArrayPositions.Uniform);
                 return array;
             }
             if (className is not null && checker.GetSignaturesOfType(type, SignatureKind.Call) is [var signature])

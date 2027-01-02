@@ -131,24 +131,24 @@ internal sealed partial class HilAlternatives
                 props = record;
             }
 
-            var position = 2;
-            foreach (var child in items)
+            var position = 0;
+            foreach (var parameter in factory.Parameters.Skip(2))
             {
-                if (position >= factory.Parameters.Count) return;
-                var parameter = factory.Parameters[position];
+                if (parameter.Type.Shape?.Value is not { } slot) return;
                 if (parameter.IsRest)
                 {
-                    if (ShapeArms(parameter.Type) is not [Sequence sequence] ||
-                        !ChildFits(child.Value, sequence.Item)) return;
+                    if (!HilShapes.RestFits(slot, items.Count - position,
+                        (i, type) => ChildFits(items[position + i].Value, type))) return;
+                    position = items.Count;
+                    break;
                 }
-                else
+                if (position < items.Count)
                 {
-                    if (parameter.Type.Shape?.Value is not { } slot || !ChildFits(child.Value, slot)) return;
-                    ++position;
+                    if (!ChildFits(items[position++].Value, slot)) return;
                 }
+                else if (!slot.Arms.Contains(Ty.Undefined)) return;
             }
-            if (factory.Parameters.Skip(position).Any(p => !p.IsRest &&
-                p.Type.Shape?.Value.Arms.Contains(Ty.Undefined) != true)) return;
+            if (position != items.Count) return;
 
             Dictionary<Op, Op[]> proposed = [];
             var output = result;
