@@ -108,7 +108,7 @@ internal static class NodePrograms
     // The options of caldril-compile as it reads them itself, without those that name files: each program is one source in memory.
     private static CompileCommand? Options(string[] options, out string? refused)
     {
-        string[] apply = ["--level", "--called-only", "--names", "--debug", "--allocation-limit", "--error-limit"];
+        string[] apply = ["--level", "--called-only", "--rewrite-hil", "--names", "--debug", "--allocation-limit", "--error-limit"];
         refused = options.FirstOrDefault(option => option.StartsWith('-') && !apply.Contains(option)) is { } other
             ? $"{other} does not apply to generated programs. These do: {string.Join(", ", apply)}." : null;
         if (refused is not null) return null;
@@ -126,7 +126,7 @@ internal static class NodePrograms
                 RuntimeLibrary = runtime,
                 DiagnosticErrorLimit = Math.Min(command.Request.Options.DiagnosticErrorLimit, TypeScriptCompiler.MaximumDiagnosticErrorLimit),
                 AllocationLimit = command.AllocationLimit ?? TypeScriptCompiler.DefaultAllocationLimit,
-                Debug = command.Debug, ReleaseNames = command.ReleaseNames, CalledOnly = command.CalledOnly,
+                Debug = command.Debug, ReleaseNames = command.ReleaseNames, CalledOnly = command.CalledOnly, RewriteHil = command.RewriteHil,
             }, level, library, CancellationToken.None);
             if (!built.Succeeded || built.Image is not { } image)
                 return new("refused", string.Join("\n", built.Diagnostics.Items.Select(static error => error.Message)));

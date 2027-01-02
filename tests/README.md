@@ -74,8 +74,8 @@ In a caldril-system checkout `rl run programs.test` builds the runner and starts
 `rl run full.test` runs every program together with the HIL, VM and front-end tests.
 
 `--compiler-options "--level 4 --called-only"` gives every program options of
-`caldril-compile`: `--level`, `--called-only`, `--names`, `--debug`, `--allocation-limit`
-and `--error-limit`. Options that name files don't apply. Both `rl` commands take it too;
+`caldril-compile`: `--level`, `--called-only`, `--rewrite-hil`, `--names`, `--debug`,
+`--allocation-limit` and `--error-limit`. Options that name files don't apply. Both `rl` commands take it too;
 with `full.test` it reaches only the programs, since each test chooses its own options.
 
 `--sets`, `--count`, `--level`, `--at-once` and `--out` change what runs and where the
