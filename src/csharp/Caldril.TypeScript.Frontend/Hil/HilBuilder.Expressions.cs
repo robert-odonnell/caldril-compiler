@@ -1410,8 +1410,9 @@ internal sealed partial class HilBuilder
         }
         var view = new Op(OpKind.View) { Operands = [value], Name = wanted.Text, From = T(source),
             Detail = Explained(), Path = path, Relies = Relies.ViewHolds, At = At(node) };
-        if (ViewChecks != null && view.Detail is HilShapes.CanWrite or HilShapes.IsWrittenSo or
-                HilShapes.CanTakeAway or "is taken away" &&
+        if (ViewChecks != null && (view.Detail is HilShapes.CanWrite or HilShapes.IsWrittenSo or
+                HilShapes.CanTakeAway or "is taken away" || view.Detail == HilShapes.CanChange &&
+                checker.GetIndexInfosOf(source).Count != 0) &&
             ReferenceEquals(view.From, value.TypeOf) && wanted.Kinds is Kinds.Array or Kinds.Object &&
             wanted.Kinds == view.From.Kinds)
             ViewChecks.Add(new(function, view, shapes.Contracts, source, place));

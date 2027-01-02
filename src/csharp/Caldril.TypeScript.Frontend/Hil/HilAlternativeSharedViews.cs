@@ -65,6 +65,11 @@ internal sealed partial class HilAlternatives
                 Operands: [var source], Result: { } alias } || !Bans.Refusals(view, level).Any()) return;
         try
         {
+            if (view.Detail == HilShapes.CanChange)
+            {
+                DictionaryFields(check, source, alias);
+                return;
+            }
             var graph = new ViewUses(plans, exposed);
             if (alias.Type.Kinds == Kinds.Array)
             {

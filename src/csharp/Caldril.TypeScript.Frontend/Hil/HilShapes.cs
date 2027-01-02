@@ -675,6 +675,7 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
     private const string HiddenOptional = "may have a member its source does not mention";
     internal const string ReadonlySource = "is readonly where it comes from, and can be written here";
     private const string UnstatedWrite = "can be written here, which its source does not say";
+    internal const string CanChange = "can change through another name";
     internal const string CanWrite = "can be written as another type here";
     internal const string CanTakeAway = "can be taken away here";
 
@@ -819,7 +820,7 @@ internal sealed partial class HilShapes(Checker checker, Func<Symbol, bool> isLi
             Reason.SharedWrite when Named(Of(source), answer.Error.Path) is { Optional: false } && Algebra.Structural(answer.Error.Actual, Ty.Or(answer.Error.Expected.Arms.Where(static arm => arm != Ty.Undefined))) => CanTakeAway,
             Reason.SharedWrite => CanWrite,
             Reason.Silent => UnstatedWrite,
-            Reason.Transient => "can change through another name",
+            Reason.Transient => CanChange,
             Reason.Visibility => "shows members its source does not",
             Reason.Unresolved => "cannot be decided",
             _ => "does not fit by the algebra",
