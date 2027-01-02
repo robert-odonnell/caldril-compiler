@@ -191,6 +191,7 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
 
     private void Build(bool debug)
     {
+        var hasElements = false;
         if (function.Kind == FunctionKind.Module) ClassFactories();
         foreach (var op in Program.Walk(function.Body))
         {
@@ -205,14 +206,14 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
             if (!changes.ContainsKey(op)) TryResult(op);
             if (op.Kind is OpKind.ReadAt or OpKind.Claim && !changes.ContainsKey(op))
                 (observationCandidates ??= []).Add(op);
-            if (op.Kind == OpKind.Element) (elements ??= []).Add(op);
+            if (op.Kind == OpKind.Element) hasElements = true;
         }
         PropertyMaps();
         RecordInputs();
         foreach (var op in looseComparisons)
             if (!changes.ContainsKey(op)) LooseComparison(op, Initial(op.Operands[0]), Initial(op.Operands[1]));
         KeyLoops();
-        if (elements != null) ClassicElements(elements);
+        if (hasElements) ClassicElements();
         ObservedValues();
     }
 

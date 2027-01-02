@@ -3,34 +3,51 @@ using Caldril.Hil;
 using Caldril.Shapes;
 using Op = Caldril.Hil.Op;
 using Operand = Caldril.Hil.Operand;
+using Variable = Caldril.Hil.Variable;
 
 namespace Caldril.TypeScript.Frontend.Hil;
 
 internal sealed partial class HilAlternatives
 {
-    private List<Op>? elements;
-
     // spec: CMP-HIL-006(50). The builder already saved the tag, each
     // attribute and each child in evaluation order. Only the fresh props
     // object and the ordinary call remain at the element's own position.
-    private void ClassicElements(List<Op> candidates)
+    private void ClassicElements()
     {
         Dictionary<Op, Op[]> rewritten = [];
         Dictionary<Operand, Operand> children = [];
-        foreach (var op in candidates)
-        {
-            CompilationBudget.Checkpoint();
-            if (changes.ContainsKey(op)) continue;
-            try { Element(op); }
-            catch (Pause) { /* Retain the element if the signature could not be proved. */ }
-        }
+        HashSet<Variable> initialized = [];
+        Visit(function.Body);
         Commit(rewritten);
+
+        // A const's store must have run before the element. A store in
+        // another arm, or later in this one, supplies no such evidence.
+        void Visit(List<Op> body)
+        {
+            RuntimeHelpers.EnsureSufficientExecutionStack();
+            List<Variable>? locals = null;
+            foreach (var op in body)
+            {
+                CompilationBudget.Checkpoint();
+                foreach (var region in op.Regions) Visit(region.Body);
+                if (changes.ContainsKey(op)) continue;
+                if (op is { Kind: OpKind.Store, Variable: { Kind: VariableKind.Const } local, Operands: [Operand.Code] } &&
+                    initialized.Add(local)) (locals ??= []).Add(local);
+                if (op.Kind != OpKind.Element) continue;
+                try { Element(op); }
+                catch (Pause) { /* Retain the element if the signature could not be proved. */ }
+            }
+            if (locals != null) initialized.ExceptWith(locals);
+        }
+
+        Function? Ready(Operand input) =>
+            input is Operand.Named name && !initialized.Contains(name.Variable) ? null : KnownFunction(input);
 
         void Element(Op op)
         {
             if (op is not { Held: { } maker, Result: { } result, Operands: [], Name.Length: > 0,
                     IsOpen: false, Detail: null, Relies: Relies.None } ||
-                KnownFunction(maker) is not { Parameters: [var first, var second, ..] } factory ||
+                Ready(maker) is not { Parameters: [var first, var second, ..] } factory ||
                 first.IsRest || second.IsRest || !factory.Result.Only(Kinds.Primitive) ||
                 factory.Result.Shape?.Value is not { } returns || !ScalarType(returns)) return;
 
@@ -48,7 +65,7 @@ internal sealed partial class HilAlternatives
                     Target.Value value => value.Held,
                     _ => null,
                 };
-                if (component == null || KnownFunction(component) is not { } code || !CompatibleComponent(code, first.Type)) return;
+                if (component == null || Ready(component) is not { } code || !CompatibleComponent(code, first.Type)) return;
                 tag = component;
             }
 
@@ -70,18 +87,20 @@ internal sealed partial class HilAlternatives
             }
 
             List<Op> steps = [];
+            if (second.Type.Shape?.Value is not { } place) return;
             Operand props;
             if (fields.Count == 0)
             {
+                if (!place.Arms.Contains(Ty.Null)) return;
                 props = new Operand.Constant("null", Kinds.Null);
-                if (!Accepts(props, second.Type)) return;
             }
             else
             {
                 var row = new View(fields, Tail.Exact);
-                if (second.Type.Shape?.Value is not { } place || !DataType(place) ||
-                    !Proven(Evidence.Initializes(row, place))) return;
-                var record = Temp(new("JSX attributes", Kinds.Object) { Shape = new(() => row) });
+                var data = Ty.Or(place.Arms.Where(a => a != Ty.Null && a != Ty.Undefined));
+                if (!DataType(data) || !Proven(Evidence.Initializes(row, data))) return;
+                var layout = AttributeLayout(row, data);
+                var record = Temp(new("JSX attributes", Kinds.Object) { Shape = new(() => layout) });
                 steps.Add(new(OpKind.Object) { Parts = attributes, Result = record, At = op.At });
                 props = record;
             }
@@ -102,7 +121,7 @@ internal sealed partial class HilAlternatives
                     ++position;
                 }
             }
-            if (factory.Parameters.Skip(position).Any(p => !p.IsRest)) return;
+            if (factory.Parameters.Skip(position).Any(p => !p.IsRest && !Accepts(Operand.Undefined, p.Type))) return;
 
             Dictionary<Op, Op[]> proposed = [];
             var output = result;
@@ -130,6 +149,18 @@ internal sealed partial class HilAlternatives
             rewritten.Add(op, [.. steps]);
             foreach (var pair in proposed) rewritten[pair.Key] = pair.Value;
         }
+    }
+
+    // Only the supplied attributes are present, in their original order.
+    // Once their values have been checked, reserve storage for each write
+    // the factory's type allows, even if the factory keeps the object.
+    private static View AttributeLayout(View row, Ty destination)
+    {
+        var slots = destination.Arms.Cast<View>().SelectMany(v => v.Ordered).GroupBy(m => m.Key)
+            .ToDictionary(g => g.Key, g => Ty.Or(g.Select(m => m.Type)));
+        var given = row.Ordered.Select(m => m with { Type = slots.GetValueOrDefault(m.Key, m.Type) });
+        var absent = slots.Where(p => !row.Keys.Contains(p.Key)).Select(p => new Member(p.Key, p.Value, Optional: true));
+        return new View(given.Concat(absent), Tail.Exact);
     }
 
     private Function? KnownFunction(Operand operand)

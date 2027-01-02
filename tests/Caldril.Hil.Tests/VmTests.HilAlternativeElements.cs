@@ -88,6 +88,9 @@ public sealed partial class VmTests
     // spec: CMP-HIL-006(50)
     [Theory]
     [InlineData("function h(t:string,p:{id:number}):string{return t;} console.log(<card id='x' />);")]
+    [InlineData("function h(t:string,p:{id:number}|null):string{return t;} console.log(<card id='x' />);")]
+    [InlineData("function h(t:string,p:{id:string,n:number}|null):string{return t;} console.log(<card id='x' />);")]
+    [InlineData("function h(t:string,p:null,c?:number):string{return t;} console.log(<box>x</box>);")]
     [InlineData("function h(t:string,p:{id:string}):string{return t;} console.log(<empty />);")]
     [InlineData("function h(t:string,p:null):number{return 2;} console.log(<empty />);")]
     [InlineData("function h(t:string,p:null,n:number):string{return t;} console.log(<empty>wrong</empty>);")]
@@ -151,5 +154,107 @@ public sealed partial class VmTests
         var result = Tsx("console.log(<card/>);");
         Assert.Null(result.Image);
         Assert.Contains(result.Diagnostics.Items, d => d.ExternalCode == "TS2875");
+    }
+
+    // spec: CMP-HIL-006(50)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesJsxReservesAnOmittedFieldUntilTheFirstWrite(int level)
+    {
+        const string source = Classic + """
+            function h(tag:string, p:{n?:number|string; id?:string|number}):string {
+                console.log("n" in p, Object.keys(p).join(","), JSON.stringify(p));
+                p.n = 4;
+                return JSON.stringify(p);
+            }
+            console.log(<card id="z"/>);
+            """;
+        await CheckLinkedOutput(ImageOf(Tsx(source, level)), "false id {\"id\":\"z\"}\n{\"id\":\"z\",\"n\":4}\n");
+    }
+
+    // spec: CMP-HIL-006(50)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesJsxTheFactoryCanKeepTheActualProps(int level)
+    {
+        const string source = Classic + """
+            interface Props { id?:string|number; on?:boolean }
+            const all:Props[] = [];
+            function h(t:string, p:Props):string { all.push(p); return t; }
+            <card id="a"/>;
+            <item id={2}/>;
+            for (const a of all) a.on = true;
+            console.log(JSON.stringify(all));
+            """;
+        await CheckLinkedOutput(ImageOf(Tsx(source, level)), "[{\"id\":\"a\",\"on\":true},{\"id\":2,\"on\":true}]\n");
+    }
+
+    // spec: CMP-HIL-006(50)
+    [Fact]
+    public async Task HilAlternativesJsxChecksSuppliedPropsApartFromNull()
+    {
+        const string source = Classic + """
+            function h(t:string, p:{n?:number;id:string}|null, c?:string):string {
+                if (p === null) return t + String(c);
+                p.n = 4;
+                return JSON.stringify(p) + String(c);
+            }
+            console.log(<card id="b"/>, <box/>, <card id="abc">hi</card>);
+            """;
+        await CheckLinkedOutput(ImageOf(Tsx(source)),
+            "{\"id\":\"b\",\"n\":4}undefined boxundefined {\"id\":\"abc\",\"n\":4}hi\n");
+    }
+
+    // spec: CMP-HIL-006(50)
+    [Fact]
+    public async Task HilAlternativesJsxOmitsAnAbsentChild()
+    {
+        const string source = Classic + """
+            function h(t:string, p:null, c?:string):string { return t + String(c); }
+            console.log(<box/>, <box>x</box>);
+            """;
+        var recording = new HilRecording();
+        var image = ImageOf(Tsx(source, recording: recording));
+        var calls = Program.Walk(recording.Program!.Modules[^1].Start.Body)
+            .Where(o => o.Target is Target.One { Function.Name: "h" });
+        Assert.Equal([2, 3], calls.Select(o => o.Parts.Count));
+        await CheckLinkedOutput(image, "boxundefined boxx\n");
+    }
+
+    // spec: CMP-HIL-006(50)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public void HilAlternativesJsxRequiresAnInitializedConstant(int level)
+    {
+        const string source = Classic + """
+            try { console.log(<card id="1"/>); } catch { console.log("early"); }
+            const h = (t:string, p:{id:string}):string => t + p.id;
+            console.log(<card id="2"/>);
+            """;
+        var result = Tsx(source, level);
+        Assert.Null(result.Image);
+        Assert.Contains(result.Diagnostics.Items, d => d.Refusal == DiagnosticRefusal.OutOfProfile &&
+            d.Message.Contains("JSX", StringComparison.Ordinal));
+    }
+
+    // spec: CMP-HIL-006(50)
+    [Fact]
+    public async Task HilAlternativesJsxKeepsExtraAttributesAndTheOrderOfNewKeys()
+    {
+        const string source = Classic + """
+            function h(t:string, p:{n?:number; on?:boolean}):string {
+                p.on = true;
+                p.n = 4;
+                return JSON.stringify(p);
+            }
+            console.log(<card id="a"/>);
+            """;
+        await CheckLinkedOutput(ImageOf(Tsx(source)), "{\"id\":\"a\",\"on\":true,\"n\":4}\n");
     }
 }
