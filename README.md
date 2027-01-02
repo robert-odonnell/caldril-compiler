@@ -79,6 +79,7 @@ For `Object.values` and `Object.entries`, all the values, including hidden ones,
 The compiler checks the values actually written. For example, writes of `1` and `2` can supply a
 field typed `1 | 2`. Incrementing that field produces a general `number` and loses this proof.
 Computed writes count for every key they can name.
+
 For `shape as Named`, a read of a single field only needs evidence for that field. A write through
 a wider view can use the original field when every possible receiver accepts the value. The compiler
 follows private aliases and calls in both directions. The shape algebra checks saved reads, individual
@@ -86,21 +87,59 @@ writes and the results of spreads. Another reference to the same object always s
 An inferred private copy may reach a declared return type through local constants. The compiler checks
 hidden fields against that return type and keeps nested references shared. A caller-side assertion still
 needs its own proof.
+
 A helper can receive a wider view of an object if each write fits the original field. For instance,
 a helper taking `Box<any>` can store `"x"` in a `Box<string>`. Passing a separate `Box<number>`
 to a reader doesn't send it to the writer. This proof can follow nested data fields and a fresh
 event object into known callbacks. If the callback can change, or the event is kept, the proof stops.
+
+A private view of a dictionary with string keys can expose optional fields. A write must fit the dictionary
+and every use of the field. For example, `String(q.sid)` can observe the actual value, including
+`undefined`. Calling `q.sid.toUpperCase()` needs evidence that the value is a string at that read.
 
 An array can be passed to a wider element type for reading, removal or reordering when every use
 of that reference is known. The compiler follows private aliases, helper calls and the arrays
 returned by `reverse` and `sort`. Elements remain shared. For example, a helper can pop and dispose
 of listeners. It cannot keep the list or insert a disposable that is missing listener fields.
 
-With `--rewrite-hil`, a program or project can include `.tsx` files using a known classic JSX factory.
-For example, `/** @jsxRuntime classic */` and `/** @jsx h */` select a local function named `h`.
-Use typed parameters and a scalar result. Declare intrinsic tags in `h.JSX.IntrinsicElements`.
-The compiler checks the tag, attributes and children against the actual factory before emitting a call.
-An element with no attributes passes `null`. Automatic runtimes and unproved calls remain excluded.
+With `--rewrite-hil`, a `.tsx` file can use a known classic JSX factory that returns a scalar or a
+plain data record. The compiler checks the tag, attributes and children against the factory's
+parameters. An element without attributes passes `null`. An omitted optional child adds no argument.
+The compiler checks the number and position of children when the factory takes a rest tuple.
+
+Save this example as `card.tsx`.
+
+```tsx
+/** @jsxRuntime classic */
+/** @jsx h */
+interface Props { id: string; n?: number }
+interface Card { tag: string; props: Props | null }
+declare namespace h {
+    namespace JSX {
+        type Element = Card;
+        interface IntrinsicElements { card: Props }
+    }
+}
+function h(tag: string, props: Props | null): Card {
+    return { tag, props };
+}
+const item = <card id="z" />;
+console.log(JSON.stringify(item.props));
+if (item.props) item.props.n = 4;
+console.log(JSON.stringify(item.props));
+```
+
+Compile and run it with the following commands.
+
+```sh
+caldril-compile compile card.tsx --level 4 --rewrite-hil
+caldril-run card.rmod --allow console:write
+```
+
+The program prints `{"id":"z"}`, then `{"id":"z","n":4}`. The factory can keep the original props
+object. Optional fields stay absent until written, even if the write happens after the call.
+A factory or component stored in a `const` must be initialized before use. Automatic JSX runtimes,
+attribute spreads and calls the compiler cannot verify remain excluded.
 
 The compiler checks the resulting HIL at the requested level and reports remaining refusals at their original
 locations. Source files stay unchanged. Use the same flag with `--metadata` to check without writing a module,
@@ -117,7 +156,7 @@ The compiler can also preserve declared accessors as calls, widen a result when 
 and check a literal choice of base class or the first iteration of a counted loop on a fresh syntax tree.
 It keeps the original diagnostics if that second TypeScript check fails. Dynamic imports, decorators,
 prototype changes, runtime property hooks and global mutation stay excluded. The flag does not change
-the accepted file formats or regular expression syntax.
+regular expression syntax.
 
 Run `dotnet test tests/Caldril.Hil.Tests -c Release --filter FullyQualifiedName~HilAlternatives` to check
 the compiler against the interpreter's examples at every applicable level. Each accepted program runs
