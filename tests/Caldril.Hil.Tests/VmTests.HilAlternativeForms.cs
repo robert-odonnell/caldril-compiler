@@ -582,6 +582,41 @@ public sealed partial class VmTests
         Assert.Contains(program.Ops, step => step.Op is { Kind: OpKind.Same, Name: "===" });
     }
 
+    // spec: CMP-HIL-006(21,47). A hidden field is not of the copy's own
+    // type. The place that takes the copy can name it, with another type.
+    [Theory]
+    [InlineData("function g(p: R): P { return { ...p }; } console.log(g(h).b);")]
+    [InlineData("const g = (p: R): P => ({ ...p }); console.log(g(h).b);")]
+    [InlineData("function g(p: R): P { const c: P = { ...p }; return c; } console.log(g(h).b);")]
+    [InlineData("function use(x: P) { return x.b; } function g(p: R) { return use({ ...p }); } console.log(g(h));")]
+    [InlineData("function g(p: R) { const l: P[] = [{ ...p }]; return l[0]?.b; } console.log(g(h));")]
+    [InlineData("function g(p: R, k: boolean): P { return k ? { ...p } : { a: 2 }; } console.log(g(h, true).b);")]
+    [InlineData("function g(p: R): P { const { a, ...r } = p; return { a, ...r }; } console.log(g(h).b);")]
+    public void HilAlternativesHiddenFieldsMustFitWhereTheCopyGoes(string source) =>
+        Assert.Null(Rewritten(4, "interface P { a: number; b?: string } interface R { a: number } const h = { a: 1, b: 5 }; " + source, null).Image);
+
+    // spec: CMP-HIL-006(47)
+    [Fact]
+    public async Task HilAlternativesHiddenFieldsThatFitCanBeNamedByThePlace() => await CheckRewrite(4, """
+        interface P { a: number; b?: string } interface R { a: number }
+        function g(p: R): P { return { ...p }; }
+        const h = { a: 1, b: "five", c: 2 };
+        const t = g(h);
+        console.log(t.b === undefined ? 0 : t.b.length, JSON.stringify(t));
+        """, "4 {\"a\":1,\"b\":\"five\",\"c\":2}\n");
+
+    // spec: CMP-HIL-006(22,47). The levels that allow the copy allow what is deleted from it.
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesACopyCanLoseAFieldAtEveryLevel(int level) => await CheckRewrite(level, """
+        interface P { a: number }
+        function d(p: P) { const c: { a?: number } = { ...p }; delete c.a; return c; }
+        const x = { q: 4, a: 1 };
+        console.log(JSON.stringify(d(x)), x.a, "a" in d(x));
+        """, "{\"q\":4} 1 false\n");
+
     private static async Task CheckRewrite(int level, string source, string expected)
     {
         Assert.Null(AtLevel(level, source).Image);

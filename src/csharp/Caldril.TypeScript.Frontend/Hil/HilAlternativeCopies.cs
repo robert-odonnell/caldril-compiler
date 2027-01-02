@@ -66,7 +66,7 @@ internal sealed partial class HilAlternatives
         var arms = ShapeArms(op.Result.Type);
         if (arms is [View { ClassName: null, Tail.Kind: TailKind.Open or TailKind.Exact } expected])
         {
-            if (!CopyFits(parts, sources, expected, omitted)) return;
+            if (!CopyFits(parts, sources, expected, omitted) || !DestinationsFit(op, sources, expected, omitted)) return;
         }
         else if (op.Kind != OpKind.Call || arms is not [var arm] || arm != Ty.Never || !OnlyKeys(op.Result)) return;
 
@@ -78,6 +78,8 @@ internal sealed partial class HilAlternatives
             MappedCopy(op, sources);
             if (changes.ContainsKey(op)) return;
         }
+        // Below level 4 the copy itself is allowed. Only a later delete needs a map.
+        if (level < 4 && op.Kind == OpKind.Object) return;
 
         // A dictionary shows every key, including those left out of the
         // parameter's type. Build a real record for callers of this helper.
@@ -92,6 +94,55 @@ internal sealed partial class HilAlternatives
         proposed.Add(op, [.. steps]);
         Commit(proposed);
     }
+
+    // spec: CMP-HIL-006(47). The copy has the type of its expression, which
+    // names no hidden key. A fresh object may go to a place with further
+    // optional members, and a hidden key can be one of those with another type.
+    private bool DestinationsFit(Op op, Dictionary<Operand, List<View>> sources, View expected, HashSet<string> omitted)
+    {
+        var hidden = sources.Values.SelectMany(static inputs => inputs).SelectMany(static input => input.Ordered)
+            .Where(field => !omitted.Contains(field.Key.Name) && !expected.Facts.Members.ContainsKey(field.Key)).ToArray();
+        if (hidden.Length == 0 || !uses.TryGetValue(op.Result!, out var readers)) return true;
+        foreach (var use in readers)
+        {
+            if (ReadsData(use, op.Result!) || use is { Kind: OpKind.Call, Relies: Relies.FixedGlobal,
+                    Target: Target.Library { Name: "Console.log" or "JSON.stringify" } }) continue;
+            switch (use)
+            {
+                case { Kind: OpKind.Return } when !function.IsAsync && !function.IsGenerator:
+                    if (!Takes(function.Result)) return false;
+                    break;
+                case { Kind: OpKind.Store, Variable: { } local }:
+                    if (!Takes(local.Type)) return false;
+                    break;
+                case { Kind: OpKind.Call, Target: Target.One { Function: var callee } } when use.Parts.All(static p => p.Kind == PartKind.Item):
+                    for (var i = 0; i < use.Parts.Count; ++i)
+                        if (use.Parts[i].Value == op.Result && (i >= callee.Parameters.Count || callee.Parameters[i].IsRest ||
+                            !Takes(callee.Parameters[i].Type))) return false;
+                    break;
+                default: return false;
+            }
+        }
+        return true;
+
+        bool Takes(TypeRef place) => ShapeArms(place) is { } arms && arms.All(arm => arm is Atom ||
+            arm is View { ClassName: null, Tail.Kind: TailKind.Open or TailKind.Exact } view && hidden.All(field =>
+                !view.Facts.Members.TryGetValue(field.Key, out var slot) ||
+                Safety.Assign(field.Type, slot.Type, Ownership.Shared).Status == Status.Proven));
+    }
+
+    // Whether the program deletes a member of this object, under this or another private name.
+    private bool IsDeletedFrom(Op copy, List<Op> deletes) => deletes.Exists(delete =>
+    {
+        var at = delete.Operands[0];
+        for (var remaining = definitions.Count; remaining-- > 0 && definitions.TryGetValue(at, out var source);)
+        {
+            if (source == copy) return true;
+            if (source is not { Kind: OpKind.Store, Operands: [var input] }) return false;
+            at = input;
+        }
+        return false;
+    });
 
     // spec: CMP-HIL-006(47). Work backwards over possible last writes.
     // A later source masks an earlier field only if every caller supplies

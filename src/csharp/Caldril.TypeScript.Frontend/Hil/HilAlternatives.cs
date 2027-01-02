@@ -168,8 +168,13 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 candidates.Add(op.Parts[0].Value);
                 recordUses.Add(op);
             }
+            if (level < 4 && op is { Kind: OpKind.Object, Relies: Relies.AllShown or Relies.None, Detail: null, IsOpen: false } &&
+                op.Parts.Any(p => p.Kind == PartKind.Spread)) copied.Add(op);
             if (op.Kind == OpKind.Delete && Bans.Refusals(op, level).Any(b => b.Name == "`delete`"))
+            {
                 candidates.Add(op.Operands[0]);
+                deletes.Add(op);
+            }
             if (op.Detail == "added field" && Assign(op) && Bans.Refusals(op, level).Any(b => b.Name == "adding an undeclared field"))
                 candidates.Add(op.Parts[0].Value);
         }

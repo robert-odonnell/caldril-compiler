@@ -83,6 +83,7 @@ internal sealed partial class HilAlternatives
 
     private void RecordInputs()
     {
+        if (deletes.Count != 0) recordUses.AddRange(copied.Where(copy => IsDeletedFrom(copy, deletes)));
         foreach (var op in recordUses)
         {
             CompilationBudget.Checkpoint();
@@ -117,5 +118,5 @@ internal sealed partial class HilAlternatives
         catch (Pause) { return null; }
     }
 
-    private readonly List<Op> recordUses = [];
+    private readonly List<Op> recordUses = [], copied = [], deletes = [];
 }
