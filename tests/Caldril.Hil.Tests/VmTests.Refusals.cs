@@ -144,6 +144,30 @@ public sealed partial class VmTests
             await CheckLinkedOutput(ImageOf(result), "undefined undefined true\nready\n");
     }
 
+    private static void StartupRefusal(string source)
+    {
+        var result = Rewritten(4, source);
+        Assert.Null(result.Image);
+        Assert.Contains(result.Diagnostics.Items, d => d.Refusal == DiagnosticRefusal.OutOfProfile &&
+            d.Message.Contains("before it is known to be initialized", StringComparison.Ordinal));
+    }
+
+    // spec: CMP-HIL-013(4), CMP-HIL-026(2)
+    [Theory]
+    [InlineData("", "")]
+    [InlineData("\uFEFF", "/* café 🌍 */ ")]
+    public void RefusalsStartupCallsLocateTheEarlyCall(string bom, string trivia)
+    {
+        string source = "function read(): number { return " + trivia + "saved; }\nconst before = read(); const saved = 42;";
+        var file = Caldril.TypeScript.Frontend.TypeScriptSourceFile.FromBytes("main.ts", System.Text.Encoding.UTF8.GetBytes(bom + source));
+        var result = Project(new("App", [file], "main.ts", []) { RewriteHil = true });
+        Assert.Null(result.Image);
+        var issue = Assert.Single(result.Diagnostics.Items);
+        Assert.Contains("before it is known to be initialized", issue.Message, StringComparison.Ordinal);
+        Assert.Equal(source.LastIndexOf("read()", StringComparison.Ordinal), issue.Span.Start);
+        Assert.Equal("read()".Length, issue.Span.Length);
+    }
+
     // spec: CMP-HIL-013(4)
     [Theory]
     [InlineData("function get(){return x;}")]
@@ -155,8 +179,10 @@ public sealed partial class VmTests
     {
         const string init = "const x='ready';";
         const string call = "console.log(get());";
-        OutOfProfile(4, definitions + "try{" + call + "}catch{}" + init + call, "before it is known to be initialized");
-        await CheckLinkedOutput(ImageOf(AtLevel(4, definitions + init + call)), "ready\n");
+        string early = definitions + "try{" + call + "}catch{}" + init + call;
+        await CheckLinkedOutput(ImageOf(AtLevel(4, early)), "", expectedTrap: "FirstValue");
+        StartupRefusal(early);
+        await CheckLinkedOutput(ImageOf(Rewritten(4, definitions + init + call)), "ready\n");
     }
 
     // spec: CMP-HIL-013(4)
@@ -164,7 +190,33 @@ public sealed partial class VmTests
     public async Task RefusalsStartupCallsCanDeferAReadUntilIteration()
     {
         const string source = "function* values(){yield x;} const it=values(); const x='ready'; for(const s of it) console.log(s);";
-        await CheckLinkedOutput(ImageOf(AtLevel(4, source)), "ready\n");
+        await CheckLinkedOutput(ImageOf(Rewritten(4, source)), "ready\n");
+    }
+
+    // spec: CMP-HIL-013(4)
+    [Theory]
+    [InlineData("for(const s of it) console.log(s);")]
+    [InlineData("console.log(it.next().value);")]
+    [InlineData("const [first]=it; console.log(first);")]
+    [InlineData("console.log([...it].join(','));")]
+    [InlineData("console.log(Array.from(it).join(','));")]
+    [InlineData("function print(...a:string[]){console.log(a.join(','));} print(...it);")]
+    [InlineData("function show(){for(const s of it) console.log(s);} show();")]
+    [InlineData("function* more(){yield* it;} for(const s of more()) console.log(s);")]
+    public async Task RefusalsStartupCallsCheckGeneratorsWhenConsumed(string consume)
+    {
+        const string create = "function* values(){yield x;} const firstName=values(); const it=firstName;";
+        const string init = "const x='ready';";
+        StartupRefusal(create + consume + init);
+        await CheckLinkedOutput(ImageOf(Rewritten(4, create + init + consume)), "ready\n");
+    }
+
+    // spec: CMP-HIL-013(4)
+    [Fact]
+    public async Task RefusalsStartupCallsCanCloseAnUnstartedGenerator()
+    {
+        const string source = "function* values(){yield x;} const it=values(); it.return(); const x='ready'; console.log(x);";
+        await CheckLinkedOutput(ImageOf(Rewritten(4, source)), "ready\n");
     }
 
     // spec: CMP-HIL-013(4)
@@ -174,9 +226,9 @@ public sealed partial class VmTests
     public async Task RefusalsStartupCallsCheckOnlyDefaultsThatCanRun(string definition, string safe)
     {
         const string init = "const x='ready';";
-        await CheckLinkedOutput(ImageOf(AtLevel(4, definition + safe + init)), "ok\n");
+        await CheckLinkedOutput(ImageOf(Rewritten(4, definition + safe + init)), "ok\n");
         foreach (var missing in new[] { "get();", "get(undefined);" })
-            OutOfProfile(4, definition + safe + missing + init, "before it is known to be initialized");
+            StartupRefusal(definition + safe + missing + init);
     }
 
     // spec: CMP-HIL-013(4)
@@ -186,8 +238,8 @@ public sealed partial class VmTests
         const string make = "function make(){return new C();}";
         const string init = "class C{}";
         const string call = "console.log(typeof make());";
-        OutOfProfile(4, make + call + init, "before it is known to be initialized");
-        await CheckLinkedOutput(ImageOf(AtLevel(4, make + init + call)), "object\n");
+        StartupRefusal(make + call + init);
+        await CheckLinkedOutput(ImageOf(Rewritten(4, make + init + call)), "object\n");
     }
 
     // spec: CMP-HIL-013(4)

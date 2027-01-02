@@ -60,7 +60,7 @@ internal sealed partial class HilProject
             // can still read a binding whose declaration has yet to run.
             var single = own.Modules.Count == 1 && LocalProviders.Count == 0 &&
                 !own.Modules[0].Requests.Any(request => request.File == root);
-            if (Level4 || !single) start.CheckFirstValues(own, root);
+            if (RewriteLevel == 4 || !single) start.CheckFirstValues(own, root);
             if (single) return;
         }
         var effects = new List<(Module Module, Op Effect)>();
@@ -147,7 +147,7 @@ internal sealed partial class HilProject
     private sealed class Startup(HilProject owner, HilLink? imports = null)
     {
         private readonly Dictionary<Function, bool> inert = [];
-        private readonly Dictionary<Variable, Function?> closures = [];
+        private readonly Dictionary<(Variable Binding, bool Aliases), Function?> closures = [];
         private readonly HashSet<Op> earlyCalls = [];
 
         // spec: CMP-HIL-013(3,4), CMP-HIL-024(2). Check reads in startup
@@ -155,6 +155,9 @@ internal sealed partial class HilProject
         // same body can also be called after initialization.
         internal void CheckFirstValues(Program program, string entry)
         {
+            // Ordinary calls retain their runtime checks and debug sites.
+            // The level-four rewrite also checks the calls it can introduce.
+            bool checkCalls = owner.RewriteLevel == 4;
             var files = program.Modules.ToDictionary(m => m.File, StringComparer.Ordinal);
             HashSet<Variable> pending = [];
             // A direct constructor target carries the qualified HIL name
@@ -166,7 +169,8 @@ internal sealed partial class HilProject
                         pending.Add(binding);
                     else if (op is { Kind: OpKind.Class, Class: { } declared }) classes.Add(declared.Name);
             var started = new HashSet<string>(StringComparer.Ordinal);
-            HashSet<(Function Body, int Supplied)> safe = [];
+            HashSet<(Function Body, int Supplied, bool Iterating)> safe = [];
+            Dictionary<(Function Owner, Operand Value), Function> iterators = [];
             foreach (var (_, code, _) in owner.LocalProviders) Start(code.File);
             Start(entry);
 
@@ -183,10 +187,10 @@ internal sealed partial class HilProject
                     if (op.Kind == OpKind.Declare && op.Variable != null) pending.Remove(op.Variable);
                     if (op.Kind == OpKind.Class && op.Class != null) classes.Remove(op.Class.Name);
                     if (Early(op)) op.Relies |= Relies.FirstValue;
-                    if (CallsEarly(op))
+                    if (CallsEarly(module.Start, op))
                     {
                         earlyCalls.Add(op);
-                        if (owner.Level4) op.Relies |= Relies.FirstValue;
+                        if (checkCalls) op.Relies |= Relies.FirstValue;
                     }
                 }
             }
@@ -195,44 +199,79 @@ internal sealed partial class HilProject
             // name bindings to read later, not values read at construction.
             bool Early(Op op) => op is not { Kind: OpKind.Object, Space.Kind: SpaceKind.Namespace } && (
                 op is { Kind: OpKind.Load, Variable: { } binding } && pending.Contains(binding) ||
-                op is { Kind: OpKind.New, Target: Target.OneOf constructor } && classes.Contains(constructor.Method) ||
+                checkCalls && op is { Kind: OpKind.New, Target: Target.OneOf constructor } && classes.Contains(constructor.Method) ||
                 op.Uses.Any(value => value is Operand.Named name && pending.Contains(name.Variable) ||
                     value is Operand.Made type && classes.Contains(type.Class.Name)));
 
-            bool CallsEarly(Op op) => op.Target switch
+            bool CallsEarly(Function scope, Op op)
             {
-                Target.One one => ReadsEarly(one.Function, op),
-                Target.OneOf many => many.Functions.Any(body => ReadsEarly(body)),
-                Target.Value { Held: Operand.Code code } => ReadsEarly(code.Function, op),
-                Target.Value { Held: Operand.Named named } => Closure(named.Variable) is { } call && ReadsEarly(call, op),
-                Target.Library when Mapper(op) is { } map => ReadsEarly(map),
-                _ => false,
-            };
+                if (iterators.Count != 0 && IteratesEarly(scope, op)) return true;
+                var callee = op.Target switch
+                {
+                    Target.One one => one.Function,
+                    Target.OneOf { Functions: [var method], And: null } when op.Kind == OpKind.Call => method,
+                    Target.Value { Held: Operand.Code code } => code.Function,
+                    Target.Value { Held: Operand.Named named } => Closure(named.Variable, checkCalls),
+                    _ => null,
+                };
+                if (callee != null)
+                {
+                    if (checkCalls && callee.IsGenerator && op.Result != null) iterators[(scope, op.Result)] = callee;
+                    return ReadsEarly(callee, op);
+                }
+                return op.Target is Target.OneOf many && many.Functions.Any(body => ReadsEarly(body)) ||
+                    Mapper(op) is { } map && ReadsEarly(map);
+            }
 
-            bool ReadsEarly(Function function, Op? call = null)
+            // A generator's body starts at a consumer. Temporaries are
+            // local to a function, but a captured const keeps its owner.
+            bool IteratesEarly(Function scope, Op op)
+            {
+                Function? Iterator(Operand value) => iterators.GetValueOrDefault(
+                    (value is Operand.Named name ? name.Variable.Owner : scope, value));
+                bool Consumes(Operand input) => Iterator(input) is { } body && ReadsEarly(body, iterating: true);
+
+                if (op is { Kind: OpKind.Store, Variable: { Kind: VariableKind.Const } alias, Operands: [var source] } &&
+                    Iterator(source) is { } generator)
+                    iterators[(alias.Owner, new Operand.Named(alias))] = generator;
+                if (op.Operands is [var receiver, ..] && op is
+                    { Kind: OpKind.ForEach, Name: "of" or "await of" } or { Kind: OpKind.Items or OpKind.YieldAll } or
+                    { Target: Target.Library { Name: "Generator.next" or "AsyncGenerator.next" or "IterableIterator.next" } } &&
+                    Consumes(receiver)) return true;
+                if (op is { Target: Target.Library { Name: "Array.from" or "Set" or "Map" },
+                    Parts: [{ Kind: PartKind.Item, Value: var input }, ..] } && Consumes(input)) return true;
+                if (op.Kind is OpKind.Array or OpKind.Call or OpKind.New)
+                    foreach (var part in op.Parts)
+                        if (part.Kind == PartKind.Spread && Consumes(part.Value)) return true;
+                return false;
+            }
+
+            bool ReadsEarly(Function function, Op? call = null, bool iterating = false)
             {
                 System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
                 if (!files.ContainsKey(function.File)) return false;
                 // A safe call with a supplied argument says nothing about
                 // a later call that runs the parameter's default.
                 int supplied = 0;
-                if (function.ParameterSteps != 0 && call is { Kind: OpKind.Call })
+                if (checkCalls && function.ParameterSteps != 0 && call is { Kind: OpKind.Call })
                     foreach (var part in call.Parts)
                     {
                         if (supplied == function.Parameters.Count || part.Kind != PartKind.Item ||
                             part.Value.TypeOf.May(Kinds.Undefined)) break;
                         ++supplied;
                     }
-                if (!safe.Add((function, supplied))) return false;
+                var visit = (function, supplied, iterating);
+                if (!safe.Add(visit)) return false;
                 // Constructing an iterator only runs the parameter steps.
-                var steps = function.IsGenerator ? function.Body.Take(function.ParameterSteps) : function.Body;
+                var steps = iterating ? function.Body.Skip(function.ParameterSteps) :
+                    checkCalls && function.IsGenerator ? function.Body.Take(function.ParameterSteps) : function.Body;
                 if (supplied != 0)
                     steps = steps.Where((op, i) => !UnusedDefault(function, supplied, op, i));
                 foreach (var op in Program.Walk(steps))
                 {
                     CompilationBudget.Checkpoint();
-                    if (!Early(op) && !CallsEarly(op)) continue;
-                    safe.Remove((function, supplied));
+                    if (!Early(op) && !CallsEarly(function, op)) continue;
+                    safe.Remove(visit);
                     return true;
                 }
                 return false;
@@ -269,19 +308,20 @@ internal sealed partial class HilProject
             return inert[body] = FirstEffect(body) == null;
         }
 
-        private Function? Closure(Variable variable)
+        private Function? Closure(Variable variable, bool aliases = false)
         {
             if (variable.Kind != VariableKind.Const) return null;
-            if (closures.TryGetValue(variable, out var known)) return known;
+            var key = (variable, aliases);
+            if (closures.TryGetValue(key, out var known)) return known;
             System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-            closures[variable] = null;
+            closures[key] = null;
             var operations = variable.Owner.Body;
             foreach (var op in operations)
                 if (op.Kind == OpKind.Store && op.Variable == variable && op.Operands is [var value])
-                    return closures[variable] = value switch
+                    return closures[key] = value switch
                     {
                         Operand.Code code => code.Function,
-                        Operand.Named name => Closure(name.Variable),
+                        Operand.Named name when aliases => Closure(name.Variable, aliases),
                         Operand.Temp temp => operations.FirstOrDefault(item => item.Kind == OpKind.Function && item.Result == temp)?.Function,
                         _ => null,
                     };

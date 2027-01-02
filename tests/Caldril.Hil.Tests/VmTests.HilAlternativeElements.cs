@@ -209,6 +209,54 @@ public sealed partial class VmTests
             "{\"id\":\"b\",\"n\":4}undefined boxundefined {\"id\":\"abc\",\"n\":4}hi\n");
     }
 
+    // spec: CMP-HIL-006(48,50)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesJsxReservesEachTaggedArmsOptionalFields(int level)
+    {
+        const string source = Classic + """
+            type Props = {id:"a"; n?:number} | {id:"b"; on?:boolean};
+            const kept:Props[] = [];
+            function h(t:string, p:Props | null):string {
+                if (p !== null) kept.push(p);
+                return t;
+            }
+            <card id="a"/>; <card id="b"/>; <box/>;
+            for (const p of kept) {
+                if (p.id === "a") p.n = 3;
+                else p.on = false;
+            }
+            console.log(JSON.stringify(kept));
+            """;
+        await CheckLinkedOutput(ImageOf(Tsx(source, level)), "[{\"id\":\"a\",\"n\":3},{\"id\":\"b\",\"on\":false}]\n");
+    }
+
+    // spec: CMP-HIL-006(48,50)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public void HilAlternativesJsxKeepsHiddenKeysFromSelectingAnotherArm(int level)
+    {
+        const string source = Classic + """
+            declare namespace h { namespace JSX {
+                interface IntrinsicElements { row: {id:string; n?:number|string} }
+            } }
+            function h(t:string, p:{id:"a"}|{id:"b";n:number}):string {
+                return "n" in p ? p.id : "none";
+            }
+            """;
+        foreach (var element in new[] { "<row id='a' n={5}/>;", "<row id='a' n='five'/>;", "<row id='b'/>;" })
+        {
+            var refused = Tsx(source + element, level);
+            Assert.Null(refused.Image);
+            Assert.Contains(refused.Diagnostics.Items, d => d.Refusal == DiagnosticRefusal.OutOfProfile &&
+                d.Message.Contains("JSX", StringComparison.Ordinal));
+        }
+    }
+
     // spec: CMP-HIL-006(50)
     [Fact]
     public async Task HilAlternativesJsxOmitsAnAbsentChild()
