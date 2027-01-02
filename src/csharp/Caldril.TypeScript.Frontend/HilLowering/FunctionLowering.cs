@@ -706,12 +706,11 @@ public sealed partial class ProgramLowering
                 }
                 return read;
             }
-            // The module's own steps come in order, and what they read is there.
-            if (variable.Kind == VariableKind.Var) return read;
             // spec: RMOD-SECTIONS-012(2). The site supplies the read position.
             var position = owner.project == null ? $"{here}: " : "";
-            // spec: CMP-HIL-005(8). The binding can exist without a first assignment.
-            var reason = variable.Kind == VariableKind.Let && !StartsWithValue(variable)
+            // spec: CMP-HIL-005(8), CMP-HIL-013(4). A hoisted var already
+            // exists. Declare supplies undefined only if the slot accepts it.
+            var reason = variable.Kind == VariableKind.Var || variable.Kind == VariableKind.Let && !StartsWithValue(variable)
                 ? $"'{variable.Name}' is read before it is assigned ({position}FirstValue)"
                 : $"'{variable.Name}' is read before its declaration has run ({position}FirstValue)";
             return new IrExpression.Sequence(

@@ -243,6 +243,32 @@ public sealed partial class VmTests
             d.Message.Contains("JSX", StringComparison.Ordinal));
     }
 
+    // spec: CMP-HIL-006(50), CMP-HIL-013(4)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesJsxChecksTheFirstValueReadByTheFactory(int level)
+    {
+        const string factory = Classic + """
+            function h(tag:string, p:{id:string}):string { return render(tag, p); }
+            function show():string { return <card id="1"/>; }
+            """;
+        const string init = "const render = (t:string, p:{id:string}):string => t + p.id;";
+        const string call = "console.log(show());";
+        var early = Tsx(factory + call + init + call, level);
+        if (level == 4)
+        {
+            Assert.Null(early.Image);
+            var refusal = Assert.Single(early.Diagnostics.Items, d => d.Refusal == DiagnosticRefusal.OutOfProfile);
+            Assert.Contains("before it is known to be initialized", refusal.Message, StringComparison.Ordinal);
+            Assert.Equal(factory.Length + "console.log(".Length, refusal.Span.Start);
+        }
+        else
+            await CheckLinkedOutput(ImageOf(early), "", expectedTrap: "FirstValue");
+        await CheckLinkedOutput(ImageOf(Tsx(factory + init + call, level)), "card1\n");
+    }
+
     // spec: CMP-HIL-006(50)
     [Fact]
     public async Task HilAlternativesJsxKeepsExtraAttributesAndTheOrderOfNewKeys()

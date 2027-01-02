@@ -118,6 +118,78 @@ public sealed partial class VmTests
         ImageOf(AtLevel(level, "abstract class B {abstract [key]():void;} class C {declare [key]:number;} const key='x';"));
     }
 
+    // spec: CMP-HIL-013(4,8)
+    [Theory]
+    [InlineData("42")]
+    [InlineData("'ready'")]
+    [InlineData("true")]
+    public async Task RefusalsStartupVarReadCannotUseTheDefaultOfItsStorage(string initial)
+    {
+        var source = "function get(){return x;} console.log(get()); var x=" + initial + ";";
+        foreach (var result in new[] { AtLevel(2, source), Rewritten(2, source) })
+            await CheckLinkedOutput(ImageOf(result), "", expectedTrap: "'x' is read before it is assigned");
+    }
+
+    // spec: CMP-HIL-013(4,8)
+    [Fact]
+    public async Task RefusalsStartupVarReadCanGetUndefinedAndThenAValue()
+    {
+        const string source = """
+            function get(){return x;}
+            console.log(get(), typeof get(), get() === undefined);
+            var x:string|undefined = 'ready';
+            console.log(get());
+            """;
+        foreach (var result in new[] { AtLevel(2, source), Rewritten(2, source) })
+            await CheckLinkedOutput(ImageOf(result), "undefined undefined true\nready\n");
+    }
+
+    // spec: CMP-HIL-013(4)
+    [Theory]
+    [InlineData("function get(){return x;}")]
+    [InlineData("const get=()=>x;")]
+    [InlineData("const read=()=>x; const get=read;")]
+    [InlineData("function read(){return x;} function get(){return read();}")]
+    [InlineData("class C{read(){return x;}} const c=new C(); function get(){return c.read();}")]
+    public async Task RefusalsStartupCallsCheckForwardBindings(string definitions)
+    {
+        const string init = "const x='ready';";
+        const string call = "console.log(get());";
+        OutOfProfile(4, definitions + "try{" + call + "}catch{}" + init + call, "before it is known to be initialized");
+        await CheckLinkedOutput(ImageOf(AtLevel(4, definitions + init + call)), "ready\n");
+    }
+
+    // spec: CMP-HIL-013(4)
+    [Fact]
+    public async Task RefusalsStartupCallsCanDeferAReadUntilIteration()
+    {
+        const string source = "function* values(){yield x;} const it=values(); const x='ready'; for(const s of it) console.log(s);";
+        await CheckLinkedOutput(ImageOf(AtLevel(4, source)), "ready\n");
+    }
+
+    // spec: CMP-HIL-013(4)
+    [Theory]
+    [InlineData("function get(y=x){return y;}", "console.log(get('ok'));")]
+    [InlineData("function* get(y=x){yield y;}", "for(const s of get('ok')) console.log(s);")]
+    public async Task RefusalsStartupCallsCheckOnlyDefaultsThatCanRun(string definition, string safe)
+    {
+        const string init = "const x='ready';";
+        await CheckLinkedOutput(ImageOf(AtLevel(4, definition + safe + init)), "ok\n");
+        foreach (var missing in new[] { "get();", "get(undefined);" })
+            OutOfProfile(4, definition + safe + missing + init, "before it is known to be initialized");
+    }
+
+    // spec: CMP-HIL-013(4)
+    [Fact]
+    public async Task RefusalsStartupCallsCheckTheClassEvenWithoutAConstructor()
+    {
+        const string make = "function make(){return new C();}";
+        const string init = "class C{}";
+        const string call = "console.log(typeof make());";
+        OutOfProfile(4, make + call + init, "before it is known to be initialized");
+        await CheckLinkedOutput(ImageOf(AtLevel(4, make + init + call)), "object\n");
+    }
+
     // spec: CMP-HIL-013(4)
     [Theory]
     [InlineData(2)]

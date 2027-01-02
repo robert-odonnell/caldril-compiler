@@ -52,10 +52,17 @@ internal sealed partial class HilProject
     // objects it imports have separate initializers, even after linking.
     internal void CheckStarts(Program own, Func<Place, SourceSpan> span, DiagnosticBag errors)
     {
-        if (IsRuntimeLibrary || project.MainFile is { } main && own.Modules.Count == 1 && LocalProviders.Count == 0 &&
-            !own.Modules[0].Requests.Any(request => request.File == main)) return;
+        if (IsRuntimeLibrary) return;
         var start = new Startup(this);
-        if (project.MainFile is { } root) start.CheckFirstValues(own, root);
+        if (project.MainFile is { } root)
+        {
+            // A single file needs no import ordering, but a startup call
+            // can still read a binding whose declaration has yet to run.
+            var single = own.Modules.Count == 1 && LocalProviders.Count == 0 &&
+                !own.Modules[0].Requests.Any(request => request.File == root);
+            if (Level4 || !single) start.CheckFirstValues(own, root);
+            if (single) return;
+        }
         var effects = new List<(Module Module, Op Effect)>();
         foreach (var module in own.Modules)
             if (start.FirstEffect(module.Start) is { } op)
@@ -143,22 +150,23 @@ internal sealed partial class HilProject
         private readonly Dictionary<Variable, Function?> closures = [];
         private readonly HashSet<Op> earlyCalls = [];
 
-        // spec: CMP-HIL-013(3,4), CMP-HIL-024(2). A cycle can read a
-        // binding before its declaration runs. Check a direct read in
-        // the file's startup order. A call that can make such a read is
-        // effectful here, but its body can also be called after startup.
+        // spec: CMP-HIL-013(3,4), CMP-HIL-024(2). Check reads in startup
+        // order. Mark the call that can read a pending binding, since the
+        // same body can also be called after initialization.
         internal void CheckFirstValues(Program program, string entry)
         {
             var files = program.Modules.ToDictionary(m => m.File, StringComparer.Ordinal);
             HashSet<Variable> pending = [];
-            HashSet<Class> classes = [];
+            // A direct constructor target carries the qualified HIL name
+            // even when the class has no fields or constructor body.
+            var classes = new HashSet<string>(StringComparer.Ordinal);
             foreach (var module in program.Modules)
                 foreach (var op in module.Start.Body)
                     if (op is { Kind: OpKind.Declare, Variable: { Kind: VariableKind.Const or VariableKind.Let } binding })
                         pending.Add(binding);
-                    else if (op is { Kind: OpKind.Class, Class: { } declared }) classes.Add(declared);
+                    else if (op is { Kind: OpKind.Class, Class: { } declared }) classes.Add(declared.Name);
             var started = new HashSet<string>(StringComparer.Ordinal);
-            HashSet<Function> safe = [];
+            HashSet<(Function Body, int Supplied)> safe = [];
             foreach (var (_, code, _) in owner.LocalProviders) Start(code.File);
             Start(entry);
 
@@ -171,10 +179,15 @@ internal sealed partial class HilProject
                 foreach (var op in Program.Walk(module.Start.Body))
                 {
                     CompilationBudget.Checkpoint();
+                    if (pending.Count == 0 && classes.Count == 0) break;
                     if (op.Kind == OpKind.Declare && op.Variable != null) pending.Remove(op.Variable);
-                    if (op.Kind == OpKind.Class && op.Class != null) classes.Remove(op.Class);
+                    if (op.Kind == OpKind.Class && op.Class != null) classes.Remove(op.Class.Name);
                     if (Early(op)) op.Relies |= Relies.FirstValue;
-                    if (CallsEarly(op)) earlyCalls.Add(op);
+                    if (CallsEarly(op))
+                    {
+                        earlyCalls.Add(op);
+                        if (owner.Level4) op.Relies |= Relies.FirstValue;
+                    }
                 }
             }
 
@@ -182,32 +195,57 @@ internal sealed partial class HilProject
             // name bindings to read later, not values read at construction.
             bool Early(Op op) => op is not { Kind: OpKind.Object, Space.Kind: SpaceKind.Namespace } && (
                 op is { Kind: OpKind.Load, Variable: { } binding } && pending.Contains(binding) ||
+                op is { Kind: OpKind.New, Target: Target.OneOf constructor } && classes.Contains(constructor.Method) ||
                 op.Uses.Any(value => value is Operand.Named name && pending.Contains(name.Variable) ||
-                    value is Operand.Made type && classes.Contains(type.Class)));
+                    value is Operand.Made type && classes.Contains(type.Class.Name)));
 
             bool CallsEarly(Op op) => op.Target switch
             {
-                Target.One one => ReadsEarly(one.Function),
-                Target.OneOf many => many.Functions.Any(ReadsEarly),
-                Target.Value { Held: Operand.Code code } => ReadsEarly(code.Function),
-                Target.Value { Held: Operand.Named named } => Closure(named.Variable) is { } call && ReadsEarly(call),
+                Target.One one => ReadsEarly(one.Function, op),
+                Target.OneOf many => many.Functions.Any(body => ReadsEarly(body)),
+                Target.Value { Held: Operand.Code code } => ReadsEarly(code.Function, op),
+                Target.Value { Held: Operand.Named named } => Closure(named.Variable) is { } call && ReadsEarly(call, op),
                 Target.Library when Mapper(op) is { } map => ReadsEarly(map),
                 _ => false,
             };
 
-            bool ReadsEarly(Function function)
+            bool ReadsEarly(Function function, Op? call = null)
             {
                 System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
-                if (!files.ContainsKey(function.File) || !safe.Add(function)) return false;
-                foreach (var op in Program.Walk(function.Body))
+                if (!files.ContainsKey(function.File)) return false;
+                // A safe call with a supplied argument says nothing about
+                // a later call that runs the parameter's default.
+                int supplied = 0;
+                if (function.ParameterSteps != 0 && call is { Kind: OpKind.Call })
+                    foreach (var part in call.Parts)
+                    {
+                        if (supplied == function.Parameters.Count || part.Kind != PartKind.Item ||
+                            part.Value.TypeOf.May(Kinds.Undefined)) break;
+                        ++supplied;
+                    }
+                if (!safe.Add((function, supplied))) return false;
+                // Constructing an iterator only runs the parameter steps.
+                var steps = function.IsGenerator ? function.Body.Take(function.ParameterSteps) : function.Body;
+                if (supplied != 0)
+                    steps = steps.Where((op, i) => !UnusedDefault(function, supplied, op, i));
+                foreach (var op in Program.Walk(steps))
                 {
                     CompilationBudget.Checkpoint();
                     if (!Early(op) && !CallsEarly(op)) continue;
-                    safe.Remove(function);
+                    safe.Remove((function, supplied));
                     return true;
                 }
                 return false;
             }
+
+            // HilBuilder.Default emits "missing parameter" followed by
+            // a choice between the initializer and that same parameter.
+            static bool UnusedDefault(Function function, int supplied, Op op, int i) =>
+                i > 0 && i < function.ParameterSteps &&
+                op is { Kind: OpKind.If, Operands: [var test], Regions: [_, { Body: [{ Kind: OpKind.Give, Operands: [var given] }] }] } &&
+                function.Body[i - 1] is { Kind: OpKind.Missing, Operands: [Operand.Named parameter], Result: { } missing } &&
+                test == missing && given == parameter && !parameter.Variable.Changes &&
+                function.Parameters.IndexOf(parameter.Variable) is >= 0 and var slot && slot < supplied;
         }
 
         internal Op? FirstEffect(Function body)
@@ -235,16 +273,19 @@ internal sealed partial class HilProject
         {
             if (variable.Kind != VariableKind.Const) return null;
             if (closures.TryGetValue(variable, out var known)) return known;
+            System.Runtime.CompilerServices.RuntimeHelpers.EnsureSufficientExecutionStack();
+            closures[variable] = null;
             var operations = variable.Owner.Body;
             foreach (var op in operations)
                 if (op.Kind == OpKind.Store && op.Variable == variable && op.Operands is [var value])
                     return closures[variable] = value switch
                     {
                         Operand.Code code => code.Function,
+                        Operand.Named name => Closure(name.Variable),
                         Operand.Temp temp => operations.FirstOrDefault(item => item.Kind == OpKind.Function && item.Result == temp)?.Function,
                         _ => null,
                     };
-            return closures[variable] = null;
+            return null;
         }
 
         private static bool ReadsMutableStatic(Function body, Op op)
