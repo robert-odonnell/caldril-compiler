@@ -235,6 +235,27 @@ public sealed partial class VmTests
             """).Image);
     }
 
+    // spec: CMP-HIL-005(1)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task ATestedItemCanBeMissingInItsConst(int level)
+    {
+        var app = ImageOf(AtLevel(level, """
+            function same(xs: string[]): boolean { const v = xs[1]; return v === "true"; }
+            function or(xs: number[], i: number): number { const v = xs[i]; return v === undefined ? -1 : v + 1; }
+            function kind(xs: boolean[]): string { const v = xs[1]; return typeof v; }
+            function unit(s: string, i: number): string { const c = s[i]; return c === undefined ? "end" : c.toUpperCase(); }
+            function byte(b: Uint8Array, i: number): number { const c = b[i]; if (c === undefined) return -1; return c + 1; }
+            function row(rows: { n: number }[], i: number): string { const r = rows[i]; if (!r) return "no"; return "n" + r.n; }
+            console.log(same(["a"]), same(["a", "true"]), or([4], 0), or([4], 1), kind([true]));
+            console.log(unit("ab", 1), unit("ab", 2), byte(new Uint8Array([4]), 0), byte(new Uint8Array([4]), 3));
+            console.log(row([{ n: 1 }], 0), row([{ n: 1 }], 1));
+            """));
+        await CheckLinkedOutput(app, "false true 5 -1 undefined\nB end 5 -1\nn1 no\n");
+    }
+
     // spec: CMP-HIL-005(1,3)
     [Fact]
     public async Task AnUnknownReturnCanCarryMissingText()

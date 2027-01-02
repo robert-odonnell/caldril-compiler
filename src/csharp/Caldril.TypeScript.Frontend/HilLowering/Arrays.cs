@@ -433,6 +433,12 @@ public sealed partial class ProgramLowering
         private void AtKey(Op op)
         {
             var list = Receiver(op.Operands[0]);
+            // spec: CMP-HIL-005(1). The program tests this item for
+            // absence, so its local must be able to hold undefined.
+            if (op is { Kind: OpKind.ReadAt, Detail: "or absent", Result: { } tested } && owner.Consumers(function, tested).Any(use =>
+                use is { Kind: OpKind.Store, Variable: { Kind: VariableKind.Const, IsCaptured: false } local } &&
+                !IsKept(local) && !owner.forward.Contains(local) && !BindingStorage(local).IsNullable))
+                localValues.Add(tested);
             if (ByteUnionRead(op, list)) return;
             // spec: TS-LIBRARY-010(4). The key can be parenthesized.
             if (op.Kind == OpKind.ReadAt && op.Operands[1] is Operand.Constant { Kinds: Kinds.String } keyName &&
