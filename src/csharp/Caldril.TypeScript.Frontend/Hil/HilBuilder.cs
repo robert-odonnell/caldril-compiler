@@ -121,6 +121,11 @@ internal sealed partial class HilBuilder
         (tests, wholeTests, asked, narrowed) = ([], [], [], []);
         leaving.Clear();
         body();
+        if (liftedDeclarations.Count != 0)
+        {
+            next.Body.InsertRange(next.ParameterSteps, liftedDeclarations.Values);
+            liftedDeclarations.Clear();
+        }
     }
 
     // Which variables change, and which classes extend which: asked before anything is lowered.
@@ -131,8 +136,11 @@ internal sealed partial class HilBuilder
             (declaredVar.Flags & SymbolFlags.Function) != 0) changed.Add(Declared(declaredVar));
         if (node is { Kind: Kind.ExportSpecifier, IsTypeOnly: false, Parent.Parent.ModuleSpecifierSlot: null } &&
             node.Symbol() is { } export && checker.GetImmediateAliasedSymbolOf(export) is { ValueDeclaration: { } sourceBinding } localBinding &&
-            (sourceBinding.Kind == Kind.BindingElement || Project?.RewriteLevel != null && sourceBinding.Kind == Kind.VariableDeclaration))
-            usedBindings.Add(Declared(localBinding));
+            (sourceBinding.Kind == Kind.BindingElement || LocalRewrites != null && sourceBinding.Kind == Kind.VariableDeclaration))
+        {
+            if (sourceBinding.Kind == Kind.BindingElement) usedBindings.Add(Declared(localBinding));
+            if (LocalRewrites != null) exportedLocals.Add(Declared(localBinding));
+        }
         if (node.Kind == Kind.Identifier && node.Parent is { } parent && IsUse(node, parent))
         {
             var counts = parent.Kind is Kind.PrefixUnaryExpression or Kind.PostfixUnaryExpression && parent.OperatorKind is Kind.PlusPlusToken or Kind.MinusMinusToken;
@@ -144,6 +152,9 @@ internal sealed partial class HilBuilder
             if (Named(node) is { } target)
             {
                 if (target.ValueDeclaration?.Kind == Kind.BindingElement) usedBindings.Add(target);
+                if (LocalRewrites != null && target.ValueDeclaration is { Kind: Kind.VariableDeclaration or Kind.BindingElement } local &&
+                    node.Pos < GetRootDeclaration(local).End)
+                    earlyLocals.Add(target);
                 SurveyLinkedWrites(target);
                 SurveyOverload(node, target);
                 if ((counts || IsTarget(node)) && !IsFixed(node))
@@ -480,8 +491,8 @@ internal sealed partial class HilBuilder
         var kind = root.Kind == Kind.Parameter ? VariableKind.Parameter : root.Parent?.Kind == Kind.CatchClause ? VariableKind.Catch :
             (GetCombinedNodeFlags(declared) & NodeFlags.BlockScoped) switch { 0 => VariableKind.Var, NodeFlags.Let => VariableKind.Let, _ => VariableKind.Const };
         var storage = bindingType ?? (HoldsMissing(symbol) is not Kinds.None and var missing ? OrMissing(T(TypeOf(symbol)), missing) : T(IterationItem(declared, TypeOf(symbol))));
-        if (kind == VariableKind.Var && Project?.RewriteLevel is { } level &&
-            CanDeclareLet(symbol, declared, storage, level))
+        var lift = false;
+        if (kind == VariableKind.Var && LocalRewrites != null && CanDeclareLet(symbol, root, out lift))
             kind = VariableKind.Let;
         // spec: CMP-HIL-005(4,9). A let has a typed slot even when it is only written once.
         if (bindingType is null && kind == VariableKind.Let && declared is { TypeSlot: null, InitializerSlot: { } initial } &&
@@ -494,11 +505,12 @@ internal sealed partial class HilBuilder
             IsCaptured = captured.Contains(symbol),
             // spec: CMP-HIL-013(4). A client can write a namespace's
             // exported let, even if this unit only reads the initial value.
-            Changes = changed.Contains(symbol) || kind == VariableKind.Var && root.InitializerSlot is null || IsGivenAgain(symbol) ||
+            Changes = lift || changed.Contains(symbol) || kind == VariableKind.Var && root.InitializerSlot is null || IsGivenAgain(symbol) ||
                 kind is VariableKind.Let or VariableKind.Var && root.Parent?.Parent is
                     { Kind: Kind.VariableStatement, Parent.Kind: Kind.ModuleBlock } statement && HasSyntacticModifier(statement, ModifierFlags.Export),
-            IsPerTurn = root.Parent is { Kind: Kind.VariableDeclarationList, Parent.Kind: Kind.ForStatement } && kind is VariableKind.Let,
+            IsPerTurn = !lift && root.Parent is { Kind: Kind.VariableDeclarationList, Parent.Kind: Kind.ForStatement } && kind is VariableKind.Let,
         };
+        if (lift) liftedLocals.Add(made);
         declaredAs[made] = symbol;
         return variables[symbol] = Apart(made);
     }

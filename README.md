@@ -51,11 +51,22 @@ be compiled at its level is refused; the compiler never tries another level or a
 ([levels and lowering](../../spec/40-compiler/28-from-the-hil-to-the-vm.html)).
 
 Use `caldril-compile compile main.ts --level 4 --rewrite-hil` to try equivalent HIL for selected refusals.
-The option is off by default. From level 2 it handles same-kind primitive comparisons and direct string calls
-such as `s.substr(1, 2)` as `s.slice(1, 3)`. For local plain objects it can replace property addition and
-deletion with an ordered map shared by the object's aliases. This requires every use to be known, including
-how the program reads and enumerates the keys. From level 3 it can use `let` for a simple `var` when scope and
-initialization permit. At level 4 it can guard a typed-array store against a nonintegral or out-of-range index.
+The option is off by default. From level 2 it can rewrite `==` and `!=` for known primitive combinations,
+nullable unions and reference identity. For example, `"01"` compares equal to the number `1` and unequal to
+the string `"1"`. It can also turn direct string calls such as `s.substr(1, 2)` into `s.slice(1, 3)`.
+
+For ordinary records, dictionaries and arrays, `for…in` can iterate a snapshot of the keys, skipping keys
+removed before their turn. A local plain object with property additions or deletions can use an ordered map
+shared by its aliases when every use is known and key order is preserved. From level 3 the compiler can
+replace local `var` declarations with `let`, keeping a single binding when closures share a loop variable.
+At level 4 it can guard a typed-array store against a nonintegral or out-of-range index.
+It can also preserve a missing read as `undefined` when every use observes the raw value, and defer a
+non-null check until the property is read. A private function with known callers can read the original
+argument count and unchanged positional arguments.
+
+The compiler can follow the actual fields of local data objects through `any`, `unknown` and a second
+writable type. An alias sees writes to the original. An object spread makes a fresh copy, including fields
+hidden by an interface, when the compiler can account for the keys and their order.
 The compiler checks the resulting HIL at the requested level and reports remaining refusals at their original
 locations. Source files stay unchanged. Use the same flag with `--metadata` to check without writing a module,
 or set `TypeScriptProject.RewriteHil` in the .NET API.

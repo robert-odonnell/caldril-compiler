@@ -51,7 +51,7 @@ internal sealed partial class HilAlternatives
                 when (op.Relies & ~(Relies.InRange | Relies.KeyPresent | Relies.PlainMember)) == 0 &&
                     (op.Relies.HasFlag(Relies.InRange) && receiver.TypeOf.Only(Kinds.Array) && key.TypeOf.Only(Kinds.Number) ||
                      op.Relies.HasFlag(Relies.KeyPresent) && KnownKeys(key) is { } names && names.All(OwnName)) &&
-                    Bans.Refusals(op, level).Any() && NumericUse(op.Result):
+                    !keyReads.Contains(op) && Bans.Refusals(op, level).Any() && NumericUse(op.Result):
                 var maybe = Temp(Optional(Number));
                 var absent = Temp(TypeRef.Boolean);
                 var nan = Temp(Number);
@@ -75,7 +75,8 @@ internal sealed partial class HilAlternatives
             case { Kind: OpKind.LooselySame or OpKind.Binary, Operands: [var left, var right], Held: null,
                     Relies: Relies.None or Relies.Converts }
                 when (op.Kind == OpKind.LooselySame || op.Detail == "converted") && Bans.Refusals(op, level).Any():
-                ConvertOperands(op, Initial(left), Initial(right));
+                if (op.Kind == OpKind.LooselySame) looseComparisons.Add(op);
+                else ConvertOperands(op, Initial(left), Initial(right));
                 break;
         }
     }
@@ -103,45 +104,14 @@ internal sealed partial class HilAlternatives
 
     private void ConvertOperands(Op op, Operand a, Operand b)
     {
-        var equality = op.Kind == OpKind.LooselySame;
         List<Op> steps = [];
-        var left = a.TypeOf.Kinds;
-        var right = b.TypeOf.Kinds;
-        if (equality && !StrictEquality(left, right))
-        {
-            if (left == Kinds.Array && Scalar(right)) a = EmptyText(a);
-            if (right == Kinds.Array && Scalar(left)) b = EmptyText(b);
-            left = a.TypeOf.Kinds;
-            right = b.TypeOf.Kinds;
-            if (left is Kinds.Null or Kinds.Undefined || right is Kinds.Null or Kinds.Undefined)
-            {
-                // Neither null nor undefined loosely equals a scalar.
-                if (left is Kinds.Null or Kinds.Undefined && right is Kinds.Null or Kinds.Undefined)
-                    a = b = Operand.Undefined;
-                else if (!Scalar(left) && !Scalar(right)) return;
-            }
-            else if (!Scalar(left) || !Scalar(right)) return;
-            else if (left != right)
-            {
-                a = AsNumber(a);
-                b = AsNumber(b);
-            }
-        }
-        if (!equality)
-        {
-            if (op.Name == "+" || left == Kinds.String && right == Kinds.String &&
-                op.Name is ">" or ">=" or "<" or "<=") return;
-            if (!Numeric(a) || !Numeric(b)) return;
-            a = AsNumber(a);
-            b = AsNumber(b);
-        }
-        steps.Add(new(equality ? OpKind.Same : OpKind.Binary) { Name = equality ? op.Name + "=" : op.Name,
-            Detail = equality ? null : "number", Operands = [a, b], Result = op.Result, At = op.At });
+        if (op.Name == "+" || a.TypeOf.Kinds == Kinds.String && b.TypeOf.Kinds == Kinds.String &&
+            op.Name is ">" or ">=" or "<" or "<=") return;
+        if (!Numeric(a) || !Numeric(b)) return;
+        a = AsNumber(a);
+        b = AsNumber(b);
+        steps.Add(new(OpKind.Binary) { Name = op.Name, Detail = "number", Operands = [a, b], Result = op.Result, At = op.At });
         changes.Add(op, [.. steps]);
-
-        static bool Scalar(Kinds kind) => kind is Kinds.Boolean or Kinds.Number or Kinds.String;
-        Operand EmptyText(Operand input) => definitions.GetValueOrDefault(input) is
-            { Kind: OpKind.Array, Parts: [] } && uses[input].Count == 1 ? Key("") : input;
 
         bool Numeric(Operand input)
         {

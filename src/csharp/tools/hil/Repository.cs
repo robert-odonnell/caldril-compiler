@@ -12,7 +12,7 @@ namespace Caldril.Tools.Hil;
 internal static class Repository
 {
     // With `rewrites`, what each level still refuses after its rewrites (CMP-HIL-006(21)) is counted too, in level-2 to level-4
-    // beside `output`. A `var` counts as it is written: that rewrite is made while a program is linked.
+    // beside `output`. Choose local bindings during each build just as the compiler does.
     //
     // With `only`, no more than those files of it are described, by their paths in the repository, and the HIL of each is
     // written under `output`: what one build of the compiler makes of them can be compared with what another does. The kinds of
@@ -89,7 +89,7 @@ internal static class Repository
                     }
                     foreach (var (level, counted) in rewritten)
                     {
-                        var (other, _) = HilCompiler.Build(analysis, name, options, sources.IsOwn, null, limit.Token);
+                        var (other, _) = HilCompiler.Build(analysis, name, options, sources.IsOwn, null, limit.Token, rewriteLevel: level);
                         HilAlternatives.Rewrite(other, level, null, analysis.Language, null, false);
                         wrong = [.. wrong, .. Verifier.Check(other).Select(problem => $"level {level}, rewritten: {problem}")];
                         lock (gate) counted.Add(other, static file => !IsTest(file));

@@ -45,7 +45,7 @@ internal sealed partial class HilProject
                     selected.Parent = declaration;
                 };
             }
-            if (RewriteLevel >= 3 && LoopOf(statements[i]) is { Kind: Kind.ForStatement,
+            if ((RewriteLevel >= 3 || analysis.Diagnostics.HasErrors) && LoopOf(statements[i]) is { Kind: Kind.ForStatement,
                     StatementSlot: { Kind: Kind.Block, StatementsList: [{ Kind: Kind.ForStatement } inner, ..] },
                     ConditionSlot: { Kind: Kind.BinaryExpression, LeftSlot: { Kind: Kind.Identifier } tested,
                         OperatorTokenSlot: { } comparison, RightSlot: { Kind: Kind.NumericLiteral } bound } } outer &&

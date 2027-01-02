@@ -1,0 +1,371 @@
+using Caldril.TypeScript.Frontend.Hil;
+
+namespace Caldril.Hil.Tests;
+
+public sealed partial class VmTests
+{
+    // spec: CMP-HIL-006(41)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesNewComparisons(int level)
+    {
+        const string source = """
+            function equal(a: string | number | null, b: string | number | undefined) {
+                console.log(a == b, a != b);
+            }
+            equal("01", "1");
+            equal("01", 1);
+            equal(0, "");
+            equal(null, undefined);
+            equal(null, 0);
+            equal("", undefined);
+            equal(NaN, NaN);
+            function one(a: number | string) { return a == 1; }
+            console.log(one("1"), one(0));
+            function same(a: object | null, b: object | undefined) { console.log(a == b, a != b); }
+            const value = { x: 1 };
+            same(value, value);
+            same(value, { x: 1 });
+            same(null, undefined);
+            const a = [1]; const b = a; const c = [1];
+            console.log(a == b, a != c);
+            """;
+        await CheckRewrite(level, source,
+            "false true\ntrue false\ntrue false\ntrue false\nfalse true\nfalse true\nfalse true\ntrue false\ntrue false\nfalse true\ntrue false\ntrue true\n");
+    }
+
+    // spec: CMP-HIL-006(41)
+    [Fact]
+    public async Task HilAlternativesNewComparisonEvaluatesBothSidesOnce()
+    {
+        const string source = """
+            function pick(side: string, value: number | boolean | string | undefined) {
+                console.log(side); return value;
+            }
+            console.log(pick("left", "01") == pick("right", true));
+            console.log(pick("left", undefined) != pick("right", 0));
+            """;
+        await CheckRewrite(4, source, "left\nright\ntrue\nleft\nright\ntrue\n");
+    }
+
+    // spec: CMP-HIL-006(42)
+    [Theory]
+    [InlineData("var a = 1, b = 2; var { c } = { c: 3 }; var [d] = [4]; console.log(a, b, c, d);", "1 2 3 4\n")]
+    [InlineData("var a: number; a = 4; console.log(a);", "4\n")]
+    [InlineData("{ var x = 1; } console.log(x);", "1\n")]
+    [InlineData("var x = 1; var x = 2; console.log(x);", "2\n")]
+    [InlineData("for (var i=0; i<2; i++) { const f = () => i; console.log(f()); }", "0\n1\n")]
+    [InlineData("for(var {a} of [{a:1},{a:2}])console.log(a);", "1\n2\n")]
+    [InlineData("async function* g(){yield 1} for await(var x of g())console.log(x);", "1\n")]
+    public async Task HilAlternativesNewLocals(string source, string expected) =>
+        await CheckRewrite(4, source, expected);
+
+    // spec: CMP-HIL-006(42)
+    [Theory]
+    [InlineData("for(var i=0;i<3;i++) fs.push(()=>i);", "3,3,3\n")]
+    [InlineData("for(let i=0;i<3;i++){var x=i;fs.push(()=>x)}", "2,2,2\n")]
+    [InlineData("for(var x of [1,2,3])fs.push(()=>x);", "3,3,3\n")]
+    [InlineData("function f(){for(var {a} of [{a:1},{a:2}])fs.push(()=>a)} f();", "2,2\n")]
+    public async Task HilAlternativesNewSharedLocals(string source, string expected) =>
+        await CheckRewrite(3, "const fs:(()=>number)[]=[];" + source + "console.log(fs.map(f=>f()).join());", expected);
+
+    // spec: CMP-HIL-006(43)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesNewKeyLoops(int level)
+    {
+        const string source = """
+            function total(dict: Record<string, number>) {
+                var sum = 0, count = 0;
+                for (var k in dict) { sum += dict[k]; count++; }
+                console.log(sum, count);
+            }
+            const obj = { z: 3, 23: 4, b: 5, 1: 2 };
+            for (let name in obj) console.log(name);
+            total(obj);
+            total({});
+            function items() { console.log("once"); return [5, 6]; }
+            for (const i in items()) console.log(i, typeof i);
+            const xs = [3, 2, 1];
+            for (const j in xs) console.log(j, xs[j]);
+            """;
+        await CheckRewrite(level, source, "1\n23\nz\nb\n14 4\n0 0\nonce\n0 string\n1 string\n0 3\n1 2\n2 1\n");
+    }
+
+    // spec: CMP-HIL-006(22,43)
+    [Fact]
+    public async Task HilAlternativesNewDeletedKeysDoNotReachTheLoopBinding()
+    {
+        const string source = """
+            function collect() {
+                const bag: Record<string, number> = { first: 4, second: 2, last: 6 };
+                const alias = bag;
+                let key = "empty";
+                for (key in bag) {
+                    console.log(key, bag[key]);
+                    delete alias.second;
+                    delete alias.last;
+                    bag.added = 7;
+                }
+                console.log(key, Object.keys(alias).join());
+            }
+            collect();
+            """;
+        await CheckRewrite(4, source, "first 4\nfirst first,added\n");
+    }
+
+    // spec: CMP-HIL-006(42,43)
+    [Fact]
+    public async Task HilAlternativesNewKeyLoopsKeepSharedAndPerTurnCaptures()
+    {
+        const string source = """
+            const shared: (() => string)[] = [], fresh: (() => string)[] = [];
+            const obj = { a: 1, b: 2, c: 3 };
+            for (var name in obj) shared.push(() => name);
+            for (const key in obj) fresh.push(() => key);
+            console.log(shared.map(f => f()).join(), fresh.map(f => f()).join());
+            const a = [1, 2, 3];
+            for (const key in a) { console.log(key); a.pop(); }
+            """;
+        await CheckRewrite(4, source, "c,c,c a,b,c\n0\n1\n");
+    }
+
+    // spec: CMP-HIL-006(40,42)
+    [Fact]
+    public async Task HilAlternativesNewNestedCountersAtLevelTwo()
+    {
+        const string source = """
+            outer: for (var i = 0; i < 3; i++) {
+                for (var j = 0; j < 3; j++) { if (j === 1) continue outer; if (i === 2) break outer; }
+            }
+            console.log(i, j);
+            """;
+        await CheckRewrite(2, source, "2 0\n");
+    }
+
+    // spec: CMP-HIL-006(42)
+    [Fact]
+    public async Task HilAlternativesNewLocalsKeepInitializerOrderAndOneDeclaration()
+    {
+        const string source = """
+            function f(choose: boolean) {
+                let i = 0;
+                if (choose) { var count = ++i; } else { var count = i++; }
+                console.log(count, i);
+                var count: number;
+                console.log(count, i);
+            }
+            f(true); f(false);
+            """;
+        var recording = new HilRecording();
+        var app = ImageOf(Rewritten(4, source, recording));
+        var method = recording.Program!.Modules[^1].Functions.Single(f => f.Name == "f");
+        var declaration = Assert.Single(Program.Walk(method.Body),
+            op => op is { Kind: OpKind.Declare, Variable.Name: "count" });
+        Assert.Equal(VariableKind.Let, declaration.Variable!.Kind);
+        Assert.Contains(declaration, method.Body);
+        Assert.Equal(2, Program.Walk(method.Body).Count(op => op.Kind == OpKind.Store && op.Variable == declaration.Variable));
+        await CheckLinkedOutput(app, "1 1\n1 1\n0 1\n0 1\n");
+    }
+
+    // spec: CMP-HIL-006(44)
+    [Fact]
+    public async Task HilAlternativesNewObservationsKeepMissingValues()
+    {
+        const string source = """
+            function show(items: number[], dict: Record<string, number>, start: number) {
+                let i = start;
+                const first = items[i++];
+                const other = dict["other"];
+                console.log(first, other, i);
+                console.log(items[i++], dict["present"], i);
+            }
+            show([3, 4], { present: 7 }, 0);
+            show([], { present: 0, other: 5 }, -1);
+            """;
+        await CheckRewrite(4, source, "3 undefined 1\n4 7 2\nundefined 5 0\nundefined 0 1\n");
+    }
+
+    // spec: CMP-HIL-006(44)
+    [Fact]
+    public async Task HilAlternativesNewAssertionAliasesPreserveActualValues()
+    {
+        const string source = """
+            function show(value?: string) {
+                const alias = value!;
+                console.log(alias, typeof alias);
+            }
+            function field(value?: { n: number }) {
+                const saved = value!;
+                console.log("before");
+                try { console.log(saved.n); } catch { console.log("caught"); }
+            }
+            show(); show("hello");
+            field(); field({ n: 7 });
+            """;
+        await CheckRewrite(4, source, "undefined undefined\nhello string\nbefore\ncaught\nbefore\n7\n");
+    }
+
+    // spec: CMP-HIL-006(45)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(4)]
+    public async Task HilAlternativesNewArgumentsCountSuppliedValues(int level)
+    {
+        const string source = """
+            function show(a: string, b?: string) {
+                console.log(arguments.length, arguments[0], arguments[1]);
+                return arguments.length;
+            }
+            function arg() { console.log("once"); return "z"; }
+            console.log(show("a"), show("b", undefined), show("c", arg()));
+            """;
+        await CheckRewrite(level, source, "1 a undefined\n2 b undefined\nonce\n2 c z\n1 2 2\n");
+    }
+
+    // spec: CMP-HIL-006(44,45)
+    [Theory]
+    [InlineData("function f(a: number[]) { const x = a[5]; return x.toFixed(); }")]
+    [InlineData("function f(o: Record<string,number>, k: string) { console.log(o[k]); }")]
+    [InlineData("function f(x?: string) { const alias = x!; return alias; }")]
+    [InlineData("export function f(x?: number) { return arguments.length; } f(1);")]
+    [InlineData("function f(x?: number) { return arguments.length; } const g = f; console.log(g());")]
+    [InlineData("function f(x: number) { x++; console.log(arguments[0]); } f(1);")]
+    [InlineData("function f(x=2) { console.log(arguments[0]); } f();")]
+    [InlineData("function f(x?: string) { console.log(arguments); } f();")]
+    public void HilAlternativesNewUnprovedObservationsAndCallsStayRefused(string source)
+    {
+        var result = Rewritten(4, source);
+        Assert.Null(result.Image);
+        Assert.Contains(result.Diagnostics.Items, d => d.Refusal == Caldril.Diagnostics.DiagnosticRefusal.OutOfProfile);
+    }
+
+    // spec: CMP-HIL-006(46)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(4)]
+    public async Task HilAlternativesNewWritableViewsShareIdentity(int level)
+    {
+        const string source = """
+            const first: { name: string; n: number } = { name: "Ada", n: 3 };
+            const other: { name: string | number; n: number } = first;
+            other.name = 42;
+            first.n++;
+            console.log(first === other, first.name, other.name, other.n);
+            first.name = "Bob";
+            console.log(first !== other, other.name);
+            """;
+        await CheckRewrite(level, source, "true 42 42 4\nfalse Bob\n");
+    }
+
+    // spec: CMP-HIL-006(46)
+    [Theory]
+    [InlineData("unknown")]
+    [InlineData("any")]
+    public async Task HilAlternativesNewLocalObjectEvidence(string type)
+    {
+        var source = $$"""
+            const raw: {{type}} = { id: 3, title: "Ada", hidden: true };
+            const item = raw as { id: number; title: string; extra?: string };
+            const also = raw as { title: string; missing: number };
+            console.log(item.id + 1, item.extra, also.missing, item.title.toUpperCase());
+            console.log(Object.keys(also).join());
+            """;
+        await CheckRewrite(4, source, "4 undefined undefined ADA\nid,title,hidden\n");
+    }
+
+    // spec: CMP-HIL-006(47)
+    [Fact]
+    public async Task HilAlternativesNewSpreadsCopyHiddenFieldsInOrder()
+    {
+        const string source = """
+            interface Shown { a: number; }
+            const original = { a: 1, secret: "s" };
+            const p: Shown = original;
+            const one = { first: 2, ...p, last: 3 };
+            const two = { ...p, a: 5 };
+            one.a = 9;
+            original.a = 7;
+            console.log(one.a, two.a, original.a, one !== p);
+            console.log(Object.keys(one).join(), Object.keys(two).join());
+            """;
+        await CheckRewrite(4, source, "9 5 7 true\nfirst,a,secret,last a,secret\n");
+    }
+
+    // spec: CMP-HIL-006(46,47)
+    [Fact]
+    public async Task HilAlternativesNewPrivateCallsRespectActualFields()
+    {
+        const string source = """
+            interface Shown { a: number }
+            function copy(x: Shown) {
+                const obj = { ...x, added: "yes" };
+                console.log(Object.keys(obj).join(), obj.a, obj.added);
+            }
+            function id(value: unknown) { return (value as { id: number }).id + 1; }
+            const original = { a: 1, secret: "s" };
+            copy(original);
+            console.log(id({ id: 4 }), id({ id: 6, label: "ok" }));
+            """;
+        await CheckRewrite(4, source, "a,secret,added 1 yes\n5 7\n");
+    }
+
+    // spec: CMP-HIL-006(46,47)
+    [Theory]
+    [InlineData("export function g(x: unknown) { return (x as { id: number }).id + 1; }")]
+    [InlineData("function g(x: unknown) { return (x as { id: number }).id + 1; } g({ id: 1 }); g({ id: 'no' });")]
+    [InlineData("function g(x: unknown) { return (x as { id: number }).id + 1; } const a = { get id() { return 2; } }; g(a);")]
+    [InlineData("const raw: unknown = { name: 2 }; console.log((raw as {name: string}).name.toUpperCase());")]
+    [InlineData("const a = { x: 3 }; const b: {x: string | number} = a; b.x = 's'; console.log(a.x.toFixed());")]
+    [InlineData("export function copy(x: {a: number}) { return { ...x, b: 2 }; }")]
+    [InlineData("const a = { x: 1, get y() { return 2; } }; const b: {x: number} = a; console.log(Object.keys({ ...b }));")]
+    public void HilAlternativesNewRecordProofStopsAtUnprovedInputs(string source)
+    {
+        var result = Rewritten(4, source);
+        Assert.Null(result.Image);
+        Assert.Contains(result.Diagnostics.Items, d => d.Refusal == Caldril.Diagnostics.DiagnosticRefusal.OutOfProfile);
+    }
+
+    // spec: CMP-HIL-006(41)
+    [Fact]
+    public async Task HilAlternativesNewOptionalComparisons()
+    {
+        const string source = """
+            function compare(x: number | null | undefined, y: number | string | undefined) {
+                console.log(x == y, x != y);
+            }
+            compare(null, undefined);
+            compare(undefined, "0");
+            compare(0, "");
+            compare(0, "no");
+            """;
+        await CheckRewrite(4, source, "true false\nfalse true\ntrue false\nfalse true\n");
+    }
+
+    // spec: CMP-HIL-006(47)
+    [Fact]
+    public async Task HilAlternativesNewSpreadKeepsOverwrittenKeyPosition()
+    {
+        const string source = """
+            const data = { x: 1, hidden: "actual" };
+            const known: { x: number } = data;
+            const result = { hidden: 42, ...known, end: true };
+            console.log(result.hidden, Object.keys(result).join());
+            """;
+        await CheckRewrite(4, source, "actual hidden,x,end\n");
+    }
+
+    private static async Task CheckRewrite(int level, string source, string expected)
+    {
+        Assert.Null(AtLevel(level, source).Image);
+        var recording = new HilRecording();
+        var image = ImageOf(Rewritten(level, source, recording));
+        var ops = recording.Program!.Modules[^1].Functions.SelectMany(f => Program.Walk(f.Body)).ToArray();
+        Assert.Empty(ops.SelectMany(op => Bans.Refusals(op, level)));
+        await CheckLinkedOutput(image, expected);
+    }
+}

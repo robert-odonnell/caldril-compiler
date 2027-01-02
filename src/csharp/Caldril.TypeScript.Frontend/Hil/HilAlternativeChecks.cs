@@ -30,8 +30,8 @@ internal sealed partial class HilAlternatives
         {
             case { Kind: OpKind.Claim, Detail: "!", Relies: Relies.ClaimHolds, Operands: [var value], Result: { } result }
                 when Bans.Refusals(op, level).Any() && value.TypeOf.May(Kinds.Absent) &&
-                    (value.TypeOf.Kinds & ~Kinds.Absent) == result.Type.Kinds && Dereferenced(result):
-                changes.Add(op, Require(value, result, op.At));
+                    (value.TypeOf.Kinds & ~Kinds.Absent) == result.Type.Kinds:
+                CheckedReads(op, value, result);
                 break;
             case { Kind: OpKind.Read, Operands: [var receiver], Name: { } key, Detail: null, Result: { } result,
                 Relies: Relies.PlainMember | Relies.Unchanged, From: { } before }
@@ -99,12 +99,39 @@ internal sealed partial class HilAlternatives
     private bool Dereferenced(Operand value) => uses.GetValueOrDefault(value) is
         [{ Kind: OpKind.Read, Detail: null, Class: null, Relies: Relies.PlainMember }];
 
+    // spec: CMP-HIL-006(44). The assertion itself does nothing. Check
+    // the saved value inside each branch or handler that actually reads it.
+    private void CheckedReads(Op claim, Operand saved, Operand.Temp asserted)
+    {
+        Dictionary<Op, Op[]> proposed = new() { [claim] = [] };
+        if (AllUses(asserted, proposed, (input, read) =>
+        {
+            if (read is not { Kind: OpKind.Read, Operands: [var receiver], Name: { } member,
+                    Detail: null, Class: null, Relies: Relies.PlainMember, IsOpen: false, From: null, Held: null } ||
+                receiver != input) return false;
+            var narrowed = Temp(asserted.Type);
+            proposed.Add(read, [.. Require(saved, narrowed, read.At),
+                new(OpKind.Read) { Name = member, Operands = [narrowed], Relies = read.Relies,
+                    Result = read.Result, At = read.At }]);
+            return true;
+        })) Commit(proposed);
+    }
+
     private Op[] Require(Operand value, Operand.Temp result, Place at)
     {
         var absent = Temp(TypeRef.Boolean);
+        var failure = ThrowTypeError("Cannot convert undefined to object", at);
+        if (value.TypeOf.May(Kinds.Null))
+        {
+            var other = ThrowTypeError("Cannot convert null to object", at);
+            var missing = Temp(TypeRef.Boolean);
+            failure = value.TypeOf.May(Kinds.Undefined) ?
+                [new(OpKind.Missing) { Operands = [value], Result = missing, At = at },
+                 new(OpKind.If) { Operands = [missing], Regions = [new("then", failure), new("else", other)], At = at }] : other;
+        }
         return [
             new(OpKind.Absent) { Operands = [value], Result = absent, At = at },
-            new(OpKind.If) { Operands = [absent], Regions = [new("then", ThrowTypeError("Cannot convert undefined to object", at))], At = at },
+            new(OpKind.If) { Operands = [absent], Regions = [new("then", failure)], At = at },
             new(OpKind.Narrow) { Operands = [value], From = value.TypeOf, Result = result, At = at }];
     }
 

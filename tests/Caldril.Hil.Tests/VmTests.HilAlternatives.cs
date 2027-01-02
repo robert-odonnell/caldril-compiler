@@ -68,7 +68,7 @@ public sealed partial class VmTests
         return TypeScriptCompiler.CompileHil(project, level, HilTests.Library.Value, TestContext.Current.CancellationToken);
     }
 
-    // spec: CMP-HIL-001(2,8), CMP-HIL-006(21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,40). An unsupported use,
+    // spec: CMP-HIL-001(2,8), CMP-HIL-006(21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,40,41,42,43,45,46,47). An unsupported use,
     // trap or different output fails its program-and-level row.
     [Theory, MemberData(nameof(ExcludedLevels))]
     public async Task HilAlternativesMatchExcludedPrograms(string name, int level)
@@ -319,7 +319,7 @@ public sealed partial class VmTests
 
     // spec: CMP-HIL-006(21)
     [Theory]
-    [InlineData(2, "function f(a: number | string) { return a == 1; }", "Loose equality")]
+    [InlineData(2, "function f(a: bigint | number) { return a == 1; }", "Loose equality")]
     [InlineData(2, "function f(s: string, n: number) { return s.substr(n, 2); }", "substr")]
     [InlineData(2, "console.log('abc'.substr(-1, 1));", "substr")]
     [InlineData(2, "console.log('abc'.substr(1.5, 1));", "substr")]
@@ -330,9 +330,7 @@ public sealed partial class VmTests
     [InlineData(3, "export var x = 1;", "var declaration")]
     [InlineData(3, "var x = 1; export { x as exposed };", "var declaration")]
     [InlineData(3, "var x: number | undefined = x; console.log(x);", "var declaration")]
-    [InlineData(3, "{ var x = 1; } console.log(x);", "var declaration")]
-    [InlineData(3, "for (var i=0; i<2; i++) { const f = () => i; console.log(f()); }", "var declaration")]
-    [InlineData(3, "var x = 1; var x = 2;", "var declaration")]
+    [InlineData(3, "var { x } = { x: 1 }; export { x as exposed };", "var declaration")]
     [InlineData(4, "function f(xs: number[], i: number) { return xs[i].toFixed(); }", "indexed read")]
     [InlineData(4, "function f(x?: string) { return x!; }", "non-null assertion")]
     public void HilAlternativesKeepUnprovedUsesRefused(int level, string source, string reason)

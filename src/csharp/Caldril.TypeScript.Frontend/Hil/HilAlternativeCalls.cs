@@ -65,7 +65,8 @@ internal sealed partial class HilAlternatives
                 FillGap(op, list, offset, item);
                 break;
             case { Kind: OpKind.Global, Name: "arguments", Result: { } args } when Bans.Refusals(op, level).Any():
-                RestArguments(op, args);
+                if (function.Parameters.Any(p => p.IsRest)) RestArguments(op, args);
+                else argumentReads.Add(op);
                 break;
             case { Kind: OpKind.View, Operands: [Operand.Code code], Relies: Relies.ViewHolds }
                 when Bans.Refusals(op, level).Any(b => b.Name == "a function that needs more than its place gives"):
@@ -151,22 +152,9 @@ internal sealed partial class HilAlternatives
         Commit(proposed);
     }
 
-    private bool ScalarArguments(int index)
-    {
-        var code = new Operand.Code(function);
-        if (!function.IsDeclared || own.Modules.Any(m => m.Exports.Any(e => e.Value == code) || m.Globals.Any(g => g.Value == code))) return false;
-        var called = false;
-        foreach (var (_, step) in own.Ops)
-        {
-            CompilationBudget.Checkpoint();
-            if (step.Uses.Contains(code) || step.Space?.Exports.Any(e => e.Value == code) == true) return false;
-            if (step.Target is not Target.One target || target.Function != function) continue;
-            called = true;
-            if (step.Parts.Any(p => p.Kind != PartKind.Item) || index < step.Parts.Count &&
-                !step.Parts[index].Value.TypeOf.Only(Kinds.String | Kinds.Boolean | Kinds.Number | Kinds.BigInt | Kinds.Absent)) return false;
-        }
-        return called;
-    }
+    private bool ScalarArguments(int index) => DirectCalls() is { } calls &&
+        calls.All(pair => index >= pair.Call.Parts.Count ||
+            pair.Call.Parts[index].Value.TypeOf.Only(Scalars | Kinds.BigInt | Kinds.Absent));
 
     // spec: CMP-HIL-006(26). For a pure parameter inspection, supply
     // undefined for an omitted parameter or for a detached strict receiver.

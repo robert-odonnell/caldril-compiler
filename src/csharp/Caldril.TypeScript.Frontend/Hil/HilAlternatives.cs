@@ -1,32 +1,9 @@
 using System.Globalization;
 using Caldril.Core;
 using Caldril.Hil;
-using Caldril.TypeScript.Frontend.Ast;
 using Caldril.TypeScript.Frontend.Library;
 
 namespace Caldril.TypeScript.Frontend.Hil;
-
-internal sealed partial class HilBuilder
-{
-    // spec: CMP-HIL-006(21). Pick the binding before any load, store, closure
-    // or debug scope takes its identity. Reuse the source repair's scope and
-    // initialization proof. A captured loop binding would be fresh each turn.
-    private bool CanDeclareLet(Symbol symbol, Node declaration, TypeRef storage, int level)
-    {
-        if (declaration is not { Kind: Kind.VariableDeclaration, NameSlot.Kind: Kind.Identifier,
-                Parent: { Kind: Kind.VariableDeclarationList, DeclarationsList: [_] } list } ||
-            Declarations(symbol).Count != 1 || captured.Contains(symbol) || outer.ContainsKey(symbol) ||
-            usedBindings.Contains(symbol) || // A separate export can expose the binding during an import cycle.
-            declaration.InitializerSlot == null && list.Parent?.Kind != Kind.ForOfStatement ||
-            list.Parent?.Parent?.Kind == Kind.ModuleBlock) return false;
-        var candidate = new Op(OpKind.Declare)
-        {
-            Variable = new(symbol.Name, VariableKind.Var, storage, FunctionAround(declaration)), At = At(declaration),
-        };
-        return Bans.Refusals(candidate, level).Any(ban => ban.Name == "`var`, labels and `debugger`") &&
-            Project!.VariableFixes(list, checker) is [{ PreservesMeaning: true }];
-    }
-}
 
 // Only operations owned by this compilation can be replaced. The ordinary
 // verifier and refusal walk see the result, including every generated region.
@@ -74,6 +51,7 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
         }
         foreach (var (function, plan) in plans)
             if (!function.HasDirectEval && !function.IsGenerator) plan.Build(debug);
+        foreach (var plan in plans.Values) plan.FixedArguments();
         foreach (var (function, plan) in plans)
         {
             if (function.HasDirectEval || function.IsGenerator) continue;
@@ -165,6 +143,7 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 flag == test && receiver == target.Value && index == key.Value)
                 guardedReads.Add(read);
             previous = op;
+            if (op.Kind == OpKind.ForEach) IndexKeyLoop(op);
             next = Math.Max(next, Math.Max(op.Item?.Id ?? 0, op.Result?.Id ?? 0));
             if (op.Result != null) definitions[op.Result] = op;
             if (op.Kind == OpKind.Declare && op.Variable != null) declarations[op.Variable] = op;
@@ -176,8 +155,16 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 if (!uses.TryGetValue(input, out var readers)) uses.Add(input, readers = []);
                 readers.Add(op);
             }
-            if (DataAlias(op)) candidates.Add(op.Operands[0]);
-            if (Copy(op)) candidates.Add(op.Parts[0].Value);
+            if (DataAlias(op))
+            {
+                candidates.Add(op.Operands[0]);
+                if (op.Operands[0].TypeOf.IsOpen) recordUses.Add(op);
+            }
+            if (op is { Kind: OpKind.Object, Relies: Relies.AllShown, Detail: null, IsOpen: false } &&
+                Bans.Refusals(op, level).Any(b => b.Name == "copying what the type does not show"))
+                recordUses.Add(op);
+            if (op.Relies == Relies.AllShown && Copy(op) && Bans.Refusals(op, level).Any())
+                candidates.Add(op.Parts.First(p => p.Kind == PartKind.Spread).Value);
             if (op.Kind == OpKind.Delete && Bans.Refusals(op, level).Any(b => b.Name == "`delete`"))
                 candidates.Add(op.Operands[0]);
             if (op.Detail == "added field" && Assign(op) && Bans.Refusals(op, level).Any(b => b.Name == "adding an undeclared field"))
@@ -201,6 +188,11 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
             if (!changes.ContainsKey(op)) TryResult(op);
         }
         PropertyMaps();
+        RecordInputs();
+        foreach (var op in looseComparisons)
+            if (!changes.ContainsKey(op)) LooseComparison(op, Initial(op.Operands[0]), Initial(op.Operands[1]));
+        KeyLoops();
+        ObservedValues();
     }
 
     private Op? Alternative(Op op)

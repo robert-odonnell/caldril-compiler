@@ -161,7 +161,7 @@ internal sealed partial class HilBuilder
             if (name.Parent?.Symbol() is { } symbol && VariableOf(Inside(Declared(symbol), name), bindingType) is { } variable)
             {
                 // spec: CMP-HIL-006(17). A var in a pattern or a loop head is declared too: the ban has to see it.
-                Emit(new Op(OpKind.Declare) { Variable = variable, At = At(name) });
+                DeclareLocal(variable, name);
                 if (variable.Kind == VariableKind.Const && GetRootDeclaration(name.Parent) is
                     { Kind: Kind.VariableDeclaration, TypeSlot: null, InitializerSlot: not null })
                     variable.IsInferred = true;
@@ -612,7 +612,7 @@ internal sealed partial class HilBuilder
             if (variable.Kind == VariableKind.Const && declared.InitializerSlot is { } init &&
                 SkipParentheses(init).Kind == Kind.ArrayLiteralExpression)
                 asked[declared] = past;
-            Emit(new Op(OpKind.Declare) { Variable = variable, At = At(declared) });
+            DeclareLocal(variable, declared);
             if (value is not null)
                 Store(variable, value, declared);
             Hold(list, variable, declared);

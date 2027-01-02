@@ -157,6 +157,7 @@ public sealed partial class TypeScriptAnalysis
     private readonly Checker checker;
     // For the high-level IL, which describes what was analysed (Hil/HilCompiler.cs).
     internal Checker Language => checker;
+    internal VariableRepairs NewVariableRepairs() => new(checker.GetSymbolAtLocationOf, spans);
     internal IEnumerable<SourceFile> ProjectFiles => sourceFiles.Take(projectSourceCount);
     private readonly Lock queryLock = new();
     private readonly long queryAllocationLimit;
