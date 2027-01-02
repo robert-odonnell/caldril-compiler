@@ -41,14 +41,17 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
     internal static void Rewrite(Program own, int level, string? mainFile, Checking.Checker checker, HilRecording? recording, bool debug)
     {
         Dictionary<Op, Op[]>? replacements = recording == null ? null : [];
-        var exposed = Exposed(own);
+        HashSet<Variable> exposed = [];
         Dictionary<Function, HilAlternatives> plans = [];
         foreach (var function in own.Functions)
+            plans.Add(function, new(own, function, exposed, level, mainFile, checker, plans));
+        foreach (var module in own.Modules)
         {
-            var plan = new HilAlternatives(own, function, exposed, level, mainFile, checker, plans);
-            plans.Add(function, plan);
-            plan.Index();
+            var start = plans[module.Start];
+            foreach (var export in module.Exports) start.Expose(export.Value);
+            foreach (var global in module.Globals) start.Expose(global.Value);
         }
+        foreach (var plan in plans.Values) plan.Index();
         foreach (var (function, plan) in plans)
             if (!function.HasDirectEval && !function.IsGenerator) plan.Build(debug);
         foreach (var plan in plans.Values) plan.FixedArguments();
@@ -97,39 +100,17 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
 
     private readonly HashSet<Op> guardedReads = [];
 
-    private static HashSet<Variable> Exposed(Program own)
+    private void Expose(Operand? value)
     {
-        HashSet<Variable> result = [];
-        foreach (var module in own.Modules)
-        {
-            foreach (var export in module.Exports) Keep(export.Value);
-            foreach (var global in module.Globals) Keep(global.Value);
-            foreach (var f in module.Functions)
-            {
-                result.UnionWith(f.Captures);
-                foreach (var op in Program.Walk(f.Body))
-                {
-                    CompilationBudget.Checkpoint();
-                    if (op.Space is { } space)
-                        foreach (var export in space.Exports) Keep(export.Value);
-                    foreach (var region in op.Regions) Keep(region.Test);
-                    foreach (var name in op.Uses.OfType<Operand.Named>())
-                        if (name.Variable.Owner != f) Keep(name);
-                }
-            }
-        }
-        return result;
-
-        void Keep(Operand? value)
-        {
-            if (value is Operand.Named name) result.Add(name.Variable);
-        }
+        if (value is Operand.Named name) exposed.Add(name.Variable);
+        if (value is Operand.Code code && plans.TryGetValue(code.Function, out var plan)) plan.escapes = true;
     }
 
     private readonly List<Operand> candidates = [];
 
     private void Index()
     {
+        exposed.UnionWith(function.Captures);
         Op? previous = null;
         foreach (var op in Program.Walk(function.Body))
         {
@@ -144,6 +125,10 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 guardedReads.Add(read);
             previous = op;
             if (op.Kind == OpKind.ForEach) IndexKeyLoop(op);
+            if (op.Target is Target.One or Target.OneOf) IndexCall(op);
+            if (op.Space is { } space)
+                foreach (var export in space.Exports) Expose(export.Value);
+            foreach (var region in op.Regions) Expose(region.Test);
             next = Math.Max(next, Math.Max(op.Item?.Id ?? 0, op.Result?.Id ?? 0));
             if (op.Result != null) definitions[op.Result] = op;
             if (op.Kind == OpKind.Declare && op.Variable != null) declarations[op.Variable] = op;
@@ -152,6 +137,7 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
             foreach (var input in op.Uses.Concat(op.Regions.Select(r => r.Test).OfType<Operand>()))
             {
                 if (input is not (Operand.Named or Operand.Temp or Operand.Code)) continue;
+                if (input is Operand.Code || input is Operand.Named name && name.Variable.Owner != function) Expose(input);
                 if (!uses.TryGetValue(input, out var readers)) uses.Add(input, readers = []);
                 readers.Add(op);
             }
@@ -162,9 +148,10 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
             }
             if (op is { Kind: OpKind.Object, Relies: Relies.AllShown, Detail: null, IsOpen: false } &&
                 Bans.Refusals(op, level).Any(b => b.Name == "copying what the type does not show"))
+            {
                 recordUses.Add(op);
-            if (op.Relies == Relies.AllShown && Copy(op) && Bans.Refusals(op, level).Any())
-                candidates.Add(op.Parts.First(p => p.Kind == PartKind.Spread).Value);
+                if (Copy(op)) candidates.Add(op.Parts.First(p => p.Kind == PartKind.Spread).Value);
+            }
             if (op.Kind == OpKind.Delete && Bans.Refusals(op, level).Any(b => b.Name == "`delete`"))
                 candidates.Add(op.Operands[0]);
             if (op.Detail == "added field" && Assign(op) && Bans.Refusals(op, level).Any(b => b.Name == "adding an undeclared field"))
@@ -186,6 +173,8 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
             if (!changes.ContainsKey(op)) TryUse(op);
             if (!changes.ContainsKey(op)) TryCheck(op);
             if (!changes.ContainsKey(op)) TryResult(op);
+            if (op.Kind is OpKind.ReadAt or OpKind.Claim && !changes.ContainsKey(op))
+                (observationCandidates ??= []).Add(op);
         }
         PropertyMaps();
         RecordInputs();

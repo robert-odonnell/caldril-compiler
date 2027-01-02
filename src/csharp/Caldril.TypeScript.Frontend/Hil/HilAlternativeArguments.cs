@@ -1,5 +1,4 @@
 using System.Globalization;
-using Caldril.Core;
 using Caldril.Hil;
 
 namespace Caldril.TypeScript.Frontend.Hil;
@@ -61,23 +60,25 @@ internal sealed partial class HilAlternatives
 
     private readonly List<Op> argumentReads = [];
 
-    private List<(HilAlternatives Plan, Op Call)>? DirectCalls()
+    private bool escapes;
+    private List<(HilAlternatives Plan, Op Call)>? callers;
+
+    // spec: CMP-HIL-006(26,45,46). Collect the complete caller set while
+    // indexing uses, before another rewrite can remove evidence of an escape.
+    private void IndexCall(Op step)
     {
-        var code = new Operand.Code(function);
-        if (!function.IsDeclared || own.Modules.Any(m => m.Exports.Any(e => e.Value == code) ||
-                m.Globals.Any(g => g.Value == code))) return null;
-        List<(HilAlternatives, Op)> calls = [];
-        foreach (var (owner, step) in own.Ops)
+        if (step.Target is Target.OneOf group)
         {
-            CompilationBudget.Checkpoint();
-            if (step.Uses.Contains(code) || step.Space?.Exports.Any(e => e.Value == code) == true ||
-                step.Regions.Any(r => r.Test == code) || step.Target is Target.OneOf group && group.Functions.Contains(function))
-                return null;
-            if (step.Target is not Target.One target || target.Function != function) continue;
-            if (step.Kind != OpKind.Call || step.Parts.Any(p => p.Kind != PartKind.Item) || owner.HasDirectEval ||
-                owner.IsGenerator || !plans.TryGetValue(owner, out var plan)) return null;
-            calls.Add((plan, step));
+            foreach (var possible in group.Functions)
+                if (plans.TryGetValue(possible, out var method)) method.escapes = true;
+            return;
         }
-        return calls.Count == 0 ? null : calls;
+        if (step.Target is not Target.One { Function.IsDeclared: true } target ||
+            !plans.TryGetValue(target.Function, out var callee) || callee.escapes) return;
+        if (step.Kind != OpKind.Call || step.Parts.Any(p => p.Kind != PartKind.Item) ||
+            function.HasDirectEval || function.IsGenerator) callee.escapes = true;
+        else (callee.callers ??= []).Add((this, step));
     }
+
+    private List<(HilAlternatives Plan, Op Call)>? DirectCalls() => escapes ? null : callers;
 }

@@ -50,16 +50,19 @@ internal sealed partial class HilAlternatives
         return true;
     }
 
+    private List<Op>? observationCandidates;
+
     // spec: CMP-HIL-006(44). Keep the value a JavaScript observer would
     // receive, including a missing item. Two reads can feed the same call.
     // Merge their substitutions only after checking all uses of each result.
     private void ObservedValues()
     {
+        if (observationCandidates == null) return;
         Dictionary<Op, Op[]> observed = [];
-        foreach (var op in Program.Walk(function.Body))
+        foreach (var op in observationCandidates)
         {
             CompilationBudget.Checkpoint();
-            if (op is not { Kind: OpKind.Claim or OpKind.ReadAt, Result: { } result, IsOpen: false, Held: null } ||
+            if (op is not { Result: { } result, IsOpen: false, Held: null } ||
                 changes.ContainsKey(op) || observed.ContainsKey(op) || !Bans.Refusals(op, level).Any()) continue;
             Dictionary<Op, Op[]> proposed = [];
             Operand saved;
