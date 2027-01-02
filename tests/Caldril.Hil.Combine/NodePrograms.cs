@@ -6,6 +6,7 @@ using System.Text.Json;
 using Caldril.Backend.Emission;
 using Caldril.Hosting;
 using Caldril.Modules;
+using Caldril.Tools.CompileTool;
 using Caldril.TypeScript.Frontend;
 
 namespace Caldril.Hil.Combine;
@@ -16,8 +17,14 @@ internal static class NodePrograms
     private sealed record Sample(string Id, string Source, string Expect);
 
     // spec: CMP-HIL-028(5,6)
-    internal static int Run(string host, string runtime, string programs, string answers, int level, int atOnce, int? order)
+    internal static int Run(string host, string runtime, string programs, string answers, int level, int atOnce, int? order, string[] options)
     {
+        if (Options(options, out var refused) is not { } command)
+        {
+            Console.Error.WriteLine(refused);
+            return 2;
+        }
+        level = command.Level ?? level;
         RillRuntime.UseLibraryDirectory(Path.GetFullPath(host));
         var library = TypeScriptLevel.ReadDeclarations(Path.Combine(AppContext.BaseDirectory, "typescript"));
         var linked = TypeScriptLibrary.Load(runtime);
@@ -32,7 +39,7 @@ internal static class NodePrograms
         {
             TypeScriptCompiler.DiscoveryOrder.Value = order;
             kept.Value = new(false);
-            var (kind, reason, printed) = Answer(sample, library, linked, level);
+            var (kind, reason, printed) = Answer(sample, library, linked, level, command);
             var line = JsonSerializer.Serialize(new { id = sample.Id, kind, reason, printed, conflict = kept.Value.Value }, JsonSerializerOptions.Web);
             lock (output) output.WriteLine(line);
         });
@@ -98,11 +105,29 @@ internal static class NodePrograms
         void Count(string what) => counts.AddOrUpdate(what, 1, static (_, n) => n + 1);
     }
 
-    private static Observation Answer(Sample sample, ImmutableArray<TypeScriptSourceFile> library, TypeScriptLibrary runtime, int level)
+    // The options of caldril-compile as it reads them itself, without those that name files: each program is one source in memory.
+    private static CompileCommand? Options(string[] options, out string? refused)
+    {
+        string[] apply = ["--level", "--called-only", "--names", "--debug", "--allocation-limit", "--error-limit"];
+        refused = options.FirstOrDefault(option => option.StartsWith('-') && !apply.Contains(option)) is { } other
+            ? $"{other} does not apply to generated programs. These do: {string.Join(", ", apply)}." : null;
+        if (refused is not null) return null;
+        var read = CompileToolCommandLine.Parse(["compile", "main.ts", .. options], Environment.CurrentDirectory);
+        refused = read.Error;
+        return read.Command as CompileCommand;
+    }
+
+    private static Observation Answer(Sample sample, ImmutableArray<TypeScriptSourceFile> library, TypeScriptLibrary runtime, int level, CompileCommand command)
     {
         try
         {
-            var built = TypeScriptCompiler.CompileHil(new TypeScriptProject("Program", [new("main.ts", sample.Source)], "main.ts", []) { RuntimeLibrary = runtime }, level, library, CancellationToken.None);
+            var built = TypeScriptCompiler.CompileHil(new TypeScriptProject("Program", [new("main.ts", sample.Source)], "main.ts", [])
+            {
+                RuntimeLibrary = runtime,
+                DiagnosticErrorLimit = Math.Min(command.Request.Options.DiagnosticErrorLimit, TypeScriptCompiler.MaximumDiagnosticErrorLimit),
+                AllocationLimit = command.AllocationLimit ?? TypeScriptCompiler.DefaultAllocationLimit,
+                Debug = command.Debug, ReleaseNames = command.ReleaseNames, CalledOnly = command.CalledOnly,
+            }, level, library, CancellationToken.None);
             if (!built.Succeeded || built.Image is not { } image)
                 return new("refused", string.Join("\n", built.Diagnostics.Items.Select(static error => error.Message)));
             var ran = new Machine().Run(ModuleContentDigest.Serialize(image), smallHeap: false);
