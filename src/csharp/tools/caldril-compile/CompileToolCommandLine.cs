@@ -66,7 +66,7 @@ public static class CompileToolCommandLine
         if (parsed.Error != null) return CompileToolCommandLineResult.Failure(parsed.Error);
         if (parsed.Positionals.Count != 0 || parsed.Host == null || parsed.OutputPath == null || parsed.References.Count == 0)
             return CompileToolCommandLineResult.Failure("'link' requires --host <library>, -o <program.rmod> and -r <library.rhil> for each library.");
-        if (parsed.MetadataOnly || parsed.SawLanguage || parsed.SourceRoot != null)
+        if (parsed.MetadataOnly || parsed.SawLanguage || parsed.SourceRoot != null || parsed.RewriteHil)
             return CompileToolCommandLineResult.Failure("'link' takes checked HIL objects. Source options are only available with 'compile'.");
         if (!TryResolveReferences(parsed.References, currentDirectory, out var references, out var error) ||
             !TryResolvePath(parsed.OutputPath, currentDirectory, "output", out var outputPath, out error))
@@ -140,7 +140,11 @@ public static class CompileToolCommandLine
             {
                 MetadataOnly = parsed.MetadataOnly,
             });
-        return CompileToolCommandLineResult.Success(new CompileCommand(request) { DiagnosticsPath = diagnosticsPath, AllocationLimit = parsed.AllocationLimit, Debug = parsed.Debug, ReleaseNames = parsed.ReleaseNames, CalledOnly = parsed.CalledOnly, Level = parsed.Level });
+        return CompileToolCommandLineResult.Success(new CompileCommand(request)
+        {
+            DiagnosticsPath = diagnosticsPath, AllocationLimit = parsed.AllocationLimit, Debug = parsed.Debug,
+            ReleaseNames = parsed.ReleaseNames, CalledOnly = parsed.CalledOnly, Level = parsed.Level, RewriteHil = parsed.RewriteHil,
+        });
     }
 
     // spec: CMP-DRIVER-009. Its own options, and those of compile that say what the program is.
@@ -175,7 +179,7 @@ public static class CompileToolCommandLine
                 case "--dry-run":
                     dryRun = true;
                     break;
-                case "-o" or "--output" or "--metadata" or "--error-limit" or "--debug" or "--names" or "--called-only":
+                case "-o" or "--output" or "--metadata" or "--error-limit" or "--debug" or "--names" or "--called-only" or "--rewrite-hil":
                     return CompileToolCommandLineResult.Failure($"'fix' writes no module and reads every error: it does not accept {argument}.");
                 case "--level" or "-r" or "--reference" or "--allocation-limit" or "--source-root" or "--lang" or "--diagnostics-out":
                     if (!TryTakeValue(arguments, ref index, argument, out var value, out error))
@@ -335,6 +339,15 @@ public static class CompileToolCommandLine
                     else result.ReleaseNames = true;
                     break;
 
+                // spec: CMP-HIL-001(8)
+                case "--rewrite-hil":
+                    if (result.RewriteHil)
+                    {
+                        result.Error = "--rewrite-hil is accepted once by compile.";
+                        return result;
+                    }
+                    result.RewriteHil = true;
+                    break;
                 case "--called-only":
                     if (result.CalledOnly)
                     {
@@ -570,6 +583,7 @@ public static class CompileToolCommandLine
         public bool Debug { get; set; }
         public bool ReleaseNames { get; set; }
         public bool CalledOnly { get; set; }
+        public bool RewriteHil { get; set; }
         public int DiagnosticErrorLimit { get; set; } = CompilationOptions.DefaultDiagnosticErrorLimit;
         public long? AllocationLimit { get; set; }
         public bool SawDiagnosticErrorLimit { get; set; }

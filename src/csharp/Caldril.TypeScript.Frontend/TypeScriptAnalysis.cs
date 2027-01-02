@@ -77,7 +77,8 @@ public static partial class TypeScriptCompiler
         try
         {
             using (new CompilationBudget(budgets.RunLimit, cancellationToken))
-                prepared = ParsedSources.PrepareForAnalysis(texts, options.CompilerOptions ?? CompilerOptions.Profile, budgets, options.SharesLibrary);
+                prepared = ParsedSources.PrepareForAnalysis(texts, options.CompilerOptions ?? CompilerOptions.Profile,
+                    budgets, options.SharesLibrary, options.Project?.BeforeBinding);
         }
         catch (Exception error) when (ResourceFailure(error) is { } limit)
         {

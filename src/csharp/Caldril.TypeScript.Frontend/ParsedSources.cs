@@ -86,7 +86,7 @@ internal sealed partial class ParsedSources
     // other diagnostics are published. Checking, which every source shares, can still refuse a
     // source; each attempt (Attempt) then reuses these trees and makes the refused ones empty.
     internal static Prepared PrepareForAnalysis(ImmutableArray<TypeScriptSourceFile> sources, CompilerOptions options,
-        SourceBudgets budgets, bool sharesLibrary = false)
+        SourceBudgets budgets, bool sharesLibrary = false, Action<SourceFile>? beforeBinding = null)
     {
         ParsedFile ParseProject(TypeScriptSourceFile input, int index)
         {
@@ -114,7 +114,11 @@ internal sealed partial class ParsedSources
                 continue;
             if (index >= budgets.ProjectCount || (emptied[index] = budgets.IsRefused(index)))
                 Binder.BindSourceFile(file);
-            else if (!budgets.Charge(index, () => Binder.BindSourceFile(file)))
+            else if (!budgets.Charge(index, () =>
+            {
+                if (file.Refused == null) beforeBinding?.Invoke(file);
+                Binder.BindSourceFile(file);
+            }))
             {
                 (parts[index], files[index]) = Empty(parts[index]);
                 emptied[index] = true;

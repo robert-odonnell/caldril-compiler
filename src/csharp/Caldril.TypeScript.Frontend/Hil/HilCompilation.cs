@@ -114,7 +114,11 @@ public static partial class TypeScriptCompiler
                 return new(null, DiagnosticSnapshot.FromError(DiagnosticCode.ReferenceReadFailed, SourceSpan.None, failure.Message))
                     { SourcePaths = [.. project.Files.Select(file => file.Path)] };
             }
-            links = new HilProject(project) { Level4 = level == 4 };
+            links = new HilProject(project)
+            {
+                Level4 = level == 4,
+                RewriteLevel = project.RewriteHil && !runtime ? level : null,
+            };
             if (project.Host is { } host)
             {
                 if (metadata) return InputFailure("A host link has no source metadata.");
@@ -138,6 +142,17 @@ public static partial class TypeScriptCompiler
                 ? Analyze(sources, new TypeScriptAnalysisOptions(DiagnosticErrorLimit: project.DiagnosticErrorLimit,
                     QueryAllocationLimit: project.AllocationLimit, SourceAllocationLimit: project.AllocationLimit) { Project = links }, cancellation)
                 : HilCompiler.Check(sources, library, options, project.DiagnosticErrorLimit, project.AllocationLimit, links, cancellation);
+            // spec: CMP-HIL-006(39,40). A literal base choice or a proved
+            // first iteration can change TypeScript's view of later code.
+            // Bind a fresh tree and require the full check at this level.
+            if (links.RewriteLevel is { } mode && links.AlternativeBindings(analysis) is { } prepare)
+            {
+                var revised = new HilProject(project) { Level4 = links.Level4, RewriteLevel = mode, BeforeBinding = prepare };
+                var checkedAgain = HilCompiler.Check(sources, library, options, project.DiagnosticErrorLimit,
+                    project.AllocationLimit, revised, cancellation);
+                if (!checkedAgain.Diagnostics.HasErrors && !checkedAgain.LimitExceeded)
+                    (links, analysis) = (revised, checkedAgain);
+            }
             BeforeProfile?.Invoke(analysis.SourcePaths[..sources.Length], analysis.Diagnostics);
             if (analysis.Diagnostics.HasErrors || analysis.LimitExceeded)
                 // spec: CMP-DRIVER-003(1), CMP-HIL-001(6). Inspect checked declarations even on source errors.
@@ -175,7 +190,6 @@ public static partial class TypeScriptCompiler
                 Action compare;
                 (program, compare) = HilCompiler.Build(analysis, project.ModuleName, options, null, null, cancellation, links, project.Recording);
                 compare();
-                project.Recording?.Linked(program, project.Link!);
             }
             catch (NotSupportedException missing) when (metadata && ResourceFailure(missing) == null)
             {
@@ -184,6 +198,11 @@ public static partial class TypeScriptCompiler
             }
             Caldril.Core.CompilationParts.Start("refuse");
             var own = program with { Modules = program.Modules.TakeLast(sources.Length).ToArray() };
+            // spec: CMP-HIL-006(21). The source comparison sees the original operations.
+            // Check the actual replacement bodies before lowering or publishing them.
+            if (links.RewriteLevel is { } selected)
+                HilAlternatives.Rewrite(own, selected, project.MainFile, analysis.Language, project.Recording, project.Debug);
+            project.Recording?.Linked(program, project.Link!);
             if (Verifier.Check(own, project.Link.VerifiedFunctions) is [var invalid, ..]) throw new InvalidOperationException(invalid);
             links.CheckStarts(own, Span, errors);
             foreach (var (_, op) in own.Ops) CheckUse(op);

@@ -99,6 +99,9 @@ public sealed record TypeScriptProject(
     // Leave out the methods of linked libraries that nothing in the program calls. Off by default: such a method is
     // compiled late, after the other record layouts are known, and the time saved is small.
     public bool CalledOnly { get; init; }
+
+    // Replace eligible level refusals with equivalent HIL before checking the selected level.
+    public bool RewriteHil { get; init; }
 }
 
 // All compile APIs enter RunStages.

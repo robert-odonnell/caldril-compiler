@@ -300,7 +300,8 @@ public sealed partial class CompileToolApplication
             RuntimeLibrary = runtimeLibrary,
             DiagnosticErrorLimit = diagnosticLimit,
             AllocationLimit = allocationLimit,
-            Debug = command.Debug, ReleaseNames = command.ReleaseNames, CalledOnly = command.CalledOnly
+            Debug = command.Debug, ReleaseNames = command.ReleaseNames, CalledOnly = command.CalledOnly,
+            RewriteHil = command.RewriteHil,
         };
         return new(project, paths.ToImmutable(), inputDiagnostics.Freeze());
     }
@@ -505,6 +506,7 @@ public sealed partial class CompileToolApplication
                                     Compilation allocation budget, counted as the bytes it allocates in
                                     total (default {{TypeScriptCompiler.DefaultAllocationLimit}}, 1 GiB). unlimited lifts the budget.
               --level 2|3|4         Select the TypeScript level (default 4).
+              --rewrite-hil         Replace excluded operations with proven equivalents in HIL. Leave source files unchanged.
                                     HIL reads and builds libraries and checks import signatures.
                                     Unsupported exports are refused. HIL never falls back.
                                     --metadata checks the selected level without emitting.

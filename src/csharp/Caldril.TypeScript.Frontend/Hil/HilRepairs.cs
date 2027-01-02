@@ -195,6 +195,9 @@ internal sealed partial class HilProject
 
     private VariableRepairs? variablesForRepair;
 
+    internal ImmutableArray<DiagnosticFix> VariableFixes(Node list, Checker checker) =>
+        (variablesForRepair ??= new(checker.GetSymbolAtLocationOf, spans)).Of(list);
+
     // spec: CMP-DRIVER-009(1,2), CMP-HIL-001(2). Attach edits to the actual refusal.
     internal ImmutableArray<DiagnosticFix> Repairs(Op op, string ban, Checking.Checker checker)
     {
@@ -228,18 +231,14 @@ internal sealed partial class HilProject
         }
         if (op.Kind == OpKind.Declare && node.Parent is { Kind: Kind.VariableDeclarationList } list &&
             list.DeclarationsList is [var first, ..] && first == node && (list.Flags & NodeFlags.BlockScoped) == 0)
-        {
-            variablesForRepair ??= new(checker.GetSymbolAtLocationOf, spans);
-            return variablesForRepair.Of(list);
-        }
+            return VariableFixes(list, checker);
         if (op.Kind == OpKind.LooselySame && node.Kind == Kind.BinaryExpression &&
             node.OperatorTokenSlot?.Kind is Kind.EqualsEqualsToken or Kind.ExclamationEqualsToken)
         {
             var left = op.Operands[0].TypeOf.Kinds;
             return [ConditionRepairs.StrictEquality(node, spans) with
             {
-                PreservesMeaning = left is Kinds.Number or Kinds.String or Kinds.Boolean or Kinds.BigInt &&
-                    left == op.Operands[1].TypeOf.Kinds,
+                PreservesMeaning = HilAlternatives.StrictEquality(left, op.Operands[1].TypeOf.Kinds),
             }];
         }
         if (op.Kind == OpKind.Truth && node.Parent is { Kind: Kind.BinaryExpression,

@@ -105,7 +105,7 @@ internal sealed partial class HilBuilder
         return text.ToString();
     }
 
-    private static string Quoted(string text)
+    internal static string Quoted(string text)
     {
         var alone = Enumerable.Range(0, text.Length).Where(at => char.IsHighSurrogate(text[at]) ? at + 1 == text.Length || !char.IsLowSurrogate(text[at + 1]) : char.IsLowSurrogate(text[at]) && (at == 0 || !char.IsHighSurrogate(text[at - 1]))).ToList();
         if (alone.Count == 0) return "\"" + Relaxed.Encode(text) + "\"";

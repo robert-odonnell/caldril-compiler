@@ -121,7 +121,7 @@ public sealed partial class VmTests
     }
 
     private static async Task CheckLinkedOutput(LinkedModule compiled, string? expected,
-        string? expectedTrap = null, bool spawn = false)
+        string? expectedTrap = null, bool spawn = false, bool clock = false)
     {
         var dir = Directory.CreateTempSubdirectory();
         try
@@ -132,7 +132,8 @@ public sealed partial class VmTests
             var runTool = Caldril.Tests.VmTools.Find(Root, Caldril.Tests.VmTools.Names[0]);
             Assert.NotNull(runTool);
             using var run = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(runTool,
-                [file, "--allow", "console", .. spawn ? (string[])["--allow", "spawn"] : []])
+                [file, "--allow", "console", .. spawn ? (string[])["--allow", "spawn"] : [],
+                    .. clock ? (string[])["--allow", "clock:invoke"] : []])
                 { RedirectStandardOutput = true, RedirectStandardError = true })!;
             var errors = run.StandardError.ReadToEndAsync(TestContext.Current.CancellationToken);
             var output = await run.StandardOutput.ReadToEndAsync(TestContext.Current.CancellationToken);

@@ -1,0 +1,274 @@
+using System.Globalization;
+using Caldril.Core;
+using Caldril.Hil;
+using Ty = Caldril.Shapes.Ty;
+
+namespace Caldril.TypeScript.Frontend.Hil;
+
+// spec: CMP-HIL-006(22). A private data object can use one ordered map for
+// all its properties. Prove every use of every alias before changing any op.
+internal sealed partial class HilAlternatives
+{
+    private static readonly TypeRef Map = new("Map<string, unknown>", Kinds.Object)
+        { Shape = new(() => new HilShapes.Builtin("Map", [Ty.String, Ty.Unknown])) };
+    private static readonly TypeRef Keys = new("MapIterator<string>", Kinds.Object)
+        { Shape = new(() => new HilShapes.Builtin("MapIterator", [Ty.String])) };
+
+    private void PropertyMaps()
+    {
+        HashSet<Op> tried = [];
+        foreach (var candidate in candidates)
+        {
+            var value = candidate;
+            while (definitions.TryGetValue(value, out var definition) && tried.Add(definition))
+            {
+                if (definition.Kind == OpKind.Store) value = definition.Operands[0];
+                else if (DataAlias(definition)) value = definition.Operands[0];
+                else if (Assign(definition) || Copy(definition)) value = definition.Parts[0].Value;
+                else
+                {
+                    if (Literal(definition)) TryObject(definition);
+                    break;
+                }
+            }
+        }
+    }
+
+    // spec: CMP-HIL-006(25). A cast or view on a closed plain object is
+    // an alias, never a check that can justify the type of a later read.
+    private bool DataAlias(Op op) =>
+        op is { Kind: OpKind.View or OpKind.Claim, Operands: [_], Result.Type.Kinds: Kinds.Object,
+            Relies: Relies.ViewHolds or Relies.ClaimHolds } && Bans.Refusals(op, level).Any(b =>
+                b.Name is "one object, written as another type" or "writing where the source is readonly" or
+                    "a view that can stop being true" or "an object said to be one that nothing tells" or
+                    "one object, two writable types");
+
+    private bool Copy(Op op) => op is { Kind: OpKind.Object, Relies: Relies.AllShown, Result: not null,
+        Parts: [{ Kind: PartKind.Spread }] } && Bans.Refusals(op, level).Any(b => b.Name == "copying what the type does not show");
+
+    private static bool Assign(Op op) => op is
+        { Kind: OpKind.Call, Target: Target.Library { Name: "Object.assign" }, Detail: null or "added field",
+          Relies: Relies.FixedGlobal, Parts: [{ Kind: PartKind.Item }, { Kind: PartKind.Item }], Result: not null };
+
+    private static bool Literal(Op op, bool computed = false) =>
+        op is { Kind: OpKind.Object, Result: not null, Relies: Relies.None, Detail: null } &&
+        op.Parts.All(p => p.Value.TypeOf.Only(Kinds.Primitive) &&
+            (p is { Kind: PartKind.Member, Name: not null and not "__proto__" } ||
+             computed && p is { Kind: PartKind.Computed, Key.TypeOf.Kinds: Kinds.String }));
+
+    private void TryObject(Op literal)
+    {
+        Dictionary<Op, Op[]> proposed = [];
+        Queue<(Operand Original, Operand Map)> pending = [];
+        var table = new Operand.Temp(literal.Result!.Id, Map);
+        pending.Enqueue((literal.Result, table));
+        var enumerated = false;
+        var retyped = false;
+        List<Op> reads = [];
+        var mayHaveIndex = false;
+        HashSet<string> deleted = new(StringComparer.Ordinal), required = new(StringComparer.Ordinal);
+        var deletesAny = false;
+        HashSet<string> added = new(StringComparer.Ordinal);
+        var computedCopy = false;
+        var fieldKinds = Kinds.None;
+        List<Op> create = [new(OpKind.New) { Target = new Target.Library("Map"), Result = table,
+            Relies = Relies.FixedGlobal, At = literal.At }];
+        foreach (var part in literal.Parts) create.Add(Set(table, part.Name!, part.Value, literal.At));
+        proposed.Add(literal, [.. create]);
+
+        while (pending.TryDequeue(out var pair))
+        {
+            if (!uses.TryGetValue(pair.Original, out var readers)) continue;
+            foreach (var op in readers)
+            {
+                CompilationBudget.Checkpoint();
+                if (proposed.ContainsKey(op) || op.IsOpen || !Direct(op) ||
+                    !DataAlias(op) && !Copy(op) && Bans.Refusals(op, level).Any(b => b.Name is not ("`delete`" or "adding an undeclared field"))) return;
+                // The fixed library method was saved solely for this call. Leaving
+                // its load would turn it into a separate first-class method use.
+                if (op.Held is { } held) proposed.Add(definitions[held], []);
+                var map = pair.Map;
+                var at = op.At;
+                switch (op)
+                {
+                    case { Kind: OpKind.Store, Variable: { Kind: VariableKind.Const, IsCaptured: false, Changes: false } local,
+                            Operands: [_], Detail: null } when !exposed.Contains(local) && declarations.TryGetValue(local, out var declaration) &&
+                            !proposed.ContainsKey(declaration):
+                        var replacement = new Variable(local.Name, VariableKind.Const, Map, function);
+                        proposed.Add(declaration, [new(OpKind.Declare) { Variable = replacement, At = declaration.At }]);
+                        proposed.Add(op, [new(OpKind.Store) { Variable = replacement, Operands = [map], At = at }]);
+                        pending.Enqueue((new Operand.Named(local), new Operand.Named(replacement)));
+                        break;
+                    case { Kind: OpKind.Claim or OpKind.View } when DataAlias(op):
+                        retyped = true;
+                        proposed.Add(op, []);
+                        pending.Enqueue((op.Result!, map));
+                        break;
+                    case { Kind: OpKind.Object } when Copy(op):
+                        var copy = new Operand.Temp(op.Result!.Id, Map);
+                        proposed.Add(op, [new(OpKind.New) { Target = new Target.Library("Map"), Result = copy,
+                            Parts = [new(PartKind.Item, null, map)], Relies = Relies.FixedGlobal, At = at }]);
+                        pending.Enqueue((op.Result, copy));
+                        break;
+                    case { Kind: OpKind.Call } when Assign(op) && op.Parts[0].Value == pair.Original &&
+                        op.Parts[1].Value is Operand.Temp source && uses[source].Count == 1 &&
+                        definitions.TryGetValue(source, out var from) && Literal(from, computed: true) &&
+                        from.Parts.Any(p => p.Kind == PartKind.Member) &&
+                        op.Parts[0].Value.TypeOf.Shape?.Value.Arms.ToArray() is [Caldril.Shapes.View destination] &&
+                        !destination.Ordered.Any(m => m.Readonly):
+                        // The source is a fresh literal. Its values are already evaluated, in order.
+                        proposed.Add(from, []);
+                        List<Op> sets = [];
+                        var alias = new Operand.Temp(op.Result!.Id, Map);
+                        Op? saved = null;
+                        foreach (var part in from.Parts)
+                        {
+                            if (part.Key is { } computed)
+                            {
+                                computedCopy = true;
+                                sets.AddRange(SetAt(map, computed, part.Value, at));
+                                continue;
+                            }
+                            if (!added.Add(part.Name!) || destination.Ordered.Any(m => m.Key.Name == part.Name)) return;
+                            saved = Set(map, part.Name!, part.Value, at);
+                            sets.Add(saved);
+                        }
+                        // Map.set returns its receiver, including when later
+                        // computed fields overwrite a key of the same kind.
+                        saved!.Result = alias;
+                        proposed.Add(op, [.. sets]);
+                        pending.Enqueue((op.Result, alias));
+                        break;
+                    case { Kind: OpKind.Read, Name: { } read, Detail: null or HilBuilder.OrAbsent, Relies: Relies.PlainMember }
+                        when OwnName(read):
+                        if (op.Detail == null && !op.Result!.Type.May(Kinds.Undefined)) required.Add(read);
+                        reads.Add(op);
+                        proposed.Add(op, [Get(map, Key(read), op)]);
+                        break;
+                    case { Kind: OpKind.ReadAt, Operands: [_, var index], Detail: null or HilBuilder.OrAbsent, Relies: Relies.PlainMember }
+                        when guardedReads.Contains(op) && index.TypeOf.Only(Kinds.String):
+                        reads.Add(op);
+                        proposed.Add(op, [Get(map, index, op)]);
+                        break;
+                    case { Kind: OpKind.ReadAt, Operands: [_, var index], Detail: null or HilBuilder.OrAbsent, Relies: Relies.PlainMember }
+                        when KnownKeys(index) is { } names && names.All(OwnName):
+                        if (op.Detail == null && !op.Result!.Type.May(Kinds.Undefined)) required.UnionWith(names);
+                        reads.Add(op);
+                        proposed.Add(op, [Get(map, index, op)]);
+                        break;
+                    case { Kind: OpKind.Write, Name: { } write, Detail: null, Operands: [_, var item], Relies: Relies.PlainMember }
+                        when write != "__proto__" && item.TypeOf.Only(Kinds.Primitive):
+                        proposed.Add(op, [Set(map, write, item, at)]);
+                        break;
+                    case { Kind: OpKind.WriteAt, Operands: [_, var index, var item], Detail: null, Relies: Relies.PlainMember }
+                        when index.TypeOf.Only(Kinds.String) && item.TypeOf.Only(Kinds.Primitive):
+                        if (item.TypeOf.May(Kinds.Null)) return;
+                        proposed.Add(op, SetAt(map, index, item, at));
+                        break;
+                    case { Kind: OpKind.Delete, Detail: null, Relies: Relies.None }:
+                        var key = op.Name is { } name ? Key(name) : op.Operands[1];
+                        if (!key.TypeOf.Only(Kinds.String)) return;
+                        if (KnownKeys(key) is { } keysDeleted) deleted.UnionWith(keysDeleted);
+                        else deletesAny = true;
+                        // Deleting an absent property succeeds too.
+                        proposed.Add(op, [Call(map, "delete", new(++next, TypeRef.Boolean), at, key),
+                            new(OpKind.Unary) { Name = "!", Operands = [new Operand.Constant("false", Kinds.Boolean)], Result = op.Result, At = at }]);
+                        break;
+                    case { Kind: OpKind.Has, Operands: [var member, _], Class: null }
+                        when KnownKeys(member) is { } names && names.All(OwnName):
+                        proposed.Add(op, [Call(map, "has", op.Result!, at, member)]);
+                        break;
+                    case { Kind: OpKind.Call, Target: Target.Library { Name: "Object.hasOwn" },
+                            Parts: [{ Kind: PartKind.Item } target, { Kind: PartKind.Item } property] }
+                        when target.Value == pair.Original && property.Value.TypeOf.Only(Kinds.String):
+                        proposed.Add(op, [Call(map, "has", op.Result!, at, property.Value)]);
+                        break;
+                    case { Kind: OpKind.Call, Target: Target.Library { Name: "Object.keys" }, Parts: [{ Kind: PartKind.Item }] }:
+                        enumerated = true;
+                        var keys = new Operand.Temp(++next, Keys);
+                        proposed.Add(op, [Call(map, "keys", keys, at), new(OpKind.Call)
+                        {
+                            Name = "from", Target = new Target.Library("Array.from"), Operands = [new Operand.Outside("Array")],
+                            Parts = [new(PartKind.Item, null, keys)], Result = op.Result, Relies = Relies.FixedGlobal, At = at,
+                        }]);
+                        break;
+                    default: return;
+                }
+            }
+        }
+        if (retyped)
+        {
+            foreach (var read in reads)
+            {
+                var raw = Temp(Unknown);
+                if (!Observe(read.Result!, raw, proposed)) return;
+                proposed[read][0].Result = raw;
+            }
+        }
+        // Object.keys puts array indices first. Map.keys preserves insertion order.
+        if (computedCopy && fieldKinds is not (Kinds.Number or Kinds.Boolean or Kinds.String or Kinds.BigInt)) return;
+        if (enumerated && mayHaveIndex || required.Count != 0 && (deletesAny || required.Overlaps(deleted)) ||
+            proposed.Keys.Any(changes.ContainsKey)) return;
+        foreach (var (op, steps) in proposed) changes.Add(op, steps);
+
+        Op Set(Operand map, string key, Operand item, Place at)
+        {
+            fieldKinds |= item.TypeOf.Kinds;
+            mayHaveIndex |= IsIndex(key);
+            return Call(map, "set", new(++next, Map), at, Key(key), item);
+        }
+
+        Op[] SetAt(Operand map, Operand index, Operand item, Place at)
+        {
+            fieldKinds |= item.TypeOf.Kinds;
+            var store = Call(map, "set", new(++next, Map), at, index, item);
+            var possible = KnownKeys(index);
+            if (possible == null || possible.Any(IsIndex)) mayHaveIndex = true;
+            if (possible != null && !possible.Contains("__proto__", StringComparer.Ordinal)) return [store];
+            // The inherited setter ignores primitive values other than null.
+            var normal = new Operand.Temp(++next, TypeRef.Boolean);
+            return [new(OpKind.Same) { Name = "!==", Operands = [index, Key("__proto__")], Result = normal, At = at },
+                new(OpKind.If) { Operands = [normal], Regions = [new("then", [store])], At = at }];
+        }
+    }
+
+    // A library method may have been saved before evaluating its arguments.
+    private bool Direct(Op op) => op.Held == null || op.Held is Operand.Temp &&
+        op.Target is Target.Library library && uses[op.Held].Count == 1 &&
+        definitions.GetValueOrDefault(op.Held) is { Kind: OpKind.Global, Name: { } name, Relies: Relies.FixedGlobal } &&
+        name == library.Name;
+
+    private static bool IsIndex(string key) => uint.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out _);
+
+    // A computed key may stand for a finite union of string literals.
+    private static string[]? KnownKeys(Operand key)
+    {
+        if (key is Operand.Constant { Kinds: Kinds.String } text && !text.Text.Contains('\\'))
+            return [text.Text[1..^1]];
+        if (key.TypeOf.Shape?.Value is not { } shape) return null;
+        List<string> names = [];
+        foreach (var arm in shape.Arms)
+            if (arm is Caldril.Shapes.Atom { Literal: string name }) names.Add(name);
+            else return null;
+        return names.Count == 0 ? null : [.. names];
+    }
+
+    private static Operand.Constant Key(string name) => new(HilBuilder.Quoted(name), Kinds.String);
+
+    private static bool OwnName(string key) => key is not ("constructor" or "toString" or "valueOf" or "toLocaleString" or
+        "isPrototypeOf" or "hasOwnProperty" or "propertyIsEnumerable" or "__proto__" or "__defineGetter__" or
+        "__defineSetter__" or "__lookupGetter__" or "__lookupSetter__");
+
+    // spec: CMP-HIL-005(4,7). A fallback must see the missing key before
+    // the number, string or other declared value is required.
+    private static Op Get(Operand map, Operand key, Op read)
+    {
+        var get = Call(map, "get", read.Result!, read.At, key);
+        get.Detail = read.Detail;
+        return get;
+    }
+
+    private static Op Call(Operand map, string name, Operand.Temp result, Place at, params Operand[] args) =>
+        new(OpKind.Call) { Name = name, Target = new Target.Library("Map." + name), Operands = [map],
+            Parts = [.. args.Select(value => new Part(PartKind.Item, null, value))], Result = result, Relies = Relies.DeclaredMember, At = at };
+}

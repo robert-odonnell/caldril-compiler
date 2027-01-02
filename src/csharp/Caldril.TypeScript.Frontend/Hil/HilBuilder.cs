@@ -130,7 +130,8 @@ internal sealed partial class HilBuilder
         if (node is { Kind: Kind.VariableDeclaration, InitializerSlot: not null } && node.Symbol() is { } declaredVar &&
             (declaredVar.Flags & SymbolFlags.Function) != 0) changed.Add(Declared(declaredVar));
         if (node is { Kind: Kind.ExportSpecifier, IsTypeOnly: false, Parent.Parent.ModuleSpecifierSlot: null } &&
-            node.Symbol() is { } export && checker.GetImmediateAliasedSymbolOf(export) is { ValueDeclaration.Kind: Kind.BindingElement } localBinding)
+            node.Symbol() is { } export && checker.GetImmediateAliasedSymbolOf(export) is { ValueDeclaration: { } sourceBinding } localBinding &&
+            (sourceBinding.Kind == Kind.BindingElement || Project?.RewriteLevel != null && sourceBinding.Kind == Kind.VariableDeclaration))
             usedBindings.Add(Declared(localBinding));
         if (node.Kind == Kind.Identifier && node.Parent is { } parent && IsUse(node, parent))
         {
@@ -479,6 +480,9 @@ internal sealed partial class HilBuilder
         var kind = root.Kind == Kind.Parameter ? VariableKind.Parameter : root.Parent?.Kind == Kind.CatchClause ? VariableKind.Catch :
             (GetCombinedNodeFlags(declared) & NodeFlags.BlockScoped) switch { 0 => VariableKind.Var, NodeFlags.Let => VariableKind.Let, _ => VariableKind.Const };
         var storage = bindingType ?? (HoldsMissing(symbol) is not Kinds.None and var missing ? OrMissing(T(TypeOf(symbol)), missing) : T(IterationItem(declared, TypeOf(symbol))));
+        if (kind == VariableKind.Var && Project?.RewriteLevel is { } level &&
+            CanDeclareLet(symbol, declared, storage, level))
+            kind = VariableKind.Let;
         // spec: CMP-HIL-005(4,9). A let has a typed slot even when it is only written once.
         if (bindingType is null && kind == VariableKind.Let && declared is { TypeSlot: null, InitializerSlot: { } initial } &&
             SkipParentheses(initial) is { Kind: Kind.BinaryExpression, OperatorTokenSlot.Kind: Kind.QuestionQuestionToken } choice &&

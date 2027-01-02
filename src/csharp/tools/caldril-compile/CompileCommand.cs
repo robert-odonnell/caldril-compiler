@@ -14,4 +14,5 @@ public sealed record CompileCommand(CompilationRequest Request) : CompileToolCom
     // spec: CMP-DRIVER-005(13). Write the names of the ordinary release module.
     public bool ReleaseNames { get; init; }
     public bool CalledOnly { get; init; }
+    public bool RewriteHil { get; init; }
 }

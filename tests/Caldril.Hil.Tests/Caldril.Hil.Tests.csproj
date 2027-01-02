@@ -21,6 +21,8 @@
 
   <ItemGroup>
     <None Update="Vm/*;Sources/*;Bans/*;Everything/*;Decorated/*;Scripts/*;Assigned/*;JavaScript/*;Early/*" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../Caldril.Hil.Run.Tests/ExcludedPrograms.cs" Link="ExcludedPrograms.cs" />
+    <None Include="../Caldril.Hil.Run.Tests/Excluded/**/*" Link="Excluded/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../src/csharp/tools/hil/hil.csproj" />
   </ItemGroup>
 

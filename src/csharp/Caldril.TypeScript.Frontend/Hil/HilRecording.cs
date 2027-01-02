@@ -15,6 +15,41 @@ internal sealed class HilRecording
     internal List<(Function Function, Op Op)> Emitted { get; } = [];
     internal List<Site> Sites { get; } = [];
 
+    // A replacement can expand or remove an operation. Keep
+    // the original emission order and the position of each type query.
+    internal void Replace(Dictionary<Op, Op[]> replacements)
+    {
+        var original = Emitted.ToArray();
+        Emitted.Clear();
+        var site = 0;
+        for (var i = 0; i <= original.Length; i++)
+        {
+            while (site < Sites.Count && Sites[site].Next == i)
+            {
+                Sites[site] = Sites[site] with { Next = Emitted.Count };
+                site++;
+            }
+            if (i == original.Length) break;
+            var (function, op) = original[i];
+            if (replacements.TryGetValue(op, out var replacement))
+                foreach (var step in replacement)
+                {
+                    // A replacement retaining the original regions already
+                    // has their steps at their original emission positions.
+                    if (ReferenceEquals(op.Regions, step.Regions)) Emitted.Add((function, step));
+                    else Record(function, step);
+                }
+            else Emitted.Add((function, op));
+        }
+
+        void Record(Function function, Op op)
+        {
+            foreach (var region in op.Regions)
+                foreach (var step in region.Body) Record(function, step);
+            Emitted.Add((function, op));
+        }
+    }
+
     // A linked project also keeps what was combined and lowered. The runtime
     // library is linked into every program and is left out of the recording.
     internal Program? Program { get; private set; }

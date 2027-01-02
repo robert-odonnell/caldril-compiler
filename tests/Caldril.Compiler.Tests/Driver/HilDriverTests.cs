@@ -15,8 +15,47 @@ public sealed class HilDriverTests
         Assert.Equal(0, await app.RunAsync(["help", "compile"]));
         var help = output.ToString();
         Assert.Contains("--level 2|3|4", help, StringComparison.Ordinal);
+        Assert.Contains("--rewrite-hil", help, StringComparison.Ordinal);
         Assert.Contains("(default 4)", help, StringComparison.Ordinal);
         Assert.DoesNotContain("--legacy", help, StringComparison.Ordinal);
+    }
+
+    // spec: CMP-HIL-001(8)
+    [Fact]
+    public void RewriteHilIsAnOptInCompileOption()
+    {
+        static CompileToolCommandLineResult Parse(params string[] args) =>
+            CompileToolCommandLine.Parse(args, AppContext.BaseDirectory);
+        Assert.True(Parse("compile", "main.ts").Command is CompileCommand { RewriteHil: false });
+        Assert.True(Parse("main.ts", "--rewrite-hil").Command is CompileCommand { RewriteHil: true });
+        Assert.False(Parse("compile", "main.ts", "--rewrite-hil", "--rewrite-hil").Succeeded);
+        Assert.False(Parse("fix", "main.ts", "--rewrite-hil").Succeeded);
+        Assert.False(Parse("link", "--host", "Lib", "-r", "Lib.rhil", "-o", "app.rmod", "--rewrite-hil").Succeeded);
+    }
+
+    // spec: CMP-HIL-001(8), CMP-HIL-006(21)
+    [Theory]
+    [InlineData("2", "console.log('abcd'.substr(1, 2));")]
+    [InlineData("3", "var n = 1; n++; console.log(n);")]
+    [InlineData("4", "function store(a: Uint8Array, i: number) { a[i] = 7; } store(new Uint8Array(1), 1);")]
+    public async Task RewriteHilPublishesWithoutEditingTheSource(string level, string source)
+    {
+        var dir = Directory.CreateTempSubdirectory();
+        try
+        {
+            var path = Path.Combine(dir.FullName, "main.ts");
+            await File.WriteAllTextAsync(path, source);
+            using var error = new StringWriter(CultureInfo.InvariantCulture);
+            var app = CompileToolApplication.CreateDefault(TextWriter.Null, error, dir.FullName);
+            string[] args = ["compile", "main.ts", "--level", level, "--rewrite-hil"];
+            Assert.True(await app.RunAsync([.. args, "--metadata"]) == 0, error.ToString());
+            var output = Path.Combine(dir.FullName, "main.rmod");
+            Assert.False(File.Exists(output));
+            Assert.True(await app.RunAsync(args) == 0, error.ToString());
+            Assert.True(File.Exists(output));
+            Assert.Equal(source, await File.ReadAllTextAsync(path));
+        }
+        finally { dir.Delete(recursive: true); }
     }
 
     // spec: CMP-HIL-001(1)

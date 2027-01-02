@@ -11,6 +11,7 @@ namespace Caldril.TypeScript.Frontend.Hil;
 internal sealed partial class HilProject(TypeScriptProject project)
 {
     internal bool Level4 { get; init; }
+    internal int? RewriteLevel { get; init; }
     internal Dictionary<Op, TypeRef> RestPlaces { get; } = new(ReferenceEqualityComparer.Instance);
 
     // spec: CMP-HIL-007(4). Once all bodies are accepted, a failure is a compiler defect.

@@ -50,6 +50,33 @@ levels 2 to 4: `--level 2`, `3` or `4`, and 4 when none is given. A higher level
 be compiled at its level is refused; the compiler never tries another level or another generator
 ([levels and lowering](../../spec/40-compiler/28-from-the-hil-to-the-vm.html)).
 
+Use `caldril-compile compile main.ts --level 4 --rewrite-hil` to try equivalent HIL for selected refusals.
+The option is off by default. From level 2 it handles same-kind primitive comparisons and direct string calls
+such as `s.substr(1, 2)` as `s.slice(1, 3)`. For local plain objects it can replace property addition and
+deletion with an ordered map shared by the object's aliases. This requires every use to be known, including
+how the program reads and enumerates the keys. From level 3 it can use `let` for a simple `var` when scope and
+initialization permit. At level 4 it can guard a typed-array store against a nonintegral or out-of-range index.
+The compiler checks the resulting HIL at the requested level and reports remaining refusals at their original
+locations. Source files stay unchanged. Use the same flag with `--metadata` to check without writing a module,
+or set `TypeScriptProject.RewriteHil` in the .NET API.
+The [Excluded programs](tests/Caldril.Hil.Run.Tests/Excluded) include runnable examples for
+[level 2](tests/Caldril.Hil.Run.Tests/Excluded/same-kind-equality.ts),
+[level 3](tests/Caldril.Hil.Run.Tests/Excluded/local-var.ts) and
+[level 4](tests/Caldril.Hil.Run.Tests/Excluded/typed-array-store.ts).
+See [computed assignment](tests/Caldril.Hil.Run.Tests/Excluded/computed-assignment.ts) for a runtime key
+checked with `Object.hasOwn` and [dynamic properties](tests/Caldril.Hil.Run.Tests/Excluded/dynamic-properties.ts)
+for deletion and reinsertion through an alias.
+
+The compiler can also preserve declared accessors as calls, widen a result when it knows every caller,
+and check a literal choice of base class or the first iteration of a counted loop on a fresh syntax tree.
+It keeps the original diagnostics if that second TypeScript check fails. Dynamic imports, decorators,
+prototype changes, runtime property hooks and global mutation stay excluded. The flag does not change
+the accepted file formats or regular expression syntax.
+
+Run `dotnet test tests/Caldril.Hil.Tests -c Release --filter FullyQualifiedName~HilAlternatives` to check
+the compiler against the interpreter's examples at every applicable level. Each accepted program runs
+on the linked VM and must print the expected output. Each retained exclusion must still be refused.
+
 The compiler is deliberately batch-only. It has no workspace,
 incremental query graph, runtime host, or monolithic build-and-run CLI.
 
