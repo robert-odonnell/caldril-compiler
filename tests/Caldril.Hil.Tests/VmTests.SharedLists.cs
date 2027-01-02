@@ -155,4 +155,22 @@ public sealed partial class VmTests
     public void AnItemOfAListThatOtherCodeCanShortenIsRefused(string source) =>
         Assert.Contains(AtLevel(4, source + " const other = [1, 2]; const b = other; b.pop(); console.log(b.length); export {};").Diagnostics.Items,
             d => d.Message.Contains("indexed read", StringComparison.Ordinal));
+
+    // A spread copies the list and not its objects.
+    // spec: CMP-HIL-006(12)
+    [Theory]
+    [InlineData("const r = [{ v: 1 }]; const l: { v: number | string }[] = [...r]; for (const x of l) x.v = 's'; console.log(r[0].v);")]
+    [InlineData("const r = [{ v: 1 }]; const l: { v: number | string }[] = []; l.push(...r); for (const x of l) x.v = 's'; console.log(r[0].v);")]
+    public void AWriteThroughACopiedListIsRefused(string source) =>
+        Assert.Contains(AtLevel(3, source).Diagnostics.Items, d => d.Message.Contains("Writing or deleting a field through an incompatible type", StringComparison.Ordinal));
+
+    // spec: CMP-HIL-006(12)
+    [Theory]
+    [InlineData("const r = [{ v: 1 }]; const l: { v: number | string }[] = [...r, { v: 's' }]; console.log(l.map(x => x.v).join());", "1,s\n")]
+    [InlineData("const l: { v: number | string }[] = [...[1, 2].map(n => ({ v: n }))]; l[0].v = 's'; console.log(l.map(x => x.v).join());", "s,2\n")]
+    [InlineData("const l: { v: (n: number, i: number) => string }[] = [1, 2].map(k => ({ v: (n: number) => `${n + k}` })); l[0].v = (n, i) => `${n}+${i}`; console.log(l[0].v(3, 4), l[1].v(3, 4));", "3+4 5\n")]
+    [InlineData("type C = { readonly v: (n: number, i: number) => string }; const r = { v: (n: number) => `${n}` }; const c: C = r; const d: { v: C['v'] } = { v: n => `${n}` }; d.v = (n, i) => `${n}-${i}`; console.log(c.v(1, 2), d.v(1, 2));", "1 1-2\n")]
+    [InlineData("type L = { v: (n: number, k?: number) => string }; const r: L = { v: n => `${n}` }; const l: { v: (n: number) => string } = r; l.v = n => `x${n}`; console.log(r.v(1), l.v(2));", "x1 x2\n")]
+    public async Task ACopyThatStaysRightIsAccepted(string source, string expected) =>
+        await CheckLinkedOutput(ImageOf(AtLevel(3, source + " export {};")), expected);
 }

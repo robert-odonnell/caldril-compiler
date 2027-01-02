@@ -52,6 +52,26 @@ internal sealed partial class HilBuilder
         return Returned(producer, 0) == Ownership.Whole;
     }
 
+    // A spread copies the list and not what is in it: `const rows: Loose[] = [...named]` gives each object a second name.
+    // Only a write that breaks a member of the first type is refused. What could be written and is not stays in.
+    // spec: CMP-HIL-006(12)
+    private void CheckSpread(Node spread, Type? place)
+    {
+        var list = spread.ExpressionSlot!;
+        if (Project is not { IsRuntimeLibrary: false } project || place is null ||
+            checker.GetIterationTypesOfIterable(TypeAt(list), IterationUse.Spread, null).YieldType is not { } item || item == place ||
+            (item.Flags & (TypeFlags.Primitive | TypeFlags.AnyOrUnknown | TypeFlags.Never)) != 0 || !checker.IsTypeAssignableTo(item, place) ||
+            Owned(list) == Ownership.Whole) return;
+        foreach (var arm in ArmsOf(item))
+        {
+            // A member that this arm does not declare is not one that its own code reads.
+            if (shapes.SharedView(arm, place, false) is not (HilShapes.IsWrittenSo, var path) ||
+                path?.Split('.', '[')[0] is { Length: > 0 } member && checker.GetPropertyOfType(arm, member) == null) continue;
+            project.ImplicitViews.Add(new(OpKind.View) { From = T(arm), Name = T(place).Text, Detail = HilShapes.IsWrittenSo, Path = path, Relies = Relies.ViewHolds, At = At(spread) });
+            return;
+        }
+    }
+
     // spec: CMP-HIL-006(12). A shared value keeps its writable type across a call.
     // Results flow out of the function. Arguments flow into it, even when the
     // library only reads the function itself. Use the ordinary view bans at each end.

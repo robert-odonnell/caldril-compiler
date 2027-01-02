@@ -32,7 +32,6 @@ public sealed class FormsLoweringLacksTests
     }
 
     [Theory]
-    [InlineData("class T { then(f: (x: number) => void): void { f(1); } } async function f(): Promise<T> { return new T(); } const t = await f(); console.log(t);", "converting between these source and destination types")]
     [InlineData("function f(key: \"min\" | \"max\"): number { return Math[key](1, 2); } console.log(f(\"min\"),f(\"max\"));", "using this global as a value")]
     public async Task MissingLoweringNamesTheOperation(string source, string operation)
     {

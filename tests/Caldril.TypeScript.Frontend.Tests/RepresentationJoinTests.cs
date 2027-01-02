@@ -91,16 +91,19 @@ public sealed class RepresentationJoinTests
         Assert.Equal(output, run.StandardOutput);
     }
 
+    // spec: TS-VALUE-011(21)
     [Fact]
-    public async Task CopyingAnArrayCannotWidenAWritableCallback()
+    public async Task ACallbackWrittenThroughACopiedArrayStopsUnderTheFirstType()
     {
-        var result = await Toolchain.CompileAsync("""
+        var run = await Toolchain.RunAtLevelAsync(Toolchain.Level3.Value, """
             interface Column { value: (n: number, i: number) => string }
             const rows = [{ value: (n: number) => String(n) }];
             const columns: Column[] = [...rows];
-            """);
-        Assert.False(result.Succeeded);
-        Assert.Contains(result.Diagnostics.Items, d => d.Message.Contains("where it can be written", StringComparison.Ordinal));
+            for (const c of columns) c.value = (n, i) => `${n}-${i}`;
+            console.log(columns[0].value(1, 2)); console.log(rows[0].value(3));
+            """, expectedTrap: "TypeMismatch");
+        Assert.Equal("1-2\n", run.StandardOutput.ReplaceLineEndings("\n"));
+        Assert.Contains("expected Function", run.StandardError, StringComparison.Ordinal);
     }
 
     [Fact]

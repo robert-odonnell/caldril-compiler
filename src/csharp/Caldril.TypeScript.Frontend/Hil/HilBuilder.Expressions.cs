@@ -812,10 +812,13 @@ internal sealed partial class HilBuilder
     {
         List<Part> parts = [];
         foreach (var (element, at) in elements.Select(static (element, at) => (element, at)))
+        {
+            if (element.Kind == Kind.SpreadElement) CheckSpread(element, place is null ? ContextOf(element) : place(at));
             parts.Add(element.Kind == Kind.OmittedExpression ? new(PartKind.Hole, null, Operand.Undefined) : element.Kind == Kind.SpreadElement ? new(PartKind.Spread, null, elements.Skip(at + 1).All(IsSilentPart) ? Value(element.ExpressionSlot!)
                     // Its items are taken now, before what comes after it runs.
                     : Emit(new Op(OpKind.Items) { Operands = [Value(element.ExpressionSlot!)], Name = "all now", Relies = Relies.DeclaredMember, At = At(element) }, SnapshotType(element.ExpressionSlot!)))
                 : new(PartKind.Item, null, Placed(element, Value(element), place is null ? ContextOf(element) : place(at))));
+        }
         return parts;
     }
 

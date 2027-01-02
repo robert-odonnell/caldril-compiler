@@ -54,6 +54,15 @@ internal sealed partial class ProfileResults(Checker checker, int level, Func<Sy
                 rule(source, "Delegating with yield* to an async iterator that yields promises",
                     "Await the value before next() returns it.", Refusals.IteratorProtocol);
                 break;
+            // spec: CMP-HIL-006(14). The promise of an async function adopts what the function returns, and an async generator
+            // waits for what it yields, whatever its type says.
+            case Kind.ReturnStatement or Kind.YieldExpression when node.AsteriskTokenSlot == null && node.ExpressionSlot is { } settled &&
+                FindAncestor(node.Parent, IsFunctionLikeDeclaration) is { } function && HasSyntacticModifier(function, ModifierFlags.Async):
+                CheckAdoption("from an async function", settled, At(settled));
+                break;
+            case Kind.ArrowFunction when HasSyntacticModifier(node, ModifierFlags.Async) && node.BodySlot is { } body && body.Kind != Kind.Block:
+                CheckAdoption("from an async function", body, At(body));
+                break;
             case Kind.CallExpression:
                 Call(node);
                 break;
@@ -227,7 +236,7 @@ internal sealed partial class ProfileResults(Checker checker, int level, Func<Sy
             checker.GetTypeOfPropertyOfType(At(call), "promise") is { } task &&
             checker.GetPromisedTypeOfPromise(task) is { } result)
         {
-            CheckAdoption(name, call, result);
+            CheckAdoption($"to Promise.{name}", call, result);
             return;
         }
         if (name is "resolve" or "all" or "allSettled" or "race" or "any" && args is [var first, ..] &&
@@ -352,16 +361,16 @@ internal sealed partial class ProfileResults(Checker checker, int level, Func<Sy
         var type = At(input);
         var item = operation == "resolve" ? type :
             checker.GetIterationTypesOfIterable(type, IterationUse.Spread, null).YieldType;
-        if (item != null) CheckAdoption(operation, input, item);
+        if (item != null) CheckAdoption($"to Promise.{operation}", input, item);
     }
 
-    private void CheckAdoption(string operation, Node input, Type item)
+    private void CheckAdoption(string way, Node input, Type item)
     {
         foreach (var arm in Arms(item))
         {
             if ((arm.Flags & TypeFlags.Object) == 0 || !checker.IsThenableType(arm) ||
                 checker.ImplementsPromiseLike(arm)) continue;
-            rule(input, $"Passing a thenable without the PromiseLike signature to Promise.{operation}",
+            rule(input, $"Passing a thenable without the PromiseLike signature {way}",
                 "Implement PromiseLike<T> with both callbacks or wrap the operation in a Promise.", Refusals.PromiseAdoption);
             return;
         }
