@@ -21,7 +21,7 @@ using Caldril.TypeScript.Frontend.Syntax.Generated;
 var expected = Array.IndexOf(args, "--errors") is >= 0 and var errorsAt ? new Expected(args[errorsAt + 1]) : null;
 if (expected is not null) args = [.. args[..Array.IndexOf(args, "--errors")], .. args[(Array.IndexOf(args, "--errors") + 2)..]];
 var outPath = args is [.., "--out", var path] ? path : "";
-if (args is not (["tree", _] or ["touched", _, _, "--out", _]) && (outPath.Length == 0 || args.Length < 3))
+if (args is not (["tree", _] or ["touched", _, _, "--out", _] or ["shares", _, .., "--out", _]) && (outPath.Length == 0 || args.Length < 3))
 {
     Console.Error.WriteLine("productions <name>=<file with a path on each line, or directory of TypeScript's cases>... --out <file>");
     return 2;
@@ -70,6 +70,14 @@ if (args is ["touched", var stepsPath, var among, ..])
     touched.Save(outPath);
     Console.WriteLine($"{touched.Summary}, {failures.Count} failed, {clock.Elapsed.TotalSeconds:F0} s");
     foreach (var failure in failures.Take(10)) Console.WriteLine("    ! " + failure);
+    return 0;
+}
+// shares <touched>... --out <file>: what each level refuses of each form of the grammar, over what `touched` wrote.
+if (args is ["shares", ..])
+{
+    var shares = new Shares(grammar);
+    foreach (var one in args[1..^2]) shares.Add(one);
+    File.WriteAllText(outPath, shares.Text());
     return 0;
 }
 var sets = new List<object>();
