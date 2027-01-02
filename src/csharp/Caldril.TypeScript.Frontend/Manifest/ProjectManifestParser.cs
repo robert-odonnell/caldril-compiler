@@ -19,6 +19,10 @@ public static class ProjectManifestParser
         ICompilerFileSystem? fileSystem = null) =>
         ParseCore(manifestPath, text, diagnostics, fileSystem, analysis: false);
 
+    public static ProjectManifest? Parse(string manifestPath, string text, DiagnosticBag diagnostics,
+        ICompilerFileSystem? fileSystem, bool rewriteHil) =>
+        ParseCore(manifestPath, text, diagnostics, fileSystem, analysis: false, rewriteHil);
+
     // Analysis may include declarations and non-.ts source formats. Return
     // only the ordered paths, never a manifest usable by the driver.
     public static ImmutableArray<string> ParseTypeScriptAnalysisSources(
@@ -39,7 +43,7 @@ public static class ProjectManifestParser
         path.EndsWith(".mts", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".cts", StringComparison.OrdinalIgnoreCase);
 
     private static ProjectManifest? ParseCore(string manifestPath, string text, DiagnosticBag diagnostics,
-        ICompilerFileSystem? fileSystem, bool analysis)
+        ICompilerFileSystem? fileSystem, bool analysis, bool rewriteHil = false)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(manifestPath);
         ArgumentNullException.ThrowIfNull(text);
@@ -174,6 +178,7 @@ public static class ProjectManifestParser
                 if (!IsTypeScriptAnalysisSource(files[file]))
                     Report(diagnostics, manifestPath, lines, fileLines[file], $"Expected a TypeScript source or declaration file, got '{files[file]}'.");
             }
+            else if (rewriteHil && files[file].EndsWith(".tsx", StringComparison.OrdinalIgnoreCase)) continue;
             else if (!files[file].EndsWith(".ts", StringComparison.OrdinalIgnoreCase) || files[file].EndsWith(".d.ts", StringComparison.OrdinalIgnoreCase))
                 Report(diagnostics, manifestPath, lines, fileLines[file], $"A project lists only '.ts' source files, not '{files[file]}'.");
         }

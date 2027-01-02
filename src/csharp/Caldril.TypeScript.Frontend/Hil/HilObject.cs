@@ -306,7 +306,7 @@ internal static partial class HilObject
             var scopes = List(() => new ModuleDeclarationScope(Name(), Name()));
             var paths = new HashSet<string>(StringComparer.Ordinal);
             foreach (var scope in scopes)
-                if (!paths.Add(scope.Name) || !scope.Name.EndsWith(".ts", StringComparison.OrdinalIgnoreCase) ||
+                if (!paths.Add(scope.Name) || Path.GetExtension(scope.Name).ToLowerInvariant() is not (".ts" or ".tsx") ||
                     scope.Name.Contains('\\') || scope.Name.Split('/').Any(part => part is "" or "." or "..")) throw Bad();
             return scopes;
         }

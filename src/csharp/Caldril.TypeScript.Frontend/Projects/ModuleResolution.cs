@@ -137,17 +137,25 @@ internal static class ModuleResolution
         var target = path.TrimEnd('/');
         if (target.Length == path.Length && target.Length != 0)
         {
-            if (target.EndsWith(".ts", StringComparison.OrdinalIgnoreCase))
+            if (target.EndsWith(".ts", StringComparison.OrdinalIgnoreCase) ||
+                target.EndsWith(".tsx", StringComparison.OrdinalIgnoreCase))
             {
                 if (!target.EndsWith(".d.ts", StringComparison.OrdinalIgnoreCase))
                     yield return target;
                 yield break;
             }
             if (target.EndsWith(".js", StringComparison.Ordinal))
+            {
                 yield return target[..^3] + ".ts";
+                yield return target[..^3] + ".tsx";
+            }
+            if (target.EndsWith(".jsx", StringComparison.Ordinal))
+                yield return target[..^4] + ".tsx";
             yield return target + ".ts";
+            yield return target + ".tsx";
         }
         yield return target.Length == 0 ? "index.ts" : target + "/index.ts";
+        yield return target.Length == 0 ? "index.tsx" : target + "/index.tsx";
     }
 
     internal static string RelativeSpecifier(string from, string to)

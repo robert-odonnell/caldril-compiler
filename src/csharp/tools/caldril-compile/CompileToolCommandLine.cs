@@ -51,7 +51,7 @@ public static class CompileToolCommandLine
             "link" => ParseLink(arguments, baseDirectory),
             "fix" => ParseFix(arguments, baseDirectory),
             // spec: CMP-DRIVER-004(1). An input path can stand in for the compile verb.
-            string path when !path.StartsWith('-') && Path.GetExtension(path).ToLowerInvariant() is ".ts" or ".rproj" =>
+            string path when !path.StartsWith('-') && Path.GetExtension(path).ToLowerInvariant() is ".ts" or ".tsx" or ".rproj" =>
                 ParseCompile(["compile", .. arguments], baseDirectory),
             _ => CompileToolCommandLineResult.Failure(
                 $"Unknown command or option '{arguments[0]}'.")
@@ -101,7 +101,7 @@ public static class CompileToolCommandLine
                 "'compile' requires exactly one .ts or .rproj input.");
         }
 
-        if (!TryCreateInput(parsed.Positionals[0], currentDirectory, out var input, out var error))
+        if (!TryCreateInput(parsed.Positionals[0], currentDirectory, parsed.RewriteHil, out var input, out var error))
             return CompileToolCommandLineResult.Failure(error);
         if (!TryResolveReferences(parsed.References, currentDirectory, out var references, out error))
             return CompileToolCommandLineResult.Failure(error);
@@ -446,6 +446,7 @@ public static class CompileToolCommandLine
     private static bool TryCreateInput(
         string path,
         string currentDirectory,
+        bool rewriteHil,
         out CompilerInput input,
         out string error)
     {
@@ -457,6 +458,7 @@ public static class CompileToolCommandLine
         input = extension switch
         {
             ".ts" => new CompilerInput.SourceFile(fullPath),
+            ".tsx" when rewriteHil => new CompilerInput.SourceFile(fullPath),
             ".rproj" => new CompilerInput.ProjectFile(fullPath),
             _ => null!
         };

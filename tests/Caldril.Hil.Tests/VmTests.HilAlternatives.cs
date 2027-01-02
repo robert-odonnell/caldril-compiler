@@ -49,7 +49,7 @@ public sealed partial class VmTests
         {
             var rule = ExcludedPrograms.Rule(name);
             // Annex B covers both the legacy regexp and catch redeclaration.
-            var retain = Path.GetExtension(name) is ".cjs" or ".tsx" || name == "legacy-syntax.ts" ||
+            var retain = Path.GetExtension(name) == ".cjs" || name is "legacy-syntax.ts" or "jsx.tsx" ||
                 rule.Name is "unsupported regular expression" or "changing a prototype" or
                     "members made by code" or "changing a global" or "`import()`" or "a decorator";
             if (retain == rewrite) continue;
@@ -68,7 +68,7 @@ public sealed partial class VmTests
         return TypeScriptCompiler.CompileHil(project, level, HilTests.Library.Value, TestContext.Current.CancellationToken);
     }
 
-    // spec: CMP-HIL-001(2,8), CMP-HIL-006(21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,40,41,42,43,45,46,47,48,49). An unsupported use,
+    // spec: CMP-HIL-001(2,8), CMP-HIL-006(21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,39,40,41,42,43,45,46,47,48,49,50). An unsupported use,
     // trap or different output fails its program-and-level row.
     [Theory, MemberData(nameof(ExcludedLevels))]
     public async Task HilAlternativesMatchExcludedPrograms(string name, int level)
@@ -90,8 +90,10 @@ public sealed partial class VmTests
         var result = CompileExcluded(name, level);
         Assert.Null(result.Image);
         Assert.Null(result.Library);
-        if (Path.GetExtension(name) is ".cjs" or ".tsx")
+        if (Path.GetExtension(name) == ".cjs")
             Assert.Contains(result.Diagnostics.Items, d => d.Code == DiagnosticCode.InputReadFailed);
+        else if (name == "jsx.tsx")
+            Assert.Contains(result.Diagnostics.Items, d => d.ExternalCode == "TS7026");
         else
         {
             var rule = ExcludedPrograms.Rule(name);

@@ -80,6 +80,7 @@ public static partial class TypeScriptCompiler
         for (var i = 0; i < sources.Length; i++)
         {
             var path = sources[i].Path;
+            if (project.RewriteHil && level >= 2 && path.EndsWith(".tsx", StringComparison.OrdinalIgnoreCase)) continue;
             if (path.EndsWith(".ts", StringComparison.OrdinalIgnoreCase) && !Ast.AstBuilder.IsDeclarationFileName(path) &&
                 !path.EndsWith(".d.ts", StringComparison.OrdinalIgnoreCase)) continue;
             return new(null, DiagnosticSnapshot.FromError(DiagnosticCode.InputReadFailed, new(new SourceId(i + 1), 0, 0),
@@ -216,6 +217,11 @@ public static partial class TypeScriptCompiler
                 if (op.Kind == OpKind.Unsupported)
                     uses.Add(Diagnostic.Error(DiagnosticCode.HirLoweringError, Span(op.At),
                         MissingFeature.Explain(op.Name ?? "this expression", op)).Unavailable());
+                // spec: CMP-HIL-006(50). Level four has its own JSX ban.
+                // Earlier levels also require every element to become a call.
+                if (op.Kind == OpKind.Element && level < 4 && project.RewriteHil)
+                    uses.Add(Diagnostic.Error(DiagnosticCode.TypeCheckError, Span(op.At),
+                        "JSX requires a known classic factory and compatible arguments.").AtLevel());
                 foreach (var ban in Bans.Refusals(op, level))
                 {
                     // The same pattern may also use Annex B syntax.

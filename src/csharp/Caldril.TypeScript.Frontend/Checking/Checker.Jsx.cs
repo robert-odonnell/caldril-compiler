@@ -33,7 +33,7 @@ internal sealed partial class Checker
 
     // Namespaced names are always intrinsic. A dotted tag, even <ui.Button>,
     // always resolves the left operand as a value in lexical scope.
-    private static bool IsIntrinsicJsxTag(Node node) =>
+    internal static bool IsIntrinsicJsxTag(Node node) =>
         node.Kind is Kind.Identifier or Kind.JsxNamespacedName && node.Parent is { Kind: Kind.JsxOpeningElement or Kind.JsxSelfClosingElement or Kind.JsxClosingElement } parent &&
         parent.Expression() == node && (node.Text is [>= 'a' and <= 'z', ..] || node.Text.Contains('-') || node.Text.Contains(':'));
 

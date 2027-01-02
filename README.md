@@ -86,6 +86,12 @@ writes and the results of spreads. Another reference to the same object always s
 An inferred private copy may reach a declared return type through local constants. The compiler checks
 hidden fields against that return type and keeps nested references shared. A caller-side assertion still
 needs its own proof.
+With `--rewrite-hil`, a program or project can include `.tsx` files using a known classic JSX factory.
+For example, `/** @jsxRuntime classic */` and `/** @jsx h */` select a local function named `h`.
+Use typed parameters and a scalar result. Declare intrinsic tags in `h.JSX.IntrinsicElements`.
+The compiler checks the tag, attributes and children against the actual factory before emitting a call.
+An element with no attributes passes `null`. Automatic runtimes and unproved calls remain excluded.
+
 The compiler checks the resulting HIL at the requested level and reports remaining refusals at their original
 locations. Source files stay unchanged. Use the same flag with `--metadata` to check without writing a module,
 or set `TypeScriptProject.RewriteHil` in the .NET API.

@@ -91,6 +91,10 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 body.AddRange(expanded);
             }
         }
+        foreach (var module in own.Modules)
+            if (module.Jsx is { Source: null } &&
+                !module.Functions.Any(f => Program.Walk(f.Body).Any(op => op.Kind == OpKind.Element)))
+                module.Jsx = null;
         if (replacements is { Count: > 0 }) recording!.Replace(replacements);
         if (recording != null)
             foreach (var helper in plans.Values.SelectMany(plan => plan.helpers))
@@ -197,12 +201,14 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
             if (!changes.ContainsKey(op)) TryResult(op);
             if (op.Kind is OpKind.ReadAt or OpKind.Claim && !changes.ContainsKey(op))
                 (observationCandidates ??= []).Add(op);
+            if (op.Kind == OpKind.Element) (elements ??= []).Add(op);
         }
         PropertyMaps();
         RecordInputs();
         foreach (var op in looseComparisons)
             if (!changes.ContainsKey(op)) LooseComparison(op, Initial(op.Operands[0]), Initial(op.Operands[1]));
         KeyLoops();
+        if (elements != null) ClassicElements(elements);
         ObservedValues();
     }
 

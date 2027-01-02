@@ -136,7 +136,7 @@ public sealed partial class CompileToolApplication
         CancellationToken cancellationToken)
     {
         var (manifest, failed) = command.Request.Input is CompilerInput.ProjectFile project
-            ? await ReadTypeScriptProjectAsync(project.Path, cancellationToken, diagnostics?.Rows).ConfigureAwait(false) : default;
+            ? await ReadTypeScriptProjectAsync(project.Path, cancellationToken, diagnostics?.Rows, command.RewriteHil).ConfigureAwait(false) : default;
         if (failed)
         {
             if (command.Request.Options.MetadataOnly)
@@ -147,7 +147,7 @@ public sealed partial class CompileToolApplication
     }
 
     private async Task<(ProjectManifest? Manifest, bool Failed)> ReadTypeScriptProjectAsync(
-        string projectPath, CancellationToken cancellationToken, List<PartDiagnostic>? published = null)
+        string projectPath, CancellationToken cancellationToken, List<PartDiagnostic>? published = null, bool rewriteHil = false)
     {
         var path = Path.GetFullPath(projectPath, currentDirectory);
         var diagnostics = new DiagnosticBag();
@@ -158,7 +158,7 @@ public sealed partial class CompileToolApplication
                 throw new FileNotFoundException("it does not exist.");
             var text = await Files.ReadAllTextAsync(path, cancellationToken).ConfigureAwait(false);
             document = new SourceDocument(ProjectManifestParser.ManifestSource, path, SourceText.From(text));
-            if (ProjectManifestParser.Parse(path, text, diagnostics, Files) is { } manifest)
+            if (ProjectManifestParser.Parse(path, text, diagnostics, Files, rewriteHil) is { } manifest)
                 return (manifest, false);
         }
         catch (Exception readError) when (readError is IOException or UnauthorizedAccessException)
@@ -507,6 +507,7 @@ public sealed partial class CompileToolApplication
                                     total (default {{TypeScriptCompiler.DefaultAllocationLimit}}, 1 GiB). unlimited lifts the budget.
               --level 2|3|4         Select the TypeScript level (default 4).
               --rewrite-hil         Replace excluded operations with proven equivalents in HIL. Leave source files unchanged.
+                                    Accept .tsx for classic JSX with a known factory and checked arguments.
                                     HIL reads and builds libraries and checks import signatures.
                                     Unsupported exports are refused. HIL never falls back.
                                     --metadata checks the selected level without emitting.

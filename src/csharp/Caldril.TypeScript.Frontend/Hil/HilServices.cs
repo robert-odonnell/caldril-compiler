@@ -56,6 +56,7 @@ internal sealed partial class HilProject
         void Visit(Node node)
         {
             RuntimeHelpers.EnsureSufficientExecutionStack();
+            if (Checker.IsIntrinsicJsxTag(node)) return;
             // spec: CMP-TOKEN-002(1,2). A token never occupies a parameter,
             // field or local. Check the annotation even when the binding
             // is unused and no service slot would reach the linked image.

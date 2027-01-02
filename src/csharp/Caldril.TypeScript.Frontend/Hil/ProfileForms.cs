@@ -88,6 +88,8 @@ internal sealed partial class HilProject
         void Visit(Node node)
         {
             RuntimeHelpers.EnsureSufficientExecutionStack();
+            // An intrinsic JSX tag contributes a string, never a lexical read.
+            if (Checker.IsIntrinsicJsxTag(node)) return;
             CheckMemberName(node);
             if (node.Kind == Kind.CallExpression && checker.GetResolvedSignatureAt(node)?.Declaration is { } target)
             {

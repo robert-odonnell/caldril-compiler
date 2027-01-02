@@ -1013,10 +1013,10 @@ internal sealed partial class HilBuilder
         var made = MadeOfJsx(node);
         var (maker, from) = made.Source is null ? Maker(made.Factory, node) : default;
         if (tag is null && made.Source is null) target = new Target.Value(Maker(made.Fragment, node).Value);
-        if (tag is not null && (tag.Kind != Kind.Identifier || char.IsUpper(name[0])))
+        if (tag is not null && !Checker.IsIntrinsicJsxTag(tag))
         {
-            var component = tag.Kind == Kind.JsxNamespacedName ? null : Value(tag);
-            target = component is Operand.Code c ? new Target.One(c.Function) : component is null ? null : new Target.Value(component);
+            var component = Value(tag);
+            target = component is Operand.Code c ? new Target.One(c.Function) : new Target.Value(component);
         }
         foreach (var attribute in attributes)
             if (attribute.Kind == Kind.JsxSpreadAttribute)

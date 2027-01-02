@@ -28,6 +28,10 @@ public sealed class HilDriverTests
             CompileToolCommandLine.Parse(args, AppContext.BaseDirectory);
         Assert.True(Parse("compile", "main.ts").Command is CompileCommand { RewriteHil: false });
         Assert.True(Parse("main.ts", "--rewrite-hil").Command is CompileCommand { RewriteHil: true });
+        Assert.True(Parse("main.tsx", "--rewrite-hil").Command is CompileCommand { RewriteHil: true });
+        Assert.True(Parse("compile", "main.tsx", "--rewrite-hil").Command is CompileCommand { RewriteHil: true });
+        Assert.False(Parse("compile", "main.tsx").Succeeded);
+        Assert.False(Parse("compile", "main.jsx", "--rewrite-hil").Succeeded);
         Assert.False(Parse("compile", "main.ts", "--rewrite-hil", "--rewrite-hil").Succeeded);
         Assert.False(Parse("fix", "main.ts", "--rewrite-hil").Succeeded);
         Assert.False(Parse("link", "--host", "Lib", "-r", "Lib.rhil", "-o", "app.rmod", "--rewrite-hil").Succeeded);
@@ -56,6 +60,34 @@ public sealed class HilDriverTests
             Assert.Equal(source, await File.ReadAllTextAsync(path));
         }
         finally { dir.Delete(recursive: true); }
+    }
+
+    // spec: CMP-HIL-001(8), CMP-HIL-006(50)
+    [Fact]
+    public async Task RewriteHilChecksTsxProjectsAndSingleFiles()
+    {
+        using var dir = new Vm.VmProgram.TemporaryDirectory();
+        const string source = """
+            /** @jsxRuntime classic */
+            /** @jsx h */
+            declare namespace h {namespace JSX {type Element=string; interface IntrinsicElements {card:{id:string}}}}
+            function h(tag:string,p:{id:string}) {return tag + p.id;}
+            console.log(<card id="7" />);
+            """;
+        await File.WriteAllTextAsync(Path.Combine(dir.Path, "card.tsx"), source);
+        await File.WriteAllTextAsync(Path.Combine(dir.Path, "app.rproj"),
+            "module: App\nlanguage: typescript\nmain: card.tsx\nfiles:\n  card.tsx\n");
+        using var error = new StringWriter(CultureInfo.InvariantCulture);
+        var app = CompileToolApplication.CreateDefault(TextWriter.Null, error, dir.Path);
+        Assert.NotEqual(0, await app.RunAsync(["compile", "app.rproj"]));
+        Assert.False(File.Exists(Path.Combine(dir.Path, "app.rmod")));
+        Assert.True(await app.RunAsync(["compile", "app.rproj", "--metadata", "--rewrite-hil"]) == 0, error.ToString());
+        Assert.False(File.Exists(Path.Combine(dir.Path, "app.rmod")));
+        Assert.True(await app.RunAsync(["app.rproj", "--rewrite-hil"]) == 0, error.ToString());
+        Assert.True(File.Exists(Path.Combine(dir.Path, "app.rmod")));
+        Assert.True(await app.RunAsync(["card.tsx", "--rewrite-hil"]) == 0, error.ToString());
+        Assert.True(File.Exists(Path.Combine(dir.Path, "card.rmod")));
+        Assert.Equal(source, await File.ReadAllTextAsync(Path.Combine(dir.Path, "card.tsx")));
     }
 
     // spec: CMP-HIL-001(1)
