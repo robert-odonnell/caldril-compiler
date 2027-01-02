@@ -550,7 +550,15 @@ public sealed partial class ProgramLowering
                 return;
             }
             var place = StorageOf(op);
-            if (!place.IsNullable || RequiresItem(op) || op.Relies.HasFlag(Relies.Unchanged))
+            var required = RequiresItem(op);
+            // spec: CMP-HIL-005(1,3). Preserve absence through the
+            // binding as well as the read in the Items region.
+            if (!required && op.Relies == Relies.InRange && !op.Result!.Type.IsOpen)
+            {
+                localValues.Add(op.Result);
+                if (!place.IsNullable) place = place.IsReference ? place.OrNull() : Any;
+            }
+            if (!place.IsNullable || required || op.Relies.HasFlag(Relies.Unchanged))
             {
                 body.Add(IrCode.If(Not(within), new IrStatement.Trap(TrapCode.InvalidArray, $"{here}: InRange")));
                 Gives(op, read);

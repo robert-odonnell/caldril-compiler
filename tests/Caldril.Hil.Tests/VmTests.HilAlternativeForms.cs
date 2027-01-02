@@ -365,6 +365,95 @@ public sealed partial class VmTests
     public async Task HilAlternativesNewDestructuringKeepsBindingsInScope(string source, string expected) =>
         await CheckRewrite(4, source, expected);
 
+    // spec: CMP-HIL-003(4), CMP-HIL-006(44)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesMissingBindingsAtEveryLevel(int level)
+    {
+        const string source = """
+            function f(xs: string[]): boolean { const [flag] = xs; return flag === "true"; }
+            function second(input: string) { const [, flag] = input.split(";"); return !flag || flag === "undefined"; }
+            function numberFlag(xs: number[]) { const [, y] = xs; return y === 1; }
+            console.log(f([]), f(["true"]), f(["false"]));
+            console.log(second("a"), second("a;undefined"), second("a;b"), numberFlag([]), numberFlag([0, 1]));
+            """;
+        const string expected = "false true false\ntrue true false false true\n";
+        await CheckLinkedOutput(ImageOf(AtLevel(level, source)), expected);
+        const string branch = """
+            function option(input: string) {
+                const [, value] = input.split("-");
+                console.log(value === "undefined" ? undefined : value);
+            }
+            option("a"); option("a-undefined"); option("a-yes");
+            """;
+        var recording = new HilRecording();
+        var image = ImageOf(Rewritten(level, source + "\n" + branch, recording));
+        var ops = recording.Program!.Modules[^1].Functions.SelectMany(f => Program.Walk(f.Body));
+        Assert.Empty(ops.SelectMany(op => Bans.Refusals(op, level)));
+        await CheckLinkedOutput(image, expected + "undefined\nundefined\nyes\n");
+    }
+
+    // spec: CMP-HIL-005(1,3), CMP-HIL-006(44)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesMissingBindingObservedByConsole(int level)
+    {
+        const string source = """
+            function show(xs: string[]) {
+                const [first, second] = xs;
+                console.log(first, second === "skip" ? undefined : second);
+            }
+            show([]); show(["a"]); show(["b", "skip"]); show(["c", "kept"]);
+            """;
+        const string expected = "undefined undefined\na undefined\nb undefined\nc kept\n";
+        var original = AtLevel(level, source);
+        if (level < 4) await CheckLinkedOutput(ImageOf(original), expected);
+        else Assert.Null(original.Image);
+        await CheckLinkedOutput(ImageOf(Rewritten(level, source)), expected);
+    }
+
+    // spec: CMP-HIL-005(1,3), CMP-HIL-006(44)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesRequiredBindingsStillNeedAnItem(int level)
+    {
+        const string source = """
+            function f(xs: string[]) { const [flag] = xs; return flag.toUpperCase(); }
+            console.log(f([]));
+            """;
+        foreach (var result in new[] { AtLevel(level, source), Rewritten(level, source) })
+        {
+            if (level == 4) Assert.Null(result.Image);
+            else await CheckLinkedOutput(ImageOf(result), "", expectedTrap: "InvalidArray");
+        }
+    }
+
+    // spec: CMP-HIL-006(43)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesFreshAssignedKeys(int level)
+    {
+        const string source = """
+            const base = { a: 1 };
+            const alias = Object.assign({ b: 2 }, base);
+            for (const k in alias) console.log(k);
+            const data = { z: 4, 2: 8 };
+            const more = Object.assign({ "5": 1, first: 1 }, data);
+            const other = more;
+            for (const k in other) console.log(k);
+            for (const k in Object.assign({ a: 3, b: 4 }, { a: 1, c: 2 })) console.log(k);
+            """;
+        await CheckRewrite(level, source, "b\na\n2\n5\nfirst\nz\na\nb\nc\n");
+    }
+
     // spec: CMP-HIL-006(46,47)
     [Fact]
     public async Task HilAlternativesNewPrivateEnumerationsUseActualKeys()

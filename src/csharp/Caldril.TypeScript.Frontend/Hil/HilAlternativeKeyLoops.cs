@@ -55,6 +55,28 @@ internal sealed partial class HilAlternatives
     private static bool OrdinaryKeys(Operand source) => source.TypeOf.Only(Kinds.Object | Kinds.Array) &&
         ShapeArms(source.TypeOf) is { Length: > 0 } arms && arms.All(t => t is View or Sequence);
 
+    private static readonly TypeRef PresentObject = new("object", Kinds.Object) { Shape = new(() => Ty.Object) };
+
+    // spec: CMP-HIL-006(43). A fresh Object.assign target stays an
+    // ordinary object even when the result is an opaque intersection.
+    // Prove the target and each source, including the absence of a
+    // __proto__ assignment. Keep the call and use its actual keys.
+    private bool AssignedKeys(Operand source)
+    {
+        var remaining = definitions.Count;
+        while (remaining-- > 0 && source is Operand.Named local && Private(local.Variable) &&
+            definitions.GetValueOrDefault(source) is
+                { Kind: OpKind.Store, Operands: [var input], Relies: Relies.None, Detail: null })
+            source = input;
+        return definitions.GetValueOrDefault(source) is
+            { Kind: OpKind.Call, Target: Target.Library { Name: "Object.assign" }, Detail: "fresh assignment",
+                IsOpen: false, Relies: Relies.FixedGlobal, Parts: [{ Value: Operand.Temp target }, _, ..] } call &&
+            Direct(call) && definitions.TryGetValue(target, out var made) && Literal(made) &&
+            call.Parts.All(p => p.Kind == PartKind.Item && ShapeArms(p.Value.TypeOf) is
+                [View { Tail.Kind: TailKind.Exact, ClassName: null } view] && view.Ordered.All(m =>
+                    m is { Kind: MemberKind.Data, Key.Kind: KeyKind.Text, Key.Name: not "__proto__" }));
+    }
+
     // The input has already been evaluated once. Take the key snapshot
     // before entering the loop and skip keys removed before their turn.
     private void KeyLoops()
@@ -63,9 +85,16 @@ internal sealed partial class HilAlternatives
         {
             if (changes.ContainsKey(loop)) continue;
             var source = loop.Operands[0];
-            if (!OrdinaryKeys(source)) continue;
+            List<Op> steps = [];
+            if (!OrdinaryKeys(source))
+            {
+                if (!AssignedKeys(source)) continue;
+                var record = Temp(PresentObject);
+                steps.Add(new(OpKind.Narrow) { Operands = [source], From = source.TypeOf, Result = record, At = loop.At });
+                source = record;
+            }
             var keys = Temp(Strings);
-            changes.Add(loop, [ObjectCall("keys", source, keys, loop.At), EachKey(loop, keys)]);
+            changes.Add(loop, [.. steps, ObjectCall("keys", source, keys, loop.At), EachKey(loop, keys)]);
             var present = Temp(TypeRef.Boolean);
             GuardTurn(changes, loop, new(OpKind.Call)
             {

@@ -224,11 +224,28 @@ public sealed partial class ProgramLowering
         private bool RequiresItem(Op read)
         {
             if (!read.Relies.HasFlag(Relies.InRange)) return false;
-            if (read.Result is not { Type.IsOpen: true } item || owner.Consumers(function, item) is not
+            if (read.Result is not { } item ||
+                !item.Type.IsOpen && (read is not { At.Form: "BindingElement", Relies: Relies.InRange, From: null } ||
+                    !item.Type.Only(Kinds.Primitive)) ||
+                owner.Consumers(function, item) is not
                 [{ Kind: OpKind.Store, Variable: { Changes: false } copy }] || !Snapshot(copy)) return true;
             var value = new Operand.Named(copy);
             foreach (var use in owner.Consumers(function, value))
             {
+                // spec: CMP-HIL-005(1,3). A pattern can pass a missing
+                // item straight to an observer, or to an optional arm of a
+                // conditional. A single use requiring the item keeps the trap.
+                if (!item.Type.IsOpen)
+                {
+                    if (use.Kind is OpKind.Same or OpKind.TypeOf or OpKind.Truth or OpKind.Absent or OpKind.Missing ||
+                        use is { Target: Target.Library { Name: "Console.log" }, Relies: Relies.FixedGlobal } &&
+                            use.Parts.All(p => p.Kind == PartKind.Item)) continue;
+                    if (use.Kind == OpKind.Give && owner.StepsOf(function).Any(branch =>
+                        branch is { Kind: OpKind.If, Result.Type: { } join } &&
+                        join.Only(Kinds.Primitive) && join.May(Kinds.Undefined) && item.Type.Only(join.Kinds) &&
+                        branch.Regions.Any(region => region.Body is [.., var last] && last == use))) continue;
+                    return true;
+                }
                 if (use.Kind == OpKind.Return && (optionalResult || function.Result.Kinds.HasFlag(Kinds.Undefined)))
                     continue;
                 if (use.Kind is OpKind.Store or OpKind.Return || use.Target is Target.One ||

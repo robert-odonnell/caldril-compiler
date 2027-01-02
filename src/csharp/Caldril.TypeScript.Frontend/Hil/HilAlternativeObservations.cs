@@ -91,8 +91,11 @@ internal sealed partial class HilAlternatives
         foreach (var op in observationCandidates)
         {
             CompilationBudget.Checkpoint();
+            // The presence check is a trap at levels 2 and 3 and a refusal
+            // at level 4. The same observers can accept absence at all three.
             if (op is not { Result: { } result, IsOpen: false, Held: null } ||
-                changes.ContainsKey(op) || observed.ContainsKey(op) || !Bans.Refusals(op, level).Any()) continue;
+                changes.ContainsKey(op) || observed.ContainsKey(op) ||
+                op.Kind != OpKind.ReadAt && !Bans.Refusals(op, level).Any()) continue;
             Dictionary<Op, Op[]> proposed = [];
             Operand saved;
             switch (op)

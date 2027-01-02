@@ -56,14 +56,16 @@ nullable unions and reference identity. For example, `"01"` compares equal to th
 the string `"1"`. It can also turn direct string calls such as `s.substr(1, 2)` into `s.slice(1, 3)`.
 
 For ordinary records, dictionaries and arrays, `for…in` can iterate a snapshot of the keys, skipping keys
-removed before their turn. A local plain object with property additions or deletions can use an ordered map
+removed before their turn. This includes a fresh `Object.assign` result when the target and sources
+establish an ordinary object. A local plain object with property additions or deletions can use an ordered map
 shared by its aliases when every use is known. If a key can be an array index, the snapshot orders
 indices numerically before the other names, including keys added through another alias.
 From level 3 the compiler can replace local `var` declarations with `let`, keeping a single binding
 when closures share a loop variable.
-At level 4 it can guard a typed-array store against a nonintegral or out-of-range index.
-It can also preserve a missing read as `undefined` when every use observes the raw value, and defer a
-non-null check until the property is read. A private function with known callers can read the original
+From level 2 it can preserve a missing read as `undefined` when every use observes the raw value,
+including through a destructuring binding. At level 4 it can guard a typed-array store against a
+nonintegral or out-of-range index and defer a non-null check until the property is read.
+A private function with known callers can read the original
 argument count and unchanged positional arguments.
 
 The compiler can follow the actual fields of local data objects through `any`, `unknown` and a second
