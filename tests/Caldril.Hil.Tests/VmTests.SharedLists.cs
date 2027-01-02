@@ -61,6 +61,12 @@ public sealed partial class VmTests
         Assert.Contains(AtLevel(3, "type D = { v: number | string }; const a: D = { v: 'z' }; const b: D = a; b.v = 3; a.v = 'w'; " + use).Diagnostics.Items,
             d => d.Message.Contains("previous type check", StringComparison.Ordinal));
 
+    // spec: VM-EXEC-017(4). The function takes its list after one argument, and the second overload gives it after two.
+    [Fact]
+    public void AMethodWhoseOverloadPlacesTheRestListElsewhereIsNoValue() =>
+        Assert.Contains(AtLevel(3, "class Log { add(line: string): void; add(a: string, b: string, ...more: string[]): void; add(a: string, ...more: string[]): void { console.log(a, more.length); } } const add = new Log().add; add('a', 'b', 'c');").Diagnostics.Items,
+            d => d.Message.Contains("different parameter or return type", StringComparison.Ordinal));
+
     // spec: CMP-HIL-005(3). The test itself works for every value. What TypeScript makes of it still counts the text from before the call.
     [Theory]
     [InlineData("let x: number | string = ''; ns.forEach(v => { x = v; }); if (typeof x === 'number') console.log(x + 1);")]

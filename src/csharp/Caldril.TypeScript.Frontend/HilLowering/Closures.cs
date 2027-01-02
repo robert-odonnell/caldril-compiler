@@ -320,7 +320,8 @@ public sealed partial class ProgramLowering
         private bool CallableAs(IrType from, IrType place, bool publish = false) =>
             from.Kind == IrTypeKind.Function && place.Kind == IrTypeKind.Function &&
             (!from.IsNullable || place.IsNullable) &&
-            (owner.rest.Contains(from.Index) == owner.rest.Contains(place.Index) ||
+            (owner.rest.Contains(from.Index) == owner.rest.Contains(place.Index) &&
+                    (!owner.rest.Contains(from.Index) || owner.signatures[from.Index].Parameters.Length == owner.signatures[place.Index].Parameters.Length) ||
                 owner.rest.Contains(from.Index) && owner.signatures[place.Index].Parameters.Length < owner.signatures[from.Index].Parameters.Length ||
                 !owner.rest.Contains(from.Index) && owner.signatures[from.Index].Parameters.Length < owner.signatures[place.Index].Parameters.Length) &&
             (owner.signatures[from.Index].Parameters.Length == owner.signatures[place.Index].Parameters.Length || !PacksTuple(from)) &&
@@ -349,6 +350,16 @@ public sealed partial class ProgramLowering
             }
             var receiver = Receiver(source);
             if (receiver.Type.Kind is not (IrTypeKind.Class or IrTypeKind.Shape) || op.Name == null) return null;
+            // spec: VM-EXEC-017(4). The method's entry takes its own rest list. Overloads that place the list elsewhere do not describe it.
+            if (receiver.Type.Kind == IrTypeKind.Class && expected.Kind == IrTypeKind.Function && owner.rest.Contains(expected.Index))
+                for (var c = owner.indices.FirstOrDefault(pair => pair.Value == receiver.Type.Index).Key; c != null; c = owner.Parent(c))
+                    if (c.Functions.Find(f => !f.IsStatic && f.Kind == FunctionKind.Method && f.Member == op.Name) is { } declared)
+                    {
+                        if (owner.FunctionType(declared) is { Kind: IrTypeKind.Function } actual && owner.rest.Contains(actual.Index) &&
+                            owner.signatures[actual.Index].Parameters.Length != owner.signatures[expected.Index].Parameters.Length)
+                            throw new NotYetException("a function signature needing an adapter");
+                        break;
+                    }
             var view = owner.MethodProperty(op.Name, expected);
             var instance = owner.Project(Fit(receiver, Any), view, here);
             var read = Fit(new IrExpression.ShapeGet(instance, op.Name, Any), expected);

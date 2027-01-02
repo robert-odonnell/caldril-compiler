@@ -213,7 +213,6 @@ public sealed class ReleaseSafetyTests
     [InlineData("function f(){let x:1|2=1;function g(){x=1;}g();const a:1=x;console.log(a);}f();", Stale)]
     [InlineData("type R={v:1|2};const x:R={v:1};const y=x;if(x.v===1){y.v=1;const z:1=x.v;console.log(z);}", Stale)]
     [InlineData("function f(x:{k:string}){const v=x as {k:\"a\"};console.log(v.k);}f({k:\"a\"});", Untagged)]
-    [InlineData("class C{done=false;step(){this.done=true;}run(){this.done=false;while(!this.done)this.step();}}new C().run();console.log(1);", Stale)]
     public async Task AnUncheckableNarrowingIsRefusedEvenWhenTheValueWouldFit(string source, string form)
     {
         var result = await Toolchain.CompileAtLevelAsync(Toolchain.Level2.Value, source);

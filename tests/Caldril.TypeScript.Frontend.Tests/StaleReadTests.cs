@@ -45,6 +45,7 @@ public sealed class StaleReadTests
     public static TheoryData<string, string, string, string> Reads => new()
     {
         { "let x: number | undefined = undefined;", "v", Absent, "2\n2\n2\nset\n2 number 2\n2\n2 2\n2 2\n0 2\n1 2\n2\n" },
+        { "let x: boolean = false;", "true", Flag, "yes\nyes\ntrue true 1 true true\ntrue true true\n" },
         { "let x: string | null = null;", "`s${v}`", Absent, "s2\ns2\ns2\nset\ns2 string s2\ns2\ns2 s2\ns2 s2\n0 s2\n1 s2\ns2\n" },
     };
 
@@ -56,9 +57,8 @@ public sealed class StaleReadTests
             Assert.Equal(expected, await RunAsync(source));
     }
 
-    // Only a null or undefined check can be deferred to the consumer at level 3.
+    // A copy of the narrowed value would carry the earlier test on.
     [Theory]
-    [InlineData("let x: boolean = false;", "true", Flag)]
     [InlineData("let x: boolean = true;", "false", Flag)]
     [InlineData("let x: 0 | 2 = 0;", "2", Count)]
     [InlineData("let x: \"a\" | \"b\" = \"a\";", "\"b\"", Letter)]
@@ -69,8 +69,6 @@ public sealed class StaleReadTests
     }
 
     [Theory]
-    [InlineData("let found = false; [1, 2].forEach(v => { if (v === 2) found = true; }); console.log(`${found}`);")]
-    [InlineData("const out: number[] = []; if (out.length === 0) { out.push(1); console.log(`${out.length}`); }")]
     [InlineData("type T = { k: \"a\"; n: number } | { k: \"b\"; s: string }; let t: T = { k: \"a\", n: 1 }; const go = () => { t = { k: \"b\", s: \"z\" }; }; go(); if (t.k === \"a\") console.log(t.n); else console.log(\"b\");")]
     [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = () => { m = \"b\"; }; const take = (x: \"a\") => x; flip(); console.log(m); console.log(take(m));")]
     [InlineData("type T = { k: \"a\"; n: number } | { k: \"b\"; s: string }; let t: T = { k: \"a\", n: 1 }; const go = (): void => { t = { k: \"b\", s: \"z\" }; }; go(); const y = t; if (y.k === \"a\") console.log(y.n); else console.log(\"b\"); console.log(y.k);")]
@@ -78,6 +76,19 @@ public sealed class StaleReadTests
     [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = (): void => { m = \"b\"; }; flip(); const y = m; console.log(\"on\"); const take = (x: \"a\"): string => x; console.log(take(y));")]
     [InlineData("let m: \"a\" | \"b\" = \"a\"; const flip = (): void => { m = \"b\"; }; flip(); const take = (x: \"a\"): string => x; const y: \"a\" | \"b\" = m || \"b\"; console.log(take(y));")]
     public async Task AChangedFactCannotBeUsedOrCopied(string source) => await AssertStaleCheckRefused(source);
+
+    // The use takes all that the variable or field is declared to hold, so nothing relies on the earlier test.
+    // spec: CMP-HIL-005(4)
+    [Theory]
+    [InlineData("let found = false; [1, 2].forEach(v => { if (v === 2) found = true; }); console.log(`${found}`);", "true")]
+    [InlineData("const out: number[] = []; if (out.length === 0) { out.push(1); console.log(`${out.length}`); }", "1")]
+    [InlineData("class C { done = false; step() { this.done = true; } run() { this.done = false; while (!this.done) this.step(); } } new C().run(); console.log(1);", "1")]
+    [InlineData("let x: boolean = false; [1].forEach(() => { x = true; }); if (x) console.log(\"yes\"); else console.log(\"no\"); if (!x) console.log(\"no\"); else console.log(\"yes\");", "yes\nyes")]
+    public async Task AUseOfEveryDeclaredValueNeedsNoEarlierTest(string source, string expected)
+    {
+        foreach (var level in new[] { Toolchain.Level2, Toolchain.Level3, Toolchain.Level4 })
+            Assert.Equal(expected + "\n", (await Toolchain.RunAtLevelAsync(level.Value, source)).StandardOutput.Replace("\r\n", "\n"));
+    }
 
     // The default takes all that the variable may hold, so nothing relies on the earlier test.
     // spec: CMP-HIL-005(3,4)

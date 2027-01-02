@@ -260,7 +260,8 @@ internal sealed partial class HilBuilder
     // on an earlier test. A variable, a join or a literal passes the narrower type on, so its later uses would rely on it.
     private bool TakesDeclared(Node read, Type declared)
     {
-        if ((declared.Flags & (TypeFlags.Any | TypeFlags.TypeParameter)) != 0) return false;
+        // What can be absent is read as it is already, and checked where the use needs more (CMP-HIL-005(5)).
+        if ((declared.Flags & (TypeFlags.Any | TypeFlags.TypeParameter)) != 0 || T(declared).May(Kinds.Absent)) return false;
         var use = SkipOuterParentheses(read);
         var parent = use.Parent!;
         var endsHere = parent.Kind switch
