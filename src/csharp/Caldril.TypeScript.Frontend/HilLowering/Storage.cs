@@ -208,8 +208,11 @@ public sealed partial class ProgramLowering
 
     // An array parameter and a rest parameter have different callers.
     private readonly HashSet<int> rest = [];
+    // spec: VM-EXEC-017(4). A call through a signature without a rest
+    // parameter leaves the list out, and the function takes an empty one.
     private IrType Signature(ImmutableArray<IrType> parameters, IrType result, bool hasRest = false)
     {
+        if (hasRest && parameters is [.., { IsArray: true } pack]) parameters = parameters.SetItem(parameters.Length - 1, pack.OrNull());
         for (var at = 0; at < signatures.Count; at++)
             if (rest.Contains(at) == hasRest && signatures[at].Result == result && signatures[at].Parameters.SequenceEqual(parameters))
                 return IrType.FunctionOf(at);

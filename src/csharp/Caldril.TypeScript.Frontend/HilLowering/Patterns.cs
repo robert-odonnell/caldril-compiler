@@ -219,7 +219,7 @@ public sealed partial class ProgramLowering
             var signature = owner.signatures[function.Type.Index];
             if (function.Type.IsNullable) throw new NotYetException("an optional replacement function");
             var rest = owner.rest.Contains(function.Type.Index) ? signature.Parameters.Length - 1 : -1;
-            if (rest >= 0 && signature.Parameters[rest] != IrType.ArrayOf(Any))
+            if (rest >= 0 && signature.Parameters[rest].NonNull() != IrType.ArrayOf(Any))
                 throw new NotYetException("a replacement function with a narrower rest type");
             var (source, by) = (Local("source", IrType.String), Local("replacement", function.Type));
             var (found, match) = (Local("matches", matches.Type), Local("match", matches.Type.ElementType()));

@@ -26,7 +26,8 @@ public sealed partial class ProgramLowering
             owner.classes.Add(new("<>convert." + name, null, [], [], ClosureBody: bodyId));
             worker.Local("this", IrType.Of(env));
             var input = name is "Date.UTC" or "Array.of" ? IrType.ArrayOf(Any) : Any;
-            IrExpression argument = name is "Date" or "Date.now" ? new IrExpression.Null(Any) : Get(worker.Local("value", input));
+            IrExpression argument = name is "Date" or "Date.now" ? new IrExpression.Null(Any) :
+                Get(input.IsArray ? worker.Pack(input, "value") : worker.Local("value", input));
             var result = name switch
             {
                 "Math.sumPrecise" => owner.library.SumPrecise(worker.Collect(argument, IrType.ArrayOf(IrType.Number))),

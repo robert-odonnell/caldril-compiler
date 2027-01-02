@@ -46,13 +46,13 @@ public sealed partial class ProgramLowering
                 owner.classes.Add(new("<>" + name, null, [], [], ClosureBody: code));
                 worker.Local("this", IrType.Of(env));
                 var input = IrType.ArrayOf(Any);
-                var items = Get(worker.Local("values", input));
+                var items = Get(worker.Pack(input, "values"));
                 var parts = worker.Local("parts", IrType.ArrayOf(IrType.String));
                 var at = worker.Local("index", IrType.Number);
                 var shown = worker.ShowOpen(At(items, Get(at)), 0);
                 var line = owner.library.ArrayJoin(Get(parts), Text(" "));
                 owner.functions[code] = new IrFunction("<>" + name, IrFunctionKind.Closure, env, 1,
-                    [.. worker.locals], IrType.Void, [
+                    [.. worker.locals], IrType.Void, [.. worker.body,
                         Set(parts, ArrayOf(IrType.String)), Set(at, Num(0)),
                         While(Lt(Get(at), Length(items)),
                             Do(new IrExpression.ArrayAppend(Get(parts), ArrayOf(IrType.String, shown))),

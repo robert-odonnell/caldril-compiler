@@ -20,14 +20,15 @@ public sealed partial class ProgramLowering
                 var env = owner.classes.Count;
                 owner.classes.Add(new("<>" + name, null, [], [], ClosureBody: code));
                 var receiver = new IrLocal(0, "this", IrType.Of(env));
-                var first = new IrLocal(1, "x", variadic ? IrType.ArrayOf(IrType.Number) : IrType.Number);
+                var first = new IrLocal(1, "x", variadic ? IrType.ArrayOf(IrType.Number).OrNull() : IrType.Number);
+                IrExpression Pack() => Cond(new IrExpression.IsNull(Get(first)), ArrayOf(IrType.Number), new IrExpression.Narrow(Get(first), first.Type.NonNull()));
                 var second = new IrLocal(2, "y", IrType.Number);
                 IrLocal[] args = method == "random" ? [] : method is "pow" or "atan2" or "imul" ? [first, second] : [first];
                 var result = method switch
                 {
-                    "min" => owner.library.MinOf(Get(first)),
-                    "max" => owner.library.MaxOf(Get(first)),
-                    "hypot" => owner.library.Hypot(Get(first)),
+                    "min" => owner.library.MinOf(Pack()),
+                    "max" => owner.library.MaxOf(Pack()),
+                    "hypot" => owner.library.Hypot(Pack()),
                     _ => MathResult(method, [.. args.Select(Get)]),
                 };
                 owner.functions[code] = new IrFunction("<>" + name, IrFunctionKind.Closure, env, args.Length,

@@ -50,7 +50,7 @@ public sealed partial class ProgramLowering
                 args.Add(Fit(Supplied(pack, i), parameters[i], parameters[i].IsArray && readsOnly?.Invoke(i) == true));
             if (rest)
             {
-                var array = parameters[^1];
+                var array = parameters[^1].NonNull();
                 if (!array.IsArray) throw new NotYetException("a rest parameter without an array type");
                 args.Add(Collect(count == 0 ? pack : owner.library.ArraySlice(pack, Num(count), Length(pack)), array,
                     array.ElementType().IsArray && readsOnly?.Invoke(count) == true));

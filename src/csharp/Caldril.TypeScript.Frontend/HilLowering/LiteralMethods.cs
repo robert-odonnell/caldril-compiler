@@ -47,11 +47,13 @@ public sealed partial class ProgramLowering
             var closure = Get(Local("function", IrType.Of(env.Index)));
             // spec: TS-PATTERN-006(36). The closure exposes the
             // tuple positions. Only its body packs the rest array.
-            var args = owner.signatures[env.Signature.Index].Parameters.Select(t => Get(Local("argument", t))).ToArray();
+            var inputs = owner.signatures[env.Signature.Index].Parameters;
+            var hasRest = owner.rest.Contains(env.Signature.Index);
+            var args = inputs.Select((t, i) => Get(hasRest && i == inputs.Length - 1 ? Pack(t.NonNull(), "argument") : Local("argument", t))).ToArray();
             var result = owner.Result(function);
             var call = IrCode.Call(method, result, [closure, new IrExpression.Null(Any), .. args]);
             return new(function.Name, IrFunctionKind.Closure, env.Index, args.Length, [.. locals], result,
-                result == IrType.Void ? [Do(call), new IrStatement.Return(null)] : [Return(call)]);
+                result == IrType.Void ? [.. body, Do(call), new IrStatement.Return(null)] : [.. body, Return(call)]);
         }
 
         internal IrFunction MemberEntry(Environment env, int method, bool passReceiver = true)

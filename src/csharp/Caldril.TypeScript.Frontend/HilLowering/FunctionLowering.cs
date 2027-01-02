@@ -59,7 +59,7 @@ public sealed partial class ProgramLowering
                 var prefix = owner.listenerPrefix[function];
                 parameterCount = prefix + 1;
                 var fixedArgs = Enumerable.Range(0, prefix).Select(i => Get(Local("argument" + i, Any))).ToArray();
-                var args = Get(Local("arguments", IrType.ArrayOf(Any)));
+                var args = Get(Pack(IrType.ArrayOf(Any), "arguments"));
                 for (var i = 0; i < function.Parameters.Count; ++i)
                 {
                     var parameter = function.Parameters[i];
@@ -78,6 +78,9 @@ public sealed partial class ProgramLowering
                         parameterCount += fixedTail.Length - 1;
                         PackTuple(parameter, fixedTail);
                     }
+                    // Only a closure is called through a signature.
+                    else if (parameter.IsRest && environment is not null && !withReceiver && owner.Parameter(parameter) is { IsArray: true } pack)
+                        variables[parameter] = Pack(pack, parameter.Name);
                     else variables[parameter] = Local(parameter.Name, owner.Parameter(parameter));
                 }
             }
@@ -120,6 +123,15 @@ public sealed partial class ProgramLowering
                 environment is not null && !withReceiver ? IrFunctionKind.Closure : home is null ? IrFunctionKind.Free : IrFunctionKind.Method,
                 home, parameterCount + (withReceiver ? 1 : 0), [.. locals], owner.Result(function), [.. body]) { IsAsync = Async, Namespace = [function.File] };
             return destination == null ? lowered : ReturningLike(lowered);
+        }
+
+        // The rest parameter of a closure, which a shorter call leaves out.
+        private IrLocal Pack(IrType type, string name)
+        {
+            var supplied = Local(name + "/supplied", type.OrNull());
+            var pack = Local(name, type);
+            body.Add(Set(pack, Cond(new IrExpression.IsNull(Get(supplied)), ArrayOf(type.ElementType()), new IrExpression.Narrow(Get(supplied), type))));
+            return pack;
         }
 
         private IrType Returned => Async ? owner.Result(function).TaskResult() : owner.Result(function);

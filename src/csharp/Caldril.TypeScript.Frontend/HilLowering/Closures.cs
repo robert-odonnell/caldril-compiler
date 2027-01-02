@@ -321,6 +321,7 @@ public sealed partial class ProgramLowering
             from.Kind == IrTypeKind.Function && place.Kind == IrTypeKind.Function &&
             (!from.IsNullable || place.IsNullable) &&
             (owner.rest.Contains(from.Index) == owner.rest.Contains(place.Index) ||
+                owner.rest.Contains(from.Index) && owner.signatures[place.Index].Parameters.Length < owner.signatures[from.Index].Parameters.Length ||
                 !owner.rest.Contains(from.Index) && owner.signatures[from.Index].Parameters.Length < owner.signatures[place.Index].Parameters.Length) &&
             (owner.signatures[from.Index].Parameters.Length == owner.signatures[place.Index].Parameters.Length || !PacksTuple(from)) &&
             FunctionVariance.CallableThrough(owner.signatures, from.Index, place.Index,
