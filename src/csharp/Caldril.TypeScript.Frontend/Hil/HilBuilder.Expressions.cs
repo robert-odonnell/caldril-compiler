@@ -1340,8 +1340,12 @@ internal sealed partial class HilBuilder
             return Emit(new Op(OpKind.View) { Operands = [value], Name = T(items).Text, From = T(held), Detail = problem,
                 Path = field, Relies = Relies.ViewHolds, At = At(node) }, T(place));
         if (place is null || written.Kind is Kind.ObjectLiteralExpression or Kind.ArrayLiteralExpression or Kind.ArrowFunction or Kind.FunctionExpression or Kind.ConditionalExpression or Kind.ClassExpression or
-            Kind.JsxElement or Kind.JsxSelfClosingElement or Kind.JsxFragment)
+            Kind.JsxFragment)
             return value;
+        // spec: CMP-HIL-006(50). A classic factory can return a shared
+        // object. Check the destination as for any other shared result.
+        if (written.Kind is Kind.JsxElement or Kind.JsxSelfClosingElement &&
+            (ViewChecks == null || !value.TypeOf.Only(Kinds.Object))) return value;
         var source = FreshInstance(written) is { } instance ? checker.GetReturnTypeOfSignature(instance) : TypeAt(written);
         // An `any` is taken for whatever the place says, and nothing in the program says that it is.
         if ((source.Flags & TypeFlags.Any) != 0 && T(place) is { IsOpen: false } taken)
