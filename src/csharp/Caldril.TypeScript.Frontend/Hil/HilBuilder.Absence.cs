@@ -135,6 +135,7 @@ internal sealed partial class HilBuilder
             }
             Path(index);
         }
+        if (KeepsLength(SkipParentheses(node.ExpressionSlot!))) members.ExceptWith([Writes.Gone, Writes.Shorter]);
         shown.Add((read, atIndex, asked.GetValueOrDefault(test), members, used, sameBindings));
 
         void Path(Node at)
@@ -498,6 +499,54 @@ internal sealed partial class HilBuilder
             foreach (var child in node.Children) todo.Push(child);
         }
         return uses;
+    }
+
+    private readonly Dictionary<Symbol, bool> keepLength = [];
+
+    // Whether a list can't lose an item, whatever else the program does: a constant holds the list that was made for it,
+    // and every use of it reads, sets or adds items in place. No other code has the list, so a call or an await in between
+    // matters as little as a `pop` of another list.
+    // spec: CMP-HIL-005(2)
+    private bool KeepsLength(Node list)
+    {
+        if (list.Kind != Kind.Identifier || Named(list) is not { ValueDeclaration: { Kind: Kind.VariableDeclaration, InitializerSlot: { } made } declaration } symbol ||
+            changed.Contains(symbol)) return false;
+        if (!keepLength.TryGetValue(symbol, out var keeps))
+            keepLength[symbol] = keeps = IsNewList(SkipParentheses(made)) && UsesOf(symbol, declaration, list.Text) is { } uses && uses.TrueForAll(StaysHere);
+        return keeps;
+
+        bool StaysHere(Node use)
+        {
+            var at = SkipOuterParentheses(use);
+            var parent = at.Parent!;
+            return parent.Kind switch
+            {
+                // The caller has it only once this function is done. A function made inside could still read it then.
+                Kind.ReturnStatement => !captured.Contains(symbol),
+                Kind.ForOfStatement => parent.ExpressionSlot == at,
+                Kind.SpreadElement => true,
+                Kind.ElementAccessExpression => parent.ExpressionSlot == at && TakesItem(parent),
+                Kind.PropertyAccessExpression when SkipOuterParentheses(parent) is var member && member.Parent is { } outer => parent.NameSlot!.Text switch
+                {
+                    "length" => !IsAssignmentTarget(member),
+                    "push" or "unshift" or "at" or "slice" or "concat" or "includes" or "indexOf" or "lastIndexOf" or "join" =>
+                        outer.Kind == Kind.CallExpression && outer.ExpressionSlot == member && SymbolOf(parent) is { } method && IsLibrary(method),
+                    _ => false,
+                },
+                _ => false,
+            };
+        }
+
+        // `names[0]()` and a tagged template give the list to the function as `this`, and `delete` takes the item out.
+        static bool TakesItem(Node item)
+        {
+            while (item.Parent is { Kind: Kind.ParenthesizedExpression or Kind.NonNullExpression or Kind.AsExpression or Kind.SatisfiesExpression or Kind.TypeAssertionExpression } outer) item = outer;
+            return item.Parent is { } user && user.Kind is not (Kind.DeleteExpression or Kind.TaggedTemplateExpression) && !(user.Kind == Kind.CallExpression && user.ExpressionSlot == item);
+        }
+
+        bool IsNewList(Node from) => from.Kind == Kind.ArrayLiteralExpression ||
+            from is { Kind: Kind.CallExpression, ExpressionSlot: { Kind: Kind.PropertyAccessExpression, NameSlot.Text: "map" or "filter" or "slice" or "concat" or "split" or "toSorted" or "toReversed" } access } &&
+                SymbolOf(access) is { } method && IsLibrary(method);
     }
 
     // The test around or before the place that shows something of it. What only a constant holds is still so in a

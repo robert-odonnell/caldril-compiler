@@ -123,4 +123,36 @@ public sealed partial class VmTests
             """));
         await CheckLinkedOutput(app, "2 1 true 1 undefined {\"a\":[1],\"b\":2}\n");
     }
+
+    // The `pop` of another list, a call and an `await` don't reach a list that only this function has.
+    // spec: CMP-HIL-005(2)
+    [Theory]
+    [InlineData("function main(read: () => number) { const names = [\"a\",\"b\"]; read(); return names[1].length; } console.log(main(() => 3));", "1")]
+    [InlineData("function f(g: (s: string) => void) { const xs = [\"a\",\"b\"]; for (let i = 0; i < xs.length; i++) { g(\"q\"); g(xs[i]); } } f(s => console.log(s));", "q\na\nq\nb")]
+    [InlineData("function f(g: () => void) { const xs = [\"a\",\"b\"]; g(); console.log(xs[0].length); return xs; } console.log(f(() => {}).length);", "1\n2")]
+    [InlineData("function f(g: () => void) { const xs = [1,2].map(n => \"v\" + n); if (xs.length > 1) { g(); return xs[1].length; } return 0; } console.log(f(() => {}));", "2")]
+    [InlineData("const xs = [\"a\",\"bb\"]; await Promise.resolve(1); console.log(xs[1].length);", "2")]
+    [InlineData("function f(g: () => void) { const xs = [\"a\"]; g(); xs.push(\"b\"); return xs[0].length; } console.log(f(() => {}));", "1")]
+    public async Task AListThatNoOtherCodeHasKeepsItsItems(string source, string expected)
+    {
+        var app = ImageOf(AtLevel(4, source + " const other = [1, 2]; const b = other; b.pop(); console.log(b.length); export {};"));
+        await CheckLinkedOutput(app, expected + "\n1\n");
+    }
+
+    // spec: CMP-HIL-005(2)
+    [Theory]
+    [InlineData("function f(g: () => void) { const xs = [\"a\"]; g(); xs.pop(); return xs[0].length; } console.log(f(() => {}));")]
+    [InlineData("function f(g: (x: string[]) => void) { const xs = [\"a\"]; g(xs); return xs[0].length; } console.log(f(x => { x.pop(); }));")]
+    [InlineData("function f(g: () => void) { const xs = [\"a\"]; const ys = xs; g(); ys.pop(); return xs[0].length; } console.log(f(() => {}));")]
+    [InlineData("function f(g: (h: () => void) => void) { const xs = [\"a\"]; g(() => { xs.pop(); }); return xs[0].length; } console.log(f(h => h()));")]
+    [InlineData("function f(g: () => void) { const xs = [\"a\"]; g(); xs.length = 0; return xs[0].length; } console.log(f(() => {}));")]
+    [InlineData("const o = { l: [\"a\"] }; function f(g: () => void) { const xs = o.l; g(); if (xs.length > 0) { g(); return xs[0].length; } return 0; } console.log(f(() => { o.l.pop(); }));")]
+    [InlineData("let k: string[] = []; function f(g: () => void) { const xs = [\"a\"]; k = xs; g(); return xs[0].length; } console.log(f(() => { k.pop(); }));")]
+    [InlineData("const all: string[][] = []; function f(g: () => void) { const xs = [\"a\"]; all.push(xs); g(); return xs[0].length; } console.log(f(() => { all[0]?.pop(); }));")]
+    [InlineData("function f(g: () => void) { const xs: (() => number)[] = [function (this: unknown) { (this as unknown[]).pop(); return 1; }]; xs[0](); g(); return xs[0](); } console.log(f(() => {}));")]
+    [InlineData("let r: (() => number) | null = null; function f(): string[] { const xs = [\"a\"]; r = () => xs[0].length; return xs; } f().pop(); console.log(r === null ? 0 : (r as () => number)());")]
+    [InlineData("function f(g: (x: readonly string[]) => void) { const xs = [\"a\"]; g(true ? xs : []); return xs[0].length; } console.log(f(x => { (x as string[]).pop(); }));")]
+    public void AnItemOfAListThatOtherCodeCanShortenIsRefused(string source) =>
+        Assert.Contains(AtLevel(4, source + " const other = [1, 2]; const b = other; b.pop(); console.log(b.length); export {};").Diagnostics.Items,
+            d => d.Message.Contains("indexed read", StringComparison.Ordinal));
 }
