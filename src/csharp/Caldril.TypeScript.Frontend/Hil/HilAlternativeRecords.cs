@@ -8,48 +8,78 @@ namespace Caldril.TypeScript.Frontend.Hil;
 
 internal sealed partial class HilAlternatives
 {
-    // spec: CMP-HIL-006(46,47). A private call can provide stronger
-    // evidence than the declared parameter. Trace only unshared literals
-    // passed directly, possibly through local constants. No assertion is
-    // evidence, and nothing else may mutate the argument or its aliases.
+    // spec: CMP-HIL-006(46,47). Follow private constants to a literal,
+    // or to the parameter of a function with a complete set of calls.
+    // A read of a primitive member does not share the containing object.
     private List<View>? LiteralInputs(Operand value, Op use)
     {
         List<View> records = [];
-        if (value is Operand.Named { Variable: { Kind: VariableKind.Parameter,
-                IsCaptured: false, Changes: false } parameter })
-        {
-            var index = function.Parameters.IndexOf(parameter);
-            if (index < 0 || function.ParameterSteps != 0 || uses.GetValueOrDefault(value) is not { } readers ||
-                readers.Any(reader => reader != use && !(DataEnumeration(use) && DataEnumeration(reader) &&
-                    reader.Parts[0].Value == value && Direct(reader))) || DirectCalls() is not { } calls) return null;
-            foreach (var (plan, call) in calls)
-                if (call.Parts.Count <= index || !Add(plan, call.Parts[index].Value, call)) return null;
-        }
-        else if (!Add(this, value, use)) return null;
-        return records;
+        return Add(this, value, use, -1) ? records : null;
 
-        bool Add(HilAlternatives plan, Operand current, Op consumer)
+        bool Add(HilAlternatives plan, Operand current, Op consumer, int argument)
         {
-            while (plan.uses.GetValueOrDefault(current) is [var site] && site == consumer &&
-                plan.definitions.TryGetValue(current, out var source) && !plan.changes.ContainsKey(source))
+            var remaining = plan.definitions.Count + 1;
+            while (remaining-- > 0 && plan.uses.TryGetValue(current, out var readers))
             {
                 CompilationBudget.Checkpoint();
-                if (source.Kind == OpKind.Store && current is Operand.Named local && plan.Private(local.Variable))
+                foreach (var reader in readers)
                 {
-                    current = source.Operands[0];
+                    if (reader == consumer || plan.ReadsData(reader, current)) continue;
+                    // The same literal can be supplied repeatedly to a
+                    // read-only parameter. No other call can see it.
+                    if (argument < 0 || !ReadsData(use, value) ||
+                        reader.Target is not Target.One target || target.Function != function ||
+                        reader.Parts.Count <= argument || reader.Parts[argument].Value != current) return false;
+                }
+                if (argument < 0 && current is Operand.Named { Variable: { Kind: VariableKind.Parameter,
+                        IsCaptured: false, Changes: false } parameter })
+                {
+                    var index = function.Parameters.IndexOf(parameter);
+                    if (index < 0 || function.ParameterSteps != 0 || DirectCalls() is not { } calls) return false;
+                    HashSet<(HilAlternatives, Operand)> seen = [];
+                    foreach (var (caller, call) in calls)
+                    {
+                        if (call.Parts.Count <= index) return false;
+                        var input = call.Parts[index].Value;
+                        if (call.Parts.Count(p => p.Value == input) != 1) return false;
+                        if (seen.Add((caller, input)) && !Add(caller, input, call, index)) return false;
+                    }
+                    return records.Count != 0;
+                }
+                if (!plan.definitions.TryGetValue(current, out var source) || plan.changes.ContainsKey(source)) return false;
+                if (source is { Kind: OpKind.Store, Operands: [var inputValue], Relies: Relies.None, Detail: null } &&
+                    current is Operand.Named local && plan.Private(local.Variable))
+                {
+                    current = inputValue;
                     consumer = source;
                     continue;
                 }
                 if (!Literal(source) || ShapeArms(current.TypeOf) is not
                         [View { Tail.Kind: TailKind.Exact, ClassName: null } shape] ||
                     !source.Parts.Select(p => p.Name).SequenceEqual(shape.Ordered.Select(m => m.Key.Name)) ||
-                    shape.Ordered.Any(m => m.Optional || m.Key.Kind != KeyKind.Text)) return false;
+                    shape.Ordered.Any(m => m.Optional || m.Kind != MemberKind.Data || m.Key.Kind != KeyKind.Text)) return false;
                 records.Add(shape);
                 return true;
             }
             return false;
         }
     }
+
+    private bool ReadsData(Op op, Operand value) => op switch
+    {
+        { Kind: OpKind.Same, Relies: Relies.None, IsOpen: false } => true,
+        { Kind: OpKind.Read, Class: null, Held: null, Name: { } name, Operands: [var receiver],
+            Relies: Relies.None or Relies.PlainMember } => receiver == value && OwnName(name),
+        { Kind: OpKind.Object, Detail: null, IsOpen: false } =>
+            op.Parts.All(p => p.Key != value && (p.Value != value || p.Kind == PartKind.Spread)),
+        { Kind: OpKind.Rest } => RestCopy(op) && op.Operands[0] == value,
+        { Kind: OpKind.Call, Target: Target.Library { Name: "Object.hasOwn" }, Relies: Relies.FixedGlobal,
+            Parts: [{ Kind: PartKind.Item } owner, { Kind: PartKind.Item } key] } =>
+            owner.Value == value && key.Value.TypeOf.Only(Kinds.String) && Direct(op),
+        { Kind: OpKind.Call, Parts: [{ Kind: PartKind.Item } source] } => source.Value == value && Direct(op) &&
+            (DataEnumeration(op) || op is { Target: Target.Library { Name: "Object.keys" }, Relies: Relies.FixedGlobal }),
+        _ => false,
+    };
 
     private void RecordInputs()
     {
@@ -61,7 +91,7 @@ internal sealed partial class HilAlternatives
             // Each plan is committed only after all its evidence is known.
             try
             {
-                if (op.Kind == OpKind.Object) CopyFields(op);
+                if (op.Kind is OpKind.Object or OpKind.Rest || FreshDataCopy(op)) CopyFields(op);
                 else if (DataEnumeration(op)) EnumerateInput(op);
                 else if (op.Operands is [var source] && source.TypeOf.IsOpen &&
                     LiteralInputs(source, op) is { } inputs &&
@@ -88,52 +118,4 @@ internal sealed partial class HilAlternatives
     }
 
     private readonly List<Op> recordUses = [];
-
-    // Expand a proved spread into explicit reads at the original copy site.
-    // Carry every own key through the fresh literal, including keys omitted
-    // from a parameter's declared view. A later value keeps the first position.
-    private void CopyFields(Op op)
-    {
-        // Reject a non-local source before forcing the type of the result.
-        // An open input often has an arbitrarily large generic result.
-        if (op.Result?.Type.Shape == null || op.Parts.Any(part => part.Kind != PartKind.Spread &&
-            (part is not { Kind: PartKind.Member, Name: not null and not "__proto__" } ||
-            !part.Value.TypeOf.Only(Kinds.Primitive)))) return;
-        Dictionary<Operand, View> sources = [];
-        foreach (var part in op.Parts)
-        {
-            if (part.Kind != PartKind.Spread) continue;
-            if (LiteralInputs(part.Value, op) is not [var first, ..] inputs ||
-                !inputs.All(v => v.Ordered.SequenceEqual(first.Ordered))) return;
-            sources[part.Value] = first;
-        }
-        if (sources.Count == 0 || ShapeArms(op.Result.Type) is not
-            [View { ClassName: null, Tail.Kind: not TailKind.Dictionary } expected]) return;
-        List<Op> steps = [];
-        Dictionary<string, (Part Part, Member Member)> fields = new(StringComparer.Ordinal);
-        foreach (var part in op.Parts)
-        {
-            if (part.Kind == PartKind.Member && part.Name is { } name and not "__proto__" &&
-                expected.Facts.Members.TryGetValue(new(name), out var member))
-            {
-                fields[name] = (part, member);
-                continue;
-            }
-            if (part.Kind != PartKind.Spread) return;
-            foreach (var field in sources[part.Value].Ordered)
-            {
-                var type = field.Type == Ty.Number ? Number : field.Type == Ty.String ? TypeRef.Textual :
-                    field.Type == Ty.Boolean ? TypeRef.Boolean : null;
-                if (type == null) return;
-                var item = Temp(type);
-                steps.Add(new(OpKind.ReadAt) { Operands = [part.Value, Key(field.Key.Name)], Result = item,
-                    Relies = Relies.PlainMember, At = op.At });
-                fields[field.Key.Name] = (new(PartKind.Member, field.Key.Name, item), field);
-            }
-        }
-        var shape = new View(fields.Values.Select(entry => entry.Member), Tail.Exact);
-        if (Safety.Assign(shape, new View(expected.Ordered), Ownership.Shared).Status != Status.Proven) return;
-        var literal = new Op(OpKind.Object) { Parts = [.. fields.Values.Select(entry => entry.Part)], Result = op.Result, At = op.At };
-        if (Literal(literal)) TryObject(literal, op, steps);
-    }
 }

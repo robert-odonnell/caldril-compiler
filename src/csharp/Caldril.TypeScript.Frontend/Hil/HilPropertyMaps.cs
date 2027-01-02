@@ -81,6 +81,7 @@ internal sealed partial class HilAlternatives
         var table = new Operand.Temp(literal.Result!.Id, Map);
         pending.Enqueue((literal.Result, table));
         List<(Op Use, Operand Map)> enumerations = [];
+        (Op Exit, Operand Map)? returned = null;
         var retyped = false;
         List<(Op Read, string[]? Names)> reads = [];
         var mayHaveIndex = false;
@@ -240,6 +241,13 @@ internal sealed partial class HilAlternatives
                         // only after seeing every possible write to the object.
                         enumerations.Add((op, map));
                         break;
+                    case { Kind: OpKind.Return, Operands: [var value], Detail: null, Relies: Relies.None }
+                        when returned == null && !function.IsAsync && value == pair.Original &&
+                            function.Body.LastOrDefault() == op:
+                        // No finally or subsequent code may observe a different
+                        // identity. Check the returned shape after all aliases.
+                        returned = (op, map);
+                        break;
                     default: return;
                 }
             }
@@ -273,6 +281,37 @@ internal sealed partial class HilAlternatives
         {
             if (DataEnumeration(use) && !HoldsValues(use, fieldKinds)) return;
             EnumerateProperties(proposed, use, map, mayHaveIndex);
+        }
+        if (returned is { } output)
+        {
+            // spec: CMP-HIL-006(22,47). Only a fresh ordinary object can
+            // leave this scope. Every required key must survive every edit.
+            if (deleted.Count == 0 && !deletesAny ||
+                ShapeArms(function.Result) is not [Caldril.Shapes.View { ClassName: null } view] ||
+                view.Facts.Exclusions.Count != 0) return;
+            var dictionary = view.Tail.Kind == Caldril.Shapes.TailKind.Dictionary;
+            if (dictionary)
+            {
+                if (view.Ordered.Length != 0 || !HoldsKinds(view.Tail.Value!, fieldKinds)) return;
+            }
+            else if (computed != Kinds.None || view.Tail.Kind is not
+                (Caldril.Shapes.TailKind.Open or Caldril.Shapes.TailKind.Exact)) return;
+            foreach (var field in view.Ordered)
+            {
+                var key = field.Key.Name;
+                if (field.Kind != Caldril.Shapes.MemberKind.Data || field.Key.Kind != Caldril.Shapes.KeyKind.Text ||
+                    !OwnName(key) || !HoldsKinds(field.Type, written.GetValueOrDefault(key))) return;
+                if (!field.Optional && (deletesAny || deleted.Contains(key) || excluded.Contains(key) ||
+                    !literal.Parts.Any(part => part.Name == key))) return;
+            }
+            var at = output.Exit.At;
+            var record = Temp(function.Result);
+            var entries = dictionary ? record : Temp(Properties);
+            List<Op> publish = [ObjectCall("fromEntries", output.Map, entries, at)];
+            if (!dictionary) publish.Add(new(OpKind.Object)
+                { Parts = [new(PartKind.Spread, null, entries)], Result = record, At = at });
+            publish.Add(new(OpKind.Return) { Operands = [record], At = at });
+            proposed.Add(output.Exit, [.. publish]);
         }
         Commit(proposed);
 

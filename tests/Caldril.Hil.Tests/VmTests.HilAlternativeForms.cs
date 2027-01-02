@@ -470,6 +470,87 @@ public sealed partial class VmTests
         await CheckRewrite(4, source, "1,3 2\n2,4,5 3\n");
     }
 
+    // spec: CMP-HIL-006(46,47)
+    [Fact]
+    public async Task HilAlternativesReturnedSpreadsKeepLastWriterAndFirstPosition()
+    {
+        const string source = """
+            interface A { a: number }
+            interface B { b: number }
+            function merge(x: A, y: B) { return { first: "x", ...x, shared: 3, ...y, after: 7 }; }
+            const x = { a: 1, shared: 8, left: true, 8: 5 };
+            const y = { b: 2, shared: 6, a: 4, 3: 1 };
+            const result = merge(x, y);
+            console.log(result.a, result.b, result.shared, Object.keys(result).join());
+            """;
+        await CheckRewrite(4, source, "4 2 6 3,8,first,a,shared,left,b,after\n");
+    }
+
+    // spec: CMP-HIL-006(46,47)
+    [Fact]
+    public async Task HilAlternativesReturnedFreshAssignmentKeepsHiddenFields()
+    {
+        const string source = """
+            function clone(x: { a: number }) { return Object.assign({}, x); }
+            const a = { a: 1, hidden: "s" };
+            const b = { b: 2, a: 3 };
+            const left = clone(a);
+            const right = clone(b);
+            left.a = 9;
+            console.log(left.a, a.a, Object.keys(left).join(), Object.keys(right).join());
+            """;
+        await CheckRewrite(4, source, "9 1 a,hidden b,a\n");
+    }
+
+    // spec: CMP-HIL-006(46,47)
+    [Fact]
+    public async Task HilAlternativesReturnedCopiesHaveSeparateStorage()
+    {
+        const string source = """
+            function copy(x: {id: number}) { return { ...x, seen: x.id }; }
+            const v = { id: 1, extra: 2 };
+            const a = copy(v);
+            const b = copy(v);
+            a.id = 4;
+            console.log(a.id, b.id, a.seen, v.id, a !== b, Object.keys(a).join());
+            """;
+        await CheckRewrite(4, source, "4 1 1 1 true id,extra,seen\n");
+    }
+
+    // spec: CMP-HIL-006(22,46,47)
+    [Fact]
+    public async Task HilAlternativesReturnedCopyAfterDeleteIsPlainData()
+    {
+        const string source = """
+            function prune(x: { id:number, extra?:string }) { const clone = {...x}; delete clone.extra; return clone; }
+            const first = { id: 4, extra: "remove", other: true };
+            const changed = prune(first);
+            console.log(first.extra, changed.id, changed.extra, Object.keys(changed).join());
+            """;
+        await CheckRewrite(4, source, "remove 4 undefined id,other\n");
+    }
+
+    // spec: CMP-HIL-006(22,46,47)
+    [Theory]
+    [InlineData("function copy(x:{a:number}) {return { n:3, ...x };} const a={a:1, n:'oops'}; console.log(copy(a).n.toFixed());")]
+    [InlineData("function copy(x:{a:number}) {return { n:3, ...x };} const a={a:1, n:4}; const b={a:2,n:'oops'}; copy(a); copy(b);")]
+    [InlineData("function copy(x:{a:number}) {return {...x};} const a={a:1, get b(){return 2;}}; console.log(Object.keys(copy(a)));")]
+    [InlineData("export function copy(x:{a:number}) {return Object.assign({}, x);} copy({a:1});")]
+    [InlineData("function copy(x:{a:number}) {return {...x};} const a={a:1}; const other=copy; console.log(other(a).a);")]
+    [InlineData("function pass(x:{a:number}) {return x;} function copy(x:{a:number}) {return {...x};} const a={a:1}; pass(a); console.log(copy(a));")]
+    [InlineData("function f(){const a:{x?:number}={x:1}; const get=()=>a; delete a.x; return get();} f();")]
+    [InlineData("function f(){const a:{x?:number}={x:1}; try {return a;} finally {delete a.x;}} console.log(f().x);")]
+    [InlineData("function f(){const a={x:1};const b:{x?:number}=a; delete b.x; return a;} console.log(f().x.toFixed());")]
+    [InlineData("export function f(obj:{a:number}) { const x=Object.assign({b:2},obj); for(const k in x) console.log(k); }")]
+    [InlineData("function f(x:{a:number}) {const c={...x}; return Object.values(c).map(v=>v.toFixed());} const a={a:1,s:'bad'}; f(a);")]
+    [InlineData("function f(x:{a:number},y:{a:number}) { y.a=4; return {...x}; } const a={a:1}; f(a,a);")]
+    public void HilAlternativesReturnedRecordsRejectUnprovedUses(string source)
+    {
+        var result = Rewritten(4, source);
+        Assert.Null(result.Image);
+        Assert.Contains(result.Diagnostics.Items, d => d.Refusal == Caldril.Diagnostics.DiagnosticRefusal.OutOfProfile);
+    }
+
     // spec: CMP-HIL-006(21,47)
     [Fact]
     public void HilAlternativesNewShapeBudgetKeepsOnlyTheUnprovedCopies()

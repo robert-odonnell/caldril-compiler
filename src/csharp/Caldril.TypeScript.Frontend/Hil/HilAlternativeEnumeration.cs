@@ -30,9 +30,11 @@ internal sealed partial class HilAlternatives
 
     // Every field and every possible writer must fit the returned array.
     // A literal type alone cannot cover all values of the same kind.
-    private static bool HoldsValues(Op op, Kinds written)
+    private static bool HoldsValues(Op op, Kinds written) =>
+        ValueSlot(op) is { } value && HoldsKinds(value, written);
+
+    private static bool HoldsKinds(Ty value, Kinds written)
     {
-        if (ValueSlot(op) is not { } value) return false;
         foreach (var arm in value.Arms)
         {
             if (arm == Ty.Unknown) return true;

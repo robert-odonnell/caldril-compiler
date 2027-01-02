@@ -156,7 +156,12 @@ internal sealed partial class HilAlternatives(Program own, Function function, Ha
                 if (Copy(op)) candidates.Add(op.Parts.First(p => p.Kind == PartKind.Spread).Value);
             }
             if (op.Kind == OpKind.Rest && RestCopy(op) && Bans.Refusals(op, level).Any())
+            {
                 candidates.Add(op.Operands[0]);
+                recordUses.Add(op);
+            }
+            if (op.Kind == OpKind.Call && FreshDataCopy(op))
+                recordUses.Add(op);
             if (op.Kind == OpKind.Call && DataEnumeration(op) && op.Relies.HasFlag(Relies.AllShown) &&
                 Bans.Refusals(op, level).Any(b => b.Name == "copying what the type does not show"))
             {

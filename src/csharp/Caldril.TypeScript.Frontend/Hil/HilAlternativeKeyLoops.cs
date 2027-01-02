@@ -68,10 +68,12 @@ internal sealed partial class HilAlternatives
             definitions.GetValueOrDefault(source) is
                 { Kind: OpKind.Store, Operands: [var input], Relies: Relies.None, Detail: null })
             source = input;
-        return definitions.GetValueOrDefault(source) is
+        if (definitions.GetValueOrDefault(source) is not
             { Kind: OpKind.Call, Target: Target.Library { Name: "Object.assign" }, Detail: "fresh assignment",
-                IsOpen: false, Relies: Relies.FixedGlobal, Parts: [{ Value: Operand.Temp target }, _, ..] } call &&
-            Direct(call) && definitions.TryGetValue(target, out var made) && Literal(made) &&
+                IsOpen: false, Parts: [{ Value: Operand.Temp target }, _, ..] } call) return false;
+        if (FreshDataCopy(call)) return changes.GetValueOrDefault(call) is [.., { Kind: OpKind.Object }];
+        return call.Relies == Relies.FixedGlobal && Direct(call) &&
+            definitions.TryGetValue(target, out var made) && Literal(made) &&
             call.Parts.All(p => p.Kind == PartKind.Item && ShapeArms(p.Value.TypeOf) is
                 [View { Tail.Kind: TailKind.Exact, ClassName: null } view] && view.Ordered.All(m =>
                     m is { Kind: MemberKind.Data, Key.Kind: KeyKind.Text, Key.Name: not "__proto__" }));
