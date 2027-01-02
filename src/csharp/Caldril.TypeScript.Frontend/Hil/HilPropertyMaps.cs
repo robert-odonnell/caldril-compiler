@@ -25,7 +25,7 @@ internal sealed partial class HilAlternatives
             while (definitions.TryGetValue(value, out var definition) && tried.Add(definition))
             {
                 if (definition.Kind == OpKind.Store) value = definition.Operands[0];
-                else if (DataAlias(definition) || RestCopy(definition)) value = definition.Operands[0];
+                else if (MapAlias(definition) || RestCopy(definition)) value = definition.Operands[0];
                 else if (Assign(definition)) value = definition.Parts[0].Value;
                 else if (Copy(definition)) value = definition.Parts.First(p => p.Kind == PartKind.Spread).Value;
                 else
@@ -50,6 +50,13 @@ internal sealed partial class HilAlternatives
                     "a view that can stop being true" or "an object said to be one that nothing tells" or
                 "one object, two writable types" or "a required member as an optional one" or
                 "an optional member the source does not mention" or "`any` or `unknown` as an object");
+
+    // At levels 2 and 3 a wider writable view can be legal on its own.
+    // When another use needs a map, follow the view and check its writes
+    // too. The view alone does not trigger a change of representation.
+    private bool MapAlias(Op op) => DataAlias(op) || level < 4 && op is
+        { Kind: OpKind.View, Relies: Relies.ViewHolds, Operands: [_], Result.Type.Kinds: Kinds.Object,
+            Detail: HilShapes.CanWrite or HilShapes.CanTakeAway };
 
     private static bool Copy(Op op) => op is { Kind: OpKind.Object, Relies: Relies.AllShown or Relies.None,
         Detail: null, IsOpen: false, Result: not null } && op.Parts.Count(p => p.Kind == PartKind.Spread) == 1 &&
@@ -108,7 +115,7 @@ internal sealed partial class HilAlternatives
                     continue;
                 }
                 if (proposed.ContainsKey(op) || op.IsOpen || !Direct(op) ||
-                    !DataAlias(op) && !Copy(op) && !RestCopy(op) && !DataEnumeration(op) &&
+                    !MapAlias(op) && !Copy(op) && !RestCopy(op) && !DataEnumeration(op) &&
                     !keyLoops.Contains(op) && !keyReads.Contains(op) && !StaleRead(op) &&
                     Bans.Refusals(op, level).Any(b => b.Name is not ("`delete`" or "adding an undeclared field"))) return;
                 // The fixed library method was saved solely for this call. Leaving
@@ -126,7 +133,7 @@ internal sealed partial class HilAlternatives
                         proposed.Add(op, [new(OpKind.Store) { Variable = replacement, Operands = [map], At = at }]);
                         pending.Enqueue((new Operand.Named(local), new Operand.Named(replacement)));
                         break;
-                    case { Kind: OpKind.Claim or OpKind.View } when DataAlias(op):
+                    case { Kind: OpKind.Claim or OpKind.View } when MapAlias(op):
                         retyped = true;
                         proposed.Add(op, []);
                         pending.Enqueue((op.Result!, map));
@@ -267,9 +274,9 @@ internal sealed partial class HilAlternatives
                 if (!retyped && (!missing || read.Detail != null || read.Result!.Type.May(Kinds.Undefined))) continue;
                 if (!missing && read.Result!.Type.Only(Kinds.Primitive) &&
                     read.Result.Type.Shape?.Value is { } expected &&
-                    (names == null ? FitsValue(written.Values, expected) :
+                    (names == null ? FitsValue(written.ValuesFor(expected), expected) :
                         !excluded.Overlaps(names) && names.All(name => literal.Parts.Any(p => p.Name == name) &&
-                            FitsValue(written.At(name), expected)))) continue;
+                            FitsValue(written.At(name, expected), expected)))) continue;
                 var raw = Temp(Unknown);
                 if (!Observe(read.Result!, raw, proposed)) return;
                 proposed[read][0].Result = raw;
@@ -279,7 +286,7 @@ internal sealed partial class HilAlternatives
             .Any(kind => FitsValue(written.Values, kind))) return;
         foreach (var (use, map) in enumerations)
         {
-            if (DataEnumeration(use) && (ValueSlot(use) is not { } place || !FitsValue(written.Values, place))) return;
+            if (DataEnumeration(use) && (ValueSlot(use) is not { } place || !FitsValue(written.ValuesFor(place), place))) return;
             EnumerateProperties(proposed, use, map, mayHaveIndex);
         }
         if (returned is { } output)
@@ -292,7 +299,7 @@ internal sealed partial class HilAlternatives
             var dictionary = view.Tail.Kind == Caldril.Shapes.TailKind.Dictionary;
             if (dictionary)
             {
-                if (view.Ordered.Length != 0 || !FitsValue(written.Values, view.Tail.Value!)) return;
+                if (view.Ordered.Length != 0 || !FitsValue(written.ValuesFor(view.Tail.Value!), view.Tail.Value!)) return;
             }
             else
             {
@@ -305,7 +312,7 @@ internal sealed partial class HilAlternatives
                     var key = field.Key.Name;
                     if (field.Kind != Caldril.Shapes.MemberKind.Data || field.Key.Kind != Caldril.Shapes.KeyKind.Text ||
                         !OwnName(key)) return;
-                    var values = written.At(key);
+                    var values = written.At(key, field.Type);
                     if (values == Ty.Never) continue;
                     var optional = deletesAny || deleted.Contains(key) || excluded.Contains(key) ||
                         !literal.Parts.Any(part => part.Name == key);

@@ -160,4 +160,63 @@ public sealed partial class VmTests
             """;
         await CheckRewrite(4, source, "b,b z,b\na,b,b z,b,y,b\n");
     }
+
+    // spec: CMP-HIL-006(22,47,49)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task HilAlternativesLiteralLargeFiniteWritesFitAFieldAndAnEnumeration(int level)
+    {
+        var names = Enumerable.Range(0, 32).Select(i => $"'v{i}'").ToArray();
+        var fields = string.Join(",", names.Select((value, i) => $"k{i}:{value}"));
+        var writes = string.Join("\n", names.Select(s => $"o.k = {s};"));
+        var source = $$"""
+            type Name = {{string.Join("|", names)}};
+            function column(): {k:Name} {
+                const o:{k:Name, drop?:number} = {k:"v0", drop:1};
+                {{writes}}
+                delete o.drop;
+                return o;
+            }
+            function dictionary(key:string) {
+                const d:Record<string,Name> = { {{fields}} };
+                const w:Record<string,string> = d;
+                w[key] = "v1";
+                const values = Object.values(d);
+                delete d.k0;
+                console.log(values.length, Object.entries(d).length, values.includes("v4"));
+            }
+            console.log(column().k);
+            dictionary("k4");
+            """;
+        await CheckRewrite(level, source, "v31\n32 31 false\n");
+    }
+
+    // spec: CMP-HIL-006(22,47,49)
+    [Theory]
+    [InlineData("w.k = 'outside';")]
+    [InlineData("w.k = value;")]
+    [InlineData("w[key] = 'outside';")]
+    public void HilAlternativesLiteralLargeFiniteWritesStillCheckEveryAlias(string write)
+    {
+        var names = Enumerable.Range(0, 24).Select(i => $"'v{i}'").ToArray();
+        var writes = string.Join("\n", names.Select(s => $"o.k = {s};"));
+        var source = $$"""
+            type Name = {{string.Join("|", names)}};
+            function f(key:"k"|"drop", value:string): {k:Name} {
+                const o:{k:Name, drop?:string} = {k:"v0", drop:"v1"};
+                {{writes}}
+                const w:{k:string, drop?:string} = o;
+                {{write}}
+                delete o.drop;
+                return o;
+            }
+            console.log(f("k", "outside").k);
+            """;
+        var result = Rewritten(4, source);
+        Assert.Null(result.Image);
+        Assert.Contains(result.Diagnostics.Items, d => d.Refusal == DiagnosticRefusal.OutOfProfile &&
+            d.Message.Contains("delete", StringComparison.Ordinal));
+    }
 }
