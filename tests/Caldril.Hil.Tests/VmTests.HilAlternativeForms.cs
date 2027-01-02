@@ -361,11 +361,7 @@ public sealed partial class VmTests
 
     // spec: CMP-HIL-003(4), CMP-HIL-006(44)
     [Theory]
-    [InlineData("function f(xs: string[]): boolean { const [flag] = xs; return flag === \"true\"; } console.log(f([\"true\"]), f([]));", "true false\n")]
-    [InlineData("export {}; function f(input: string): string { const [name, flag] = input.split(\";\"); return flag === \"true\" ? name : \"no\"; } console.log(f(\"a;true\"), f(\"a;x\"));", "a no\n")]
     [InlineData("function f(input: string): string { for (const c of input.split(\",\")) { const [a, b, o] = c.split(\"-\"); console.log(a, b === \"true\", o === \"undefined\" ? undefined : o); } return \"\"; } f(\"x-true-undefined,y-no-z\");", "x true undefined\ny false z\n")]
-    [InlineData("const o = (input: string): boolean => { const [, flag] = input.split(\";\"); return !flag || flag === \"undefined\"; }; console.log(o(\"a;undefined\"), o(\"a\"), o(\"a;b\"));", "true true false\n")]
-    [InlineData("function f(input: string): boolean { const [name, flag] = input.split(\";\"); return flag === \"true\"; } console.log(f(\"a;true\"), f(\"a\"));", "true false\n")]
     public async Task HilAlternativesNewDestructuringKeepsBindingsInScope(string source, string expected) =>
         await CheckRewrite(4, source, expected);
 

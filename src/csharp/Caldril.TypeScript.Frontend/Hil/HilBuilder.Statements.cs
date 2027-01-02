@@ -213,8 +213,10 @@ internal sealed partial class HilBuilder
                 var check = element.DotDotDotTokenSlot == null && element.InitializerSlot == null
                     ? Fewer(element.NameSlot, element.Parent!.Parent is { Kind: Kind.VariableDeclaration, InitializerSlot: { } from } ? from : null, type, at)
                     : Relies.None;
+                var absent = check.HasFlag(Relies.InRange) && OnlyTested(element);
+                if (absent) check &= ~Relies.InRange;
                 Operand part = PatternItem(items, type, at, element, element.DotDotDotTokenSlot != null,
-                    element.InitializerSlot != null, wanted, check);
+                    element.InitializerSlot != null, wanted, check, absent);
                 if (element.InitializerSlot is { } initial)
                     part = Default(part, initial, T(TypeAt(element.NameSlot)));
                 Bind(element.NameSlot, part, TypeAt(element.NameSlot));
@@ -236,6 +238,19 @@ internal sealed partial class HilBuilder
         type = checker.GetNonNullableType(type);
         return (key == null || checker.GetPropertyOfType(type, key) == null) &&
             checker.GetIndexInfosOf(type).Any(index => (index.KeyType.Flags & TypeFlags.String) != 0);
+    }
+
+    // spec: CMP-HIL-005(1). `const [flag] = list` is `const flag = list[0]`:
+    // where every use tests the name, the item can be missing.
+    private bool OnlyTested(Node element)
+    {
+        if (element is not { NameSlot: { Kind: Kind.Identifier } name } || element.Symbol() is not { } binding ||
+            GetRootDeclaration(element) is not { Kind: Kind.VariableDeclaration } root ||
+            (GetCombinedNodeFlags(root) & NodeFlags.Const) == 0) return false;
+        var symbol = Declared(binding);
+        return !changed.Contains(symbol) && !captured.Contains(symbol) && UsesOf(symbol, root, name.Text) is { } uses &&
+            uses.TrueForAll(use => DealsWithAbsence(use, 1) ||
+                Before(use, (test, isTrue) => ShowsPresent(test, isTrue, name.Text), isConstant: true, root) is not null);
     }
 
     // A list can have fewer items than a pattern names. A tuple has its own, and one with a default is given that.
@@ -297,14 +312,14 @@ internal sealed partial class HilBuilder
         !ObservesCopy(site, declared);
 
     private Operand.Temp PatternItem(Operand items, Type source, int index, Node element, bool rest, bool hasDefault,
-        Type wanted, Relies check)
+        Type wanted, Relies check, bool absent = false)
     {
         var key = new Operand.Constant(rest ? $"{index}..." : $"{index}", Kinds.Number);
-        if (!rest && check == Relies.None && (wanted.Flags & (TypeFlags.Literal | TypeFlags.Union)) != 0 &&
+        if (!rest && !absent && check == Relies.None && (wanted.Flags & (TypeFlags.Literal | TypeFlags.Union)) != 0 &&
             checker.GetTypeOfDestructuredArrayElement(source, index) is var declared && PatternCheck(declared, wanted, element) &&
             (!hasDefault || Has(source, $"{index}") && !checker.IsTypeAssignableTo(checker.UndefinedType, declared)))
             return PatternRead(OpKind.ReadAt, [items, key], null, declared, wanted, element);
-        return Emit(new Op(OpKind.ReadAt) { Operands = [items, key], Relies = check, At = At(element) }, T(wanted));
+        return Emit(new Op(OpKind.ReadAt) { Operands = [items, key], Relies = check, Detail = absent ? OrAbsent : null, At = At(element) }, T(wanted));
     }
 
     private Operand.Temp PatternRead(OpKind kind, List<Operand> operands, string? name, Type declared, Type wanted, Node site)

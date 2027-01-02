@@ -256,6 +256,34 @@ public sealed partial class VmTests
         await CheckLinkedOutput(app, "false true 5 -1 undefined\nB end 5 -1\nn1 no\n");
     }
 
+    // spec: CMP-HIL-005(1)
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(4)]
+    public async Task ATestedItemOfAPatternCanBeMissing(int level)
+    {
+        var app = ImageOf(AtLevel(level, """
+            function same(xs: string[]): boolean { const [flag] = xs; return flag === "true"; }
+            function second(xs: number[]): number { const [, b] = xs; if (b === undefined) return -1; return b + 1; }
+            function row([...rows]: { n: number }[]): string { const [r, q] = rows; return (r ? "n" + r.n : "no") + (q === undefined); }
+            function rest(rows: { n: number }[]): string { const [r, q] = rows; return (r ? "n" + r.n : "no") + (q === undefined); }
+            console.log(same([]), same(["true"]), second([1]), second([1, 2]), row([]), row([{ n: 3 }]), rest([]));
+            """));
+        await CheckLinkedOutput(app, "false true -1 3 notrue n3true notrue\n");
+    }
+
+    // spec: CMP-HIL-005(1)
+    [Theory]
+    [InlineData("function f(xs: string[]): boolean { const [flag] = xs; return flag === \"true\"; } console.log(f([\"true\"]), f([]));", "true false\n")]
+    [InlineData("export {}; function f(input: string): string { const [name, flag] = input.split(\";\"); return flag === \"true\" ? name : \"no\"; } console.log(f(\"a;true\"), f(\"a;x\"));", "a no\n")]
+    [InlineData("const o = (input: string): boolean => { const [, flag] = input.split(\";\"); return !flag || flag === \"undefined\"; }; console.log(o(\"a;undefined\"), o(\"a\"), o(\"a;b\"));", "true true false\n")]
+    [InlineData("function f(input: string): boolean { const [name, flag] = input.split(\";\"); return flag === \"true\"; } console.log(f(\"a;true\"), f(\"a\"));", "true false\n")]
+    public async Task ATestedNameOfAPatternNeedsNoRewrite(string source, string expected)
+    {
+        foreach (var level in new[] { 2, 3, 4 }) await CheckLinkedOutput(ImageOf(AtLevel(level, source)), expected);
+    }
+
     // spec: CMP-HIL-005(1,3)
     [Fact]
     public async Task AnUnknownReturnCanCarryMissingText()
