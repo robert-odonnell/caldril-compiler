@@ -16,7 +16,7 @@ public sealed class ComputedTextTests
         Assert.True(diagnostics.HasErrors);
         var error = Assert.Single(diagnostics.Items);
         Assert.Equal(DiagnosticRefusal.OutOfProfile, error.Refusal);
-        Assert.Contains("map the case of", error.Message, StringComparison.Ordinal);
+        Assert.StartsWith("Depending on a literal case mapping that differs at run time is not in Caldril at level 4.", error.Message, StringComparison.Ordinal);
     }
 
     [Fact]

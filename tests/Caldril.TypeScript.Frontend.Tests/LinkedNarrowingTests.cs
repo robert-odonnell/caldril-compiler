@@ -141,25 +141,20 @@ public sealed class LinkedNarrowingTests
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
-    public async Task ImpossibleFilterInTheTypedLayout(bool linked)
+    public async Task AnImpossibleFilterAsksThePredicate(bool linked)
     {
         var (references, source) = await ProgramAsync(linked, """
             const ks: string[] = ["x"];
             const impossible = ks.filter(k => isNumber(k));
+            console.log(impossible.length);
             """);
         var project = new TypeScriptProject("app", [new("app.ts", source)], "app.ts",
             [.. references.Select(r => r.Module)]) { RuntimeLibrary = await Toolchain.RuntimeLibraryAsync() };
         var (_, diagnostics) = CompileDiagnostics.Check(project);
-        var error = Assert.Single(diagnostics.Items);
-        Assert.Equal("No element of this array can pass the test, as its type is none of theirs. " +
-            "Test for a type that the elements can have.", error.Message);
-        if (linked)
-        {
-            var result = await TypeScriptProjects.CompileAsync(TestLevel.Level3, "app", "app.ts",
-                [.. references.Select(r => r.Module)], ("app.ts", source));
-            Assert.False(result.Succeeded);
-            Assert.Equal(error.Message, Assert.Single(TypeScriptProjects.Messages(result)));
-        }
+        Assert.Equal("Relying on a user-defined type predicate is not in Caldril at level 4. Use an inline typeof or discriminant check.",
+            Assert.Single(diagnostics.Items).Message);
+        var run = await TypeScriptProjects.RunAsync(TestLevel.Level3, references, [("app.ts", source)]);
+        Assert.Equal((0, "1\n"), (run.ExitCode, run.StandardOutput));
     }
 
     // spec: CMP-HIL-005(3), CMP-HIL-006(14)
@@ -199,18 +194,23 @@ public sealed class LinkedNarrowingTests
         Assert.Equal("ownown jobjob own,job\n", run.StandardOutput);
     }
 
-    // The library's module lists no such reading of its class, so the importer says so when it is compiled.
+    // The view reads the method with its receiver. Level 4 keeps a method on its receiver.
     // spec: CMP-HIL-007(2)
     [Theory]
     [InlineData("export class Held<T> { constructor(readonly v: T) {} get(): T { return this.v; } }", "new Held(3)")]
     [InlineData("export class Held { get(): number { return 3; } }", "new Held()")]
-    public async Task TheMethodOfALibrarysClassReadAsAFunctionNeedsTheLibrary(string library, string made)
+    public async Task TheMethodOfALibrarysClassIsReadAsAFunction(string library, string made)
     {
         var linked = await TypeScriptProjects.LibraryAsync(TestLevel.Level3, "Held", [], ("held.ts", library));
-        var result = await TypeScriptProjects.CompileAsync(TestLevel.Level3, "App", "app.ts", [linked.Module], ("app.ts", $$"""
+        var source = $$"""
             import { Held } from "Held/held.ts";
             const view: { readonly get: () => number } = {{made}}; console.log(view.get());
-            """));
-        Assert.StartsWith("The library 'Held' does not list '{ readonly get: () => number; }'", Assert.Single(TypeScriptProjects.Messages(result)), StringComparison.Ordinal);
+            """;
+        var run = await TypeScriptProjects.RunAsync(TestLevel.Level3, [linked], [("app.ts", source)]);
+        Assert.Equal((0, "3\n"), (run.ExitCode, run.StandardOutput));
+        linked = await TypeScriptProjects.LibraryAsync(TestLevel.Level4, "Held", [], ("held.ts", library));
+        var result = await TypeScriptProjects.CompileAsync(TestLevel.Level4, "App", "app.ts", [linked.Module], ("app.ts", source));
+        Assert.Null(result.Image);
+        Assert.StartsWith("Taking a method that uses `this` off its receiver", Assert.Single(TypeScriptProjects.Messages(result)), StringComparison.Ordinal);
     }
 }

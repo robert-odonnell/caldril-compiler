@@ -51,9 +51,8 @@ public sealed class WalkingSkeletonTests
     {
         var compilation = await Toolchain.CompileAsync("console.log(\"x\"); console.error(\"y\");");
         var image = Assert.IsType<ModuleImage>(compilation.Image);
-        // The runtime library names what the console's grant is, and has no code of the program's.
         Assert.All(image.Imports, static import => Assert.IsType<ModuleImport.Type>(import));
-        Assert.Equal("Caldril.TypeScript.Runtime", Assert.Single(image.References).Identity.Value);
+        Assert.Empty(image.References);
         Assert.Equal(3, ModuleContentDigest.Serialize(image)[6]);
         ModuleContentDigest.Serialize(image);   // the assembler verifies the module as it writes it
     }
@@ -65,7 +64,7 @@ public sealed class WalkingSkeletonTests
     // `debugger` until the statements slice, and an enum declaration until
     // phase-3/28-enums-statics-accessors.md.)
     // (`var` is refused by the profile's own rule since the gap sweep: GapSweepExpressionsTests.)
-    [InlineData("class C { private toString(): string { return \"c\"; } } console.error([new C()]);", "has no text for console.error")]
+    [InlineData("class C { private toString(): string { return \"c\"; } } console.error(`${[new C()]}`);", "Implicitly converting an object to text or a number is not in Caldril at level 4.")]
     public async Task AnUnsupportedStatementIsRefused(string source, string rule)
     {
         var diagnostics = await CompileDiagnostics.CheckAsync(source);

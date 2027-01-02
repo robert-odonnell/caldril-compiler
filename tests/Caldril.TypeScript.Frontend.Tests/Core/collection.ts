@@ -1,9 +1,10 @@
-//# level 4 A collection union must have compatible operands
+//# level 4 A collection union takes a collection of a subclass
 class A { v = 1; }
-class B extends A {}
+class B extends A { v = 2; }
 const all = new Set<A>([new A()]);
-console.log(all.union(new Set<B>([new B()])).size);
-//! = Caldril cannot yet compile a collection union. Specify the key and value types and add each entry separately.
+const both = all.union(new Set<B>([new B()]));
+console.log(both.size, [...both].map(a => a.v).join(), all.size);
+//= 2 1,2 1
 
 //# arrays are dense (no holes), so an array literal with a hole ([1, , 3]) is refused
 const a: (number | undefined)[] = [1, , 3];

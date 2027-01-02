@@ -58,12 +58,12 @@ public sealed class SlashContextTests
     [Fact]
     public async Task StatementPositionStillAppliesTheRegexProfile()
     {
-        const string text = "function check(ok: boolean, s: string) { if (ok) /a/d.test(s); }";
+        const string text = "function check(ok: boolean, s: string) { if (ok) /(a)\\1/.test(s); }";
         var diagnostics = await CompileDiagnostics.CheckAsync(text);
         Assert.True(diagnostics.HasErrors);
-        var refusal = Assert.Single(diagnostics.Items, item => item.Refusal == DiagnosticRefusal.NotBuiltYet &&
-            item.Message.Contains("regular expression flag", StringComparison.OrdinalIgnoreCase));
-        Assert.Equal("/a/d", text.Substring(refusal.Span.Start, refusal.Span.Length));
+        var refusal = Assert.Single(diagnostics.Items, item => item.Refusal == DiagnosticRefusal.OutOfProfile &&
+            item.Message.StartsWith("This regular expression is not in Caldril at level 4.", StringComparison.Ordinal));
+        Assert.Equal("/(a)\\1/", text.Substring(refusal.Span.Start, refusal.Span.Length));
     }
 
     [Fact]

@@ -106,15 +106,14 @@ public sealed class FormsLoweringLacksTests
             """)]);
         Assert.Equal("", run.StandardError);
         Assert.Equal("acted\n3 20 undefined 30 5 6\n", run.StandardOutput);
-        foreach (var (source, message) in new[]
-        {
-            ("import { Part } from \"Keys/keys.ts\";\nPart[\"made\"] = 7;", "Write 'Part.made'"),
-            ("import { Part } from \"Keys/keys.ts\";\nconst f = (p: Part, k: \"a b\") => p[((): \"a b\" => k)()](1);", "by this key"),
-            ("import { Two } from \"Keys/keys.ts\";\nconst make = [Two];", "publishes no constructor value for 'Two'"),
-        })
-        {
-            var refused = await TypeScriptProjects.CompileAsync(TestLevel.Level3, "App", "app.ts", [lib.Module], ("app.ts", source));
-            Assert.Contains(refused.Diagnostics.Items, item => item.Message.Contains(message, StringComparison.Ordinal));
-        }
+        run = await TypeScriptProjects.RunAsync(TestLevel.Level3, [lib], [("app.ts", """
+            import { Part, Two } from "Keys/keys.ts";
+            Part["made"] = 7;
+            const f = (p: Part, k: "a b") => p[((): "a b" => k)()](1);
+            const make = [Two];
+            console.log(Part.made, Part["made"], f(new Part(), "a b"), new make[0]("s") instanceof Two, make.length);
+            """)]);
+        Assert.Equal("", run.StandardError);
+        Assert.Equal("7 7 2 true 1\n", run.StandardOutput);
     }
 }

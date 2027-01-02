@@ -124,7 +124,7 @@ public sealed class DeclarationCapabilityTests
     }
 
     [Fact]
-    public async Task PublicationChecksGenericOverloadsBeforeLowering()
+    public async Task ALibraryPublishesGenericOverloads()
     {
         const string source = """
             export function pick<T>(x: T[]): T[];
@@ -132,11 +132,21 @@ public sealed class DeclarationCapabilityTests
             export function pick(x: number | unknown[]): number | unknown[] { return x; }
             """;
         var project = new TypeScriptProject("Decls", [new("choice.ts", source)], null, []);
-        var result = await Toolchain.CompileWithRuntimeAsync(project, metadataOnly: true);
+        var inspected = await Toolchain.CompileWithRuntimeAsync(project, metadataOnly: true);
+        Assert.Empty(inspected.Diagnostics.Items);
+
+        const string app = "import { pick } from 'Decls/choice.ts'; console.log(pick([1, 2]).length, pick(3) + 1);";
+        var library = await TypeScriptProjects.LibraryAsync(TestLevel.Level3, "Decls", [], ("choice.ts", source));
+        var run = await TypeScriptProjects.RunAsync(TestLevel.Level3, [library], [("app.ts", app)]);
+        Assert.Equal((0, "2 4\n"), (run.ExitCode, run.StandardOutput));
+
+        // Level 4 does not take a result type from the overload alone.
+        library = await TypeScriptProjects.LibraryAsync(TestLevel.Level4, "Decls", [], ("choice.ts", source));
+        var result = await TypeScriptProjects.CompileAsync(TestLevel.Level4, "app", "app.ts", [library.Module], ("app.ts", app));
         Assert.Null(result.Image);
-        Assert.Contains(result.Diagnostics.Items, d => d.Refusal == DiagnosticRefusal.NotBuiltYet &&
-            d.Message.Contains("export this overload of 'pick' to another project", StringComparison.Ordinal) &&
-            source.Substring(d.Span.Start, d.Span.Length) == "export function pick<T>(x: T[]): T[];");
+        Assert.Equal(2, result.Diagnostics.Items.Length);
+        Assert.All(result.Diagnostics.Items, static d => Assert.StartsWith(
+            "Relying on a return type guaranteed only by an overload is not in Caldril at level 4.", d.Message, StringComparison.Ordinal));
     }
 
     [Fact]

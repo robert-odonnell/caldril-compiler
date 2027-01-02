@@ -145,11 +145,11 @@ console.log(text);
 
 //# alone runIsolated takes an arrow function or function expression written at the call, which captures only strings, numbers and booleans and assigns none …
 function f(p: { a: string }): string { return runIsolated(() => p.a); } f({ a: "" });
-//! = Caldril cannot yet compile capturing an object or function in an isolate. Use a top-level function and pass data as text.
+//! = Caldril cannot yet compile this isolate because it captures 'p', of type '{ a: string; }'. Pass a string, number or boolean.
 
 //# alone runIsolated takes an arrow function or function expression written at the call, which captures only strings, numbers and booleans and assigns none …
 class C { a = ""; m(): string { return runIsolated(() => this.a); } } new C().m();
-//! = Caldril cannot yet compile capturing an object or function in an isolate. Use a top-level function and pass data as text.
+//! = Caldril cannot yet compile this isolate because it captures 'this', of type 'this'. Pass a string, number or boolean.
 
 //# alone It may capture only variables of type `string`, `number` and `boolean`, and has a copy of each, taken at the call.
 const text = "a", flag = true;

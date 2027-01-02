@@ -151,9 +151,14 @@ if (m) {
 }
 //= AB A
 
-//# level 3 Reading its element traps, where JavaScript gives `undefined`
+//# level 3 An element of a group that took no part is `undefined`, as in JavaScript
 const m = /(a)|(b)/.exec("a");
 if (m) { const text = m[2]; console.log(text); }
+//= undefined
+
+//# level 3 and its use as text traps
+const m = /(a)|(b)/.exec("a");
+if (m) { const text = m[2]; console.log(text.length); }
 //^ trap TypeMismatch: main.ts:2:23: LibraryHolds for string
 
 //# level 4 String.match accepts a pattern given as a string

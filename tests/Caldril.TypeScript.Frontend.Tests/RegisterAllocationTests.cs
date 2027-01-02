@@ -50,10 +50,10 @@ public sealed class RegisterAllocationTests
     [Fact]
     public async Task AnOversizedFrameNamesTheFunctionAtCompileTime()
     {
-        // Publish the function so its frame must exist even without a caller.
-        var parameters = string.Join(", ", Enumerable.Range(0, 2048).Select(index => $"slot{index}: string"));
-        var compilation = await TypeScriptProjects.CompileAsync(TestLevel.Level4, "Large", null, [],
-            ("large.ts", $"export function oversized({parameters}): string {{ return slot2047; }}"));
+        // A program that holds the function needs its frame.
+        var parameters = string.Join(", ", Enumerable.Range(0, 2047).Select(index => $"slot{index}: string"));
+        var compilation = await Toolchain.CompileAsync(
+            $"function oversized({parameters}): string {{ return slot2046; }} const held: {{ f: unknown }} = {{ f: oversized }}; console.log(typeof held.f);");
 
         Assert.Null(compilation.Image);
         var diagnostic = Assert.Single(compilation.Diagnostics.Items);

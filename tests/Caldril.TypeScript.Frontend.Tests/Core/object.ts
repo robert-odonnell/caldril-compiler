@@ -962,7 +962,7 @@ export interface IRun {
 }
 class Local { name = ''; }
 function f(value: IPart | Local): void { [value.name] = ['x']; }
-//! union-write
+//! native-conversion
 
 //# writes the member the object holds
 class A { x = 1; } interface B { x: number; readonly b: string }
@@ -1742,7 +1742,6 @@ for (const v of [new Made(), new Own(), new Plain()] as Seen[]) {
   console.log("b" in v, v.b, "b" in rest, rest.b, "b" in { ...v }, over.b);
 }
 //! Exposing a class accessor as a data property is not in Caldril at level 2. The source type is 'Made' and the destination is 'Seen' at 'b'. Declare the accessor in the exposed type.
-//! Assuming an undeclared optional member has the requested type is not in Caldril at level 2. The source type is 'Plain' and the destination is 'Seen'. Declare the optional member in the source type.
 
 //# level 2 Refused for exposing a class accessor as a data property — a copy that must have the member stops where only the object's class has it
 class Made { a = 1; get b(): string { return "g"; } }

@@ -147,21 +147,8 @@ public sealed class RuleRepairTests
     {
         var source = Kinds.Replace("CODE", code, StringComparison.Ordinal);
         var session = await SessionAsync(source);
-        if (code.Contains(" || ", StringComparison.Ordinal))
-        {
-            Assert.Contains(session.Repairs, static repair => repair.Name == "nullish" && !repair.PreservesMeaning);
-            if (code.StartsWith("s ", StringComparison.Ordinal))
-            {
-                var fix = Assert.Single(session.Repairs, static repair => repair.Name == "truthy");
-                Assert.True(session.IsTheFix(fix, new(50)));
-                await PrintsAsync(session.Apply([fix], new(50)).Files[0].Text, expected);
-            }
-        }
-        else
-        {
-            Assert.Empty(session.Repairs);
-            await PrintsAsync(source, expected);
-        }
+        Assert.Empty(session.Repairs);
+        await PrintsAsync(source, expected);
         await PrintsAsync(Kinds.Replace("CODE", repaired, StringComparison.Ordinal), expected);
     }
 
@@ -213,18 +200,6 @@ public sealed class RuleRepairTests
         await PrintsAsync(text, "-Infinity Infinity 1");
     }
 
-    // The other test is offered beside it, and an accessor could answer differently each time.
-    [Theory]
-    [InlineData("x || 7", "nullish", "x ?? 7")]
-    public async Task ASuggestionIsNeverTheFix(string code, string name, string repaired)
-    {
-        var session = await SessionAsync(Kinds.Replace("CODE", code, StringComparison.Ordinal));
-        var repair = Assert.Single(session.Repairs, repair => repair.Name == name);
-        Assert.Equal(RepairState.Valid, session.Check(repair, new(50)).State);
-        Assert.False(session.IsTheFix(repair, new(50)));
-        Assert.Contains($"console.log({repaired});", session.Apply([repair], new(50)).Files[0].Text, StringComparison.Ordinal);
-    }
-
     // Neither operand needs a repair.
     [Fact]
     public async Task TheOperandsOfOneConditionNeedNoRepair()
@@ -234,7 +209,7 @@ public sealed class RuleRepairTests
         await PrintsAsync(session.Files[0].Text, "2\n2\n2\n2\n1");
     }
 
-    // A call is evaluated once and its fallback is only evaluated if needed.
+    // A call is evaluated once and its fallback is only evaluated if needed. Neither needs a repair.
     [Fact]
     public async Task AComputedFallbackKeepsEvaluationOrder()
     {
@@ -245,9 +220,8 @@ public sealed class RuleRepairTests
             function pick() { return read() || fallback(); }
             console.log(pick(), count, pick(), count);
             """);
-        var suggestion = Assert.Single(session.Repairs);
-        Assert.Equal("nullish", suggestion.Name);
-        Assert.False(session.IsTheFix(suggestion, new(50)));
+        Assert.Empty(session.Repairs);
+        await PrintsAsync(session.Files[0].Text, "first 1 last 3");
         await PrintsAsync(session.Files[0].Text.Replace("return read() || fallback();",
             "const value = read(); return value ? value : fallback();", StringComparison.Ordinal), "first 1 last 3");
     }

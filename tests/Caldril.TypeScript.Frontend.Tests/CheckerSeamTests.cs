@@ -289,7 +289,7 @@ public sealed class CheckerSeamTests
 
     // A call no overload matches is refused at the argument the last overload fails on,
     // as TypeScript reports it, not over the whole file, and TypeScript's chain follows its
-    // message as notes: which overload failed and why.
+    // message in the same text: which overload failed and why.
     [Fact]
     public async Task NoOverloadMatchesIsReportedAtTheFailingArgument()
     {
@@ -304,8 +304,11 @@ public sealed class CheckerSeamTests
         Assert.False(compilation.Succeeded);
         var refusal = Assert.Single(compilation.Diagnostics.Items, static d => d.ExternalCode == "TS2769");
         Assert.Equal((source.IndexOf("\"not-a-row\"", StringComparison.Ordinal), "\"not-a-row\"".Length), (refusal.Span.Start, refusal.Span.Length));
-        Assert.Equal("No overload matches this call.", refusal.Message);
-        Assert.Equal(["The last overload gave the following error.", "Argument of type 'string' is not assignable to parameter of type 'Row'."],
-            refusal.Notes.Select(static note => note.Message));
+        Assert.Equal("""
+            No overload matches this call.
+              The last overload gave the following error.
+                Argument of type 'string' is not assignable to parameter of type 'Row'.
+            """.ReplaceLineEndings("\n"), refusal.Message);
+        Assert.Equal("The last overload is declared here.", Assert.Single(refusal.Notes).Message);
     }
 }

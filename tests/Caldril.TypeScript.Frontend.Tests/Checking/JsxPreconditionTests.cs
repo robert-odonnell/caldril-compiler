@@ -25,7 +25,7 @@ public sealed class JsxPreconditionTests
         Assert.False(diagnostics.HasErrors);
         var errors = types.Errors.Where(d => d.Code == 17004).OrderBy(d => d.Pos);
         Assert.Equal(["<>", "<box>", "<item label='one' />"], errors.Select(e => Source[e.Pos..e.End]));
-        Assert.Contains(diagnostics.Freeze().Items, d => d.ExternalCode == "TS17004" && d.IsError);
+        Assert.Contains(TypeScriptCompiler.Analyze([new("view.tsx", Source)]).Diagnostics.Items, d => d.ExternalCode == "TS17004" && d.IsError);
     }
 
     [Theory]

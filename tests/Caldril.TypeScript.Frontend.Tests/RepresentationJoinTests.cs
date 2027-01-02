@@ -129,7 +129,7 @@ public sealed class RepresentationJoinTests
             }
             """);
         Assert.False(result.Succeeded);
-        Assert.Contains(result.Diagnostics.Items, d => d.Message.Contains("a write there would change it here too", StringComparison.Ordinal));
+        Assert.Contains(result.Diagnostics.Items, static d => d.ExternalCode == "TS2540" && d.Message == "Cannot assign to 'x' because it is a read-only property.");
     }
 
     // Literals of different members, combined without a declared type, are each

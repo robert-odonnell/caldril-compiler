@@ -403,7 +403,7 @@ export interface RuleFilter extends NodeFilter { readonly strength?: readonly st
 function prefixOf(f: NodeFilter): string { return f.prefix ?? "(none)"; }
 export function rules(f: RuleFilter): string { return prefixOf(f); }
 class Filter implements RuleFilter { readonly prefix = 'VM-LOAD'; } console.log(rules(new Filter()));
-//! Keeping a narrowed object type while another reference can change it is not in Caldril at level 4. The source type is 'Filter' and the destination is 'RuleFilter' at 'strength[]'. Use a readonly view with stable member types.
+//! Assuming an undeclared optional member has the requested type is not in Caldril at level 4. The source type is 'Filter' and the destination is 'RuleFilter'. Declare the optional member in the source type.
 
 //# level 4 A class declaring both optional fields can supply the derived interface
 // spec: CMP-HIL-006(1,12)
@@ -2282,8 +2282,9 @@ export function via<T extends { length: number }>(x: T): number { return take(x)
 interface Query { select<K extends string[]>(...columns: K): string; }
 const query: Query = { select<K extends string[]>(...columns: K): string { columns.push("z"); return `select ${columns.length === 0 ? "*" : columns.join(", ")} from users`; } };
 console.log(query.select("name", "age"), "|", query.select()); const xs = ["a"]; console.log(query.select(...xs), xs.length, query.select("b", ...xs));
-//= select name, age, z from users | select z from users
-//= select a, z from users 1 select b, a, z from users
+//! Using '["name", "age"]' under the writable array constraint 'string[]' is not in Caldril at level 4. The call is unsafe because both would be one array, and what is written through the second type could be wrong for the first. Use a readonly array constraint or declare the array with the wider item type.
+//! Using '[]' under the writable array constraint 'string[]' is not in Caldril at level 4. The call is unsafe because both would be one array, and what is written through the second type could be wrong for the first. Use a readonly array constraint or declare the array with the wider item type.
+//! Using '["b", ...string[]]' under the writable array constraint 'string[]' is not in Caldril at level 4. The call is unsafe because both would be one array, and what is written through the second type could be wrong for the first. Use a readonly array constraint or declare the array with the wider item type.
 
 //# such a method takes any arguments, and none
 interface Emitter { emit<A extends readonly unknown[]>(name: string, ...args: A): number; }
@@ -2436,10 +2437,10 @@ function f<T extends Record<string, unknown>, K extends keyof T>(o: T, k: K): st
 class Hook<A extends unknown[]> { constructor(readonly a: A) {} grow(): void { this.a.push(1); } } const use = (h: Hook<[string]>): void => h.grow(); use(new Hook(["a"]));
 //! Using '[string]' under the writable array constraint 'unknown[]' is not in Caldril at level 4. The call is unsafe because both would be one array, and what is written through the second type could be wrong for the first. Use a readonly array constraint or declare the array with the wider item type.
 
-//# A class that reads the elements of its `Events[K]` does not take arrays that hold them otherwise
+//# A class that reads the elements of its `Events[K]` takes arrays that hold them otherwise
 class Em<Ev extends Record<string, unknown[]>> { text<K extends keyof Ev>(k: K, ...n: Ev[K]): string { return n.map((x) => typeof x).join(); } }
 console.log(new Em<{ a: [number]; b: [string, number] }>().text("a", 2));
-//! Using '{ a: [number]; b: [string, number]; }' under the writable array constraint 'Record<string, unknown[]>' is not in Caldril at level 4. The call is unsafe because both would be one array, and what is written through the second type could be wrong for the first. Use a readonly array constraint or declare the array with the wider item type.
+//= number
 
 //# level 3 A key of any object asserted to a string or a number, which is tested
 function upper<T, K extends keyof T>(o: T, k: K): string { const s = k as string; return s.toUpperCase(); }

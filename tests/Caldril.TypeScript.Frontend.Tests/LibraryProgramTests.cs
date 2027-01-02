@@ -22,8 +22,8 @@ public sealed class LibraryProgramTests
         (string Path, string Text)[] library = [.. files.Where(static file => file.Path != "main.ts")];
         if (Refused.Contains(name))
         {
-            var refused = await TypeScriptProjects.CompileAsync(TestLevel.Level4, "Lib", null, [], library);
-            Assert.Contains("which has one too, without end", Assert.Single(TypeScriptProjects.Messages(refused)));
+            var refused = await TypeScriptProjects.CompileAsync(TestLevel.Level3, "Lib", null, [], library);
+            Assert.StartsWith("Caldril cannot yet compile a type that keeps growing.", Assert.Single(TypeScriptProjects.Messages(refused)), StringComparison.Ordinal);
             Assert.False(refused.Succeeded);
             return;
         }

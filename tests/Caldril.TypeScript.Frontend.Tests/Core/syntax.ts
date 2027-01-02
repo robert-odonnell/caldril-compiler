@@ -1658,10 +1658,10 @@ console.log(pick(true).a);
 const d: Record<string, number> = { a: 1 }; export function pick(b: boolean) { return b ? d : { a: "p" }; }
 //= 1
 
-//# level 3 A member that the dictionary does not have is no value
+//# level 3 A member that the dictionary does not have is `undefined`
 const d: Record<string, number> = { b: 2 }; const y = d.b > 1 ? d : { a: "s" };
 console.log(y.a);
-//^ trap TypeMismatch: main.ts:2:13: expected Object
+//= undefined
 
 //# The join of a dictionary and a literal is not written
 const d: Record<string, number> = { a: 1 }; const y = d.a > 1 ? d : { a: "s" };

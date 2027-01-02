@@ -28,7 +28,7 @@ public sealed class CoverageBaselineTests
         // The corpus's verbatim variants change after the freeze: one is added when its exercise needs an edit,
         // and is not measured; one is dropped when its exercise compiles and passes as published.
         Assert.Equal(ExercismCorpus.ProgramNames(TypeScriptCorpus.Original).Except(["acronym", "rna-transcription"]),
-            Names("exercism-original").Except(["clock", "linked-list", "pig-latin"]));
+            Names("exercism-original").Except(["clock", "linked-list", "pig-latin", "word-count"]));
         Assert.Equal(186, Names("programs").Length);
         // Programs added after the freeze are outside this measurement. Check the exact
         // additions so neither a missing original nor an unexpected addition goes unnoticed.
@@ -38,7 +38,7 @@ public sealed class CoverageBaselineTests
             "context-pipeline", "expression-language", "notification-service",
             "number-theory", "observable-model",
             "order-aggregate", "png-chunks", "repository-layer", "request-schemas",
-            "role-permissions", "typed-router", "visitor-ast"
+            "role-permissions", "schema-kit", "typed-router", "visitor-ast"
         ];
         Assert.Equal(Names("programs").Concat(added).Order(StringComparer.Ordinal),
             ProgramCorpus.ProgramNames().Where(static name => !name.StartsWith("library-", StringComparison.Ordinal)));

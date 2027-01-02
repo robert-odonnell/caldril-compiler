@@ -31,7 +31,8 @@ public sealed class LevelWarningTests
         {
             var result = Compile(project, level, inspect);
             Assert.True(result.Succeeded, TypeScriptProjects.Describe(result));
-            Assert.Equal(inspect, result.Image == null);
+            // A library is an object that a program links; only a program is a module of its own.
+            Assert.Equal(inspect, (project.MainFile == null ? (object?)result.Library : result.Image) == null);
             Assert.Equal(0, result.Diagnostics.ErrorCount);
             Assert.Equal(codes.Length, result.Diagnostics.Items.Length);
             foreach (var (expected, actual) in reference.Diagnostics.Items.Zip(result.Diagnostics.Items))

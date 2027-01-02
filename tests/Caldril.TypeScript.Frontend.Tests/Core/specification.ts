@@ -187,7 +187,7 @@ export class Api {
 }
 //= 7
 
-//# optional presence, in is true for a member that holds no value
+//# level 3 optional presence, in is true for a member that holds no value
 // spec: CMP-OWNERSHIP-003(1)
 interface Options { x?: number; y?: number; z?: string | null }
 function show(o: Options): void { console.log("x" in o, "y" in o, "z" in o); }
@@ -1550,7 +1550,6 @@ interface Part { get(): number; }
 const Parts: Provision<Part> = Symbol("parts");
 const held = { find: providers };
 //! providers-function-value
-//! type-without-representation
 
 //# alone The argument of an alias of providers must name the original token
 interface Part { get(): number; }

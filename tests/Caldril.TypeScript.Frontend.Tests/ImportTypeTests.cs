@@ -28,13 +28,16 @@ public sealed class ImportTypeTests
         Assert.Equal("6 -1 3\n", run.StandardOutput);
     }
 
-    // Nothing orders the effects of a file that only import types name.
+    // Nothing orders the effects of a file that only import types name, so such a file may have none.
+    // spec: VM-LOAD-018(5)
     [Fact]
     public async Task AnImportTypeAddsNoInitializationOrder()
     {
-        var run = await Toolchain.CompileProjectAndRunAsync("app.ts", [
-            ("app.ts", "const p: import('./shapes.ts').Point = { x: 1, y: 2 }; console.log(p.x);"),
-            ("shapes.ts", "console.log('ran');\n" + Shapes)]);
+        const string app = "const p: import('./shapes.ts').Point = { x: 1, y: 2 }; console.log(p.x);";
+        var refused = await Toolchain.CompileProjectAsync("app.ts", ("app.ts", app), ("shapes.ts", "console.log('ran');\n" + Shapes));
+        Assert.Null(refused.Image);
+        Assert.StartsWith("'shapes.ts' does something when it is loaded, but the program 'app.ts' does not import it", Assert.Single(refused.Diagnostics.Items).Message, StringComparison.Ordinal);
+        var run = await Toolchain.CompileProjectAndRunAsync("app.ts", [("app.ts", app), ("shapes.ts", Shapes)]);
         Assert.Equal(0, run.ExitCode);
         Assert.Equal("", run.StandardError);
         Assert.Equal("1\n", run.StandardOutput.ReplaceLineEndings("\n"));
@@ -59,15 +62,11 @@ public sealed class ImportTypeTests
     {
         var result = await Toolchain.CompileProjectAsync("app.ts", ("app.ts", source), ("shapes.ts", Shapes));
         Assert.Null(result.Image);
-        var items = result.Diagnostics.Items;
-        Assert.Equal(advice.Length == 0 ? 1 : 2, items.Length);
+        // spec: CMP-SOURCE-009(1). One mistake is one diagnostic, and the advice is a note on it.
+        var error = Assert.Single(result.Diagnostics.Items);
+        Assert.Equal((code, DiagnosticRefusal.None), (error.ExternalCode, error.Refusal));
         if (advice.Length != 0)
-        {
-            Assert.Equal(DiagnosticCode.ReferenceReadFailed, items[0].Code);
-            Assert.Equal(advice, items[0].Message);
-            Assert.Equal(items[1].Span, items[0].Span);
-        }
-        Assert.Equal((code, DiagnosticRefusal.None), (items[^1].ExternalCode, items[^1].Refusal));
+            Assert.Equal(advice, Assert.Single(error.Notes).Message);
     }
 
     // A library's declarations name its own files by its identity.

@@ -66,15 +66,16 @@ public sealed class TupleRegressionTests
         Assert.Contains(result.Diagnostics.Items, d => d.Message == LengthChange);
     }
 
-    // an open tuple spread supplies no concrete element carrier.
+    // A writable array constraint could add to the tuple that T names, so only a readonly one takes it.
     [Fact]
-    public async Task UnresolvedVariadicTupleIsRefused()
+    public async Task AVariadicTupleNeedsAReadonlyConstraint()
     {
-        var result = await Toolchain.CompileAsync("""
-            function size<T extends number[]>(t: [string, ...T]): number { const [, ...rest] = t; return rest.length; }
-            """);
-        Assert.False(result.Succeeded);
-        Assert.Contains(result.Diagnostics.Items, d => d.Message.Contains("cannot yet hold a value of type '[...T]'"));
+        const string body = "(t: readonly [string, ...T]): number { const [, ...rest] = t; return rest.length; } console.log(size([\"a\", 1, 2]));";
+        var run = await Toolchain.CompileAndRunAsync("function size<T extends readonly number[]>" + body);
+        Assert.Equal((0, "2\n"), (run.ExitCode, run.StandardOutput));
+        var result = await Toolchain.CompileAsync("function size<T extends number[]>" + body);
+        Assert.Null(result.Image);
+        Assert.StartsWith("Using '[1, 2]' under the writable array constraint 'number[]'", Assert.Single(result.Diagnostics.Items).Message, StringComparison.Ordinal);
     }
 
     private const string LengthChange =

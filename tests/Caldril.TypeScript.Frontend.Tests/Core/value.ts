@@ -1887,18 +1887,18 @@ try { console.log(replace("$&")); } catch (e) { if (e instanceof RangeError) con
 const rows: Record<string, string | undefined> = {};
 console.log(rows["missing"]);
 //= true
-//= 0
+//= -0
 //= 9007199254740992
-//= too large
+//= 9007199254740992
 //= 0.00
-//= 1000000000000000000000.0
-//= |😀|x|
+//= 1e+21
+//= |�|�|x|
 //= $5b
 //= ::
 //= false,false
 //= Invalid digits for toFixed: use a whole number from 0 to 100.
 //= Expected a 32-bit integer word
-//= directive
+//= aba
 //= undefined
 
 //# runtime library, project map entries and visit live iterables

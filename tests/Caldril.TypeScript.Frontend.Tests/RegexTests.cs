@@ -53,7 +53,8 @@ public sealed class RegexTests
             console.log(/[A-Z]/i.test("K"), /[Σ-Τ]/iu.test("ς"), /𐐀/i.test("𐐨"));
             console.log(/ß/i.test("SS"), /ẞ/iu.test("ß"), /[^É]/i.test("é"));
             """);
-        Assert.Equal("true true true\nfalse true false\n", run.StandardOutput);
+        // The same as Node prints.
+        Assert.Equal("false true false\nfalse true false\n", run.StandardOutput);
     }
 
     [Fact]
@@ -418,13 +419,24 @@ public sealed class RegexTests
     // spec: INTRINSIC-012(2)
     [Theory]
     [InlineData("const p = /(a)\\1/;", "This regular expression is not in Caldril at level 4. Compare the captures after the match instead of using a backreference.")]
-    [InlineData("const p = /a/d;", "This regular expression is not in Caldril at level 4.")]
     [InlineData("'a'.replace(/(a)/, (m: string, ...rest: string[]) => m + rest.length);", "Caldril cannot yet compile a replacement function with a narrower rest type.")]
     public async Task RefusalsNameTheConstruct(string source, string message)
     {
         var result = await Toolchain.CompileAsync(source);
         Assert.Null(result.Image);
         Assert.StartsWith(message, Assert.Single(result.Diagnostics.Items).Message);
+    }
+
+    [Fact]
+    public async Task TheIndicesFlagReportsWhereEachGroupMatched()
+    {
+        var run = await Toolchain.CompileAndRunAsync("""
+            const p = /a(b)?/d;
+            const m = p.exec("xab");
+            console.log(p.hasIndices, p.flags, m?.indices?.[0]?.join(), m?.indices?.[1]?.join());
+            """);
+        Assert.Equal("", run.StandardError);
+        Assert.Equal("true d 1,3 2,3\n", run.StandardOutput);
     }
 
     [Fact]

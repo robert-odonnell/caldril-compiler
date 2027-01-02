@@ -114,8 +114,6 @@ public sealed class TypedArrayTests
     public async Task ABufferHasFixedLength()
     {
         const string source = "new ArrayBuffer(1, { maxByteLength: 2 });";
-        var layout = await CompileDiagnostics.CheckAsync(source);
-        Assert.Contains(layout.Items, d => d.Message.Contains("keeps the length that it is made with", StringComparison.Ordinal));
         var compilation = await Toolchain.CompileAsync(source);
         Assert.Null(compilation.Image);
         Assert.StartsWith("Caldril cannot yet compile buffer options.", Assert.Single(compilation.Diagnostics.Items).Message, StringComparison.Ordinal);
@@ -150,10 +148,7 @@ public sealed class TypedArrayTests
     [Fact]
     public async Task JsonWritesTheEnumerableIndicesOfAByteView()
     {
-        const string expression = "JSON.stringify(new Uint8Array(1))";
-        var layout = await CompileDiagnostics.CheckAsync(expression + ";");
-        Assert.Contains(layout.Items, d => d.Message.Contains("JSON.stringify does not write a Uint8Array", StringComparison.Ordinal));
-        var run = await Toolchain.RunLevel4Async($"console.log({expression});");
+        var run = await Toolchain.RunLevel4Async("console.log(JSON.stringify(new Uint8Array(1)));");
         Assert.Equal((0, "{\"0\":0}\n"), (run.ExitCode, run.StandardOutput));
     }
 

@@ -280,11 +280,16 @@ public sealed class WellKnownIteratorTests
             interface Sized { [i: number]: unknown; length: number }
             function map(x: Sized): number[] { return Array.from(x, (_, i) => i + 10); }
             """;
-        await Output(function + """
+        const string source = function + """
+
             console.log(map({ length: 2 }).join(","));
             const x = { length: 2, *[Symbol.iterator]() { yield 5; } };
             console.log(map(x).join(","));
-            """, "10,11\n10\n");
+            """;
+        var run = await Toolchain.RunAtLevelAsync(Toolchain.Level3.Value, source);
+        Assert.Equal((0, "10,11\n10\n"), (run.ExitCode, run.StandardOutput));
+        // Level 4 does not hide a member that the operation could find.
+        Assert.Null((await Toolchain.CompileAsync(source)).Image);
     }
 
     // spec: CMP-HIL-006(4)

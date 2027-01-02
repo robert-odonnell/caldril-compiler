@@ -125,25 +125,34 @@ public sealed class CrashRegressionTests
         Assert.DoesNotContain(compilation.Diagnostics.Items, static item => item.Code == DiagnosticCode.InternalCompilerError);
     }
 
-    // CMP-HIL-007. Exercise the former crash sites on both routes.
+    // CMP-HIL-007. The former crash sites compile.
     [Theory]
-    // A class-owned tuple slot would need an ever longer tuple.
+    // A class-owned tuple grows with each call.
     [InlineData("""
         class Builder<A extends readonly unknown[]> {
             add(): Builder<[...A, string]> { return new Builder<[...A, string]>(); }
+            size(): number { return 4; }
         }
-        new Builder<[]>().add();
-        """, "spreading the class's own type parameter")]
-    // The elements of an array that is spread would have to be converted.
-    [InlineData("const f = (): number => 1; const xs = [...[f]] as (() => number | string)[];", "because it returns a 'number'")]
-    [InlineData("function f(p: PromiseConstructor): void { }", "Not supported yet: storing a value of type")]
-    [InlineData("function f(p: ArrayConstructor): void { }", "Not supported yet: storing a value of type")]
-    public async Task HilCompilesAndLayoutExplainsItsLimitation(string source, string message)
+        console.log(new Builder<[]>().add().add().size());
+        """, "4\n")]
+    [InlineData("const f = (): number => 1; const xs = [...[f]] as (() => number | string)[]; console.log(xs[0](), xs.length);", "1 1\n")]
+    public async Task ItRuns(string source, string expected)
     {
+        var run = await Toolchain.RunAtLevelAsync(Toolchain.Level3.Value, source);
+        Assert.Equal(("", expected), (run.StandardError, run.StandardOutput));
+    }
+
+    // A parameter may have the type. The constructor itself is not a value yet.
+    [Theory]
+    [InlineData("Array")]
+    [InlineData("Promise")]
+    public async Task ABuiltInConstructorIsNotYetAValue(string name)
+    {
+        var source = $"function f(p: {name}Constructor): void {{ }}";
         var compilation = await Toolchain.CompileAsync(source);
         Assert.True(compilation.Succeeded, TypeScriptProjects.Describe(compilation));
-        var diagnostics = await CompileDiagnostics.CheckAsync(source);
-        Assert.True(diagnostics.HasErrors);
-        Assert.Contains(diagnostics.Items, item => item.Message.Contains(message, StringComparison.Ordinal));
+        var given = await Toolchain.CompileAsync(source + $" f({name});");
+        Assert.Null(given.Image);
+        Assert.StartsWith($"Caldril cannot yet compile `{name}`.", Assert.Single(given.Diagnostics.Items).Message, StringComparison.Ordinal);
     }
 }

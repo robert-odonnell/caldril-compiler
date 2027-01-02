@@ -84,9 +84,10 @@ public sealed class ContextualResultTests
         foreach (var closure in image.Closures)
         {
             var body = image.Functions[(int)closure.Body.Value].Signature;
-            var call = Assert.Single(calls, call => call.Signature.ReturnType == body.ReturnType);
-            Assert.Equal(call.Signature.Parameters.Select(parameter => parameter.Type),
-                body.Parameters.Skip(1).Select(parameter => parameter.Type));
+            // Both calls take a number. A body that returns nothing useful returns what the other does.
+            Assert.Contains(calls, call => call.Signature.ReturnType == body.ReturnType &&
+                call.Signature.Parameters.Select(static parameter => parameter.Type)
+                    .SequenceEqual(body.Parameters.Skip(1).Select(static parameter => parameter.Type)));
         }
         var run = await Toolchain.RunImageAsync(compilation.Image!, nameof(FreshMethodsMatchTheFunctionPropertyCallSlots), []);
         Assert.Equal(0, run.ExitCode);

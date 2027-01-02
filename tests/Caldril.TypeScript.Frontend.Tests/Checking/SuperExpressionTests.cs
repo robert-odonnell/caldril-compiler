@@ -63,10 +63,10 @@ public sealed class SuperExpressionTests
 
         var diagnostics = await CompileDiagnostics.CheckAsync(text);
         var error = Assert.Single(diagnostics.Items, d => d.IsError);
-        Assert.Equal("object-literal-super", error.Rule);
+        Assert.StartsWith("Using a value of type `any` without narrowing it is not in Caldril at level 4.", error.Message, StringComparison.Ordinal);
         Assert.Equal(DiagnosticRefusal.OutOfProfile, error.Refusal);
         Assert.Equal(site, error.Span.Start);
-        Assert.Equal("super", text[error.Span.Start..error.Span.End]);
+        Assert.Equal("super.f", text[error.Span.Start..error.Span.End]);
     }
 
     [Fact]

@@ -1109,10 +1109,9 @@ const p: P = { id: 1, name: "a", note: "n" };
 function apply<T extends object>(item: T, changes: Partial<T>): void { for (const k in changes) { const v = changes[k]; if (v !== undefined) item[k] = v; } }
 function apply2<T extends object>(item: T, changes: Partial<T>): void { for (const k of Object.keys(changes) as (keyof T)[]) { const v = changes[k]; if (v !== undefined) item[k] = v; } }
 function apply3<T extends object>(item: T, changes: Partial<T>): void { for (const k of Object.keys(changes) as (keyof T)[]) if (changes[k] !== undefined) item[k] = changes[k]!; }
-function apply4<T extends object>(item: T, changes: Partial<T>): void { (Object.keys(changes) as Array<keyof T>).forEach((k) => { const v = changes[k]; if (v !== undefined) { item[k] = v as T[keyof T]; } }); }
 function diff<T extends object>(a: T, b: Partial<T>): (keyof T)[] { return (Object.keys(b) as (keyof T)[]).filter((k) => a[k] !== b[k]); }
 apply(p, { name: "b", note: null }); console.log(show({ ...p })); apply2(p, { tag: "t", id: 4 }); console.log(show({ ...p }));
-apply3(p, { name: undefined, id: 5 }); console.log(show({ ...p })); apply4(p, { name: "z" }); console.log(p.name);
+apply3(p, { name: undefined, id: 5 }); console.log(show({ ...p }));
 console.log(diff(p, { name: "z", id: 6 }).join());
 function pickBy<T extends object>(item: T, keep: (k: keyof T) => boolean): Partial<T> { const out: Partial<T> = {}; for (const k of Object.keys(item) as (keyof T)[]) if (keep(k)) out[k] = item[k]; return out; }
 console.log(show(pickBy(p, (k) => k !== "id")));
@@ -1123,8 +1122,14 @@ console.log(show(changed(p, { ...p, name: "q" })));
 //! Asserting an object type without a distinguishing tag is not in Caldril at level 2. Declare a discriminant and check it first.
 //! Asserting an object type without a distinguishing tag is not in Caldril at level 2. Declare a discriminant and check it first.
 //! Asserting an object type without a distinguishing tag is not in Caldril at level 2. Declare a discriminant and check it first.
-//! Asserting an object type without a distinguishing tag is not in Caldril at level 2. Declare a discriminant and check it first.
 //! A `for...in` loop is not in Caldril at level 2. Iterate over Object.keys with for of.
+
+//# level 2 such a change whose value is asserted to be of any member's type
+interface P { id: number; name: string; tag?: string; note: string | null }
+const p: P = { id: 1, name: "a", note: "n" };
+function apply4<T extends object>(item: T, changes: Partial<T>): void { (Object.keys(changes) as Array<keyof T>).forEach((k) => { const v = changes[k]; if (v !== undefined) { item[k] = v as T[keyof T]; } }); }
+apply4(p, { name: "z" }); console.log(p.name);
+//! Writing through a key with different member types is not in Caldril at level 2. Select one writable key and pass a value of that member's type.
 
 //# level 4 Refuse hidden fields, deletion and unproved mapped views of shared objects
 // spec: CMP-HIL-006(1,12)

@@ -53,7 +53,9 @@ public sealed class SkippedOperandTests
             : "Reading 'y' after a condition that can skip its assignment is not in Caldril at level 4. Initialize 'y' before the condition or assign it on every path.", error.Message);
     }
 
-    // A default in a pattern can be skipped. The first read of y must still be checked.
+    // A default in a pattern can be skipped. Level 4 refuses the read of a variable that it may leave
+    // unassigned, and level 3 checks the first read. A field is checked at both.
+    // spec: CMP-HIL-006(14)
     [Theory]
     [InlineData("function f(l: number[]): number { let y: number; let a: number; [a = (y = 5)] = l; return y + a; } console.log(f([1]));", "")]
     [InlineData("function f(o: { a?: number }): number { let y: number; let a: number; ({ a = (y = 5) } = o); return y + a; } console.log(f({ a: 1 }));", "")]
@@ -62,7 +64,15 @@ public sealed class SkippedOperandTests
     [InlineData("class C { y: number; constructor(l: number[]) { let a: number; [a = (this.y = 5)] = l; console.log(a); } } console.log(new C([1]).y);", "1\n")]
     public async Task ASkippedPatternDefaultLeavesTheBindingUnassigned(string source, string printed)
     {
-        var run = await Toolchain.RunAtLevelAsync(Toolchain.Level4.Value, source, expectedTrap: "NullDeref");
+        var field = source.StartsWith("class ", StringComparison.Ordinal);
+        if (!field)
+        {
+            var compilation = await Toolchain.CompileAsync(source);
+            Assert.Null(compilation.Image);
+            Assert.Equal("Reading 'y' after a condition that can skip its assignment is not in Caldril at level 4. Initialize 'y' before the condition or assign it on every path.",
+                Assert.Single(compilation.Diagnostics.Items).Message);
+        }
+        var run = await Toolchain.RunAtLevelAsync(field ? Toolchain.Level4.Value : Toolchain.Level3.Value, source, expectedTrap: "NullDeref");
         Assert.Equal((1, printed), (run.ExitCode, run.StandardOutput));
         Assert.Contains("FirstValue of y", run.StandardError);
     }

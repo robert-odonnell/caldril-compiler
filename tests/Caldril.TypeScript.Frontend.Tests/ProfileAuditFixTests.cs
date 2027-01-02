@@ -50,9 +50,7 @@ public class ProfileAuditFixTests
         var source = form.Setup + "\ntype Member = " + form.Type + "; type O = { p: Member };\n" +
             position.Body.Replace("LITERAL", "{ p: " + form.Value + " }", StringComparison.Ordinal);
         if (form.Rule is { } rule)
-            await Refused(source, positionName == "push"
-                ? "Writing or deleting a field through an incompatible type is not in Caldril at level 4."
-                : rule);
+            await Refused(source, rule);
         else
             await Prints(source + $"\nconsole.log({form.Read});", form.Output + "\n");
     }

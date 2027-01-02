@@ -89,7 +89,7 @@ public sealed class InspectionNeutralityTests
     private static Task CheckNeutralAsync(TypeScriptProject project)
     {
         var first = Bytes();
-        var check = TypeScriptCompiler.CompileProject(project, metadataOnly: true);
+        var check = Toolchain.Level3.Value.Compile(project, metadataOnly: true);
         Assert.False(check.Diagnostics.HasErrors, TypeScriptProjects.Describe(check));
         Assert.Equal(first, Bytes());
         return Task.CompletedTask;

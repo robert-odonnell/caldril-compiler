@@ -1697,12 +1697,15 @@ console.log(Error("x", { cause: 3 }).cause, Array(3).fill(0).length, Array<strin
 class My extends Error {} const e = My("m");
 //! TS2348
 
-//# alone Assigning an array to an iterator interface with a length member needs a conversion
+//# alone An array is read through an iterator interface with a length member
 // spec: CMP-HIL-006(6)
 interface Items { length: number; [Symbol.iterator](): Iterator<number>; }
 const xs: Items = [1, 2];
 for (const x of xs) console.log(x);
-//! = Caldril cannot yet compile converting between these source and destination types. Use the same explicit element type at both sites. A loop can convert items into a new array if a copy is intended.
+console.log(xs.length);
+//= 1
+//= 2
+//= 2
 
 //# an own interface with only an iterator takes arrays, Sets, literals and classes
 interface Words { [Symbol.iterator](): Iterator<string>; }

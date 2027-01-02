@@ -32,7 +32,7 @@ class C<T extends unknown[]> { k: keyof T | undefined; } const c = new C<string[
 
 //# level 4 a subclass can supply a hidden optional member of another type
 interface I { x: number; readonly y?: number } class C { x = 1; } class D extends C { y = "s"; } const c: C = new D(); const i: I = c; console.log(i.x);
-//! Keeping a narrowed object type while another reference can change it is not in Caldril at level 4. The source type is 'C' and the destination is 'I' at 'y'. Use a readonly view with stable member types.
+//! Assuming an undeclared optional member has the requested type is not in Caldril at level 4. The source type is 'C' and the destination is 'I'. Declare the optional member in the source type.
 
 //# level 4 a wider object cannot hide a member before exposing a narrower view
 interface Wide { a: number; c: number }
@@ -1970,7 +1970,7 @@ let v: { l: { n: number }[]; d: Record<string, number>; f(): void } | null = { l
 //= ran
 //= undefined undefined undefined
 
-//# A value is stored as JsonValue only when its type is JsonValue or one of its members
+//# alone A value is stored as JsonValue only when its type is JsonValue or one of its members
 function emit(v: JsonValue): void { console.log(JSON.stringify(v)); }
 const ks: string[] = ["k1"];
 const ns: number[] = [1];
@@ -1978,12 +1978,12 @@ emit({ a: { b: [1, 2], c: ks }, d: ns });
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'string[]' and the destination is 'JsonValue | undefined'. Expose a readonly view or copy the fields.
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'number[]' and the destination is 'JsonValue | undefined'. Expose a readonly view or copy the fields.
 
-//# A value is stored as JsonValue only when its type is JsonValue or one of its members
+//# alone A value is stored as JsonValue only when its type is JsonValue or one of its members
 function emit(v: JsonValue): void { console.log(JSON.stringify(v)); }
 const xs = [1]; const ks: string[] = ["a"]; emit({ rows: xs.map(n => { return ({ ks }); }) });
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is '{ ks: string[]; }[]' and the destination is 'JsonValue | undefined' at '[]'. Expose a readonly view or copy the fields.
 
-//# A value is stored as JsonValue only when its type is JsonValue or one of its members
+//# alone A value is stored as JsonValue only when its type is JsonValue or one of its members
 function emit(v: JsonValue): void { console.log(JSON.stringify(v)); }
 const xs = [1]; const ks: string[] = ["a"]; let value: JsonValue = null; value = { rows: [{ tags: ks }] };
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'string[]' and the destination is 'JsonValue | undefined'. Expose a readonly view or copy the fields.
@@ -2000,12 +2000,12 @@ export function emitUnion(value: JsonValue | Rule): void {}
 export function keys(): string[] { return ["b", "a"]; }
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'Record<string, number>' and the destination is 'JsonValue | undefined'. Expose a readonly view or copy the fields.
 
-//# A value is stored as JsonValue only when its type is JsonValue or one of its members
+//# alone A value is stored as JsonValue only when its type is JsonValue or one of its members
 function emit(value: JsonValue): void { console.log(JSON.stringify(value)); }
 const keys: string[] = ["a"]; emit({ keys: keys });
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'string[]' and the destination is '(() => ArrayIterator<number>) | JsonValue | undefined'. Expose a readonly view or copy the fields.
 
-//# A value is stored as JsonValue only when its type is JsonValue or one of its members
+//# alone A value is stored as JsonValue only when its type is JsonValue or one of its members
 function emit(value: JsonValue): void { console.log(JSON.stringify(value)); }
 const rows = [{ id: "a", n: 1 }]; emit({ rows });
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is '{ id: string; n: number; }[]' and the destination is 'JsonValue | undefined'. Expose a readonly view or copy the fields.
@@ -2064,7 +2064,7 @@ export function emitUnion(value: JsonValue | Rule): void {}
 export function keys(): string[] { return ["b", "a"]; }
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'Record<string, number>' and the destination is 'JsonValue'. Expose a readonly view or copy the fields.
 
-//# the profile's assignability relation refuses what only TypeScript accepts
+//# alone the profile's assignability relation refuses what only TypeScript accepts
 type Scalar = string | number;
 type Item = { id: string; nested: { tags: Scalar[] } };
 const xs: string[] = ["x"];
@@ -2394,13 +2394,20 @@ const all: U[] = [c, new C("b", 2)];
 console.log(f(c), f(new C("b", 3, "z")), u === c, all.map(f).join());
 //= a1 b3z true a1,b2-
 
-//# such an object of an interface type, with members that only one of the object types has
+//# a new object of a class, with members that only one of the object types has
+type Shape = { readonly kind: "square"; readonly size: number } | { readonly kind: "circle"; readonly r: number };
+class Both { constructor(readonly kind: "square" | "circle", readonly size: number, readonly r: number) {} }
+function area(s: Shape): number { switch (s.kind) { case "square": return s.size * s.size; case "circle": return s.r * 3; } }
+console.log(area(new Both("square", 3, 4)), area(new Both("circle", 3, 4)));
+//= 9 12
+
+//# such an object of an interface type, whose kind can change through another reference
 type Shape = { readonly kind: "square"; readonly size: number } | { readonly kind: "circle"; readonly r: number };
 interface Both { readonly kind: "square" | "circle"; readonly size: number; readonly r: number }
 function area(s: Shape): number { switch (s.kind) { case "square": return s.size * s.size; case "circle": return s.r * 3; } }
 function measure(b: Both): number { return area(b); }
 console.log(measure({ kind: "square", size: 3, r: 4 }), measure({ kind: "circle", size: 3, r: 4 }));
-//= 9 12
+//! Keeping a narrowed object type while another reference can change it is not in Caldril at level 4. The source type is 'Both' and the destination is 'Shape' at 'kind'. Use a readonly view with stable member types.
 
 //# such an object with a boolean or a number as the property, in a union with other members
 type Result = { readonly ok: true; readonly v: number } | { readonly ok: false; readonly v: number } | null;
@@ -2451,12 +2458,15 @@ type Shape = { readonly kind: "round"; readonly size: number } | { readonly kind
 function text(s: Shape): string { return s.kind === "square" ? "square" : "color" in s ? "color" + s.color : "plain" + s.size; }
 class C { readonly kind = "round"; readonly size = 3; }
 class D { readonly kind = "round"; readonly size = 3; readonly color = "red"; }
+console.log(text({ kind: "round", size: 1 }), text({ kind: "round", size: 1, color: "red" }), text(new C()), text(new D()));
+//= plain1 colorred plain3 colorred
+
+//# and not a stored object whose kind can change through another reference
+type Shape = { readonly kind: "round"; readonly size: number } | { readonly kind: "round"; readonly size: number; readonly color?: string } | { readonly kind: "square"; readonly size: number };
 const stored: { readonly kind: "round" | "square"; readonly size: number } = { kind: "round", size: 4 };
-console.log(text({ kind: "round", size: 1 }), text({ kind: "round", size: 1, color: "red" }), text(new C()), text(new D()), text(stored));
 const s: Shape = stored;
 console.log(s === stored, s);
-//= plain1 colorred plain3 colorred plain4
-//= true { kind: "round", size: 4 }
+//! Keeping a narrowed object type while another reference can change it is not in Caldril at level 4. The source type is '{ readonly kind: "round" | "square"; readonly size: number; }' and the destination is 'Shape' at 'kind'. Use a readonly view with stable member types.
 
 //# a readonly union can observe an overlapping literal tag
 type U = { readonly kind: "a"; readonly n: number } | { readonly kind: "a"; readonly m: number } | { readonly kind: "b"; readonly n: number };
@@ -2471,14 +2481,16 @@ class C { constructor(readonly k: "a" | "b", readonly n: number, readonly m: num
 const u: U = new C("a", 1, 2), v: U = new C("b", 1, 2), mixed: (U | number | null)[] = [u, 3, null, v];
 console.log(u, v, mixed);
 console.log({ x: u }, new Map([["q", v]]));
+//= C { k: "a", n: 1, m: 2 } C { k: "b", n: 1, m: 2 } [C { k: "a", n: 1, m: 2 }, 3, null, C { k: "b", n: 1, m: 2 }]
+//= { x: C { k: "a", n: 1, m: 2 } } Map(1) { "q" => C { k: "b", n: 1, m: 2 } }
+
+//# and not an object whose discriminant is written through another reference
+type U = { readonly k: "a"; readonly n: number } | { readonly k: "b"; readonly m: number };
 const c = { k: "a" as "a" | "b", n: 1, m: 2 }, w: U = c as { readonly k: "a" | "b"; readonly n: number; readonly m: number };
 console.log(w);
 c.k = "b";
 console.log(w);
-//= C { k: "a", n: 1, m: 2 } C { k: "b", n: 1, m: 2 } [C { k: "a", n: 1, m: 2 }, 3, null, C { k: "b", n: 1, m: 2 }]
-//= { x: C { k: "a", n: 1, m: 2 } } Map(1) { "q" => C { k: "b", n: 1, m: 2 } }
-//= { k: "a", n: 1, m: 2 }
-//= { k: "b", n: 1, m: 2 }
+//! Keeping a narrowed object type while another reference can change it is not in Caldril at level 4. The source type is '{ readonly k: "a" | "b"; readonly n: number; readonly m: number; }' and the destination is 'U' at 'k'. Use a readonly view with stable member types.
 
 //# level 3 console.log writes the selected member of a narrowed value, of a copy, and after a generic function
 type U = { readonly k: "a"; readonly n: number } | { readonly k: "b"; readonly m: number };
@@ -2603,20 +2615,20 @@ function put(kind: "a" | "b", leaf: Leaf): void {
 }
 //! Using an object whose members cannot be verified against the requested type is not in Caldril at level 4. The source type is 'Leaf' and the destination is 'JsonValue | undefined'. Construct an object with the declared fields.
 
-//# A writable member stays invariant (R3)
+//# alone A writable member stays invariant (R3)
 class A { r: Record<string, number> = {}; } const q: { r: Record<string, number | null> } = new A();
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'A' and the destination is '{ r: Record<string, number | null>; }' at 'r'. Expose a readonly view or copy the fields.
 
-//# A writable member stays invariant (R3)
+//# alone A writable member stays invariant (R3)
 async function main() { interface P { a: number; b?: string } const xs: P[] = await Promise.all([Promise.resolve({ a: 1 }), Promise.resolve({ a: 2, b: 'x' })]); } main();
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is '{ a: number; }[]' and the destination is 'P[]' at '[].b'. Expose a readonly view or copy the fields.
 //! Ignoring a promise without handling it is not in Caldril at level 4. Await the promise or use void to mark an intentional discard.
 
-//# A writable member stays invariant (R3)
+//# alone A writable member stays invariant (R3)
 class C { n: number | string = 1; } class D { n = 2; } interface W { n: number | string; } function f(x: C | D): W[] { return [x]; }
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'C | D' and the destination is 'W' at 'n'. Expose a readonly view or copy the fields.
 
-//# A writable member stays invariant (R3)
+//# alone A writable member stays invariant (R3)
 class C { n: number | string = 1; } class D { n = 2; } interface W { n: number | string; } function f<T extends D>(x: T, out: W[]): void { out.push(x); }
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'T' and the destination is 'W' at 'n'. Expose a readonly view or copy the fields.
 
@@ -3028,7 +3040,7 @@ f();
 //! TS7034
 //! TS7005
 
-//# A readonly member is never viewed as a writable one (R3)
+//# alone A readonly member is never viewed as a writable one (R3)
 import * as m from './a.ts'; function write(v: { n: number }): void { v.n = 3; } write(m);
 //@ a.ts
 export let n = 1;
@@ -3582,7 +3594,7 @@ export const made: Cell<number> = cell(4);
 //= 11 2
 //= 3 4 undefined
 
-//# A value is stored as JsonValue only when its type is JsonValue or one of its members
+//# alone A value is stored as JsonValue only when its type is JsonValue or one of its members
 function emit(v: JsonValue): void { console.log(JSON.stringify(v)); }
 const ks: string[] = ["k1"];
 emit({ "a-b": { "x\"y": ks } });
@@ -3669,7 +3681,7 @@ const animals: Animal[] = dogs;
 animals.push(new Animal()); console.log(dogs.length);
 //! Writing or deleting a field through an incompatible type is not in Caldril at level 4. The source type is 'Dog[]' and the destination is 'Animal[]'. Write through the original type or make a separate copy.
 
-//# the profile's assignability relation refuses what only TypeScript accepts
+//# alone the profile's assignability relation refuses what only TypeScript accepts
 class Animal { name: string = "animal"; }
 class Dog extends Animal { bark(): string { return "woof"; } }
 const dogs: Dog[] = [new Dog()];
@@ -3776,13 +3788,13 @@ export declare const Generators: { compose(part: IPart, args: Arguments): string
 export declare const Log: { note(text: string): void; };
 const part = create<IPart>();
 const open: Record<string, number> = { a: 1 }; const fixed = { a: 1 }; const all: Numbers[] = []; const m = new Map<string, Numbers>([['a', fixed]]);
-//! profile-assignability
+//! native-conversion
 
 //# the profile's assignability relation refuses what only TypeScript accepts
 interface S { f(): void; }
 /** @library a */ export interface A extends S { g(): void; }
 //! native-interface-sealed
-//! profile-assignability
+//! native-conversion
 
 //# the profile's assignability relation refuses what only TypeScript accepts
 /** @library a */
@@ -3791,8 +3803,7 @@ export interface Bag { readonly [name: string]: number | string | undefined; }
 /** @library a */
 export interface IPart { take(bag: Bag): void; }
 create<IPart>().take({ a: 1 });
-//! profile-assignability
-//! value-conversion
+//! native-conversion
 
 //# the profile's assignability relation refuses what only TypeScript accepts
 /** @library a */
@@ -3801,8 +3812,7 @@ export interface Bag { readonly [name: string]: number | string | undefined; }
 /** @library a */
 export interface IPart { take(bag: Bag): void; }
 create<IPart>().take({ a: 1 });
-//! profile-assignability
-//! value-conversion
+//! native-conversion
 
 //# the profile's assignability relation refuses what only TypeScript accepts
 /** @library sample.kernel
@@ -3822,8 +3832,7 @@ export interface IBody extends INode, IOwner { volume(): number; twin(): IBody; 
  * @namespace Sample */
 export interface ISheet extends IBody {}
 function f(bodies: IBody[]): INode[] { return bodies; }
-//! profile-assignability
-//! writable-array-covariance
+//! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'IBody[]' and the destination is 'INode[]'. Expose a readonly view or copy the fields.
 
 //# the profile's assignability relation refuses what only TypeScript accepts
 const a = [[2, 1]].at(0);
@@ -5410,7 +5419,7 @@ const xs: number[] = [1];
 console.log(xs.filter((x): x is never => false).length);
 //= 0
 
-//# writable array covariance (Dog[] used as Animal[]) is refused for writable arrays and writable tuples
+//# alone writable array covariance (Dog[] used as Animal[]) is refused for writable arrays and writable tuples
 function view(xs:number[]):(number|string)[]{return xs;}
 //! Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'number[]' and the destination is '(string | number)[]'. Expose a readonly view or copy the fields.
 
@@ -5643,7 +5652,7 @@ cs.push(new C());
 console.log(ms.map(m => m.run(1)).join());
 //= 2,2
 
-//# a writable array is never read at a wider element type, also inside a readonly one
+//# alone a writable array is never read at a wider element type, also inside a readonly one
 class A { n = 1; }
 class B extends A {}
 const bs: B[][] = [];
@@ -5674,13 +5683,21 @@ const n: object = new Leaf(3);
 if (n instanceof Leaf) { const leaf: Leaf<string> = n; }
 //! Accessing an object through `any` or `unknown` is not in Caldril at level 2. The source type is 'Leaf<any>' and the destination is 'Leaf<string>' at 'value'. Check the fields and construct a typed object.
 
-//# level 3 alone predicate, a use at the declared type is tested too
+//# level 3 alone predicate, a use at the declared type is not tested
 class A { a = 1; }
 class B extends A { b = 2; }
 function isB(v: A): v is B { return true; }
 function f(v: A): void { if (isB(v)) { const w: A = v; console.log(w.a); } }
 f(new A());
-//^ trap TypeMismatch
+//= 1
+
+//# level 3 alone predicate, and one at the claimed type is
+class A { a = 1; }
+class B extends A { b = 2; }
+function isB(v: A): v is B { return true; }
+function g(v: A): void { if (isB(v)) { const w: B = v; console.log(w.a); } }
+g(new A());
+//^ trap TypeMismatch: main.ts:4:30: PredicateHolds
 
 //# level 4 a class implementing a wider interface cannot accept an incompatible write
 interface I { kind: string | number }
@@ -5848,15 +5865,15 @@ function f(d: D): string { if (d.n === undefined) return ""; set(d); return over
 console.log(f({ n: 1 }));
 //^ trap TypeMismatch: main.ts:6:87: Unchanged for number
 
-//# A writable member stays invariant (R3), push
+//# alone A writable member stays invariant (R3), push
 type R = { a: number; b?: string }; const l: R[] = [{ a: 1 }]; const c = { a: 1, b: "d" }; l.push(c);
 //! Treating a required member as optional is not in Caldril at level 4. The source type is '{ a: number; b: string; }' and the destination is 'R' at 'b'. Keep the member required in the destination.
 
-//# A writable member stays invariant (R3), unshift
+//# alone A writable member stays invariant (R3), unshift
 type R = { a: number; b?: string }; const l: R[] = [{ a: 1 }]; const c = { a: 1, b: "d" }; l.unshift(c);
 //! Treating a required member as optional is not in Caldril at level 4. The source type is '{ a: number; b: string; }' and the destination is 'R' at 'b'. Keep the member required in the destination.
 
-//# A writable member stays invariant (R3), splice
+//# alone A writable member stays invariant (R3), splice
 type R = { a: number; b?: string }; const l: R[] = [{ a: 1 }]; const c = { a: 1, b: "d" }; l.splice(0, 1, c);
 //! Treating a required member as optional is not in Caldril at level 4. The source type is '{ a: number; b: string; }' and the destination is 'R' at 'b'. Keep the member required in the destination.
 
@@ -5865,7 +5882,7 @@ type R = { a: number; b?: string }; const l: R[] = [{ a: 1 }]; const c = { a: 1,
 console.log(l.length);
 //= 2
 
-//# A writable member stays invariant (R3), concat
+//# alone A writable member stays invariant (R3), concat
 type R = { a: number; b?: string }; const l: R[] = [{ a: 1 }]; const c = { a: 1, b: "d" }; const cs = [c]; console.log(l.concat(cs).length);
 //! Treating a required member as optional is not in Caldril at level 4. The source type is '{ a: number; b: string; }[]' and the destination is 'ConcatArray<R>' at 'b'. Keep the member required in the destination.
 
@@ -5936,11 +5953,16 @@ console.log(o.b);
 
 //# an object that enters a union by its value has the optional members of each member it can be
 type R = { readonly k: "a" } | { readonly k: "b"; readonly s?: string };
-const x: { readonly k: "a" | "b" } = { k: "b" }; const r: R = x; if (r.k === "b") console.log(r.s, "s" in r);
+const make = (k: "a" | "b"): R => ({ k }); const r: R = make("b"); if (r.k === "b") console.log(r.s, "s" in r);
 const f = (r: R): string => { switch (r.k) { case "a": return "a"; case "b": return r.s ?? "none"; } };
-console.log(f(x), f({ k: "b", s: "q" }), f({ k: "a" }));
+console.log(f(make("b")), f({ k: "b", s: "q" }), f({ k: "a" }));
 //= undefined false
 //= none q a
+
+//# and not one whose discriminant can change through another reference
+type R = { readonly k: "a" } | { readonly k: "b"; readonly s?: string };
+const x: { readonly k: "a" | "b" } = { k: "b" }; const r: R = x; if (r.k === "b") console.log(r.s);
+//! Keeping a narrowed object type while another reference can change it is not in Caldril at level 4. The source type is '{ readonly k: "a" | "b"; }' and the destination is 'R' at 'k'. Use a readonly view with stable member types.
 
 //# level 3 two untyped lists of different objects that are joined keep the members of both
 const x = []; x.push({ a: 1 }); const y = []; y.push({ b: "t" });
@@ -6228,7 +6250,7 @@ console.log(once(() => 3));
 //# level 3 and a read that comes before that stops the program
 function early<T>(make: () => T): T { let result: T; const get = (): T => result; const x = get(); result = make(); return x; }
 console.log(early(() => 3));
-//^ trap NullDeref: 'result' is read before it is assigned
+//^ trap TypeMismatch: main.ts:2:13: expected Number
 
 //# level 3 the rest of an array read as a readonly array of its elements' base type
 class Animal { constructor(readonly name: string) {} }
@@ -6682,9 +6704,6 @@ const { name, ...rest } = l[1]!; console.log(name, rest.page + l.length, l.map(x
 const [a, b] = await Promise.all([read({ a: count }, Promise.resolve({ a: "4" })), read({ b: text }, Promise.resolve({}))]); console.log(a.a, b.b === "");
 //! A `for...in` loop is not in Caldril at level 2. Iterate over Object.keys with for of.
 //! Asserting an object type without a distinguishing tag is not in Caldril at level 2. Declare a discriminant and check it first.
-//! Writing or deleting a field through an incompatible type is not in Caldril at level 2. The source type is '{ name: string; page: string; }' and the destination is 'Record<string, string | undefined>'. Write through the original type or make a separate copy.
-//! Writing or deleting a field through an incompatible type is not in Caldril at level 2. The source type is '{ a: string; }' and the destination is 'Record<string, string | undefined>'. Write through the original type or make a separate copy.
-//! Writing or deleting a field through an incompatible type is not in Caldril at level 2. The source type is '{}' and the destination is 'Record<string, string | undefined>'. Write through the original type or make a separate copy.
 
 //# level 2 Refused for a `for...in` loop — schemas and a generic function that merges two objects
 type Parser<T> = { readonly parse: (raw: string) => T };
@@ -6742,7 +6761,7 @@ console.log(f([1, 2], { x: 3 }, 4).join(), f([1, "p"], { x: "q" }, "r").join());
 function f<X, Y>(o: { x: X | Y }, is: (v: X | Y) => v is X): X | null { if (is(o.x)) return o.x; return null; }
 const r = f<number[], string[]>({ x: ["a"] }, (v): v is number[] => true);
 console.log(r === null ? "null" : r[0] + 1);
-//^ trap TypeMismatch: main.ts:2:11: expected Array
+//^ trap TypeMismatch: main.ts:1:77: PredicateHolds
 
 //# the console writes an object, a tuple or a collection that holds a readonly array of a narrower element type
 const held = [2, 1]; const w: readonly (number | string)[] = held;
@@ -7039,13 +7058,20 @@ const c: { readonly twice: () => number[]; readonly make: () => number } = new C
 }
 //= 5 x y
 
-//# an object whose own property says which member of a union it is, stored as the first of them
+//# a new object whose own property says which member of a union it is
 type R = { readonly k: "a" } | { readonly k: "b"; readonly s?: string };
-const make = (k: "a" | "b"): R => { const x: { readonly k: "a" | "b" } = { k }; return x; };
+const make = (k: "a" | "b"): R => ({ k });
+const text = (r: R): string => r.k === "b" ? `b ${r.s}` : "a";
+const keys: ("a" | "b")[] = ["b", "a"];
+console.log(text(make("a")), text(make("b")), keys.map(k => text({ k })).join());
+//= a b undefined b undefined,a
+
+//# and not the elements of a list of such objects
+type R = { readonly k: "a" } | { readonly k: "b"; readonly s?: string };
 const text = (r: R): string => r.k === "b" ? `b ${r.s}` : "a";
 const list: { readonly k: "a" | "b" }[] = [{ k: "b" }, { k: "a" }];
-console.log(text(make("a")), text(make("b")), list.map(e => text(e)).join());
-//= a b undefined b undefined,a
+console.log(list.map(e => text(e)).join());
+//! Keeping a narrowed object type while another reference can change it is not in Caldril at level 4. The source type is '{ readonly k: "a" | "b"; }' and the destination is 'R' at 'k'. Use a readonly view with stable member types.
 
 //# level 3 lists that start empty, spread together or read into one array, hold objects with the members of each other
 const x = []; x.push({ a: 1 });

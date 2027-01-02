@@ -100,6 +100,7 @@ public sealed class LibraryDeclarationTests
     [InlineData("const q: Readonly<Record<string, number | string>> = r; console.log(q === r);")]
     [InlineData("const f = (q: Record<string, number | string>) => console.log(q === r); f(r);")]
     [InlineData("const q = r as Record<string, number | string>; console.log(q === r);")]
+    [InlineData("const q: Record<string, number | null> = Math.random() > 0.5 ? r : r; console.log(q === r);")]
     [InlineData("const q: Record<string, number | null> | undefined = r; console.log(q === r);")]
     public async Task AReadOnlyUseKeepsTheDictionary(string body)
     {
@@ -115,9 +116,9 @@ public sealed class LibraryDeclarationTests
     [InlineData("const h: { q: Record<string, number | null> }[] = [{ q: r }];")]
     [InlineData("const h = new Map<string, Record<string, number | null>>(); h.set('a', r);")]
     [InlineData("const f = (): Record<string, number | null> => r;")]
-    [InlineData("const q: Record<string, number | null> = Math.random() > 0.5 ? r : r;")]
-    public Task ADictionaryKeepsItsValueType(string body) =>
-        Refused("const r: Record<string, number> = { a: 1 };\n" + body, WritableView);
+    [InlineData("const q: Record<string, number | null> = Math.random() > 0.5 ? r : r; q['b'] = null;", "Writing or deleting a field through an incompatible type is not in Caldril at level 4.")]
+    public Task ADictionaryKeepsItsValueType(string body, string expected = WritableView) =>
+        Refused("const r: Record<string, number> = { a: 1 };\n" + body, expected);
 
     [Theory]
     [InlineData("const xs: Record<string, number>[] = []; const q: Record<string, number | null>[] = xs;", WritableView)]
@@ -126,7 +127,7 @@ public sealed class LibraryDeclarationTests
     [InlineData("const f = (): Record<string, number> => ({}); const q: () => Record<string, number | null> = f;", WritableView)]
     [InlineData("class A { r: Record<string, number> = {}; } const q: { r: Record<string, number | null> } = new A();", "'r'")]
     [InlineData("class B<T> { r: Record<string, T> = {}; } const q: B<number | null> = new B<number>();", "B<number>")]
-    [InlineData("const p = Promise.resolve<Record<string, number>>({}); const q: Promise<Record<string, number | null>> = p;", WritableView)]
+    [InlineData("const p = Promise.resolve<Record<string, number>>({}); const q: Promise<Record<string, number | null>> = p; (await q)['a'] = null;", "Writing or deleting a field through an incompatible type is not in Caldril at level 4.")]
     [InlineData("const t: [Record<string, number>] = [{}]; const q: [Record<string, number | null>] = t;", WritableView)]
     [InlineData("const f = (r: Record<string, number>) => {}; const q: (r: Record<string, number | null>) => void = f;", "Record<string, number")]
     public Task ADictionaryInsideAnotherTypeKeepsItsValueType(string source, string expected) => Refused(source, expected);
@@ -179,12 +180,25 @@ public sealed class LibraryDeclarationTests
         """, "a 1 1 a b 0 q z", "2 1 5", "a,b,c");
 
     [Theory]
-    [InlineData("const it = m[Symbol.iterator];", "Caldril cannot yet compile the text of a Class.")]
-    [InlineData("const it = m.entries(); it.return?.(undefined);", "Caldril cannot yet compile reading the result of this expression.")]
+    [InlineData("const it = m[Symbol.iterator];", "Caldril cannot yet compile a computed property of a collection.")]
     [InlineData("console.log(m.entries().length);", "Property 'length' does not exist")]
     [InlineData("const xs: [string, number][] = m.entries();", "is missing the following properties from type '[string, number][]'")]
     public Task AnIteratorIsNoArrayAndItsMethodIsNoValue(string source, string expected) =>
         Refused("const m = new Map<string, number>([['a', 1]]);\n" + source, expected);
+
+    [Fact]
+    public Task AnIteratorsReturnCanBeCalled() => Prints("""
+        const m = new Map<string, number>([["a", 1]]);
+        const it = m.entries();
+        console.log(it.next().value?.[0], it.return?.(undefined), it.next().done);
+        """, "a undefined true");
+
+    [Fact]
+    public async Task APromiseOfADictionaryCanBeReadMoreWidely() => await Prints("""
+        const p = Promise.resolve<Record<string, number>>({ a: 1 });
+        const q: Promise<Record<string, number | null>> = p;
+        console.log((await q)["a"]);
+        """, "1");
 
     [Fact]
     public Task AnArrayMadeByLengthIsWrittenBeforeItIsRead() => Prints("""

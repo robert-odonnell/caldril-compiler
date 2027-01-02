@@ -99,15 +99,15 @@ public sealed class RepairSessionTests
         Assert.Equal(result.Reason, Assert.Single(batch.Left).Reason);
     }
 
-    // Alternatives of one diagnostic change the same text; what is left is told why.
+    // Two places name different types for one variable. What is left is told why.
     [Fact]
     public async Task ConflictingRepairsAreNotCombined()
     {
-        var session = await SessionAsync("function f(s: string) { console.log(s || \"fallback\"); } f(\"a\");");
-        Assert.Equal(["truthy", "nullish"], session.Repairs.Select(static repair => repair.Name));
+        var session = await SessionAsync("interface A { v: number | string } interface B { v: number | string } const o = { v: 1 }; const a: A = o; const b: B = o; a.v = \"x\"; b.v = \"y\"; console.log(o.v);");
+        Assert.Equal(["annotate", "annotate"], session.Repairs.Select(static repair => repair.Name));
         var batch = session.Apply(session.Repairs, Budget());
-        Assert.Equal("truthy", Assert.Single(batch.Applied).Name);
-        Assert.All(batch.Left, static left => Assert.Contains("the same text", left.Reason, StringComparison.Ordinal));
+        Assert.Single(batch.Applied);
+        Assert.Contains("the same text", Assert.Single(batch.Left).Reason, StringComparison.Ordinal);
     }
 
     // Either remaining TypeScript error prevents the level check. Fixing both exposes var.

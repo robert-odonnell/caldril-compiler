@@ -295,15 +295,22 @@ public sealed class ObjectTextTests
         Assert.Equal("special special\n", run.StandardOutput);
     }
 
+    // spec: VM-LOAD-018(5)
     [Fact]
     public async Task AnImplicitTextCallOrdersModuleInitialization()
     {
-        var run = await Toolchain.CompileProjectAndRunAsync("app.ts",
+        (string, string)[] Files(string second) =>
             [("common.ts", "export class C { toString(): string { console.log(1); return 'c'; } } export const obj = new C();"),
             ("first.ts", "import { obj } from './common.ts'; export const text = `${obj}`;"),
-            ("second.ts", "console.log(2);"),
-            ("app.ts", "import './first.ts'; import './second.ts';")]);
+            ("second.ts", second),
+            ("app.ts", "import './first.ts'; import './second.ts';")];
+        var run = await Toolchain.CompileProjectAndRunAsync("app.ts", Files("import './first.ts'; console.log(2);"));
         Assert.Equal((0, "1\n2\n"), (run.ExitCode, run.StandardOutput));
+        // The text call is an effect, so the two files need an order of their own.
+        var unordered = await TypeScriptProjects.CompileAsync(TestLevel.Level4, "app", "app.ts", [], Files("console.log(2);"));
+        Assert.Null(unordered.Image);
+        Assert.Contains("'first.ts' and 'second.ts' both do something when they are loaded, and neither imports the other",
+            Assert.Single(unordered.Diagnostics.Items).Message, StringComparison.Ordinal);
     }
 
     [Fact]

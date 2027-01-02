@@ -219,13 +219,13 @@ public sealed class OpenDictionaryProjectTests
 
     // A type annotation cannot manufacture required dictionary entries.
     [Theory]
-    [InlineData("function asMixed(d: Record<string, number>) { return d as Mixed; }")]
-    [InlineData("function isMixed(d: Record<string, number>): d is Mixed { return true; }")]
-    public async Task RequiredKeysNeedEvidence(string declaration)
+    [InlineData("function asMixed(d: Record<string, number>) { return d as Mixed; } console.log(asMixed({}).size);", "Asserting an object type without a distinguishing tag is not in Caldril at level 3.")]
+    [InlineData("function isMixed(d: Record<string, number>): d is Mixed { return true; } const d: Record<string, number> = {}; if (isMixed(d)) console.log(d.size);", "Caldril cannot yet compile checking all members of this object type at run time.")]
+    public async Task RequiredKeysNeedEvidence(string declaration, string message)
     {
         var result = await TypeScriptProjects.CompileAsync(TestLevel.Level3, "app", "app.ts", [], ("app.ts",
             "interface Mixed { [key: string]: number; size: number } " + declaration));
         Assert.False(result.Succeeded);
-        Assert.Contains("a dictionary", TypeScriptProjects.Describe(result));
+        Assert.Contains(message, TypeScriptProjects.Describe(result), StringComparison.Ordinal);
     }
 }

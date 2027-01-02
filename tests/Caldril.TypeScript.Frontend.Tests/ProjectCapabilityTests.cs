@@ -27,7 +27,6 @@ public sealed class ProjectCapabilityTests
 
             """;
         const string invalid = imports + """
-            function label(q: Length | Angle): string { return q.label(); }
             const detached = new Counter()[1 < 2 ? read : read];
             class Local extends Quantity {}
             const list: Measure[] = [];
@@ -43,12 +42,12 @@ public sealed class ProjectCapabilityTests
         Assert.Null(result.Image);
         foreach (var (site, reason) in new[]
         {
-            ("q.label()", "calling 'label' on this union: 'Angle' has no single method of that name with fixed parameters"),
-            ("quantity()", "converting a value of type"),
-            ("new Quantity()", "converting a value of type"),
+            ("quantity()", "The source type is 'Quantity' and the destination is 'Measure'."),
+            ("new Quantity()", "The source type is 'Quantity' and the destination is 'Local'."),
         })
         {
-            Assert.Contains(result.Diagnostics.Items, d => d.Refusal == DiagnosticRefusal.NotBuiltYet &&
+            Assert.Contains(result.Diagnostics.Items, d => d.Refusal == DiagnosticRefusal.OutOfProfile &&
+                d.Message.StartsWith("Using a plain object as a class instance is not in Caldril at level 4.", StringComparison.Ordinal) &&
                 d.Message.Contains(reason, StringComparison.Ordinal) && invalid.Substring(d.Span.Start, d.Span.Length) == site);
         }
 
@@ -59,6 +58,7 @@ public sealed class ProjectCapabilityTests
             const options: Options = new View(1, true);
             class Child extends Quantity {}
             function show(q: Length | Angle): string { return q.show(); }
+            function label(q: Length | Angle): string { return q.label(); }
             const value = new Counter()[read]();
             const detached: () => number = new Counter()[read];
             const list: Quantity[] = [];

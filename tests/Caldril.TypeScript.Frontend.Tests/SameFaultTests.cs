@@ -19,7 +19,7 @@ public sealed class SameFaultTests
     [InlineData("break;", "TS1105")]
     [InlineData("function f(c: boolean): number { if (c) { return 1; } }", "TS2366")]
     [InlineData("class G { get v(): number { } }", "TS2378 TS2355")]
-    [InlineData("import { kebab } from './missing.ts'; console.log(kebab('a')); console.log(kebab('b'));", "ReferenceReadFailed TS2307")]
+    [InlineData("import { kebab } from './missing.ts'; console.log(kebab('a')); console.log(kebab('b'));", "TS2307")]
     [InlineData("for (const x: string in { a: 1 }) { console.log(x); }", "TS2404")]
     [InlineData("for (const x = 1 in { a: 1 }) { console.log(x); }", "TS1189")]
     [InlineData("for (const [x] in { a: 1 }) { console.log(1); }", "TS2491")]
@@ -39,11 +39,25 @@ public sealed class SameFaultTests
 
     // spec: CMP-SOURCE-009(1)
     [Theory]
-    [InlineData("class A { x = 1; } class B extends A { constructor() { console.log(1); { super(); } } }")]
     [InlineData("class A { x = 1; } class B extends A { constructor() { super(); super(); } }")]
     [InlineData("function f() {} const g = f.bind; console.log(typeof g);")]
     public async Task OneRefusalStandsAlone(string source) =>
         Assert.NotEqual(DiagnosticRefusal.None, Assert.Single((await CompileDiagnostics.CheckAsync(source)).Items).Refusal);
+
+    // TypeScript accepts each of these, and so does Caldril.
+    [Theory]
+    [InlineData("class A { x = 1; } class B extends A { constructor() { console.log(1); { super(); } } } console.log(new B().x);", "1\n1\n")]
+    [InlineData("class A { constructor(f: () => void) {} } class B extends A { m(): void {} constructor() { super(() => this.m()); } } console.log(new B() instanceof A);", "true\n")]
+    [InlineData("namespace N { class console { n = 3; } export const n = new console().n; } console.log(N.n);", "3\n")]
+    public async Task WhatBothAcceptRuns(string source, string expected)
+    {
+        var run = await Toolchain.CompileAndRunAsync(source);
+        Assert.Equal(("", expected), (run.StandardError, run.StandardOutput));
+    }
+
+    // A file may name a class of its own as a global is named.
+    [Fact]
+    public async Task AClassCanHideTheConsole() => Assert.True((await Toolchain.CompileAsync("class console { }")).Succeeded);
 
     // An import that is wrong is not also called unused.
     // spec: CMP-SOURCE-009(1)
@@ -57,23 +71,28 @@ public sealed class SameFaultTests
         Assert.Equal(code, Assert.Single(project.Diagnostics.Items).ExternalCode);
     }
 
-    // A loop inside a refused one has its own mistake.
-    // spec: CMP-SOURCE-009(1)
+    // A loop inside a refused one has its own mistake. TypeScript's errors come first, and the refusal
+    // once they are gone.
+    // spec: CMP-SOURCE-009(1), CMP-HIL-006(4)
     [Fact]
     public async Task ANestedLoopsErrorIsNotTheOuterLoops()
     {
-        var items = (await CompileDiagnostics.CheckAsync("for (const x in [1]) { for (const y: string in { a: 1 }) { console.log(y); } }")).Items;
-        Assert.Equal([null, "TS2404"], items.OrderBy(d => d.Span.Start).Select(static d => d.ExternalCode));
+        const string source = "for (const x in [1]) { for (const y: string in { a: 1 }) { console.log(y); } }";
+        Assert.Equal("TS2404", Assert.Single((await CompileDiagnostics.CheckAsync(source)).Items).ExternalCode);
+        var left = (await CompileDiagnostics.CheckAsync(source.Replace("y: string", "y", StringComparison.Ordinal))).Items;
+        Assert.Equal([0, source.IndexOf("for (const y", StringComparison.Ordinal)], left.Select(static d => d.Span.Start).Order());
+        Assert.All(left, static d => Assert.Equal((null, DiagnosticRefusal.OutOfProfile), (d.ExternalCode, d.Refusal)));
     }
 
-    // A refusal of its own is still made beside an error about something else.
-    // spec: CMP-SOURCE-009(1)
+    // A refusal of its own is made once the error about something else is gone.
+    // spec: CMP-SOURCE-009(1), CMP-HIL-006(4)
     [Fact]
     public async Task AnotherMistakeInTheSameStatementIsReported()
     {
-        var items = (await CompileDiagnostics.CheckAsync("const pair: [boolean, string] = [1 == (2 as number | string), 2];")).Items;
-        Assert.Contains(items, static d => d.ExternalCode == "TS2322");
-        Assert.Contains(items, static d => d.Refusal == DiagnosticRefusal.OutOfProfile);
+        const string source = "const pair: [boolean, string] = [1 == (2 as number | string), 2];";
+        Assert.Equal("TS2322", Assert.Single((await CompileDiagnostics.CheckAsync(source)).Items).ExternalCode);
+        var left = Assert.Single((await CompileDiagnostics.CheckAsync(source.Replace(", 2];", ", \"2\"];", StringComparison.Ordinal))).Items);
+        Assert.Equal(DiagnosticRefusal.OutOfProfile, left.Refusal);
     }
 
     // spec: CMP-SOURCE-006(4). TypeScript accepts each of these, so none carries its code.
@@ -81,8 +100,7 @@ public sealed class SameFaultTests
     [InlineData("const d = new Date(0); console.log(+d);", DiagnosticRefusal.OutOfProfile)]
     [InlineData("const d = new Date(0); console.log(d + 'x');", DiagnosticRefusal.OutOfProfile)]
     [InlineData("const xs = []; xs.push(1); const ints: number[] = xs; xs.push('x');", DiagnosticRefusal.OutOfProfile)]
-    [InlineData("class A { constructor(f: () => void) {} } class B extends A { m(): void {} constructor() { super(() => this.m()); } }", DiagnosticRefusal.OutOfProfile)]
-    [InlineData("class console { }", DiagnosticRefusal.NotBuiltYet)]
+    [InlineData("class A { x = 1; } class B extends A { constructor() { super(); super(); } } console.log(new B().x);", DiagnosticRefusal.NotBuiltYet)]
     public async Task WhatTypeScriptAcceptsIsRefusedAsRills(string source, DiagnosticRefusal kind)
     {
         Assert.Empty(TypeScriptCompiler.Analyze([new("a.ts", source)]).Diagnostics.Items);

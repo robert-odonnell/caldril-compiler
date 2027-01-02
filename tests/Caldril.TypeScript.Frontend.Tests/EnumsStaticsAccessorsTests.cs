@@ -450,17 +450,23 @@ public sealed class EnumsStaticsAccessorsTests
         Assert.Equal("3 3,3\nb! b!,b!\n2 11\n", run.StandardOutput.Replace("\r\n", "\n"));
     }
 
-    // A library's abstract field is a field to the programs that use it.
+    // An accessor can implement a library's abstract field. The library's own readers take a field, so the
+    // object is not given to them.
     [Fact]
-    public async Task ALibrarysAbstractFieldIsNotYetImplementedByAnAccessor()
+    public async Task ALibrarysAbstractFieldCanBeImplementedByAnAccessor()
     {
         var library = await TypeScriptProjects.LibraryAsync(TestLevel.Level3, "Shapes", [], ("shapes.ts", "export abstract class Shape { abstract readonly size: number; }"));
-        var result = await TypeScriptProjects.CompileAsync(TestLevel.Level3, "app", "app.ts", [library.Module], ("app.ts", """
+        const string source = """
             import { Shape } from "Shapes/shapes.ts";
             class Unit extends Shape { get size(): number { return 1; } }
             console.log(new Unit().size);
-            """));
-        Assert.Contains(result.Diagnostics.Items, static d => d.Matches("an accessor that implements the abstract field 'size' of a library's class"));
+            """;
+        var run = await TypeScriptProjects.RunAsync(TestLevel.Level3, [library], [("app.ts", source)]);
+        Assert.Equal((0, "1\n"), (run.ExitCode, run.StandardOutput));
+        var result = await TypeScriptProjects.CompileAsync(TestLevel.Level3, "app", "app.ts", [library.Module],
+            ("app.ts", source + " const shape: Shape = new Unit(); console.log(shape.size);"));
+        Assert.Null(result.Image);
+        Assert.StartsWith("Exposing a class accessor as a data property", Assert.Single(result.Diagnostics.Items).Message, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -543,10 +549,10 @@ public sealed class EnumsStaticsAccessorsTests
 
     // ---- the module ---------------------------------------------------------------------------
 
-    // A static method and a static accessor are static callables of their class in RMOD, beside an
+    // A static method and a static accessor are functions that carry their class's name in RMOD, beside an
     // instance accessor of the same name; an enum leaves nothing in the module.
     [Fact]
-    public async Task StaticMembersAreStaticCallablesOfTheirClass()
+    public async Task StaticMembersAreFunctionsNamedByTheirClass()
     {
         var compilation = await Toolchain.CompileAsync("""
             enum Color { Red, Green }
@@ -560,11 +566,12 @@ public sealed class EnumsStaticsAccessorsTests
             """);
         Assert.True(compilation.Succeeded, string.Join("\n", compilation.Diagnostics.Items.Select(static d => d.Message)));
         var image = Assert.IsType<ModuleImage>(compilation.Image);
-        var zero = Assert.Single(image.Functions, static function => function.Identity.Name == "zero");
-        Assert.Equal(SymbolDeclarationKind.StaticMethod, zero.Identity.Kind);
-        Assert.Equal("Gauge", Assert.IsType<SymbolOwnerIdentity.Type>(zero.Identity.Owner).Definition.Name);
-        Assert.Equal([SymbolDeclarationKind.StaticMethod, SymbolDeclarationKind.InstanceMethod],
-            image.Functions.Where(static function => function.Identity.Name == "get:unit").Select(static function => function.Identity.Kind).Order());
+        var zero = Assert.Single(image.Functions, static function => function.Identity.Name == "Gauge/Gauge.zero");
+        Assert.Equal(SymbolDeclarationKind.FreeFunction, zero.Identity.Kind);
+        Assert.Single(image.Functions, static function => function.Identity.Name == "Gauge/Gauge.get unit" && function.Identity.Kind == SymbolDeclarationKind.FreeFunction);
+        var instance = Assert.Single(image.Functions, static function => function.Identity.Name.StartsWith("Gauge.get unit", StringComparison.Ordinal));
+        Assert.Equal(SymbolDeclarationKind.InstanceMethod, instance.Identity.Kind);
+        Assert.Equal("Gauge", Assert.IsType<SymbolOwnerIdentity.Type>(instance.Identity.Owner).Definition.Name);
         Assert.DoesNotContain(image.Functions, static function => function.Identity.Name.Contains("Color", StringComparison.Ordinal));
         var run = await Toolchain.RunImageAsync(image);
         Assert.Equal("0 bar1\n", run.StandardOutput.Replace("\r\n", "\n"));

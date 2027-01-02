@@ -362,7 +362,7 @@ internal sealed class TypeScriptCorpus(string name, string environmentPrefix, st
             var position = SourceText.From(file.Text).GetLinePosition(diagnostic.Span.Start);
             location = FormattableString.Invariant($"{path}:{position.Line}:{position.Column}");
         }
-        var code = diagnostic.ExternalCode ?? FormattableString.Invariant($"CALDRIL{(int)diagnostic.Code:D4}");
+        var code = diagnostic.ExternalCode ?? FormattableString.Invariant($"RILL{(int)diagnostic.Code:D4}");
         var refusal = diagnostic.Refusal == DiagnosticRefusal.None ? "none" : diagnostic.Refusal.ToString();
         var guidance = diagnostic.Notes.Where(note => note.Message.StartsWith("TypeScript profile: ", StringComparison.Ordinal));
         var message = string.Join("\n", guidance.Select(note => note.Message).Prepend(diagnostic.Message))

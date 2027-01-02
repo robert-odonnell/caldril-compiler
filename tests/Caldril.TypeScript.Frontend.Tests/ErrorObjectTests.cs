@@ -180,23 +180,22 @@ public sealed class ErrorObjectTests
         Assert.StartsWith("trap Caldril.TypeScript.Runtime.Error: no input", run.StandardError, StringComparison.Ordinal);
     }
 
-    // only an instance of a class can (an Error, or since wave 9 any other
-    // class's object, ThrownObjectTests): a primitive is refused where it is thrown, and a value of
-    // a union that holds no object of a class is a bug that traps where it is thrown.
+    // Any value can be thrown, and the catch gets that value.
     [Fact]
-    public async Task LayoutRestrictsThrowsButHilPreservesThePayload()
+    public async Task AThrowKeepsItsValue()
     {
-        var refused = await CompileDiagnostics.CheckAsync("""throw "text";""");
-        Assert.True(refused.HasErrors);
-        Assert.Contains(refused.Items, static d => d.Message.Contains("only an instance of a class can", StringComparison.Ordinal));
-
         var run = await Toolchain.CompileAndRunAsync("""
             function rethrow(x: Error | number): void { throw x; }
             try { rethrow(new Error("fine")); } catch (e) { if (e instanceof Error) console.log(e.message); }
             try { rethrow(5); } catch (e) { console.log(e); }
+            try { throw "text"; } catch (e) { console.log(e === "text", typeof e); }
             """);
         Assert.Equal(0, run.ExitCode);
-        Assert.Equal("fine\n5\n", run.StandardOutput.Replace("\r\n", "\n"));
+        Assert.Equal("fine\n5\ntrue string\n", run.StandardOutput.Replace("\r\n", "\n"));
         Assert.Empty(run.StandardError);
+
+        var uncaught = await Toolchain.CompileAndRunAsync("""throw "text";""");
+        Assert.Equal(1, uncaught.ExitCode);
+        Assert.StartsWith("trap Caldril.TypeScript.Runtime.Error: text", uncaught.StandardError, StringComparison.Ordinal);
     }
 }

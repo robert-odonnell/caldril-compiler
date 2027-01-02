@@ -187,7 +187,6 @@ public sealed class ReadonlyCollectionAndViewTests
 
     [Theory]
     [InlineData("function f(m: ReadonlyMap<string, number>): void { m.forEach((v,k,table) => table.clear()); }", "does not exist")]
-    [InlineData("function f(s: Set<'x'>): ReadonlySet<string> { return s; }", "keeps the types that it was made with")]
     [InlineData("type M = number & {readonly brand:'m'}; type S = number & {readonly brand:'s'}; function f(m: M): S { return m; }", "not assignable")]
     [InlineData("interface R { readonly x: number } function f(a: readonly R[]): readonly { x: number }[] { return a; }", "Writing or deleting a field through an incompatible type is not in Caldril at level 4. The source type is 'readonly R[]' and the destination is 'readonly { x: number; }[]' at '[].x'. Write through the original type or make a separate copy.")]
     [InlineData("type M = number & {readonly tag:'m'}; function f(v: {n:M}): {n:number} { return v; }", "where it can be written")]
@@ -195,19 +194,46 @@ public sealed class ReadonlyCollectionAndViewTests
     [InlineData("function f(v: {use(s: Set<number>): void}): {use(s: ReadonlySet<number>): void} { return v; }", "Assigning a method that accepts fewer values than callers may pass is not in Caldril at level 4. The source type is '{ use(s: Set<number>): void; }' and the destination is '{ use(s: ReadonlySet<number>): void; }' at 'use'. Match the method parameter types at the declaration.")]
     [InlineData("function f(v: {s:Set<number>}): {s:ReadonlySet<number>} { return v; }", "Giving one object two incompatible writable types is not in Caldril at level 4. The source type is '{ s: Set<number>; }' and the destination is '{ s: ReadonlySet<number>; }' at 's'. Expose a readonly view or copy the fields.")]
     [InlineData("interface S { f?(): number } function f(s: S): number { return s.f(); }", "possibly 'undefined'")]
-    [InlineData("interface R { readonly x: number } const a = [{ x: 1 }]; const b: R[] = a;", "differ in which members are 'readonly'")]
+    [InlineData("interface R { readonly x: number } const q: R = { x: 1 }; const a = [{ x: 1 }]; const b: R[] = a; b.push(q); for (const i of a) i.x = 6;", "Writing or deleting a field through an incompatible type is not in Caldril at level 4. The source type is '{ x: number; }[]' and the destination is 'R[]'")]
     [InlineData("function f(m: ReadonlyMap<string, number>): void { m.set('x', 1); }", "does not exist")]
     [InlineData("function f(s: ReadonlySet<number>): void { s.delete(1); }", "does not exist")]
     [InlineData("type M = number & {readonly brand:'m'}; const m: M = 1;", "not assignable")]
-    [InlineData("type M = number & {readonly brand:'m'}; function f(m: M): string { return m.brand; }", "This member is only in the type")]
-    [InlineData("type Flag = boolean & {readonly brand:'flag'}; function f(x: Flag): string { return x.brand; }", "This member is only in the type")]
-    [InlineData("type M = number & {readonly brand:'m'}; function f(x:M): string { const {brand: b} = x; return b; }", "This member is only in the type")]
     [InlineData("interface I { x: number | string } class C { x = 1 } const f = (): C => new C(); const g: () => I = f;", "Giving one object two incompatible writable types is not in Caldril at level 4. The source type is 'C' and the destination is 'I' at 'x'. Expose a readonly view or copy the fields.")]
     public async Task InvalidViewsAreRefused(string source, string reason)
     {
         var compilation = await Toolchain.CompileAsync(source);
         Assert.False(compilation.Succeeded);
         Assert.Contains(compilation.Diagnostics.Items, item => item.Message.Contains(reason, StringComparison.Ordinal));
+    }
+
+    // spec: CMP-HIL-006(12)
+    [Fact]
+    public async Task AReadonlyDestinationMayWidenWhatItReads()
+    {
+        var run = await Toolchain.RunAtLevelAsync(Toolchain.Level3.Value, """
+            function view(s: Set<'x'>): ReadonlySet<string> { return s; }
+            const names = view(new Set(['x'] as const));
+            console.log(names.has('y'), [...names].join());
+            interface R { readonly x: number }
+            const a = [{ x: 1 }];
+            const b: R[] = a;
+            a[0].x = 2;
+            console.log(b[0].x);
+            """);
+        Assert.Equal("", run.StandardError);
+        Assert.Equal("false x\n2\n", run.StandardOutput);
+    }
+
+    // A brand is only in the type: no value carries it.
+    [Theory]
+    [InlineData("type M = number & {readonly brand:'m'}; function f(m: M): string { return m.brand; } console.log(f(1 as M));", "a member of a Number.")]
+    [InlineData("type Flag = boolean & {readonly brand:'flag'}; function f(x: Flag): string { return x.brand; } console.log(f(true as Flag));", "a member of a Boolean.")]
+    [InlineData("type M = number & {readonly brand:'m'}; function f(x:M): string { const {brand: b} = x; return b; } console.log(f(1 as M));", "a member of a Number.")]
+    public async Task ABrandIsNotRead(string source, string reason)
+    {
+        var compilation = await Toolchain.CompileAtLevelAsync(Toolchain.Level3.Value, source);
+        Assert.Null(compilation.Image);
+        Assert.Contains(compilation.Diagnostics.Items, item => item.Message.Contains("Caldril cannot yet compile " + reason, StringComparison.Ordinal));
     }
 
     // Set operations keep the walked set's insertion order; intersection walks the smaller one, as in

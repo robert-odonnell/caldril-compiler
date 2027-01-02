@@ -130,7 +130,7 @@ for (const each of maybe) console.log(each?.zero, each?.["one"].toFixed(1));
 //= undefined undefined
 
 //# alone dictionary read, a programs json alias is json
-type J = null | boolean | number | string | J[] | { [key: string]: J };
+type J = null | boolean | number | string | J[] | { [key: string]: J | undefined };
 const j: J = [1, { a: null, c: 1 }];
 const v: JsonValue = j;
 const text = (value: JsonValue): string => JSON.stringify(value);
@@ -142,6 +142,13 @@ if (Array.isArray(v)) {
 }
 console.log(JSON.stringify(j), text(js), text({ a: js }));
 //= [1,{"c":1,"b":2},{"x":1}] [2] {"a":[2]}
+
+//# a dictionary that holds no undefined is not written through JsonValue
+type J = null | boolean | number | string | J[] | { [key: string]: J };
+const j: J = { a: 1 };
+const v: JsonValue = j;
+if (v !== null && typeof v === "object" && !Array.isArray(v)) v.a = undefined;
+//! Writing or deleting a field through an incompatible type is not in Caldril at level 4. The source type is '{ [key: string]: J; }' and the destination is 'JsonValue'. Write through the original type or make a separate copy.
 
 //# level 3 alone dictionary read, an assignment pattern reads entries by key
 const d: Record<string, number> = { a: 1, size: 70, length: 80 };
@@ -862,13 +869,27 @@ const d: Record<string, number> = {};
 console.log(d.a);
 //^ trap TypeMismatch: main.ts:2:13: KeyPresent
 
-//# level 4 A fixed object cannot supply a generic dictionary argument
+//# A fixed object is read through a dictionary type
+// spec: CMP-HIL-006(12)
 const shape = { x: 1 }; const dictionary: { [key: string]: number } = shape;
-//! = Caldril cannot yet compile using this class as a generic collection. Name the class and its base at module scope and declare its fields and methods directly.
+console.log("x" in dictionary ? dictionary["x"] : "none", "y" in dictionary ? dictionary["y"] : "none", Object.keys(dictionary).join());
+//= 1 none x
 
-//# level 4 A fixed object cannot take a Record view
+//# and it is not written through that type
+const shape = { x: 1 }; const dictionary: { [key: string]: number } = shape;
+dictionary["y"] = 2;
+//! Writing or deleting a field through an incompatible type is not in Caldril at level 4. The source type is '{ x: number; }' and the destination is '{ [key: string]: number; }'. Write through the original type or make a separate copy.
+
+//# A fixed object is read through a Record
+// spec: CMP-HIL-006(12)
 const shape = { x: 1 }; const dictionary: Record<string, number> = shape;
-//! = Caldril cannot yet compile using this class as a generic collection. Name the class and its base at module scope and declare its fields and methods directly.
+console.log("x" in dictionary ? dictionary["x"] : "none", "y" in dictionary ? dictionary["y"] : "none", Object.keys(dictionary).join());
+//= 1 none x
+
+//# and it is not written through that type
+const shape = { x: 1 }; const dictionary: Record<string, number> = shape;
+dictionary["y"] = 2;
+//! Writing or deleting a field through an incompatible type is not in Caldril at level 4. The source type is '{ x: number; }' and the destination is 'Record<string, number>'. Write through the original type or make a separate copy.
 
 //# A missing key gives undefined when the type argument includes it.
 function read<T>(d: Record<string, T>, k: string): T { return d[k]; }
@@ -918,8 +939,7 @@ console.log(Object.hasOwn(row, "x"));
 //# object.keys, Object.values and Object.entries of anything but a dictionary
 /** @library a */ export interface A { readonly [key: string]: number; }
 function f(a: A) { return Object.keys(a); }
-//! dictionary-enumeration
-//! profile-assignability
+//! native-conversion
 
 //# level 2 Refused for deleting a property with `delete` — library and values, delete removes a dictionary key
 const d: Record<string, number> = { a: 1, b: 2, "c-d": 3 };
@@ -1573,7 +1593,7 @@ other.a = 1; show(other);
 //= c,b,a 3 c:9 b:again a:7
 //= b,c,a 3 b:x c:1 a:1
 
-//# spreads, rests and JSON.stringify agree with Object.keys on the members and their order
+//# level 3 spreads, rests and JSON.stringify agree with Object.keys on the members and their order
 interface Options { a?: number; b?: number; c?: number }
 function show(o: Options): void { console.log(Object.keys(o).join() + ";" + Object.values(o).join()); }
 const ca: Options = { c: 3, a: 1 };
@@ -2209,14 +2229,14 @@ const wide = { z: "t", x: 3 }, seen: { x: number } = wide;
 console.log(Object.values({ x: 1 }).join()); console.log(Object.values(seen).join());
 //^ trap TypeMismatch: main.ts:2:58: expected Number
 
-//# level 3 a dictionary spread over entries that have types of their own is tested for each
+//# a dictionary spread over entries that have types of their own can replace them
 type Problem = { title: string; status: number; detail?: string; readonly [k: string]: unknown };
 function make(more: Record<string, unknown>): Problem { return { title: "t", status: 1, ...more }; }
 console.log(make({ path: "p" }), make({ status: 2, detail: undefined }).status);
-//= { title: "t", status: 1, path: "p" } 2
+//! Writing a dictionary entry that may have an incompatible type is not in Caldril at level 4. Use a value that fits every possible key or write the named entry last.
 
-//# level 3 a dictionary spread over an entry with a type of its own, which has another type
+//# a dictionary spread before the entry with a type of its own, which is written last
 type Problem = { status: number; readonly [k: string]: unknown };
-function make(more: Record<string, unknown>): Problem { return { status: 1, ...more }; }
-console.log(make({ status: "two" }).status);
-//^ trap TypeMismatch: main.ts:3:13: expected Number
+function make(more: Record<string, unknown>): Problem { return { ...more, status: 1 }; }
+console.log(make({ status: "two", path: "p" }));
+//= { status: 1, path: "p" }

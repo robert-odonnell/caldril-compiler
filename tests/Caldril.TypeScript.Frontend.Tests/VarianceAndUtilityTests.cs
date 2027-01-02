@@ -36,7 +36,13 @@ public sealed class VarianceAndUtilityTests
         interface View<out T> { readonly field: Field<T> }
         const x: View<number> = {field: {value: 4}};
         console.log(x.field.value);
-        """, "4", "interface Field<T> { value: T } interface View<out T> { readonly field: Field<T> }", null);
+        """, "4", """
+        interface Field<T> { value: T }
+        interface View<out T> { readonly field: Field<T> }
+        const n: View<number> = { field: { value: 1 } };
+        const w: View<number | string> = n;
+        w.field.value = "s";
+        """, null);
 
     // Profile §6 and P-9: Unicode default case conversion, where TypeScript's own agrees (ProfileRewriteTests). Capitalize and Uncapitalize touch the initial letter only.
     [Fact]

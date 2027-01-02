@@ -110,12 +110,15 @@ public sealed class ClassAliasTests
         Assert.Contains("TS2749", TypeScriptProjects.Describe(invalid), StringComparison.Ordinal);
     }
 
-    [Theory]
-    [InlineData("class A {} class B extends A {} const D: typeof A = B; console.log(new D() instanceof A);", "is another class than the type 'typeof A' names")]
-    public async Task AnExactClassAnnotationRequiresItsClass(string source, string message)
+    [Fact]
+    public async Task AClassAnnotationCanHoldADerivedClass()
     {
-        var diagnostics = await CompileDiagnostics.CheckAsync(source);
-        Assert.True(diagnostics.HasErrors);
-        Assert.Contains(diagnostics.Items, diagnostic => diagnostic.Message.Contains(message, StringComparison.Ordinal));
+        var run = await Toolchain.CompileAndRunAsync("""
+            class A { m() { return 1; } }
+            class B extends A { override m() { return 2; } }
+            const D: typeof A = B;
+            console.log(new D().m(), new D() instanceof A, new D() instanceof B, D === B);
+            """);
+        Assert.Equal((0, "2 true true true\n"), (run.ExitCode, run.StandardOutput));
     }
 }

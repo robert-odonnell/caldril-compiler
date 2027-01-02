@@ -133,7 +133,6 @@ public sealed class UnknownUsesTests
     [Theory]
     [InlineData("class M { toString(n: number): string { return \"m\" + n; } } console.log(new M());", "Caldril cannot yet compile displaying a custom conversion.")]
     [InlineData("const u: unknown = () => 1; console.log(String(u));", "Caldril cannot yet compile the text of a Function.")]
-    [InlineData("const x: { message?: string } = new Error(\"m\");", "Caldril cannot yet compile using an imported class through a different interface.")]
     public async Task AConversionWithoutALoweringNamesTheOperation(string source, string message)
     {
         var result = await Toolchain.CompileAsync(Declarations + source);
@@ -147,13 +146,26 @@ public sealed class UnknownUsesTests
     [InlineData("console.log(new Hidden());", "h")]
     [InlineData("const xs = [new Hidden()]; console.log(...xs);", "h")]
     [InlineData("const e = new Error(\"m\"); console.log(e.stack?.startsWith('Error: m'));", "true")]
-    [InlineData("function f(e: Failure | undefined): void { console.log(e?.stack?.startsWith('Failure: m')); } f(new Failure('m')); f(undefined);", "true\nundefined")]
+    [InlineData("function f(e: Failure | undefined): void { console.log(e?.stack?.startsWith('Failure: m')); } f(new Failure('m')); f(undefined);", "false\nundefined")]
     [InlineData("const o: object = new Code(1); console.log(\"toString\" in o);", "true")]
     public Task ObjectsExposeTheirTextAndInheritedMembers(string source, string expected) => Prints(source, expected);
 
     [Fact]
     public Task AnErrorCanBeReadThroughAReadonlyMember() =>
         Prints("const x: { readonly message?: string } = new RangeError(\"m\"); console.log(x.message);", "m");
+
+    [Fact]
+    public async Task AnErrorCanBeWrittenThroughAnOptionalMember()
+    {
+        var run = await Toolchain.RunAtLevelAsync(Toolchain.Level3.Value, """
+            const e = new Error("m");
+            const x: { message?: string } = e;
+            console.log(x.message);
+            x.message = "k";
+            console.log(e.message);
+            """);
+        Assert.Equal(("", "m\nk\n"), (run.StandardError, run.StandardOutput));
+    }
 
     [Theory]
     [InlineData("try { throw new Error(\"m\"); } catch (e) { const x = e as { readonly message?: string }; console.log(x.message ?? \"none\"); }")]

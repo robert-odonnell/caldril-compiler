@@ -123,9 +123,9 @@ public sealed class MappedKeyRemappingTests
             }
             console.log(new R<Record<string, number | undefined>>({}).read("g-b") === undefined);
             console.log(new R<Record<string, number>>({}).read("g-b") + 1);
-            """, expectedTrap: "NullDeref");
+            """, expectedTrap: "TypeMismatch");
         Assert.NotEqual(0, run.ExitCode);
         Assert.Equal("true\n", run.StandardOutput.ReplaceLineEndings("\n"));
-        Assert.Contains("NullDeref", run.StandardError);
+        Assert.Contains("expected Number", run.StandardError, StringComparison.Ordinal);
     }
 }

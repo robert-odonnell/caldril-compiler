@@ -572,7 +572,7 @@ function read(text: string): Record<string, number> {
 
 const lengths = read("{\"bolt\": 20, \"nut\": 5, \"note\": \"spare\"}");
 const { nut, ...kept } = lengths;
-console.log(JSON.stringify(kept), Object.keys(kept).length, write([{ id: "r1", length: 10 }]));
+console.log(nut, JSON.stringify(kept), Object.keys(kept).length, write([{ id: "r1", length: 10 }]));
 //! Copying properties missing from the declared type is not in Caldril at level 4. Copy each intended field explicitly or declare all the source properties.
 //! Destructuring a property that might be absent is not in Caldril at level 4. Give the binding a default value, as in const { price = 0 } = prices.
 //! Copying properties missing from the declared type is not in Caldril at level 4. Copy each intended field explicitly or declare all the source properties.

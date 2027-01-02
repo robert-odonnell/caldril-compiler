@@ -33,12 +33,25 @@ public sealed class ReadonlyDictionaryTests
     [InlineData("function f(d: Readonly<Record<string, number>>) { d.a = 1; }", "only permits reading")]
     [InlineData("function f(d: Readonly<Record<string, number>>) { delete d['a']; }", "only permits reading")]
     [InlineData("declare const n: Record<string, number>; const d: Readonly<Record<string, string>> = n;", "not assignable")]
-    [InlineData("function f(n: Record<string, number>): Readonly<Record<string, number | string>> { return n; }", "keeps the type that its values were declared with")]
     [InlineData("function f(d: Readonly<Record<'a', number>>) { d.a = 1; }", "read-only")]
     public async Task ItIsNotWritten(string source, string message)
     {
         var diagnostics = await CompileDiagnostics.CheckAsync(source);
         Assert.Contains(diagnostics.Items, d => d.Message.Contains(message, StringComparison.Ordinal));
+    }
+
+    // spec: CMP-HIL-006(12)
+    [Fact]
+    public async Task AReadonlyDictionaryCanWidenItsValues()
+    {
+        var run = await Toolchain.RunAtLevelAsync(Toolchain.Level3.Value, """
+            function f(n: Record<string, number>): Readonly<Record<string, number | string>> { return n; }
+            const n: Record<string, number> = { a: 1 };
+            const d = f(n);
+            n["a"] = 2;
+            console.log(d["a"]);
+            """);
+        Assert.Equal(("", "2\n"), (run.StandardError, run.StandardOutput));
     }
 
     [Fact]

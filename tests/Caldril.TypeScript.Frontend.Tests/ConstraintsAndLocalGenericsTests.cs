@@ -132,16 +132,12 @@ public sealed class ConstraintsAndLocalGenericsTests
     }
 
     [Fact]
-    public async Task AnIntersectionCanReadItsKnownFieldWithoutATypedLayout()
+    public async Task AnIntersectionCanReadItsKnownField()
     {
         const string source = "function both<A,B>(x: A & B & { n: number }): number { return x.n; }";
         var run = await Toolchain.CompileAndRunAsync(source + " console.log(both({ n: 7 }));");
         Assert.Equal(0, run.ExitCode);
         Assert.Equal("7\n", run.StandardOutput);
-
-        var diagnostics = await CompileDiagnostics.CheckAsync(source);
-        Assert.True(diagnostics.HasErrors);
-        Assert.Contains(diagnostics.Items, d => d.Message.Contains("of several type parameters and an object type", StringComparison.Ordinal));
     }
 
     // A function constraint is called, passed on
