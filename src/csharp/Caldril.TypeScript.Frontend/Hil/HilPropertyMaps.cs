@@ -13,6 +13,8 @@ internal sealed partial class HilAlternatives
         { Shape = new(() => new HilShapes.Builtin("Map", [Ty.String, Ty.Unknown])) };
     private static readonly TypeRef Keys = new("MapIterator<string>", Kinds.Object)
         { Shape = new(() => new HilShapes.Builtin("MapIterator", [Ty.String])) };
+    private static readonly TypeRef Properties = new("Record<string, unknown>", Kinds.Object)
+        { Shape = new(() => new Caldril.Shapes.View([], Caldril.Shapes.Tail.Dictionary(Ty.Unknown, writable: true))) };
 
     private void PropertyMaps()
     {
@@ -23,7 +25,7 @@ internal sealed partial class HilAlternatives
             while (definitions.TryGetValue(value, out var definition) && tried.Add(definition))
             {
                 if (definition.Kind == OpKind.Store) value = definition.Operands[0];
-                else if (DataAlias(definition)) value = definition.Operands[0];
+                else if (DataAlias(definition) || RestCopy(definition)) value = definition.Operands[0];
                 else if (Assign(definition)) value = definition.Parts[0].Value;
                 else if (Copy(definition)) value = definition.Parts.First(p => p.Kind == PartKind.Spread).Value;
                 else
@@ -42,12 +44,17 @@ internal sealed partial class HilAlternatives
             Relies: Relies.ViewHolds or Relies.ClaimHolds } && Bans.Refusals(op, level).Any(b =>
                 b.Name is "one object, written as another type" or "writing where the source is readonly" or
                     "a view that can stop being true" or "an object said to be one that nothing tells" or
-                    "one object, two writable types" or "`any` or `unknown` as an object");
+                "one object, two writable types" or "a required member as an optional one" or
+                "an optional member the source does not mention" or "`any` or `unknown` as an object");
 
     private static bool Copy(Op op) => op is { Kind: OpKind.Object, Relies: Relies.AllShown or Relies.None,
         Detail: null, IsOpen: false, Result: not null } && op.Parts.Count(p => p.Kind == PartKind.Spread) == 1 &&
         op.Parts.All(p => p.Kind == PartKind.Spread || p is
             { Kind: PartKind.Member, Name: not null and not "__proto__", Value: { } item } && item.TypeOf.Only(Kinds.Primitive));
+
+    private static bool RestCopy(Op op) => op is { Kind: OpKind.Rest, Relies: Relies.AllShown or Relies.None,
+        Detail: null, IsOpen: false, Result: not null, Operands: [_, ..] } &&
+        op.Operands.Skip(1).All(key => key.TypeOf.Only(Kinds.String) && KnownKeys(key) != null);
 
     private static bool Assign(Op op) => op is
         { Kind: OpKind.Call, Target: Target.Library { Name: "Object.assign" }, Detail: null or "added field",
@@ -69,11 +76,11 @@ internal sealed partial class HilAlternatives
         var computed = Kinds.None;
         var table = new Operand.Temp(literal.Result!.Id, Map);
         pending.Enqueue((literal.Result, table));
-        var enumerated = false;
+        List<(Op Use, Operand Map)> enumerations = [];
         var retyped = false;
-        List<Op> reads = [];
+        List<(Op Read, string[]? Names)> reads = [];
         var mayHaveIndex = false;
-        HashSet<string> deleted = new(StringComparer.Ordinal), required = new(StringComparer.Ordinal);
+        HashSet<string> deleted = new(StringComparer.Ordinal), excluded = new(StringComparer.Ordinal);
         var deletesAny = false;
         HashSet<string> added = new(StringComparer.Ordinal);
         var computedCopy = false;
@@ -98,7 +105,7 @@ internal sealed partial class HilAlternatives
                     continue;
                 }
                 if (proposed.ContainsKey(op) || op.IsOpen || !Direct(op) ||
-                    !DataAlias(op) && !Copy(op) && !keyLoops.Contains(op) && !keyReads.Contains(op) && !StaleRead(op) &&
+                    !DataAlias(op) && !Copy(op) && !RestCopy(op) && !keyLoops.Contains(op) && !keyReads.Contains(op) && !StaleRead(op) &&
                     Bans.Refusals(op, level).Any(b => b.Name is not ("`delete`" or "adding an undeclared field"))) return;
                 // The fixed library method was saved solely for this call. Leaving
                 // its load would turn it into a separate first-class method use.
@@ -119,6 +126,20 @@ internal sealed partial class HilAlternatives
                         retyped = true;
                         proposed.Add(op, []);
                         pending.Enqueue((op.Result!, map));
+                        break;
+                    case { Kind: OpKind.Rest } when RestCopy(op) && op.Operands[0] == pair.Original:
+                        // spec: CMP-HIL-006(47). The bindings have already
+                        // read their fields. Remove keys only on the new copy.
+                        var rest = new Operand.Temp(op.Result!.Id, Map);
+                        List<Op> take = [new(OpKind.New) { Target = new Target.Library("Map"), Result = rest,
+                            Parts = [new(PartKind.Item, null, map)], Relies = Relies.FixedGlobal, At = at }];
+                        foreach (var removed in op.Operands.Skip(1))
+                        {
+                            excluded.UnionWith(KnownKeys(removed)!);
+                            take.Add(Call(rest, "delete", Temp(TypeRef.Boolean), at, removed));
+                        }
+                        proposed.Add(op, [.. take]);
+                        pending.Enqueue((op.Result, rest));
                         break;
                     case { Kind: OpKind.Object } when Copy(op) && op.Parts.Any(p => p.Kind == PartKind.Spread && p.Value == pair.Original):
                         // A hidden key may overwrite an earlier explicit field
@@ -163,23 +184,21 @@ internal sealed partial class HilAlternatives
                         proposed.Add(op, [.. sets]);
                         pending.Enqueue((op.Result, alias));
                         break;
-                    case { Kind: OpKind.Read, Name: { } read, Detail: null or HilBuilder.OrAbsent }
-                        when OwnName(read) && (op.Relies == Relies.PlainMember || StaleRead(op)):
+                    case { Kind: OpKind.Read, Name: { } read, Detail: null or HilBuilder.OrAbsent, Class: null }
+                        when OwnName(read) && (op.Relies is Relies.None or Relies.PlainMember || StaleRead(op)):
                         retyped |= StaleRead(op);
-                        if (op.Detail == null && !op.Result!.Type.May(Kinds.Undefined)) required.Add(read);
-                        reads.Add(op);
+                        reads.Add((op, [read]));
                         proposed.Add(op, [Get(map, Key(read), op)]);
                         break;
                     case { Kind: OpKind.ReadAt, Operands: [_, var index], Detail: null or HilBuilder.OrAbsent }
                         when keyReads.Contains(op) || op.Relies == Relies.PlainMember &&
                             guardedReads.Contains(op) && index.TypeOf.Only(Kinds.String):
-                        reads.Add(op);
+                        reads.Add((op, null));
                         proposed.Add(op, [Get(map, index, op)]);
                         break;
-                    case { Kind: OpKind.ReadAt, Operands: [_, var index], Detail: null or HilBuilder.OrAbsent, Relies: Relies.PlainMember }
+                    case { Kind: OpKind.ReadAt, Operands: [_, var index], Detail: null or HilBuilder.OrAbsent, Relies: Relies.None or Relies.PlainMember }
                         when KnownKeys(index) is { } names && names.All(OwnName):
-                        if (op.Detail == null && !op.Result!.Type.May(Kinds.Undefined)) required.UnionWith(names);
-                        reads.Add(op);
+                        reads.Add((op, names));
                         proposed.Add(op, [Get(map, index, op)]);
                         break;
                     case { Kind: OpKind.Write, Name: { } write, Detail: null, Operands: [_, var item], Relies: Relies.PlainMember }
@@ -211,20 +230,9 @@ internal sealed partial class HilAlternatives
                         break;
                     case { Kind: OpKind.ForEach } when keyLoops.Contains(op):
                     case { Kind: OpKind.Call, Target: Target.Library { Name: "Object.keys" }, Parts: [{ Kind: PartKind.Item }] }:
-                        enumerated = true;
-                        var keys = new Operand.Temp(++next, Keys);
-                        var snapshot = op.Result ?? Temp(Strings);
-                        List<Op> enumerate = [Call(map, "keys", keys, at), new(OpKind.Call)
-                        {
-                            Name = "from", Target = new Target.Library("Array.from"), Operands = [new Operand.Outside("Array")],
-                            Parts = [new(PartKind.Item, null, keys)], Result = snapshot, Relies = Relies.FixedGlobal, At = at,
-                        }];
-                        if (op.Kind == OpKind.ForEach)
-                        {
-                            enumerate.Add(EachKey(op, snapshot));
-                            GuardTurn(proposed, op, Call(map, "has", Temp(TypeRef.Boolean), at, op.Item!));
-                        }
-                        proposed.Add(op, [.. enumerate]);
+                        // Another alias may add an index. Choose the snapshot
+                        // only after seeing every possible write to the object.
+                        enumerations.Add((op, map));
                         break;
                     default: return;
                 }
@@ -237,26 +245,26 @@ internal sealed partial class HilAlternatives
             proposed.Add(compare, [new(OpKind.Same) { Name = compare.Kind == OpKind.Same ? compare.Name : compare.Name + "=",
                 Operands = [left, right], Result = compare.Result, At = compare.At }]);
         }
-        if (retyped)
+        if (retyped || deletesAny || deleted.Count != 0)
         {
-            foreach (var read in reads)
+            foreach (var (read, names) in reads)
             {
-                // A write to a different field need not invalidate a proven
-                // numeric or textual read. Account for every possible writer.
-                if (read.Name is { } name && literal.Parts.Any(p => p.Name == name) &&
+                // A guarded read still has its key. An unguarded read
+                // after a possible deletion must allow the actual absence.
+                var missing = names != null && (deletesAny || deleted.Overlaps(names));
+                if (!retyped && (!missing || read.Detail != null || read.Result!.Type.May(Kinds.Undefined))) continue;
+                if (!missing && names != null && !excluded.Overlaps(names) &&
                     read.Result!.Type is { Kinds: var kind, Shape: { } type } && Scalar(kind) &&
                     type.Value.Arms.All(a => a is Caldril.Shapes.Atom { Literal: null }) &&
-                    (written[name] | computed) == kind && !deletesAny && !deleted.Contains(name)) continue;
+                    names.All(name => literal.Parts.Any(p => p.Name == name) && (written[name] | computed) == kind)) continue;
                 var raw = Temp(Unknown);
                 if (!Observe(read.Result!, raw, proposed)) return;
                 proposed[read][0].Result = raw;
             }
         }
-        // Object.keys puts array indices first. Map.keys preserves insertion order.
         if (computedCopy && fieldKinds is not (Kinds.Number or Kinds.Boolean or Kinds.String or Kinds.BigInt)) return;
-        if (enumerated && mayHaveIndex || required.Count != 0 && (deletesAny || required.Overlaps(deleted)) ||
-            proposed.Keys.Any(changes.ContainsKey)) return;
-        foreach (var (op, steps) in proposed) changes.Add(op, steps);
+        foreach (var (use, map) in enumerations) EnumerateKeys(proposed, use, map, mayHaveIndex);
+        Commit(proposed);
 
         Op Set(Operand map, string key, Operand item, Place at)
         {
@@ -280,6 +288,44 @@ internal sealed partial class HilAlternatives
                 new(OpKind.If) { Operands = [normal], Regions = [new("then", [store])], At = at }];
         }
     }
+
+    // spec: CMP-HIL-006(22,43). A map preserves insertion order. If a key
+    // could be an array index, let the dictionary's own-key operation put
+    // indices first. Subsequent membership tests still use the live map.
+    private void EnumerateKeys(Dictionary<Op, Op[]> proposed, Op use, Operand map, bool mayHaveIndex)
+    {
+        var at = use.At;
+        var snapshot = use.Result ?? Temp(Strings);
+        List<Op> steps = [];
+        if (mayHaveIndex)
+        {
+            var dictionary = Temp(Properties);
+            steps.Add(ObjectCall("fromEntries", map, dictionary, at));
+            steps.Add(ObjectCall("keys", dictionary, snapshot, at));
+        }
+        else
+        {
+            var keys = Temp(Keys);
+            steps.Add(Call(map, "keys", keys, at));
+            steps.Add(new(OpKind.Call)
+            {
+                Name = "from", Target = new Target.Library("Array.from"), Operands = [new Operand.Outside("Array")],
+                Parts = [new(PartKind.Item, null, keys)], Result = snapshot, Relies = Relies.FixedGlobal, At = at,
+            });
+        }
+        if (use.Kind == OpKind.ForEach)
+        {
+            steps.Add(EachKey(use, snapshot));
+            GuardTurn(proposed, use, Call(map, "has", Temp(TypeRef.Boolean), at, use.Item!));
+        }
+        proposed.Add(use, [.. steps]);
+    }
+
+    private static Op ObjectCall(string name, Operand value, Operand.Temp result, Place at) => new(OpKind.Call)
+    {
+        Name = name, Target = new Target.Library("Object." + name), Operands = [new Operand.Outside("Object")],
+        Parts = [new(PartKind.Item, null, value)], Result = result, Relies = Relies.FixedGlobal, At = at,
+    };
 
     private static bool StaleRead(Op op) => op is { Kind: OpKind.Read, From: not null,
         Relies: Relies.PlainMember | Relies.Unchanged, Detail: null, Held: null, Class: null };

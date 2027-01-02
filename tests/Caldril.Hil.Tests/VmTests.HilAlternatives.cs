@@ -192,7 +192,6 @@ public sealed partial class VmTests
     [InlineData("const obj = { x: 1 }; const f = () => obj.x; Object.assign(obj, { y: 2 });")]
     [InlineData("const obj = { x: 1 }; const a = Object.assign(obj, { y: 2 }); console.log(a);")]
     [InlineData("const obj = { x: 1 }; Object.assign(obj, { get y() { return 2; } });")]
-    [InlineData("const obj = { x: 1 }; Object.assign(obj, { '2': 2 }); console.log(Object.keys(obj));")]
     [InlineData("const obj = { x: 1 }; Object.assign(obj, { y: 3 }); console.log('toString' in obj);")]
     [InlineData("const obj = { x: 1 }; Object.assign(obj, { y: 3, x: 'other' });")]
     [InlineData("function f(k: string) { const obj = { x: 1 }; Object.assign(obj, { y: 3, [k]: 'other' }); }")]

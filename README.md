@@ -57,8 +57,10 @@ the string `"1"`. It can also turn direct string calls such as `s.substr(1, 2)` 
 
 For ordinary records, dictionaries and arrays, `for…in` can iterate a snapshot of the keys, skipping keys
 removed before their turn. A local plain object with property additions or deletions can use an ordered map
-shared by its aliases when every use is known and key order is preserved. From level 3 the compiler can
-replace local `var` declarations with `let`, keeping a single binding when closures share a loop variable.
+shared by its aliases when every use is known. If a key can be an array index, the snapshot orders
+indices numerically before the other names, including keys added through another alias.
+From level 3 the compiler can replace local `var` declarations with `let`, keeping a single binding
+when closures share a loop variable.
 At level 4 it can guard a typed-array store against a nonintegral or out-of-range index.
 It can also preserve a missing read as `undefined` when every use observes the raw value, and defer a
 non-null check until the property is read. A private function with known callers can read the original
@@ -66,7 +68,8 @@ argument count and unchanged positional arguments.
 
 The compiler can follow the actual fields of local data objects through `any`, `unknown` and a second
 writable type. An alias sees writes to the original. An object spread makes a fresh copy, including fields
-hidden by an interface, when the compiler can account for the keys and their order.
+hidden by an interface, when the compiler can account for the keys and their order. Object rest
+destructuring keeps those hidden fields too and excludes the keys already taken by the pattern.
 The compiler checks the resulting HIL at the requested level and reports remaining refusals at their original
 locations. Source files stay unchanged. Use the same flag with `--metadata` to check without writing a module,
 or set `TypeScriptProject.RewriteHil` in the .NET API.

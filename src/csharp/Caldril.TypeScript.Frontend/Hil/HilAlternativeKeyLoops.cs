@@ -60,11 +60,7 @@ internal sealed partial class HilAlternatives
             if (changes.ContainsKey(loop)) continue;
             var source = loop.Operands[0];
             var keys = Temp(Strings);
-            changes.Add(loop, [new(OpKind.Call)
-            {
-                Name = "keys", Target = new Target.Library("Object.keys"), Operands = [new Operand.Outside("Object")],
-                Parts = [new(PartKind.Item, null, source)], Result = keys, Relies = Relies.FixedGlobal, At = loop.At,
-            }, EachKey(loop, keys)]);
+            changes.Add(loop, [ObjectCall("keys", source, keys, loop.At), EachKey(loop, keys)]);
             var present = Temp(TypeRef.Boolean);
             GuardTurn(changes, loop, new(OpKind.Call)
             {
