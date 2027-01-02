@@ -30,6 +30,7 @@ using Caldril.TypeScript.Frontend.Hil;
 // hil places <directory>... --ban <name>        every place a ban finds
 // hil cases <directory>                         TypeScript's own test cases, a program each (Cases.cs); --lines lists them
 // hil repository <directory> --out <file>       a repository, each package of it a program; saves what it counts (Repository.cs)
+//   --rewrite-hil                               counts too what each level refuses after its rewrites, in level-2 to level-4 beside it
 // hil files <directory> <list> --out <directory>   only the files that the list names, as repository/path, of the repositories
 //                                               in the directory; writes the HIL of each, and fails where one is not described
 // hil together <directory>                      the report over what was saved there
@@ -48,7 +49,7 @@ for (var i = 1; i < args.Length; i++)
     else
     {
         if (!options.TryGetValue(args[i], out var values)) options[args[i]] = values = [];
-        if (args[i] is not ("--each" or "--lines" or "--javascript" or "--eval" or "--behaviour" or "--called-only"))
+        if (args[i] is not ("--each" or "--lines" or "--javascript" or "--eval" or "--behaviour" or "--called-only" or "--rewrite-hil"))
         {
             if (i + 1 == args.Length)
             {
@@ -169,7 +170,7 @@ if (args[0] == "cases")
     return Cases.Run(given[0], library, atOnce, options.ContainsKey("--lines"), Option("--only"));
 if (args[0] == "repository")
 {
-    Repository.Run(given[0], library, options.GetValueOrDefault("--packages") ?? [], atOnce, Option("--out")!);
+    Repository.Run(given[0], library, options.GetValueOrDefault("--packages") ?? [], atOnce, Option("--out")!, rewrites: options.ContainsKey("--rewrite-hil"));
     return 0;
 }
 if (args[0] == "files")

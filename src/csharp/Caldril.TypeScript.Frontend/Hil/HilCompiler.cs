@@ -50,15 +50,29 @@ public static class HilCompiler
         return program;
     }
 
+    // The program with what it was made from, to build it again.
+    internal static (Program Program, TypeScriptAnalysis Analysis) Analyzed(string name, ImmutableArray<TypeScriptSourceFile> files, ImmutableArray<TypeScriptSourceFile> library,
+        TypeScriptModuleResolver resolver, CompilerOptions options, Func<string, bool> isOwn, CancellationToken cancellation)
+    {
+        var analysis = Analyze(files, library, resolver, options, cancellation);
+        var (program, compare) = Build(analysis, name, options, isOwn, null, cancellation);
+        compare();
+        return (program, analysis);
+    }
+
     // The program, and what holds it against its source. A test changes the program in between, to see that it is noticed.
     internal static (Program Program, Action Compare) Described(string name, ImmutableArray<TypeScriptSourceFile> files, ImmutableArray<TypeScriptSourceFile> library,
         TypeScriptModuleResolver? resolver = null, CompilerOptions? options = null, Func<string, bool>? isOwn = null, ScriptContext? script = null,
         HilRecording? recording = null, CancellationToken cancellation = default)
     {
-        var analysis = TypeScriptCompiler.Analyze(files, new TypeScriptAnalysisOptions([.. library, new("lib.caldril.d.ts", RillNames)], options ?? Ordinary, DiagnosticErrorLimit: 100_000,
-            QueryAllocationLimit: TypeScriptCompiler.UnlimitedAllocation, SourceAllocationLimit: TypeScriptCompiler.UnlimitedAllocation, ModuleResolver: resolver) { SharesLibrary = true }, cancellation);
+        var analysis = Analyze(files, library, resolver, options ?? Ordinary, cancellation);
         return Build(analysis, name, options ?? Ordinary, isOwn, script, cancellation, recording: recording);
     }
+
+    private static TypeScriptAnalysis Analyze(ImmutableArray<TypeScriptSourceFile> files, ImmutableArray<TypeScriptSourceFile> library,
+        TypeScriptModuleResolver? resolver, CompilerOptions options, CancellationToken cancellation) =>
+        TypeScriptCompiler.Analyze(files, new TypeScriptAnalysisOptions([.. library, new("lib.caldril.d.ts", RillNames)], options, DiagnosticErrorLimit: 100_000,
+            QueryAllocationLimit: TypeScriptCompiler.UnlimitedAllocation, SourceAllocationLimit: TypeScriptCompiler.UnlimitedAllocation, ModuleResolver: resolver) { SharesLibrary = true }, cancellation);
 
     internal static TypeScriptAnalysis Check(ImmutableArray<TypeScriptSourceFile> files, ImmutableArray<TypeScriptSourceFile> library,
         CompilerOptions options, int errorLimit, long allocationLimit, HilProject project, CancellationToken cancellation) =>

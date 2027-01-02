@@ -11,10 +11,13 @@ namespace Caldril.Tools.Hil;
 // imports from another package of the repository gives its types.
 internal static class Repository
 {
+    // With `rewrites`, what each level still refuses after its rewrites (CMP-HIL-006(21)) is counted too, in level-2 to level-4
+    // beside `output`. A `var` counts as it is written: that rewrite is made while a program is linked.
+    //
     // With `only`, no more than those files of it are described, by their paths in the repository, and the HIL of each is
     // written under `output`: what one build of the compiler makes of them can be compared with what another does. The kinds of
     // step in them are beside it, which says whether they still show every form.
-    internal static int Run(string directory, ImmutableArray<Caldril.TypeScript.Frontend.TypeScriptSourceFile> library, IReadOnlyList<string> packages, int atOnce, string output, IReadOnlySet<string>? only = null)
+    internal static int Run(string directory, ImmutableArray<Caldril.TypeScript.Frontend.TypeScriptSourceFile> library, IReadOnlyList<string> packages, int atOnce, string output, IReadOnlySet<string>? only = null, bool rewrites = false)
     {
         var watch = Stopwatch.StartNew();
         var root = Path.GetFullPath(directory);
@@ -47,6 +50,7 @@ internal static class Repository
             foreach (var lost in only.Except(files.Select(file => Path.GetRelativePath(root, file)))) Console.WriteLine($"! {name}/{lost} is not there");
         }
         var report = new Report();
+        var rewritten = rewrites ? new SortedDictionary<int, Report> { [2] = new(), [3] = new(), [4] = new() } : [];
         if (only is not null) Directory.CreateDirectory(output);
         using var steps = new Steps(only is null ? Path.ChangeExtension(output, ".steps") : Path.Combine(output, name + ".steps"));
         var gate = new Lock();
@@ -71,19 +75,26 @@ internal static class Repository
                     var sources = new ProjectSources(root, packages, own, workspace, package, declarations);
                     if (sources.OwnFiles == 0) return "no code";
                     // What a package imports is like the library to it: read once for all of them, and not checked again for each.
-                    var program = HilCompiler.Compile(name, sources.Own, library.AddRange(sources.Imported), sources.Resolve, options, sources.IsOwn, limit.Token);
+                    var (program, analysis) = HilCompiler.Analyzed(name, sources.Own, library.AddRange(sources.Imported), sources.Resolve, options, sources.IsOwn, limit.Token);
                     var wrong = Verifier.Check(program);
                     var ops = program.Ops.Count();
                     var missing = program.Ops.Where(static at => at.Op.Kind == OpKind.Unsupported && !at.Op.Name!.StartsWith(Op.Invalid, StringComparison.Ordinal)).Select(static at => at.Op).ToList();
                     lock (gate)
                     {
                         operations += ops;
-                        wrongs += wrong.Count;
                         refused += program.Refused.Count;
                         foreach (var op in missing) unsupported[op.Name!] = unsupported.GetValueOrDefault(op.Name!) + 1;
                         report.Add(program, static file => !IsTest(file));
                         steps.Add(program, static file => !IsTest(file));
                     }
+                    foreach (var (level, counted) in rewritten)
+                    {
+                        var (other, _) = HilCompiler.Build(analysis, name, options, sources.IsOwn, null, limit.Token);
+                        HilAlternatives.Rewrite(other, level, null, analysis.Language, null, false);
+                        wrong = [.. wrong, .. Verifier.Check(other).Select(problem => $"level {level}, rewritten: {problem}")];
+                        lock (gate) counted.Add(other, static file => !IsTest(file));
+                    }
+                    lock (gate) wrongs += wrong.Count;
                     if (only is not null)
                         foreach (var module in program.Modules)
                         {
@@ -102,6 +113,12 @@ internal static class Repository
             }
         });
         if (only is null) report.Save(output);
+        foreach (var (level, counted) in rewritten)
+        {
+            var place = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(output))!, $"level-{level}");
+            Directory.CreateDirectory(place);
+            counted.Save(Path.Combine(place, Path.GetFileName(output)));
+        }
         Console.WriteLine($"== {name}: {programs.Count} packages, {programs.Sum(static group => group.Count())} files, {operations} operations, {unsupported.Values.Sum()} unsupported, {wrongs} wrong, {failed} failed, {watch.Elapsed.TotalSeconds:F0} s, {packaged.Count - programs.Count} examples and the like left out, {refused} sources refused by the parser{string.Concat(unsupported.OrderByDescending(static one => one.Value).Select(static one => $"; {one.Value} {one.Key}"))}");
         return failed + wrongs + unsupported.Values.Sum() == 0 ? 0 : 1;
     }

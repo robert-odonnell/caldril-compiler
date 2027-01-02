@@ -101,6 +101,18 @@ public sealed class Report
         }
         var left = programs.Count(name => !refusing.Exists(entry => entry.Value.Programs.Contains(name)));
         text.AppendLine(CultureInfo.InvariantCulture, $"\nWith every one of them in force {left} of {programs.Count} programs are left, and {files.Count(name => !refusing.Exists(entry => entry.Value.Files.Contains(name)))} of {files.Count} files have nothing that any of them finds.\n");
+        text.AppendLine("| Level | Files it refuses nothing in | % | Programs |\n| --- | ---: | ---: | ---: |");
+        for (var level = 2; level <= 4; level++)
+        {
+            var (here, whole) = (new HashSet<string>(files), new HashSet<string>(programs));
+            foreach (var (ban, count) in refusing.Where(entry => entry.Key.IsRefusedAt(level)))
+            {
+                here.ExceptWith(count.Files);
+                whole.ExceptWith(count.Programs);
+            }
+            text.AppendLine(CultureInfo.InvariantCulture, $"| {level} | {here.Count} | {100.0 * here.Count / Math.Max(1, files.Count):F1} | {whole.Count} |");
+        }
+        text.AppendLine();
         text.AppendLine("## What is taken for granted\n");
         text.AppendLine(CultureInfo.InvariantCulture, $"{certain:N0} operations ({100.0 * certain / Math.Max(1, operations):F0} %) take nothing for granted. The others rely on:\n");
         text.AppendLine("| Relied on | Operations | Programs | Made certain by |\n| --- | ---: | ---: | --- |");
