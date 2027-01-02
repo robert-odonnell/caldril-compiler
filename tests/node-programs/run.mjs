@@ -51,6 +51,7 @@ const passes = a => a.kind === "same" || a.kind === "refused" && (/ is not in Ca
 for (const a of answers) if (a.kind === "different" && accepted.some(id => a.id.startsWith(id))) a.kind = "same";
 const counted = own => ({ Programs: own.length, Pass: own.filter(passes).length, Fail: own.filter(a => !passes(a)).length });
 console.table({ ...Object.fromEntries(sets.map(set => [set, counted(answers.filter(a => a.id.startsWith(set + "/")))])), total: counted(answers) });
+writeFileSync(join(out, "counts.json"), JSON.stringify({ ...counted(answers), failed: answers.filter(a => !passes(a)).map(({ id, kind, reason }) => ({ id, reason: reason || kind })) }));
 
 /** Programs by message, each with the shortest to look at. */
 function show(title, list) {

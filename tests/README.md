@@ -70,6 +70,9 @@ node tests/node-programs/run.mjs --only closures/undefTyped
 node tests/node-programs/run.mjs --against before/answers.jsonl
 ```
 
+In a caldril-system checkout `rl run programs.test` builds the runner and starts it, and
+`rl run full.test` runs every program together with the HIL, VM and front-end tests.
+
 `--sets`, `--count`, `--level`, `--at-once` and `--out` change what runs and where the
 answers go. `--from 1` selects other programs of each form. `--against` takes the
 answers of an earlier run and lists what matched Node then and does not now.
